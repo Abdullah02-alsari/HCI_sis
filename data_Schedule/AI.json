@@ -1,0 +1,220 @@
+[
+  {
+    "department": "AI",
+    "courseCode": "AI 305",
+    "courseName": "Introduction to Machine Learning",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1823",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BE300",
+        "instructor": "Dr Rami Mohammed Jomaa"
+      },
+      {
+        "crn": "2226",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BE302-A",
+        "instructor": "Feras Ghazi A Alsadeq, Dr Rami Mohammed Jomaa"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 312",
+    "courseName": "Natural Language Processing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2422",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "ONLINE",
+        "instructor": "Syed Saqib Bukhari, Layan Abdulhalim M Alghazi"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 361",
+    "courseName": "Image Processing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1828",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BE300",
+        "instructor": "Karim Said Barsim"
+      },
+      {
+        "crn": "2231",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Wednesday"],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BE302-B",
+        "instructor": "Feras Ghazi A Alsadeq, Karim Said Barsim"
+      },
+      {
+        "crn": "2232",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": ["Sunday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BE302-B",
+        "instructor": "Feras Ghazi A Alsadeq, Karim Said Barsim"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 381",
+    "courseName": "Artificial Intelligence I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1831",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC223",
+        "instructor": "Abdurazzag Suliman Almiladi"
+      },
+      {
+        "crn": "1835",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "BC223",
+        "instructor": "Abdurazzag Suliman Almiladi"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 418",
+    "courseName": "Human Computer Interaction",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1839",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "09:25",
+        "endTime": "10:15",
+        "room": "BE300",
+        "instructor": "Othman Soufan"
+      },
+      {
+        "crn": "2228",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BE302-A",
+        "instructor": "Abdulrahman Hassan, Othman Soufan"
+      },
+      {
+        "crn": "2229",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Wednesday"],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BE302-A",
+        "instructor": "Abdulrahman Hassan, Othman Soufan"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 438",
+    "courseName": "Selected topics in Data Science",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1842",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Thursday"],
+        "startTime": "18:00",
+        "endTime": "18:50",
+        "room": "ONLINE",
+        "instructor": "Abdullah Abdulrahman, Feras Ghazi A Alsadeq"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 493",
+    "courseName": "Selected Topics in Artificial Intelligence",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2656",
+        "section": "L01-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Reem Hamed Aljuhani"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 495",
+    "courseName": "Advance Deep Learn for Visual Computing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2448",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "GA108",
+        "instructor": "Ahmad Elhayek"
+      }
+    ]
+  }
+]

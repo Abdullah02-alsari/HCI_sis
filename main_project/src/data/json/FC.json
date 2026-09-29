@@ -1,0 +1,846 @@
+[
+  {
+    "department": "FC",
+    "courseCode": "FC 112",
+    "courseName": "Introduction to Cyber Security",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1864",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "BE300",
+        "instructor": "Abdulkarim Abdullah A Amin"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 254",
+    "courseName": "Operating System Hardening",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1868",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC228",
+        "instructor": "Mr Syed Sadiq"
+      },
+      {
+        "crn": "2070",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Wednesday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC261",
+        "instructor": "Muhammed Noumaan Shah"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 281",
+    "courseName": "Offensive Security and Ethical Hacking",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1874",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BB114",
+        "instructor": "Ahmed Riza Cheema"
+      },
+      {
+        "crn": "1873",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BC223",
+        "instructor": "Ahmed Riza Cheema"
+      },
+      {
+        "crn": "2076",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC233",
+        "instructor": "Mohammed Omar Basuliman"
+      },
+      {
+        "crn": "2077",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC262",
+        "instructor": "Mohammed Omar Basuliman"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 282",
+    "courseName": "Defense Mechanisms",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2532",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BE216",
+        "instructor": "Naveed Ahmed Faiz Muhammad"
+      },
+      {
+        "crn": "2533",
+        "section": "LB01-LBT",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC261",
+        "instructor": "Muhammed Noumaan Shah"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 304",
+    "courseName": "Digital Forensic Tools and Techniques",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2475",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "ONLINE",
+        "instructor": "Mohammed Alshaboti"
+      },
+      {
+        "crn": "2476",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC261",
+        "instructor": "Jehad Emad A Abutowimah"
+      },
+      {
+        "crn": "2477",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC261",
+        "instructor": "Jehad Emad A Abutowimah"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 305",
+    "courseName": "AI Essentials for Cybersecurity",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1875",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "ONLINE",
+        "instructor": "Mr Syed Sadiq"
+      },
+      {
+        "crn": "2079",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC262",
+        "instructor": "Mohammed Omar Basuliman"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 311",
+    "courseName": "Web Security",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2457",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BC233",
+        "instructor": "Mohammed Alshaboti"
+      },
+      {
+        "crn": "2458",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC233",
+        "instructor": "Hammad Anjum Zubairi Zubairi"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 312",
+    "courseName": "Web Application Security",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1878",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BC233",
+        "instructor": "Mohammed Alshaboti"
+      },
+      {
+        "crn": "2082",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC233",
+        "instructor": "Hammad Anjum Zubairi Zubairi"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 313",
+    "courseName": "Cyber Security",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2449",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "BE300",
+        "instructor": "Abdulkarim Abdullah A Amin"
+      },
+      {
+        "crn": "2450",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BE300",
+        "instructor": "Abdulkarim Abdullah A Amin"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 315",
+    "courseName": "Ethics and Professionalism in Cyber Security",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1879",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "ONLINE",
+        "instructor": "Umara Noor"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 322",
+    "courseName": "Advanced Cryptography",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1885",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BC233",
+        "instructor": "Mr Ahmed Syed Kamran"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 331",
+    "courseName": "Software Security",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1888",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BC261",
+        "instructor": "Mr Ahmed Syed Kamran"
+      },
+      {
+        "crn": "2087",
+        "section": "LB05-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC262",
+        "instructor": "Hammad Anjum Zubairi Zubairi"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 332",
+    "courseName": "Secure Software Design",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2552",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC261",
+        "instructor": "Mr Ahmed Syed Kamran"
+      },
+      {
+        "crn": "2551",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BC261",
+        "instructor": "Mr Ahmed Syed Kamran"
+      },
+      {
+        "crn": "2553",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": ["Thursday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC262",
+        "instructor": "Hammad Anjum Zubairi Zubairi"
+      },
+      {
+        "crn": "2554",
+        "section": "LB05-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC262",
+        "instructor": "Hammad Anjum Zubairi Zubairi"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 353",
+    "courseName": "Operating System Security",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2453",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC228",
+        "instructor": "Mr Syed Sadiq"
+      },
+      {
+        "crn": "2454",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Wednesday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC261",
+        "instructor": "Muhammed Noumaan Shah"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 372",
+    "courseName": "Ethics and Professionalism",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2524",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "ONLINE",
+        "instructor": "Umara Noor"
+      },
+      {
+        "crn": "2525",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "ONLINE",
+        "instructor": "Umara Noor"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 376",
+    "courseName": "Introduction to OT Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1892",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BE216",
+        "instructor": "Adel Ali Ahmed Abdullah"
+      },
+      {
+        "crn": "2390",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC262",
+        "instructor": "Hammad Anjum Zubairi Zubairi"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 381",
+    "courseName": "Ethical Hacking",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2483",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BB114",
+        "instructor": "Ahmed Riza Cheema"
+      },
+      {
+        "crn": "2485",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BB114",
+        "instructor": "Ahmed Riza Cheema"
+      },
+      {
+        "crn": "2484",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BC223",
+        "instructor": "Ahmed Riza Cheema"
+      },
+      {
+        "crn": "2486",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC233",
+        "instructor": "Mohammed Omar Basuliman"
+      },
+      {
+        "crn": "2487",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC262",
+        "instructor": "Mohammed Omar Basuliman"
+      },
+      {
+        "crn": "2488",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": ["Tuesday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC262",
+        "instructor": "Mohammed Omar Basuliman"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 382",
+    "courseName": "Defense Mechanisms",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2391",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BE216",
+        "instructor": "Naveed Ahmed Faiz Muhammad"
+      },
+      {
+        "crn": "1893",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC261",
+        "instructor": "Muhammed Noumaan Shah"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 383",
+    "courseName": "Advanced Secure Network Design",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1896",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BC223",
+        "instructor": "Adel Ali Ahmed Abdullah"
+      },
+      {
+        "crn": "1897",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC224",
+        "instructor": "Adel Ali Ahmed Abdullah"
+      },
+      {
+        "crn": "2371",
+        "section": "LB01-LBT",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC262",
+        "instructor": "Jehad Emad A Abutowimah"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 403",
+    "courseName": "Advanced Digital Forensics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2600",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "ONLINE",
+        "instructor": "Mohammed Alshaboti"
+      },
+      {
+        "crn": "2092",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC261",
+        "instructor": "Jehad Emad A Abutowimah"
+      },
+      {
+        "crn": "2093",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC261",
+        "instructor": "Jehad Emad A Abutowimah"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 407",
+    "courseName": "Security and Privacy Standards and Policies",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1907",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC261",
+        "instructor": "Abdulkarim Abdullah A Amin"
+      },
+      {
+        "crn": "1908",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC223",
+        "instructor": "Abdulkarim Abdullah A Amin"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 411",
+    "courseName": "Secure Network Design",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2510",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BC223",
+        "instructor": "Adel Ali Ahmed Abdullah"
+      },
+      {
+        "crn": "2511",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC224",
+        "instructor": "Adel Ali Ahmed Abdullah"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 421",
+    "courseName": "Applied Cryptography",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2461",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BC233",
+        "instructor": "Mr Ahmed Syed Kamran"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 462",
+    "courseName": "Security Risk Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2555",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Tuesday", "Thursday"],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC228",
+        "instructor": "Ahmed Riza Cheema"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 472",
+    "courseName": "Security and Privacy Policy",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2463",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC261",
+        "instructor": "Abdulkarim Abdullah A Amin"
+      },
+      {
+        "crn": "2464",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC223",
+        "instructor": "Abdulkarim Abdullah A Amin"
+      }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 491",
+    "courseName": "Capstone Project I",
+    "credits": 3,
+    "sections": [
+      { "crn": "2564", "section": "L01-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Dr Mohamed Abdur Rahman" },
+      { "crn": "2565", "section": "L02-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Dr Mohamed Abdur Rahman" },
+      { "crn": "2566", "section": "L03-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Dr Mohamed Abdur Rahman" },
+      { "crn": "2567", "section": "L04-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Mr Syed Sadiq" },
+      { "crn": "2568", "section": "L05-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Mr Syed Sadiq" },
+      { "crn": "2569", "section": "L06-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Mr Syed Sadiq" },
+      { "crn": "2570", "section": "L07-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Mr Syed Sadiq" },
+      { "crn": "2571", "section": "L08-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Mohammed Alshaboti" },
+      { "crn": "2572", "section": "L09-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Mohammed Alshaboti" },
+      { "crn": "2573", "section": "L10-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Ahmed Riza Cheema" }
+    ]
+  },
+  {
+    "department": "FC",
+    "courseCode": "FC 492",
+    "courseName": "Capstone Project II",
+    "credits": 3,
+    "sections": [
+      { "crn": "2574", "section": "L01-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Naveed Ahmed Faiz Muhammad" },
+      { "crn": "2575", "section": "L02-SUP", "type": "Project", "status": "open", "days": [], "startTime": "TBA", "endTime": "TBA", "room": "TBA", "instructor": "Naveed Ahmed Faiz Muhammad" }
+    ]
+  }
+]

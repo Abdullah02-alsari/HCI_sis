@@ -1,0 +1,57 @@
+[
+  {
+    "department": "GE",
+    "courseCode": "GE 105",
+    "courseName": "Introduction to Engineering Design and Ethics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "8401",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "11:00",
+        "endTime": "12:15",
+        "room": "GE101",
+        "instructor": "Dr Sami Al-Mansoor",
+        "maxSeats": 35,
+        "availableSeats": 14
+      },
+      {
+        "crn": "8402",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Wednesday"],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "GELAB-MakerSpace",
+        "instructor": "Eng Majed Al-Subaie",
+        "maxSeats": 20,
+        "availableSeats": 8
+      }
+    ]
+  },
+  {
+    "department": "GE",
+    "courseCode": "GE 201",
+    "courseName": "Statics and Dynamics for Engineers",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "8405",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "10:00",
+        "endTime": "11:15",
+        "room": "GE102",
+        "instructor": "Dr Sami Al-Mansoor",
+        "maxSeats": 35,
+        "availableSeats": 17
+      }
+    ]
+  }
+]

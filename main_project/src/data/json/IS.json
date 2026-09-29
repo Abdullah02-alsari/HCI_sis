@@ -1,0 +1,112 @@
+[
+  {
+    "department": "IS",
+    "courseCode": "IS 201",
+    "courseName": "Fundamentals of Information Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "3101",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "09:30",
+        "endTime": "10:45",
+        "room": "BE301",
+        "instructor": "Dr Tarek Mansour",
+        "maxSeats": 35,
+        "availableSeats": 14
+      },
+      {
+        "crn": "3102",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "11:00",
+        "endTime": "12:15",
+        "room": "BE303",
+        "instructor": "Dr Tarek Mansour",
+        "maxSeats": 35,
+        "availableSeats": 9
+      }
+    ]
+  },
+  {
+    "department": "IS",
+    "courseCode": "IS 320",
+    "courseName": "Database Management Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "3105",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BC260",
+        "instructor": "Dr Samer Al-Ghamdi",
+        "maxSeats": 35,
+        "availableSeats": 12
+      },
+      {
+        "crn": "3106",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "10:00",
+        "endTime": "12:30",
+        "room": "BC265",
+        "instructor": "Eng Anas Bakr",
+        "maxSeats": 20,
+        "availableSeats": 7
+      }
+    ]
+  },
+  {
+    "department": "IS",
+    "courseCode": "IS 340",
+    "courseName": "Enterprise Architecture and ERP",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "3110",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "13:00",
+        "endTime": "14:15",
+        "room": "BE305",
+        "instructor": "Dr Reem Al-Harbi",
+        "maxSeats": 35,
+        "availableSeats": 18
+      }
+    ]
+  },
+  {
+    "department": "IS",
+    "courseCode": "IS 415",
+    "courseName": "Business Intelligence and Analytics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "3115",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "BE302",
+        "instructor": "Dr Yasser Fawzi",
+        "maxSeats": 35,
+        "availableSeats": 0
+      }
+    ]
+  }
+]
