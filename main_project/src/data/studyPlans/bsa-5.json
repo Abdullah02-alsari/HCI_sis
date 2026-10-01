@@ -1,0 +1,448 @@
+{
+  "id": "bsa-5",
+  "majorCode": "BSA",
+  "majorName": "Business Analytics",
+  "college": "Business",
+  "version": "Version 1.0",
+  "source": "Program Structure- Study Plan - Business Analytics.pdf",
+  "statedCredits": 122,
+  "periods": [
+    {
+      "id": "level-1",
+      "label": "Year 1, semester 1",
+      "level": 1,
+      "requirements": [
+        {
+          "code": "MGT 101",
+          "title": "Principle of Management",
+          "credits": 3,
+          "prerequisites": "ENGL 005",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-1:1"
+        },
+        {
+          "code": "ENGL 101",
+          "title": "First Year Composition",
+          "credits": 3,
+          "prerequisites": "ENGL 005",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-1:2"
+        },
+        {
+          "code": "GIAS 101",
+          "title": "Islamic Culture",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-1:3"
+        },
+        {
+          "code": "ECON 101",
+          "title": "Intro to Microeconomics",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-1:4"
+        },
+        {
+          "code": "MATH 111",
+          "title": "Mathematics for Business",
+          "credits": 3,
+          "prerequisites": "PCS 001",
+          "corequisites": "",
+          "kind": "course",
+          "blockedCodes": [
+            "MATH 111"
+          ],
+          "matchingNote": "The current offering data assigns a different course title to this code. University confirmation is needed before matching it to this plan requirement.",
+          "id": "bsa-5:level-1:5"
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Year 1, semester 2",
+      "level": 2,
+      "requirements": [
+        {
+          "code": "CS 111",
+          "title": "Introduction to Programming I",
+          "credits": 4,
+          "prerequisites": "PCS 001",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-2:1"
+        },
+        {
+          "code": "ECON 102",
+          "title": "Intro to Macroeconomics",
+          "credits": 3,
+          "prerequisites": "ECON 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-2:2"
+        },
+        {
+          "code": "ENGL 102",
+          "title": "Introduction to Report Writing",
+          "credits": 3,
+          "prerequisites": "ENGL 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-2:3"
+        },
+        {
+          "code": "MATH 112",
+          "title": "Calculus for Business",
+          "credits": 3,
+          "prerequisites": "MATH 111",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-2:4"
+        },
+        {
+          "code": "STAT 211",
+          "title": "Business Statistics",
+          "credits": 3,
+          "prerequisites": "MATH 111",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-2:5"
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Year 2, semester 1",
+      "level": 3,
+      "requirements": [
+        {
+          "code": "MKT 201",
+          "title": "Introduction to Marketing",
+          "credits": 3,
+          "prerequisites": "ENGL 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-3:1"
+        },
+        {
+          "code": "CS 112",
+          "title": "Object Oriented Programming",
+          "credits": 4,
+          "prerequisites": "CS 111",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-3:2"
+        },
+        {
+          "code": "ACCT 201",
+          "title": "Financial Accounting",
+          "credits": 3,
+          "prerequisites": "ACCT 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-3:3"
+        },
+        {
+          "code": "STAT 311",
+          "title": "Statistics for Business II",
+          "credits": 3,
+          "prerequisites": "STAT 211",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-3:4"
+        },
+        {
+          "code": "ENGL 201",
+          "title": "Technical Writing",
+          "credits": 3,
+          "prerequisites": "ENGL 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-3:5"
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Year 2, semester 2",
+      "level": 4,
+      "requirements": [
+        {
+          "code": "ENT 201",
+          "title": "Entrepreneurship Principles",
+          "credits": 3,
+          "prerequisites": "MGT 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-4:1"
+        },
+        {
+          "code": "MGT 222",
+          "title": "Organizational Behavior",
+          "credits": 3,
+          "prerequisites": "MGT 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-4:2"
+        },
+        {
+          "code": "BSA 201",
+          "title": "Business Analytics I",
+          "credits": 3,
+          "prerequisites": "STAT 211",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-4:3"
+        },
+        {
+          "code": "ACCT 202",
+          "title": "Managerial Accounting",
+          "credits": 3,
+          "prerequisites": "ACCT 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-4:4"
+        },
+        {
+          "code": "FIN 201",
+          "title": "Financial Management",
+          "credits": 3,
+          "prerequisites": "ACCT 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-4:5"
+        },
+        {
+          "code": "GHAL XXX",
+          "title": "Humanities, Arts and Languages Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "bsa-5:level-4:6"
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Year 3, semester 1",
+      "level": 5,
+      "requirements": [
+        {
+          "code": "BSA 330",
+          "title": "Communicating with Data",
+          "credits": 3,
+          "prerequisites": "BSA 201, ENGL 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-5:1"
+        },
+        {
+          "code": "BSA 310",
+          "title": "Database Management Systems",
+          "credits": 3,
+          "prerequisites": "BSA 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-5:2"
+        },
+        {
+          "code": "MGT 311",
+          "title": "Business Law",
+          "credits": 3,
+          "prerequisites": "ENGL 102, MGT 222",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-5:3"
+        },
+        {
+          "code": "MGT 312",
+          "title": "Operations Management",
+          "credits": 3,
+          "prerequisites": "STAT 311",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-5:4"
+        },
+        {
+          "code": "GIAS 102",
+          "title": "Arabic Language Skills",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-5:5"
+        },
+        {
+          "code": null,
+          "title": "Professional Elective I",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "bsa-5:level-5:6"
+        }
+      ]
+    },
+    {
+      "id": "level-6",
+      "label": "Year 3, semester 2",
+      "level": 6,
+      "requirements": [
+        {
+          "code": "BSA 350",
+          "title": "Data Visualization",
+          "credits": 3,
+          "prerequisites": "BSA 223",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-6:1"
+        },
+        {
+          "code": "BSA 320",
+          "title": "Ethics in the Digital Age",
+          "credits": 3,
+          "prerequisites": "MGT 350",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-6:2"
+        },
+        {
+          "code": "BSA 370",
+          "title": "Business Intelligence",
+          "credits": 3,
+          "prerequisites": "BSA 310, BSA 223",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-6:3"
+        },
+        {
+          "code": "MGT 478",
+          "title": "Project Management",
+          "credits": 3,
+          "prerequisites": "MGT 312",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-6:4"
+        },
+        {
+          "code": "GSOS XXX",
+          "title": "Social Sciences Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "bsa-5:level-6:5"
+        },
+        {
+          "code": null,
+          "title": "Professional Elective II",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "bsa-5:level-6:6"
+        }
+      ]
+    },
+    {
+      "id": "early-exit",
+      "label": "Early exit: high diploma only",
+      "level": 6,
+      "requirements": [
+        {
+          "code": "BSA 390",
+          "title": "Mandatory Internship (early exit only)",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "counted": false,
+          "id": "bsa-5:early-exit:1"
+        }
+      ]
+    },
+    {
+      "id": "level-7",
+      "label": "Year 4, semester 1",
+      "level": 7,
+      "requirements": [
+        {
+          "code": "BSA 450",
+          "title": "Applied Business Analytics Project",
+          "credits": 3,
+          "prerequisites": "Senior Standing",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-7:1"
+        },
+        {
+          "code": "BSA 401",
+          "title": "Machine Learning and AI Applications",
+          "credits": 3,
+          "prerequisites": "STAT 311 / BSA 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-7:2"
+        },
+        {
+          "code": "MGT 461",
+          "title": "Strategic Management",
+          "credits": 3,
+          "prerequisites": "MGT 312 / MGT 350",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-7:3"
+        },
+        {
+          "code": null,
+          "title": "Professional Elective III",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "bsa-5:level-7:4"
+        },
+        {
+          "code": null,
+          "title": "Professional Elective IV",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "bsa-5:level-7:5"
+        }
+      ]
+    },
+    {
+      "id": "level-8",
+      "label": "Year 4, semester 2",
+      "level": 8,
+      "requirements": [
+        {
+          "code": "BSA 499",
+          "title": "COOP Training",
+          "credits": 6,
+          "prerequisites": "Senior Standing",
+          "corequisites": "",
+          "kind": "course",
+          "id": "bsa-5:level-8:1"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The eight semester totals sum to 122 credits. Two compulsory certifications are mentioned without course codes or credit values; they are retained as milestones.",
+    "BSA 223, MGT 350 and ACCT 101 appear as prerequisites but are absent from the supplied semester requirements.",
+    "BSA 390 is a 1-credit internship only for the early-exit high diploma; it is not added to the bachelor total."
+  ],
+  "milestones": [
+    "Compulsory Certification 1 after year 1",
+    "Compulsory Certification 1 after year 2"
+  ]
+}

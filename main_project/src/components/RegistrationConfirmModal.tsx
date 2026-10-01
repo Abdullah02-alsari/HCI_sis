@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { EnrolledSection } from '../types/course';
 import type { StudentUser } from '../types/auth';
 import { downloadIcsFile } from '../utils/calendarExporter';
+import { scheduleService } from '../services/scheduleService';
 import {
   CheckCircle2,
   AlertCircle,
@@ -36,19 +37,22 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [confirmationCode, setConfirmationCode] = useState('');
   const [confirmationDate, setConfirmationDate] = useState('');
+  const [submissionError, setSubmissionError] = useState('');
 
   if (!isOpen) return null;
 
   // Calculate unique courses count
   const uniqueCourses = Array.from(new Set(enrolledSections.map(s => s.courseCode)));
 
-  const handleConfirmSubmit = () => {
+  const handleConfirmSubmit = async () => {
+    if (!currentUser || isSubmitting) return;
     setIsSubmitting(true);
+    setSubmissionError('');
 
-    // Simulate network submission to university SIS backend
-    setTimeout(() => {
+    try {
+      await scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', enrolledSections.map(section => section.crn));
       const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-      const ref = `SIS-CONF-2026F-441019-${randomSuffix}`;
+      const ref = `LOCAL-2026F-${currentUser?.id ?? 'student'}-${randomSuffix}`;
       const nowStr = new Date().toLocaleDateString('en-US', {
         weekday: 'short',
         year: 'numeric',
@@ -56,6 +60,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
         day: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
+        timeZone: 'Asia/Riyadh',
       });
 
       setConfirmationCode(ref);
@@ -63,7 +68,11 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
       setIsSubmitting(false);
       setIsSubmitted(true);
       onConfirmSuccess();
-    }, 650);
+    } catch {
+      setSubmissionError('Unable to save your schedule in this browser. Allow browser storage and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handlePrint = () => {
@@ -77,6 +86,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
   const handleModalClose = () => {
     if (isSubmitting) return;
     setIsSubmitted(false);
+    setSubmissionError('');
     onClose();
   };
 
@@ -100,7 +110,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
             <div>
               <h3 className="text-base font-bold text-white tracking-tight leading-snug m-0">
                 {isSubmitted
-                  ? 'Registration Confirmed & Submitted'
+                  ? 'Schedule Confirmed Locally'
                   : 'Review & Confirm Schedule Registration'}
               </h3>
               <p className="text-xs text-slate-400 m-0">
@@ -122,6 +132,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
 
         {/* Modal Body */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+          {submissionError && <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-md p-3">{submissionError}</p>}
           {!isSubmitted ? (
             /* Step 1: Schedule Verification & Review */
             <>
@@ -304,8 +315,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                   Registration Successfully Confirmed!
                 </h4>
                 <p className="text-sm text-slate-600 max-w-lg mx-auto">
-                  Your class schedule has been submitted and synchronized with the university
-                  Student Information System (SIS).
+                  Your class schedule is saved in this browser. This prototype does not submit registrations to the university SIS.
                 </p>
               </div>
 
@@ -405,12 +415,12 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Submitting to SIS...</span>
+                      <span>Confirming schedule...</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Confirm & Submit to SIS</span>
+                      <span>Confirm Schedule</span>
                     </>
                   )}
                 </button>
@@ -419,7 +429,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
           ) : (
             <div className="w-full flex items-center justify-between">
               <span className="text-xs text-slate-500 font-medium">
-                Official confirmation saved in university registry.
+                Local confirmation. Saved in this browser.
               </span>
               <button
                 type="button"

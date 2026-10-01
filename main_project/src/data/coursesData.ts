@@ -1,4 +1,6 @@
 import type { Course, CourseSection, DepartmentCode } from '../types/course';
+import { studyPlans } from './studyPlansData';
+import { mergeStudyPlanCourses, normalizeCourseCode } from '../utils/studyPlan';
 
 interface RawSection {
   crn: string | number;
@@ -41,7 +43,7 @@ function normalizeSection(raw: RawSection): CourseSection {
 function normalizeCourse(raw: RawCourse, fallbackDept: DepartmentCode): Course {
   return {
     department: (raw.department || fallbackDept) as DepartmentCode,
-    courseCode: String(raw.courseCode ?? '').trim(),
+    courseCode: normalizeCourseCode(String(raw.courseCode ?? '')),
     courseName: String(raw.courseName ?? '').trim(),
     credits: typeof raw.credits === 'number' ? raw.credits : Number(raw.credits) || 3,
     sections: Array.isArray(raw.sections) ? raw.sections.map(normalizeSection) : [],
@@ -95,7 +97,7 @@ for (const [path, rawData] of moduleEntries) {
   }
 }
 
-const allCourses: Course[] = Array.from(courseMap.values());
+const allCourses: Course[] = mergeStudyPlanCourses(Array.from(courseMap.values()), studyPlans);
 
 /**
  * Returns all normalized courses from all departments.
@@ -121,7 +123,7 @@ export function getCoursesByDept(dept: string): Course[] {
  * Find a specific course by its courseCode (e.g. 'AI 305').
  */
 export function getCourseByCode(courseCode: string): Course | undefined {
-  const clean = courseCode.trim().toUpperCase();
+  const clean = normalizeCourseCode(courseCode);
   return allCourses.find(c => c.courseCode.toUpperCase() === clean);
 }
 
