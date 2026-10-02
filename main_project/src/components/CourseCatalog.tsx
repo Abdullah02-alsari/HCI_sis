@@ -25,6 +25,8 @@ import {
   Wrench,
 } from 'lucide-react';
 
+import type { StudentTranscript } from '../types/transcript';
+
 interface CourseCatalogProps {
   courses: Course[];
   enrolledSections: EnrolledSection[];
@@ -37,6 +39,8 @@ interface CourseCatalogProps {
   activeDept: string;
   onSelectDept: (dept: string) => void;
   studentDepartment?: string;
+  transcript?: StudentTranscript | null;
+  onOpenFullPlan?: () => void;
 }
 
 export type CreditSortOption = 'DEFAULT' | 'LOW_TO_HIGH' | 'HIGH_TO_LOW';
@@ -70,6 +74,8 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   activeDept,
   onSelectDept,
   studentDepartment = 'AI',
+  transcript = null,
+  onOpenFullPlan,
 }) => {
   const [catalogMode, setCatalogMode] = useState<'catalog' | 'plan'>('plan');
   const [planId, setPlanId] = useState(() => getDefaultPlanId(studentDepartment));
@@ -229,15 +235,25 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
 
   if (catalogMode === 'plan') return <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
     {modeTabs}
-    <StudyPlanView planId={planId} onSelectPlan={setPlanId} route={planRoute} onSelectRoute={setPlanRoute} courses={courses} enrolledSections={enrolledSections} onBrowseCourse={code => {
-      onSelectDept(code.split(' ')[0]);
-      setFocusedCourse(code);
-      setSearchQuery('');
-      setTimeFilter('ALL');
-      setCreditSort('DEFAULT');
-      setExpandedCourses({ [code]: true });
-      setCatalogMode('catalog');
-    }} />
+    <StudyPlanView
+      planId={planId}
+      onSelectPlan={setPlanId}
+      route={planRoute}
+      onSelectRoute={setPlanRoute}
+      courses={courses}
+      enrolledSections={enrolledSections}
+      transcript={transcript}
+      onOpenFullPlan={onOpenFullPlan}
+      onBrowseCourse={code => {
+        onSelectDept(code.split(' ')[0]);
+        setFocusedCourse(code);
+        setSearchQuery('');
+        setTimeFilter('ALL');
+        setCreditSort('DEFAULT');
+        setExpandedCourses({ [code]: true });
+        setCatalogMode('catalog');
+      }}
+    />
   </div>;
 
   return (

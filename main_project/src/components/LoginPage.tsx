@@ -418,24 +418,53 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             </button>
           </form>
 
-          {/* Switch Demo Student Options */}
+          {/* Switch Demo Student Options with Transcripts */}
           <div className="mt-4 pt-3 border-t border-slate-100">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
-              Switch Demo Profiles:
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+              Select Student Account (With Transcripts):
             </span>
-            <div className="flex gap-1.5">
-              {DEMO_STUDENTS.map((demo) => (
-                <button
-                  key={demo.id}
-                  type="button"
-                  onClick={() => handleQuickAutofill(demo)}
-                  className="flex-1 text-[10px] py-1 px-1.5 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 truncate font-mono text-center cursor-pointer transition-colors"
-                  title={`${demo.name} (${demo.program})`}
-                >
-                  {demo.id}
-                </button>
-              ))}
+            <div className="space-y-1.5">
+              {DEMO_STUDENTS.map((demo) => {
+                const transcriptDetails = demo.id === '441019283'
+                  ? { credits: 67, gpa: 3.84, level: 5 }
+                  : demo.id === '442005511'
+                  ? { credits: 52, gpa: 3.91, level: 4 }
+                  : { credits: 35, gpa: 3.68, level: 3 };
+
+                return (
+                  <button
+                    key={demo.id}
+                    type="button"
+                    onClick={() => handleQuickAutofill(demo)}
+                    className="w-full text-left p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 cursor-pointer transition-all flex items-center justify-between gap-2"
+                    title={`Sign in as ${demo.name} (${demo.program})`}
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold text-slate-900 text-xs truncate">
+                        {demo.name}{' '}
+                        <span className="font-mono text-[10px] text-slate-500 font-normal">
+                          ({demo.id})
+                        </span>
+                      </div>
+                      <div className="text-[10px] text-slate-500 truncate">
+                        {demo.department} Major · Level {transcriptDetails.level}
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span className="inline-block text-[10px] font-bold font-mono px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
+                        GPA {transcriptDetails.gpa.toFixed(2)}
+                      </span>
+                      <div className="text-[9px] text-emerald-700 font-semibold mt-0.5">
+                        {transcriptDetails.credits} Cr Completed
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
+            <p className="text-[10px] text-slate-400 mt-2 text-center">
+              Student transcript and passed courses load automatically upon sign-in.
+            </p>
           </div>
         </div>
 

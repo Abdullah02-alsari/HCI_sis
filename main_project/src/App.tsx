@@ -15,6 +15,11 @@ import { SisCalendarView } from './components/SisCalendarView';
 import { RegistrationConfirmModal } from './components/RegistrationConfirmModal';
 import { LoginModal } from './components/LoginModal';
 import { LoginPage } from './components/LoginPage';
+import { FullStudyPlanView } from './components/FullStudyPlanView';
+import { TranscriptModal } from './components/TranscriptModal';
+import { transcriptService } from './services/transcriptService';
+import { getDefaultPlanId } from './data/studyPlansData';
+import type { StudentTranscript } from './types/transcript';
 import {
   GraduationCap,
   AlertCircle,
@@ -26,6 +31,8 @@ import {
   LogIn,
   LogOut,
   Users,
+  BookOpen,
+  Calendar,
 } from 'lucide-react';
 
 const MAX_CREDITS = 18;
@@ -39,6 +46,17 @@ export function App() {
   const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+
+  // Application view mode: 'schedule' (timetable + catalog) or 'plan' (full degree study plan)
+  const [activeTab, setActiveTab] = useState<'schedule' | 'plan'>('schedule');
+  const [isTranscriptModalOpen, setIsTranscriptModalOpen] = useState(false);
+  const [planId, setPlanId] = useState<string>(() => getDefaultPlanId(currentUser?.department || 'AI'));
+  const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
+  const [studentTranscript, setStudentTranscript] = useState<StudentTranscript | null>(() => {
+    return currentUser
+      ? transcriptService.getStudentTranscript(currentUser.id, currentUser.department, currentUser.name)
+      : null;
+  });
 
   // All courses loaded from centralized data layer for catalog
   const courses = useMemo(() => {
@@ -132,14 +150,18 @@ export function App() {
 
   const handleLoginSuccess = (user: StudentUser) => {
     setCurrentUser(user);
+    const trans = transcriptService.getStudentTranscript(user.id, user.department, user.name);
+    setStudentTranscript(trans);
+    setPlanId(getDefaultPlanId(user.department));
     setEnrolledSections([]);
     setPreview(null);
-    showToast(`Signed in as ${user.name} (${user.id})`, 'success');
+    showToast(`Signed in as ${user.name} (${user.id}) · Academic Transcript Loaded`, 'success');
   };
 
   const handleLogout = async () => {
     await authService.logout();
     setCurrentUser(null);
+    setStudentTranscript(null);
     setEnrolledSections([]);
     setPreview(null);
     showToast('Signed out of UPM Student Portal', 'info');
@@ -367,8 +389,22 @@ export function App() {
                 </span>
               </div>
 
-              {/* Switch / Logout buttons */}
-              <div className="flex items-center gap-1 border-l border-slate-700 pl-2">
+              {/* Switch / Transcript / Logout buttons */}
+              <div className="flex items-center gap-1.5 border-l border-slate-700 pl-2">
+                <button
+                  type="button"
+                  onClick={() => setIsTranscriptModalOpen(true)}
+                  className="text-[11px] text-amber-300 hover:text-amber-100 hover:bg-amber-950/40 px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer border border-amber-500/30"
+                  title="View Official Academic Transcript"
+                >
+                  <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden xl:inline">Transcript</span>
+                  {studentTranscript && (
+                    <span className="font-mono text-[9px] bg-amber-400/25 text-amber-200 px-1 rounded font-bold">
+                      {studentTranscript.cumulativeGpa.toFixed(2)}
+                    </span>
+                  )}
+                </button>
                 <button
                   type="button"
                   onClick={() => setIsLoginModalOpen(true)}
@@ -497,6 +533,65 @@ export function App() {
         </div>
       </header>
 
+      {/* Top Application Mode Navigation Bar */}
+      <nav aria-label="Portal Navigation" className="bg-slate-900 border-b border-slate-800 px-4 sm:px-6 shrink-0 shadow-inner">
+        <div className="max-w-[1720px] mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-1 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('schedule')}
+              className={`px-3.5 sm:px-5 py-2.5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+                activeTab === 'schedule'
+                  ? 'border-emerald-400 text-white bg-slate-800/80 shadow-inner'
+                  : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              }`}
+            >
+              <Calendar className="w-4 h-4 text-emerald-400" />
+              <span>Weekly Schedule & Timetable</span>
+              {enrolledSections.length > 0 && (
+                <span className="text-[10px] bg-emerald-500/25 text-emerald-300 px-1.5 py-0.2 rounded font-mono">
+                  {enrolledSections.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('plan')}
+              className={`px-3.5 sm:px-5 py-2.5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+                activeTab === 'plan'
+                  ? 'border-emerald-400 text-white bg-slate-800/80 shadow-inner'
+                  : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              }`}
+            >
+              <BookOpen className="w-4 h-4 text-emerald-400" />
+              <span>Degree Study Plan (Full Matrix)</span>
+              {studentTranscript && (
+                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded font-mono hidden sm:inline">
+                  {studentTranscript.totalCreditsEarned} Cr Passed
+                </span>
+              )}
+            </button>
+          </div>
+
+          {/* Quick Transcript Trigger Action */}
+          <button
+            type="button"
+            onClick={() => setIsTranscriptModalOpen(true)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 hover:bg-amber-500/25 transition-colors cursor-pointer"
+            title="View Official Academic Transcript"
+          >
+            <GraduationCap className="w-4 h-4 text-amber-400" />
+            <span className="hidden sm:inline">Academic Transcript</span>
+            {studentTranscript && (
+              <span className="font-mono text-[10px] bg-amber-400/25 text-amber-200 px-1 rounded">
+                GPA {studentTranscript.cumulativeGpa.toFixed(2)}
+              </span>
+            )}
+          </button>
+        </div>
+      </nav>
+
       {/* Floating Notification Toast */}
       {toastMessage && (
         <div
@@ -517,37 +612,56 @@ export function App() {
         </div>
       )}
 
-      {/* Split View Layout: Course Catalog (Left) + SIS Calendar View (Right) */}
-      <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden">
-        {/* Left Column: Course Catalog Drawer */}
-        <section className="w-full lg:w-[420px] xl:w-[460px] h-[600px] lg:h-[calc(100vh-100px)] shrink-0">
-          <CourseCatalog
-            key={currentUser.id}
-            studentDepartment={currentUser.department}
+      {/* View Switch: Schedule & Timetable vs Full Degree Study Plan */}
+      {activeTab === 'schedule' ? (
+        <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden">
+          {/* Left Column: Course Catalog Drawer */}
+          <section className="w-full lg:w-[420px] xl:w-[460px] h-[600px] lg:h-[calc(100vh-140px)] shrink-0">
+            <CourseCatalog
+              key={currentUser.id}
+              studentDepartment={currentUser.department}
+              courses={courses}
+              enrolledSections={enrolledSections}
+              onSelectSection={handleSelectSection}
+              onDropSection={handleDropSection}
+              onHoverSection={handleHoverSection}
+              onLeaveSection={handleLeaveSection}
+              hoveredSectionCrn={preview?.section.crn || null}
+              pairedHoveredSectionCrn={preview?.paired?.section.crn || null}
+              activeDept={activeDept}
+              onSelectDept={setActiveDept}
+              transcript={studentTranscript}
+              onOpenFullPlan={() => setActiveTab('plan')}
+            />
+          </section>
+
+          {/* Right Column: SIS Weekly Calendar & List View */}
+          <section className="flex-1 min-w-0 h-[700px] lg:h-[calc(100vh-140px)]">
+            <SisCalendarView
+              enrolledSections={enrolledSections}
+              preview={preview}
+              onDropSection={handleDropSection}
+              viewMode={viewMode}
+              onViewModeChange={setViewMode}
+            />
+          </section>
+        </main>
+      ) : (
+        <main className="flex-1 w-full h-[calc(100vh-140px)] flex flex-col overflow-hidden">
+          <FullStudyPlanView
+            planId={planId}
+            onSelectPlan={setPlanId}
+            route={planRoute}
+            onSelectRoute={setPlanRoute}
             courses={courses}
             enrolledSections={enrolledSections}
+            transcript={studentTranscript}
             onSelectSection={handleSelectSection}
             onDropSection={handleDropSection}
-            onHoverSection={handleHoverSection}
-            onLeaveSection={handleLeaveSection}
-            hoveredSectionCrn={preview?.section.crn || null}
-            pairedHoveredSectionCrn={preview?.paired?.section.crn || null}
-            activeDept={activeDept}
-            onSelectDept={setActiveDept}
+            onOpenTranscript={() => setIsTranscriptModalOpen(true)}
           />
-        </section>
-
-        {/* Right Column: SIS Weekly Calendar & List View */}
-        <section className="flex-1 min-w-0 h-[700px] lg:h-[calc(100vh-100px)]">
-          <SisCalendarView
-            enrolledSections={enrolledSections}
-            preview={preview}
-            onDropSection={handleDropSection}
-            viewMode={viewMode}
-            onViewModeChange={setViewMode}
-          />
-        </section>
-      </main>
+        </main>
+      )}
 
       {/* Schedule Verification & Registration Confirmation Modal */}
       <RegistrationConfirmModal
@@ -565,6 +679,13 @@ export function App() {
         onClose={() => setIsLoginModalOpen(false)}
         onLoginSuccess={handleLoginSuccess}
         currentUser={currentUser}
+      />
+
+      {/* Official Student Academic Transcript Modal */}
+      <TranscriptModal
+        isOpen={isTranscriptModalOpen}
+        onClose={() => setIsTranscriptModalOpen(false)}
+        transcript={studentTranscript}
       />
     </div>
   );

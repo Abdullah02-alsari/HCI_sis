@@ -218,6 +218,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <div className="space-y-1.5">
               {DEMO_STUDENTS.map((demo) => {
                 const isCurrent = currentUser?.id === demo.id;
+                const transcriptDetails = demo.id === '441019283'
+                  ? { credits: 67, gpa: 3.84, level: 5 }
+                  : demo.id === '442005511'
+                  ? { credits: 52, gpa: 3.91, level: 4 }
+                  : { credits: 35, gpa: 3.68, level: 3 };
+
                 return (
                   <button
                     key={demo.id}
@@ -237,8 +243,16 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                           ({demo.id})
                         </span>
                       </div>
-                      <div className="text-[10px] text-slate-500 truncate">
-                        {demo.program}
+                      <div className="text-[10px] text-slate-500 truncate flex items-center gap-1.5 mt-0.5">
+                        <span>{demo.department} Major</span>
+                        <span>•</span>
+                        <span className="font-mono text-amber-800 font-bold bg-amber-100/80 px-1 rounded">
+                          GPA {transcriptDetails.gpa.toFixed(2)}
+                        </span>
+                        <span>•</span>
+                        <span className="text-emerald-700 font-semibold">
+                          {transcriptDetails.credits} Cr Completed
+                        </span>
                       </div>
                     </div>
 
