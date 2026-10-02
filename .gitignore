@@ -41,3 +41,11 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.local
+
+# Browser test artifacts
+main_project/test-results/
+main_project/playwright-report/
+
+# Local archives and external drops
+HCI_sis v2/
+*.zip

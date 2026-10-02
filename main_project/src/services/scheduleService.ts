@@ -8,11 +8,11 @@ const SCHEDULE_STORAGE_PREFIX = 'upm_schedule_';
  */
 const DEFAULT_STUDENT_SCHEDULES: Record<string, string[]> = {
   // Abdulrahman Al-Ghamdi (AI Major): AI 305 (L01, LB01) + SE 311 (L01)
-  '441019283': ['1024', '1026', '1201'],
-  // Sara Al-Otaibi (SE Major): SE 311 (L01) + SE 322 (L01, LB01)
-  '442005511': ['1201', '1205', '1207'],
+  '441019283': ['1823', '2226', '2197'],
+  // Sara Al-Otaibi (SE Major): SE 311 (L01) + SE 323 (L01, LB01)
+  '442005511': ['2197', '2199', '2201'],
   // Faisal Al-Harbi (CS Major): AI 305 (L01)
-  '443007890': ['1024'],
+  '443007890': ['1823'],
 };
 
 /**
@@ -31,7 +31,7 @@ export const scheduleService = {
         const stored = localStorage.getItem(key);
         if (stored) {
           const record = JSON.parse(stored) as StudentScheduleRecord;
-          resolve(record.crnList || []);
+          resolve(Array.isArray(record.crnList) ? record.crnList.filter((crn): crn is string => typeof crn === 'string') : []);
           return;
         }
 
@@ -53,7 +53,6 @@ export const scheduleService = {
     semester: string,
     crnList: string[]
   ): Promise<StudentScheduleRecord> {
-    return new Promise((resolve) => {
       const record: StudentScheduleRecord = {
         userId,
         semester,
@@ -61,30 +60,17 @@ export const scheduleService = {
         updatedAt: new Date().toISOString(),
       };
 
-      try {
-        const key = `${SCHEDULE_STORAGE_PREFIX}${userId}_${semester}`;
-        localStorage.setItem(key, JSON.stringify(record));
-      } catch (e) {
-        console.error('Failed to save schedule to localStorage:', e);
-      }
-
-      resolve(record);
-    });
+      const key = `${SCHEDULE_STORAGE_PREFIX}${userId}_${semester}`;
+      localStorage.setItem(key, JSON.stringify(record));
+      return record;
   },
 
   /**
    * Clears a student's enrolled schedule.
    */
   async clearStudentSchedule(userId: string, semester = '2026-Fall'): Promise<void> {
-    return new Promise((resolve) => {
-      try {
-        const key = `${SCHEDULE_STORAGE_PREFIX}${userId}_${semester}`;
-        localStorage.removeItem(key);
-      } catch (e) {
-        console.error('Failed to clear schedule from localStorage:', e);
-      }
-      resolve();
-    });
+    // An empty saved schedule is distinct from a first visit with a demo preset.
+    await this.saveStudentSchedule(userId, semester, []);
   },
 
   /**

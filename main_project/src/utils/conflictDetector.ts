@@ -10,13 +10,11 @@ export function timeToMinutes(timeStr: string): number {
     return -1;
   }
   const clean = timeStr.trim();
-  const parts = clean.split(':');
-  if (parts.length < 2) {
+  if (!/^\d{1,2}:\d{2}$/.test(clean)) {
     return -1;
   }
-  const hours = parseInt(parts[0], 10);
-  const minutes = parseInt(parts[1], 10);
-  if (isNaN(hours) || isNaN(minutes)) {
+  const [hours, minutes] = clean.split(':').map(Number);
+  if (hours > 23 || minutes > 59) {
     return -1;
   }
   return hours * 60 + minutes;
@@ -182,6 +180,21 @@ export function checkCoupledSectionConflict(
   // 1. Check primary section conflict
   const directConflict = checkSectionConflict(targetSection, registeredSections);
   const paired = getPairedSection(targetSection, course);
+
+  const unavailable = [targetSection, paired].find(section => section && section.status.toLowerCase() !== 'open');
+  if (unavailable) return {
+    hasConflict: true, conflictType: 'unavailable_section', pairedSection: paired,
+    conflictReason: `Cannot add ${targetSection.section}: ${unavailable.section} is ${unavailable.status}`,
+  };
+
+  const duplicateType = registeredSections.find(section =>
+    section.courseCode === course.courseCode && [targetSection, paired].some(candidate =>
+      candidate && section.crn !== candidate.crn && section.type.trim().toLowerCase() === candidate.type.trim().toLowerCase()));
+  if (duplicateType) return {
+    hasConflict: true, conflictType: 'duplicate_section', pairedSection: paired,
+    conflictingCourse: course.courseCode, conflictingSection: duplicateType.section,
+    conflictReason: `Cannot add ${targetSection.section}: ${course.courseCode} already has a ${duplicateType.type.toLowerCase()} section (${duplicateType.section})`,
+  };
 
   if (directConflict.hasConflict) {
     return {

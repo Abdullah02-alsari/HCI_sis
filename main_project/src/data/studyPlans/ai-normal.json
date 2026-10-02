@@ -1,0 +1,493 @@
+{
+  "id": "ai-normal",
+  "majorCode": "AI",
+  "majorName": "Artificial Intelligence",
+  "college": "Computing & IT",
+  "version": "Normal",
+  "source": "AI_study_plan_updated_8_2025_V3.xlsx",
+  "sourceLocation": "Normal",
+  "statedCredits": 132,
+  "periods": [
+    {
+      "id": "level-1",
+      "label": "Year 1, semester 1",
+      "level": 1,
+      "requirements": [
+        {
+          "code": "MATH 101",
+          "title": "Calculus I",
+          "credits": 4,
+          "prerequisites": "MATH 002",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-1:1"
+        },
+        {
+          "code": "GIAS 101",
+          "title": "Islamic Culture",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-1:2"
+        },
+        {
+          "code": "CS 111",
+          "title": "Introduction to Computing and Programming",
+          "credits": 4,
+          "prerequisites": "PCS 001",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-1:3"
+        },
+        {
+          "code": "ENGL 101",
+          "title": "First Year Composition",
+          "credits": 3,
+          "prerequisites": "ENGL 005",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-1:4"
+        },
+        {
+          "code": null,
+          "title": "Natural Science",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "choice",
+          "alternatives": [
+            "AI 316",
+            "PHYS 111"
+          ],
+          "id": "ai-normal:level-1:5"
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Year 1, semester 2",
+      "level": 2,
+      "requirements": [
+        {
+          "code": "MATH 102",
+          "title": "Calculus II",
+          "credits": 4,
+          "prerequisites": "MATH 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-2:1"
+        },
+        {
+          "code": "GIAS 102",
+          "title": "Arabic Language Skills",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-2:2"
+        },
+        {
+          "code": "CS 112",
+          "title": "Object Oriented Programming",
+          "credits": 4,
+          "prerequisites": "CS 111",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-2:3"
+        },
+        {
+          "code": "ENGL 102",
+          "title": "Introduction to Report Writing",
+          "credits": 3,
+          "prerequisites": "ENGL 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-2:4"
+        },
+        {
+          "code": null,
+          "title": "Natural Science II",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "choice",
+          "alternatives": [
+            "AI 318",
+            "PHYS 112"
+          ],
+          "id": "ai-normal:level-2:5"
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Year 2, semester 1",
+      "level": 3,
+      "requirements": [
+        {
+          "code": "MATH 201",
+          "title": "Differential Equations",
+          "credits": 3,
+          "prerequisites": "Math102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-3:1"
+        },
+        {
+          "code": "CS 221",
+          "title": "Operating Systems",
+          "credits": 4,
+          "prerequisites": "CS 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-3:2"
+        },
+        {
+          "code": "CS 201",
+          "title": "Introduction to Discrete Systems",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-3:3"
+        },
+        {
+          "code": "CS 211",
+          "title": "Data Structures and Algorithms",
+          "credits": 4,
+          "prerequisites": "CS 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-3:4"
+        },
+        {
+          "code": "CS 351",
+          "title": "Fundamentals of Database Systems",
+          "credits": 4,
+          "prerequisites": "CS 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-3:5"
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Year 2, semester 2",
+      "level": 4,
+      "requirements": [
+        {
+          "code": "STAT 232",
+          "title": "Probability and Statistics",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-4:1"
+        },
+        {
+          "code": "MATH 204",
+          "title": "Linear Algebra",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-4:2"
+        },
+        {
+          "code": "AI 372",
+          "title": "Ethics and Professionalism",
+          "credits": 2,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-4:3"
+        },
+        {
+          "code": "AI 381",
+          "title": "Introduction to Artificial Intelligence",
+          "credits": 3,
+          "prerequisites": "**",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-4:4"
+        },
+        {
+          "code": "CS 232",
+          "title": "Computer Networks",
+          "credits": 4,
+          "prerequisites": "CS 321",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-4:5"
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Year 3, semester 1",
+      "level": 5,
+      "requirements": [
+        {
+          "code": "MATH 303",
+          "title": "Numerical Methods",
+          "credits": 3,
+          "prerequisites": "Math102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-5:1"
+        },
+        {
+          "code": "AI 382",
+          "title": "Advanced Artificial Intelligence",
+          "credits": 3,
+          "prerequisites": "AI 381",
+          "corequisites": "AI382",
+          "kind": "course",
+          "id": "ai-normal:level-5:2"
+        },
+        {
+          "code": "AI 407",
+          "title": "Introduction to Robotics",
+          "credits": 4,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-5:3"
+        },
+        {
+          "code": "AI 305",
+          "title": "Introduction to Machine Learning",
+          "credits": 4,
+          "prerequisites": "MATH 204",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-5:4"
+        },
+        {
+          "code": "AI 361",
+          "title": "Image processing",
+          "credits": 4,
+          "prerequisites": "MATH 204",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-5:5"
+        }
+      ]
+    },
+    {
+      "id": "level-6",
+      "label": "Year 3, semester 2",
+      "level": 6,
+      "requirements": [
+        {
+          "code": null,
+          "title": "Introduction to Computer Vision",
+          "credits": 4,
+          "prerequisites": "MATH 204",
+          "corequisites": "",
+          "kind": "choice",
+          "alternatives": [
+            "AI 385",
+            "AI 386"
+          ],
+          "id": "ai-normal:level-6:1"
+        },
+        {
+          "code": null,
+          "title": "Natural Language Processing",
+          "credits": 3,
+          "prerequisites": "AI305",
+          "corequisites": "",
+          "kind": "choice",
+          "alternatives": [
+            "AI 312",
+            "AI 311"
+          ],
+          "id": "ai-normal:level-6:2"
+        },
+        {
+          "code": null,
+          "title": "Introduction Deep Learning",
+          "credits": 4,
+          "prerequisites": "AI305",
+          "corequisites": "",
+          "kind": "choice",
+          "alternatives": [
+            "AI 417",
+            "AI 418"
+          ],
+          "blockedCodes": [
+            "AI 418"
+          ],
+          "id": "ai-normal:level-6:3"
+        },
+        {
+          "code": "ENGL 201",
+          "title": "Technical Writing",
+          "credits": 3,
+          "prerequisites": "ENGL 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-6:4"
+        },
+        {
+          "code": "AI 306",
+          "title": "Data Mining",
+          "credits": 3,
+          "prerequisites": "AI305",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-6:5"
+        }
+      ]
+    },
+    {
+      "id": "summer-3",
+      "label": "Summer after year 3",
+      "level": 6,
+      "requirements": [
+        {
+          "code": "AI 394",
+          "title": "Summer Practical Training",
+          "credits": 1,
+          "prerequisites": "Year 3 Core Courses",
+          "corequisites": "",
+          "kind": "course",
+          "counted": true,
+          "id": "ai-normal:summer-3:1"
+        }
+      ]
+    },
+    {
+      "id": "level-7",
+      "label": "Year 4, semester 1",
+      "level": 7,
+      "requirements": [
+        {
+          "code": "AI 491",
+          "title": "Capstone Project I",
+          "credits": 3,
+          "prerequisites": "AI 394",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-7:1"
+        },
+        {
+          "code": "AI XXX",
+          "title": "Professional Elective I",
+          "credits": 3,
+          "prerequisites": "College Approval",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ai-normal:level-7:2"
+        },
+        {
+          "code": "AI XXX",
+          "title": "Professional Elective I",
+          "credits": 3,
+          "prerequisites": "College Approval",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ai-normal:level-7:3"
+        },
+        {
+          "code": "GSOS XXX",
+          "title": "Social Sciences Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ai-normal:level-7:4"
+        }
+      ]
+    },
+    {
+      "id": "level-8",
+      "label": "Year 4, semester 2",
+      "level": 8,
+      "requirements": [
+        {
+          "code": "AI 492",
+          "title": "Capstone Project II",
+          "credits": 3,
+          "prerequisites": "AI 491",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-8:1"
+        },
+        {
+          "code": "AI 418",
+          "title": "Human Computer Interaction",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ai-normal:level-8:2"
+        },
+        {
+          "code": "AI 438",
+          "title": "Selected Topics in AI",
+          "credits": 2,
+          "prerequisites": "AI382",
+          "corequisites": "",
+          "kind": "course",
+          "blockedCodes": [
+            "AI 438"
+          ],
+          "matchingNote": "The current offering data assigns a different course title to this code. University confirmation is needed before matching it to this plan requirement.",
+          "id": "ai-normal:level-8:3"
+        },
+        {
+          "code": "AI XXX",
+          "title": "Professional Elective III",
+          "credits": 3,
+          "prerequisites": "College Approval",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ai-normal:level-8:4"
+        },
+        {
+          "code": "AI XXX",
+          "title": "Professional Elective IV",
+          "credits": 3,
+          "prerequisites": "College Approval",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ai-normal:level-8:5"
+        },
+        {
+          "code": "GIAS XXX",
+          "title": "Islamic Studies Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ai-normal:level-8:6"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "AI 493 Co-op (9 credits) replaces three elective courses in the co-op route; it is an alternative, not an additional requirement.",
+    "AI 417 / AI 418 is listed for Deep Learning, while AI 418 also names Human Computer Interaction. This code conflict needs university confirmation.",
+    "AI 381 prerequisite is ** without an explanation; AI 382 lists itself as a co-requisite. These source values are retained.",
+    "The two level 7 elective rows both say Professional Elective I in the source; they remain two separate slots."
+  ],
+  "coop": {
+    "code": "AI 493",
+    "title": "Co-op",
+    "credits": 9,
+    "replaces": [
+      {
+        "periodId": "level-7",
+        "indexes": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  }
+}

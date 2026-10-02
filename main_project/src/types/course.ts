@@ -56,7 +56,7 @@ export interface ConflictResult {
   conflictingCourse?: string;
   conflictingSection?: string;
   conflictReason?: string;
-  conflictType?: 'time' | 'duplicate_section' | 'credit_limit';
+  conflictType?: 'time' | 'duplicate_section' | 'credit_limit' | 'unavailable_section';
 }
 
 export interface SectionPreviewState {

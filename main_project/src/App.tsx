@@ -93,7 +93,7 @@ export function App() {
     return enrolled;
   }, []);
 
-  const [enrolledSections, setEnrolledSections] = useState<EnrolledSection[]>(initialEnrolled);
+  const [enrolledSections, setEnrolledSections] = useState<EnrolledSection[]>([]);
 
   // Ghost preview state when hovering over sections in the catalog (supports paired preview)
   const [preview, setPreview] = useState<CalendarPreviewState | null>(null);
@@ -122,27 +122,18 @@ export function App() {
     scheduleService.getStudentSchedule(currentUser.id, '2026-Fall').then((crnList) => {
       if (isCancelled) return;
       const rehydrated = scheduleService.rehydrateSectionsFromCrns(crnList, courses);
-      if (rehydrated.length > 0) {
-        setEnrolledSections(rehydrated);
-      } else if (currentUser.id === '441019283') {
-        setEnrolledSections(initialEnrolled);
-      } else {
-        setEnrolledSections([]);
-      }
+      setEnrolledSections(rehydrated);
     });
 
     return () => {
       isCancelled = true;
     };
-  }, [currentUser, courses, initialEnrolled]);
+  }, [currentUser, courses]);
 
-  const handleLoginSuccess = async (user: StudentUser) => {
+  const handleLoginSuccess = (user: StudentUser) => {
     setCurrentUser(user);
-    const crns = await scheduleService.getStudentSchedule(user.id, '2026-Fall');
-    const rehydrated = scheduleService.rehydrateSectionsFromCrns(crns, courses);
-    setEnrolledSections(
-      rehydrated.length > 0 ? rehydrated : user.id === '441019283' ? initialEnrolled : []
-    );
+    setEnrolledSections([]);
+    setPreview(null);
     showToast(`Signed in as ${user.name} (${user.id})`, 'success');
   };
 
@@ -150,6 +141,7 @@ export function App() {
     await authService.logout();
     setCurrentUser(null);
     setEnrolledSections([]);
+    setPreview(null);
     showToast('Signed out of UPM Student Portal', 'info');
   };
 
@@ -235,7 +227,8 @@ export function App() {
     setEnrolledSections(prev => {
       const updated = [...prev, ...newItems];
       if (currentUser) {
-        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn));
+        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn))
+          .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
       }
       return updated;
     });
@@ -264,7 +257,8 @@ export function App() {
     setEnrolledSections(prev => {
       const updated = prev.filter(s => !crnsToRemove.has(s.crn));
       if (currentUser) {
-        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn));
+        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn))
+          .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
       }
       return updated;
     });
@@ -280,7 +274,8 @@ export function App() {
     if (window.confirm('Are you sure you want to clear your registered schedule?')) {
       setEnrolledSections([]);
       if (currentUser) {
-        scheduleService.clearStudentSchedule(currentUser.id, '2026-Fall');
+        scheduleService.clearStudentSchedule(currentUser.id, '2026-Fall')
+          .catch(() => showToast('Unable to save the cleared schedule in your browser. It may return after a reload.', 'error'));
       }
       showToast('All registered sections cleared', 'info');
     }
@@ -290,7 +285,8 @@ export function App() {
   const handleResetDemo = () => {
     setEnrolledSections(initialEnrolled);
     if (currentUser) {
-      scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', initialEnrolled.map(s => s.crn));
+      scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', initialEnrolled.map(s => s.crn))
+        .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
     }
     showToast('Reset to demo schedule', 'info');
   };
@@ -298,7 +294,7 @@ export function App() {
   // Handle successful schedule confirmation submission
   const handleConfirmSuccess = () => {
     showToast(
-      'Your schedule has been successfully confirmed and submitted to the university portal!',
+      'Your schedule has been confirmed in this browser.',
       'success'
     );
   };
@@ -526,6 +522,8 @@ export function App() {
         {/* Left Column: Course Catalog Drawer */}
         <section className="w-full lg:w-[420px] xl:w-[460px] h-[600px] lg:h-[calc(100vh-100px)] shrink-0">
           <CourseCatalog
+            key={currentUser.id}
+            studentDepartment={currentUser.department}
             courses={courses}
             enrolledSections={enrolledSections}
             onSelectSection={handleSelectSection}

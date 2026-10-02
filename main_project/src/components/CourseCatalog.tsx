@@ -1,6 +1,10 @@
+import type { DepartmentOption } from '../data/departments';
+import { CORE_GEN_ED_CODES, GENERAL_EDUCATION_SUBJECTS, KNOWN_DEPARTMENT_NAMES, ENGINEERING_SUBJECTS, ENGINEERING_CODES, COMPUTING_SUBJECTS, COMPUTING_CODES, SCIENCE_PREP_SUBJECTS, SCIENCE_PREP_CODES, BASE_DEPARTMENT_OPTIONS } from '../data/departments';
 import React, { useState, useMemo } from 'react';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import { checkCoupledSectionConflict, getPairedSection } from '../utils/conflictDetector';
+import { StudyPlanView } from './StudyPlanView';
+import { getDefaultPlanId } from '../data/studyPlansData';
 import {
   Search,
   X,
@@ -32,12 +36,7 @@ interface CourseCatalogProps {
   pairedHoveredSectionCrn?: string | null;
   activeDept: string;
   onSelectDept: (dept: string) => void;
-}
-
-export interface DepartmentOption {
-  code: string;
-  name: string;
-  label: string;
+  studentDepartment?: string;
 }
 
 export type CreditSortOption = 'DEFAULT' | 'LOW_TO_HIGH' | 'HIGH_TO_LOW';
@@ -59,89 +58,6 @@ const isSectionInTimeSlot = (sec: CourseSection, filter: TimeFilterOption): bool
   return true;
 };
 
-export const CORE_GEN_ED_CODES = new Set(['HAL', 'SOC', 'GED', 'ISLM']);
-
-export const GENERAL_EDUCATION_SUBJECTS: DepartmentOption[] = [
-  { code: 'HAL', name: 'Humanities Arts and Languages', label: 'HAL - Humanities Arts and Languages' },
-  { code: 'SOC', name: 'General Education - Social Sc', label: 'SOC - General Education - Social Sc' },
-  { code: 'GED', name: 'General Education - Diversity', label: 'GED - General Education - Diversity' },
-  { code: 'ISLM', name: 'General Education - Islamic', label: 'ISLM - General Education - Islamic' },
-];
-
-export const KNOWN_DEPARTMENT_NAMES: Record<string, string> = {
-  ACCT: 'Accounting',
-  ARE: 'Architectural Engineering',
-  AI: 'Artificial Intelligence',
-  CHEM: 'Chemistry',
-  CE: 'Civil Engineering',
-  CS: 'Computer Science',
-  ECON: 'Economics',
-  EE: 'Electrical Engineering',
-  ENG: 'English',
-  ENTR: 'Entrepreneurship',
-  FIN: 'Finance',
-  FC: 'Forensic Computing & Cyber Se',
-  GED: 'General Education - Diversity',
-  ISLM: 'General Education - Islamic',
-  SOC: 'General Education - Social Sc',
-  GE: 'General Engineering',
-  GEOL: 'Geology',
-  HMGT: 'HMGT',
-  HOSP: 'Hospitality Management',
-  HAL: 'Humanities Arts and Languages',
-  IDES: 'Interior Design',
-  PHSC: 'Intro. to Physical Science',
-  MIS: 'Management Info System',
-  MGT: 'Management',
-  MKT: 'Marketing',
-  MATH: 'Mathematics',
-  ME: 'Mechanical Engineering',
-  PHYS: 'Physics',
-  PCOM: 'Preparatory Computer Skills',
-  SE: 'Software Engineering',
-  STAT: 'Statistics',
-  IS: 'Information Systems',
-};
-
-export const ENGINEERING_SUBJECTS: DepartmentOption[] = [
-  { code: 'EE', name: 'Electrical Engineering', label: 'EE - Electrical Engineering' },
-  { code: 'ME', name: 'Mechanical Engineering', label: 'ME - Mechanical Engineering' },
-  { code: 'CE', name: 'Civil Engineering', label: 'CE - Civil Engineering' },
-  { code: 'ARE', name: 'Architectural Engineering', label: 'ARE - Architectural Engineering' },
-  { code: 'GE', name: 'General Engineering', label: 'GE - General Engineering' },
-];
-
-export const ENGINEERING_CODES = new Set(['EE', 'ME', 'CE', 'ARE', 'GE']);
-
-export const COMPUTING_SUBJECTS: DepartmentOption[] = [
-  { code: 'SE', name: 'Software Engineering', label: 'SE - Software Engineering' },
-  { code: 'CS', name: 'Computer Science', label: 'CS - Computer Science' },
-  { code: 'AI', name: 'Artificial Intelligence', label: 'AI - Artificial Intelligence' },
-  { code: 'FC', name: 'Forensic Computing & Cyber Se', label: 'FC - Forensic Computing & Cyber Se' },
-  { code: 'IS', name: 'Information Systems', label: 'IS - Information Systems' },
-];
-
-export const COMPUTING_CODES = new Set(['SE', 'CS', 'AI', 'FC', 'IS']);
-
-export const SCIENCE_PREP_SUBJECTS: DepartmentOption[] = [
-  { code: 'MATH', name: 'Mathematics', label: 'MATH - Mathematics' },
-  { code: 'PHYS', name: 'Physics', label: 'PHYS - Physics' },
-  { code: 'STAT', name: 'Statistics', label: 'STAT - Statistics' },
-  { code: 'CHEM', name: 'Chemistry', label: 'CHEM - Chemistry' },
-  { code: 'PCOM', name: 'Preparatory Computer Skills', label: 'PCOM - Preparatory Computer Skills' },
-];
-
-export const SCIENCE_PREP_CODES = new Set(['MATH', 'PHYS', 'STAT', 'CHEM', 'PCOM']);
-
-export const BASE_DEPARTMENT_OPTIONS: DepartmentOption[] = [
-  ...ENGINEERING_SUBJECTS,
-  ...COMPUTING_SUBJECTS,
-  ...SCIENCE_PREP_SUBJECTS,
-  ...GENERAL_EDUCATION_SUBJECTS,
-];
-
-export const DEPARTMENT_OPTIONS: DepartmentOption[] = BASE_DEPARTMENT_OPTIONS;
-
 export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   courses,
   enrolledSections,
@@ -153,7 +69,12 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   pairedHoveredSectionCrn,
   activeDept,
   onSelectDept,
+  studentDepartment = 'AI',
 }) => {
+  const [catalogMode, setCatalogMode] = useState<'catalog' | 'plan'>('plan');
+  const [planId, setPlanId] = useState(() => getDefaultPlanId(studentDepartment));
+  const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
+  const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [creditSort, setCreditSort] = useState<CreditSortOption>('DEFAULT');
   const [timeFilter, setTimeFilter] = useState<TimeFilterOption>('ALL');
@@ -168,6 +89,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     let result = courses.filter(
       (course) => course.department.toUpperCase() === selectedDept.toUpperCase()
     );
+    if (focusedCourse) result = result.filter(course => course.courseCode === focusedCourse);
 
     // 2. فلترة البحث النصي (اختياري)
     if (searchQuery.trim()) {
@@ -205,7 +127,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     }
 
     return result;
-  }, [courses, activeDept, searchQuery, timeFilter, creditSort]);
+  }, [courses, activeDept, searchQuery, timeFilter, creditSort, focusedCourse]);
 
   const filteredCourses = filteredAndSortedCourses;
 
@@ -300,8 +222,31 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     setExpandedCourses({});
   };
 
+  const modeTabs = <nav aria-label="Course browsing mode" className="flex gap-1 p-2 border-b border-slate-200 bg-white">
+    <button type="button" aria-pressed={catalogMode === 'plan'} onClick={() => setCatalogMode('plan')} className={`flex-1 rounded-md py-2 text-xs font-bold ${catalogMode === 'plan' ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Major study plans</button>
+    <button type="button" aria-pressed={catalogMode === 'catalog'} onClick={() => { setCatalogMode('catalog'); setFocusedCourse(null); }} className={`flex-1 rounded-md py-2 text-xs font-bold ${catalogMode === 'catalog' ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Course catalog</button>
+  </nav>;
+
+  if (catalogMode === 'plan') return <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+    {modeTabs}
+    <StudyPlanView planId={planId} onSelectPlan={setPlanId} route={planRoute} onSelectRoute={setPlanRoute} courses={courses} enrolledSections={enrolledSections} onBrowseCourse={code => {
+      onSelectDept(code.split(' ')[0]);
+      setFocusedCourse(code);
+      setSearchQuery('');
+      setTimeFilter('ALL');
+      setCreditSort('DEFAULT');
+      setExpandedCourses({ [code]: true });
+      setCatalogMode('catalog');
+    }} />
+  </div>;
+
   return (
     <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+      {modeTabs}
+      {focusedCourse && <div className="p-2 text-xs bg-emerald-50 flex justify-between items-center gap-2 border-b border-emerald-100">
+        <span>Sections for {focusedCourse}</span>
+        <button type="button" onClick={() => setFocusedCourse(null)} className="underline text-emerald-800">Show department</button>
+      </div>}
       {/* Header: Title & Department Selector */}
       <div className="bg-slate-50 border-b border-slate-200 p-4">
         <div className="flex items-center justify-between mb-3">
@@ -364,6 +309,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
               value={activeDept}
               onChange={(e) => {
                 onSelectDept(e.target.value);
+                setFocusedCourse(null);
                 setSearchQuery(''); // reset search on department change
               }}
               className="w-full appearance-none bg-white border-2 border-slate-300 hover:border-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 rounded-md py-2 px-3 pr-9 text-xs font-bold text-slate-800 shadow-2xs transition-all cursor-pointer"
@@ -426,6 +372,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     type="button"
                     onClick={() => {
                       onSelectDept(e.code);
+                      setFocusedCourse(null);
                       setSearchQuery('');
                     }}
                     className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
@@ -452,6 +399,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     type="button"
                     onClick={() => {
                       onSelectDept(c.code);
+                      setFocusedCourse(null);
                       setSearchQuery('');
                     }}
                     className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
@@ -478,6 +426,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     type="button"
                     onClick={() => {
                       onSelectDept(s.code);
+                      setFocusedCourse(null);
                       setSearchQuery('');
                     }}
                     className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
@@ -504,6 +453,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     type="button"
                     onClick={() => {
                       onSelectDept(g.code);
+                      setFocusedCourse(null);
                       setSearchQuery('');
                     }}
                     className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
@@ -746,7 +696,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                         </span>
                       )}
                       <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                        {course.sections.length} {course.sections.length === 1 ? 'Sec' : 'Secs'}
+                        {course.sections.length === 0 ? 'No current sections' : `${course.sections.length} ${course.sections.length === 1 ? 'Sec' : 'Secs'}`}
                       </span>
                       {timeFilter !== 'ALL' && (
                         <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-300 capitalize">
@@ -777,6 +727,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                 {/* Expanded Sections */}
                 {isExpanded && (
                   <div className="border-t border-slate-150 bg-slate-50/70 p-2.5 space-y-2">
+                    {course.sections.length === 0 && <p className="text-xs text-slate-500 p-2">Study-plan course. No sections in the current offering data.</p>}
                     {course.sections.map((section) => {
                       const paired = getPairedSection(section, course);
                       const isEnrolled = enrolledSections.some(s => s.crn === section.crn);

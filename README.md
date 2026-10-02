@@ -6,6 +6,8 @@ An interactive, human-centered Student Information System (SIS) course registrat
 
 ## 🌟 Key Features
 
+- **Major study plans**: All nine majors from the uploaded university plans, with both AI worksheet versions, semester requirements, credits, prerequisites, co-requisites, elective slots, and co-op routes. Plan courses link to existing offered sections. Courses without current sections remain visible without fabricated registration data. See [curriculum sources and integration notes](docs/study-plans.md).
+
 - **🏛️ Institutional Categorization**:
   - **⚙️ College of Engineering**: Electrical (`EE`), Mechanical (`ME`), Civil (`CE`), Architectural (`ARE`), and General Engineering (`GE`).
   - **💻 College of Computing & IT**: Software Engineering (`SE`), Computer Science (`CS`), Artificial Intelligence (`AI`), Cyber Security & Forensics (`FC`), and Information Systems (`IS`).
