@@ -1,0 +1,1029 @@
+[
+  {
+    "department": "AI",
+    "courseCode": "AI 305",
+    "courseName": "Introduction to Machine Learning",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1823",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BE300",
+        "instructor": "Dr Rami Mohammed Jomaa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BE300",
+            "instructor": "Dr Rami Mohammed Jomaa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 6,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "MATH 204:Linear Algebra (668047)",
+        "prerequisites": "MATH 204",
+        "description": "The course mainly provides an introduction to the fundamental methods of machine learning. In this course the theoretical foundations as well as essential algorithms for supervised and unsupervised learning will be discussed. The course will cover many topics such as linear regression, perceptron, naïve Bayes, support vector machines, K means, DBSCAN, PCA, ICA, and other state-of-the-art topics. Many practical Machine learning application will be discussed and implemented.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2226",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BE302-A",
+        "instructor": "Feras Ghazi A Alsadeq,\nDr Rami Mohammed Jomaa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BE302-A",
+            "instructor": "Feras Ghazi A Alsadeq,\nDr Rami Mohammed Jomaa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 16,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "MATH 204:Linear Algebra (668047)",
+        "prerequisites": "MATH 204",
+        "description": "The course mainly provides an introduction to the fundamental methods of machine learning. In this course the theoretical foundations as well as essential algorithms for supervised and unsupervised learning will be discussed. The course will cover many topics such as linear regression, perceptron, naïve Bayes, support vector machines, K means, DBSCAN, PCA, ICA, and other state-of-the-art topics. Many practical Machine learning application will be discussed and implemented.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2227",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BE302-A",
+        "instructor": "Feras Ghazi A Alsadeq,\nDr Rami Mohammed Jomaa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BE302-A",
+            "instructor": "Feras Ghazi A Alsadeq,\nDr Rami Mohammed Jomaa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "MATH 204:Linear Algebra (668047)",
+        "prerequisites": "MATH 204",
+        "description": "The course mainly provides an introduction to the fundamental methods of machine learning. In this course the theoretical foundations as well as essential algorithms for supervised and unsupervised learning will be discussed. The course will cover many topics such as linear regression, perceptron, naïve Bayes, support vector machines, K means, DBSCAN, PCA, ICA, and other state-of-the-art topics. Many practical Machine learning application will be discussed and implemented.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 312",
+    "courseName": "Natural Language Processing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2422",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "ONLINE",
+        "instructor": "Soumaya Chaffar",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "ONLINE",
+            "instructor": "Soumaya Chaffar",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "AI 382: Artificial Intelligence II (668381)",
+        "prerequisites": "AI 382",
+        "description": "This course introduces the theory and methods of natural language processing (NLP).\nNLP systems understand and produce human language for applications such as information\nextraction, machine translation, automatic summarization, question-answering, and interactive\ndialog systems. The course covers knowledge-based and statistical approaches to language\nprocessing for syntax (language structures), semantics (language meaning), and\npragmatics/discourse (the interpretation of language in context).",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 361",
+    "courseName": "Image Processing",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1828",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BE300",
+        "instructor": "Karim Said Barsim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BE300",
+            "instructor": "Karim Said Barsim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 4,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "MATH 204: Linear Algebra (668047)",
+        "prerequisites": "MATH 204",
+        "description": "Image is one of the most important types of data, being produced continuously in enormous amounts by scientific and research community as well as by common public using their digital cameras embedded in mobile phones. This course familiarizes students with this important type of data and the general techniques for processing and analysis of images. The course covers a wide array of topics, including fundamentals of gray-scale and color images, point and morphological operations, image filtering and enhancement, and feature extraction techniques. Different types of image formats will also be explained. Emphasis is on learning the general principles of image processing and having hands on experience by implementing some of the most widely used techniques.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2231",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BE302-B",
+        "instructor": "Feras Ghazi A Alsadeq,\nKarim Said Barsim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BE302-B",
+            "instructor": "Feras Ghazi A Alsadeq,\nKarim Said Barsim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 15,
+        "enrollmentTotal": 5,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "MATH 204: Linear Algebra (668047)",
+        "prerequisites": "MATH 204",
+        "description": "Image is one of the most important types of data, being produced continuously in enormous amounts by scientific and research community as well as by common public using their digital cameras embedded in mobile phones. This course familiarizes students with this important type of data and the general techniques for processing and analysis of images. The course covers a wide array of topics, including fundamentals of gray-scale and color images, point and morphological operations, image filtering and enhancement, and feature extraction techniques. Different types of image formats will also be explained. Emphasis is on learning the general principles of image processing and having hands on experience by implementing some of the most widely used techniques.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2232",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BE302-B",
+        "instructor": "Feras Ghazi A Alsadeq,\nKarim Said Barsim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BE302-B",
+            "instructor": "Feras Ghazi A Alsadeq,\nKarim Said Barsim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "MATH 204: Linear Algebra (668047)",
+        "prerequisites": "MATH 204",
+        "description": "Image is one of the most important types of data, being produced continuously in enormous amounts by scientific and research community as well as by common public using their digital cameras embedded in mobile phones. This course familiarizes students with this important type of data and the general techniques for processing and analysis of images. The course covers a wide array of topics, including fundamentals of gray-scale and color images, point and morphological operations, image filtering and enhancement, and feature extraction techniques. Different types of image formats will also be explained. Emphasis is on learning the general principles of image processing and having hands on experience by implementing some of the most widely used techniques.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 381",
+    "courseName": "Artificial Intelligence I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1831",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC223",
+        "instructor": "Abdurazzag Suliman Almiladi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC223",
+            "instructor": "Abdurazzag Suliman Almiladi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 42,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Pre-Requisite :\nCS 112: Object Oriented Programming (100044)\nCo-Requisite :\nCS 211: Data Structures and Algorithms (667849)",
+        "prerequisites": "Pre-Requisite :\nCS 112: Object Oriented Programming (100044)\nCo-Requisite :\nCS 211: Data Structures and Algorithms (667849)",
+        "description": "This course aims to establish basic elements of theory, practice and applications of artificial intelligence. The main topics in AI include problem solving, reasoning, planning, natural language understanding, computer vision, automatic programming, and machine learning. This course focuses on the most fundamental knowledge for understanding AI. It introduces some basic search algorithms for problem solving; knowledge representation and reasoning; pattern recognition; fuzzy logic and machine learning.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1835",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "BC223",
+        "instructor": "Abdurazzag Suliman Almiladi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "BC223",
+            "instructor": "Abdurazzag Suliman Almiladi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 33,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Pre-Requisite :\nCS 112: Object Oriented Programming (100044)\nCo-Requisite :\nCS 211: Data Structures and Algorithms (667849)",
+        "prerequisites": "Pre-Requisite :\nCS 112: Object Oriented Programming (100044)\nCo-Requisite :\nCS 211: Data Structures and Algorithms (667849)",
+        "description": "This course aims to establish basic elements of theory, practice and applications of artificial intelligence. The main topics in AI include problem solving, reasoning, planning, natural language understanding, computer vision, automatic programming, and machine learning. This course focuses on the most fundamental knowledge for understanding AI. It introduces some basic search algorithms for problem solving; knowledge representation and reasoning; pattern recognition; fuzzy logic and machine learning.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 418",
+    "courseName": "Human Computer Interaction",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1839",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:15",
+        "room": "BE300",
+        "instructor": "Othman Soufan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 9:25AM - 10:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:15",
+            "room": "BE300",
+            "instructor": "Othman Soufan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 9:25AM - 10:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 8,
+        "enrollmentTotal": 22,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "AI 381: Artificial Intelligence I (668376)\nAnd SE 262: Software Engineering (667855)\nOr\nSE 262: Software Engineering (668530)",
+        "prerequisites": "AI 381: Artificial Intelligence I (668376)\nAnd SE 262: Software Engineering (667855)\nOr\nSE 262: Software Engineering (668530)",
+        "description": "This course provides an introduction to and overview of the field of human-computer interaction (HCI). HCI is an interdisciplinary field that integrates theories and methodologies from computer science, cognitive psychology, design, and many other areas.  The course covers the theoretical and practical principles of human-computer interaction and the design and evaluation of user interfaces.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2228",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BE302-A",
+        "instructor": "Abdulrahman Hassan,\nOthman Soufan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BE302-A",
+            "instructor": "Abdulrahman Hassan,\nOthman Soufan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 3,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "AI 381: Artificial Intelligence I (668376)\nAnd SE 262: Software Engineering (667855)\nOr\nSE 262: Software Engineering (668530)",
+        "prerequisites": "AI 381: Artificial Intelligence I (668376)\nAnd SE 262: Software Engineering (667855)\nOr\nSE 262: Software Engineering (668530)",
+        "description": "This course provides an introduction to and overview of the field of human-computer interaction (HCI). HCI is an interdisciplinary field that integrates theories and methodologies from computer science, cognitive psychology, design, and many other areas.  The course covers the theoretical and practical principles of human-computer interaction and the design and evaluation of user interfaces.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2229",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BE302-A",
+        "instructor": "Abdulrahman Hassan,\nOthman Soufan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BE302-A",
+            "instructor": "Abdulrahman Hassan,\nOthman Soufan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 15,
+        "enrollmentTotal": 5,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "AI 381: Artificial Intelligence I (668376)\nAnd SE 262: Software Engineering (667855)\nOr\nSE 262: Software Engineering (668530)",
+        "prerequisites": "AI 381: Artificial Intelligence I (668376)\nAnd SE 262: Software Engineering (667855)\nOr\nSE 262: Software Engineering (668530)",
+        "description": "This course provides an introduction to and overview of the field of human-computer interaction (HCI). HCI is an interdisciplinary field that integrates theories and methodologies from computer science, cognitive psychology, design, and many other areas.  The course covers the theoretical and practical principles of human-computer interaction and the design and evaluation of user interfaces.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 438",
+    "courseName": "Selected topics in Data Science",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1842",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "18:00",
+        "endTime": "18:50",
+        "room": "ONLINE",
+        "instructor": "Abdullah Abdulrahman,\nFeras Ghazi A Alsadeq",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "ThSu 6:00PM - 6:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "18:00",
+            "endTime": "18:50",
+            "room": "ONLINE",
+            "instructor": "Abdullah Abdulrahman,\nFeras Ghazi A Alsadeq",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "ThSu 6:00PM - 6:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 3,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "AI 306: Data Mining (668382)",
+        "prerequisites": "AI 306",
+        "description": "Data Science is the study of the generalizable extraction of knowledge from data. In this course, students will explore in depth selected topics within the field of data science, exploring important concepts and applications. They will develop a strong foundation in data science principles and techniques, with a specific focus on advanced areas such as time-series analysis, social-network graph mining, big data analytics, storytelling based on analytics, application of data science in diverse domains, ethical considerations, and future trends. Through a combination of engaging lectures and real-world case studies, students will acquire the necessary skills to analyze complex data, extract meaningful insights, and make well-informed decisions",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 491",
+    "courseName": "Capstone project I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2728",
+        "section": "L01-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Ahmad Elhayek",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Ahmad Elhayek",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 17,
+        "enrollmentTotal": 3,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 471: Introduction Deep Learning (668384)",
+        "prerequisites": "AI 471",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this course the students integrate the knowledge areas they learnt into a development-based project in which they will deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2729",
+        "section": "L02-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Dr Rami Mohammed Jomaa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Dr Rami Mohammed Jomaa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 18,
+        "enrollmentTotal": 2,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 471: Introduction Deep Learning (668384)",
+        "prerequisites": "AI 471",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this course the students integrate the knowledge areas they learnt into a development-based project in which they will deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2730",
+        "section": "L03-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Adnan Ahmed Abi Sen",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Adnan Ahmed Abi Sen",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 18,
+        "enrollmentTotal": 2,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 471: Introduction Deep Learning (668384)",
+        "prerequisites": "AI 471",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this course the students integrate the knowledge areas they learnt into a development-based project in which they will deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2731",
+        "section": "L04-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Karim Said Barsim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Karim Said Barsim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 16,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 471: Introduction Deep Learning (668384)",
+        "prerequisites": "AI 471",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this course the students integrate the knowledge areas they learnt into a development-based project in which they will deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2732",
+        "section": "L05-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Dr Rami Mohammed Jomaa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Dr Rami Mohammed Jomaa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 15,
+        "enrollmentTotal": 5,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 471: Introduction Deep Learning (668384)",
+        "prerequisites": "AI 471",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this course the students integrate the knowledge areas they learnt into a development-based project in which they will deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2733",
+        "section": "L06-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Karim Said Barsim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Karim Said Barsim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 16,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 471: Introduction Deep Learning (668384)",
+        "prerequisites": "AI 471",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this course the students integrate the knowledge areas they learnt into a development-based project in which they will deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2734",
+        "section": "L07-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Soumaya Chaffar",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Soumaya Chaffar",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 16,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 471: Introduction Deep Learning (668384)",
+        "prerequisites": "AI 471",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this course the students integrate the knowledge areas they learnt into a development-based project in which they will deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2735",
+        "section": "L08-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Dr Rami Mohammed Jomaa,\nOsama Mohammed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Dr Rami Mohammed Jomaa,\nOsama Mohammed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 17,
+        "enrollmentTotal": 3,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 471: Introduction Deep Learning (668384)",
+        "prerequisites": "AI 471",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this course the students integrate the knowledge areas they learnt into a development-based project in which they will deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 493",
+    "courseName": "Selected Topics in Artificial Intelligence",
+    "credits": 9,
+    "sections": [
+      {
+        "crn": "2656",
+        "section": "L01-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Reem Hamed Aljuhani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Reem Hamed Aljuhani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 18,
+        "enrollmentTotal": 2,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "AI 493 Pre requisite",
+        "prerequisites": "AI 493 Pre requisite",
+        "description": "This course, Selected Topics in Artificial Intelligence (AI 493), provides students with an opportunity to integrate theory and practice by working in a supervised environment for a full semester. The College Career Services Committee arranges student placements in relevant industry for obtaining practical experience. The practical or field placement agreements serve as a contract between the University and the training organization. Each student undertakes full time training for a duration of thirteen weeks, 40 hours a week, during  full semester in organizations that deal with Artificial Intelligence projects. The experience offers practical applications of theoretical studies in the areas of machine/deep learning, image processing, data mining, computer vision, robotics and/or data science. The supervisor at the workplace is responsible for guiding and assigning tasks to the student as well as reporting the student’s progress to the faculty advisor at the AI Program. The general guidelines about the types of outcomes a student is required to produce are provided by the college to the supervisor at the workplace. Upon the completion of the industry experience, students are required to submit technical reports to both on-site supervisor and faculty advisor and give an oral presentation in the presence of the same.",
+        "notes": "Textbooks to be determined",
+        "units": 9
+      }
+    ]
+  },
+  {
+    "department": "AI",
+    "courseCode": "AI 495",
+    "courseName": "Advance Deep Learn for Visual Computing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2448",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "GA108",
+        "instructor": "Ahmad Elhayek",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "GA108",
+            "instructor": "Ahmad Elhayek",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 15,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "AI 385 - Introduction to Computer Vision (668377)\nAI 417 : Introduction to Deep learning (668384)",
+        "prerequisites": "AI 417",
+        "description": "Deep learning has significantly changed the area of image processing and computer vision, affecting both the forefront of current research and practical deployment in industry applications. This course, Advance Deep Learn for Visual Computing (AI 495), provides students with an opportunity to integrate theory and practice by studying and implementing State-of-the-art algorithms related to selected topic in the field of visual computing. We will discuss current scientific publications from the area of deep learning and investigate the corresponding models with a hands-on approach that involves implementations. This allows us to also look at industrial applications such as autonomous driving and AI in manufacturing. The aim of this course is to give students the opportunity to engage in sustained self-development activities in the field of visual computing. Students will be able to demonstrate the capacity to understand state-of-the-art (SOTA) algorithms, to present them both written and verbal formats, and to utilize them in practical applications.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

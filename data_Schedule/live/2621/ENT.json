@@ -1,0 +1,53 @@
+[
+  {
+    "department": "ENT",
+    "courseCode": "ENT 201",
+    "courseName": "Introduction to Entrepreneurship",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2233",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "ONLINE",
+        "instructor": "Elhussein Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "ONLINE",
+            "instructor": "Elhussein Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 35,
+        "availableSeats": 0,
+        "enrollmentTotal": 40,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ENGL 201: Technical Writing (667958)\nHMGT 101:  Introduction to Hospitality Bu (668371)",
+        "prerequisites": "ENGL 201: Technical Writing (667958)\nHMGT 101:  Introduction to Hospitality Bu (668371)",
+        "description": "This course is designed to introduce students to entrepreneurship and how to think\n\nand act like an entrepreneur in order to identify and pursue opportunities. Students\n\nwill learn how to gather and analyze data using a variety of business tools.\n\nStudents will learn how startups work and how to grow the business successfully\n\nin a volatile and ever-changing business environment.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

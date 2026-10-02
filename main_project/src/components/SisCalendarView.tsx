@@ -32,6 +32,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
   onViewModeChange,
 }) => {
   const [showEveningHours, setShowEveningHours] = useState(false);
+  const meetingSections = enrolledSections.flatMap(section => (section.meetings?.length ? section.meetings : [section]).map(meeting => ({ ...section, ...meeting })));
 
   // SIS Display Preferences
   const [showAmPm, setShowAmPm] = useState(false);
@@ -65,14 +66,16 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
       const endMin = timeToMinutes(s.endTime);
       return endMin > 18 * 60;
     };
-    if (enrolledSections.some(checkSec)) return true;
+    if (enrolledSections.some(section => (section.meetings?.length ? section.meetings : [section]).some(meeting => checkSec({ ...section, ...meeting })))) return true;
     if (preview && checkSec(preview.section)) return true;
     return false;
   }, [enrolledSections, preview]);
 
   // If evening classes exist or toggle is enabled, extend grid to 21:00
   const startHour = 8;
-  const endHour = hasEveningClasses || showEveningHours ? 21 : 18;
+  const previewMeetings = preview ? [preview.section, ...(preview.paired ? [preview.paired.section] : [])].flatMap(section => section.meetings?.length ? section.meetings : [section]) : [];
+  const lastMeetingEnd = Math.max(0, ...meetingSections.map(section => timeToMinutes(section.endTime)), ...previewMeetings.map(section => timeToMinutes(section.endTime)));
+  const endHour = Math.max(hasEveningClasses || showEveningHours ? 21 : 18, Math.ceil(lastMeetingEnd / 60));
   const totalHours = endHour - startHour;
 
   // Dynamic Hour Row Height based on display preferences:
@@ -329,8 +332,8 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  {enrolledSections.map(sec => (
-                    <tr key={sec.crn} className="hover:bg-slate-50 transition-colors">
+                  {meetingSections.map((sec, index) => (
+                    <tr key={`${sec.crn}-${index}`} className="hover:bg-slate-50 transition-colors">
                       <td className="py-2.5 px-3 font-mono text-slate-600 font-medium">{sec.crn}</td>
                       <td className="py-2.5 px-3 font-bold text-slate-800">{sec.courseCode}</td>
                       <td className="py-2.5 px-3 text-slate-700">{sec.courseName}</td>
@@ -445,7 +448,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
             ) : (
               activeDays.map((dayName) => {
                 // Find registered sections on this day
-                const daySections = enrolledSections.filter(sec => sec.days.includes(dayName));
+                const daySections = meetingSections.filter(sec => sec.days.includes(dayName));
 
                 // Collect all preview items (primary + paired) falling on this day
                 const previewItemsOnThisDay: Array<{
@@ -456,21 +459,25 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                 }> = [];
 
                 if (preview) {
-                  if (preview.section.days.includes(dayName)) {
+                  for (const meeting of preview.section.meetings?.length ? preview.section.meetings : [preview.section]) {
+                  if (meeting.days.includes(dayName)) {
                     previewItemsOnThisDay.push({
-                      section: preview.section,
+                      section: { ...preview.section, ...meeting },
                       course: preview.course,
                       conflict: preview.conflict,
                       isPaired: false,
                     });
                   }
-                  if (preview.paired && preview.paired.section.days.includes(dayName)) {
+                  }
+                  for (const meeting of preview.paired?.section.meetings?.length ? preview.paired.section.meetings : preview.paired ? [preview.paired.section] : []) {
+                  if (preview.paired && meeting.days.includes(dayName)) {
                     previewItemsOnThisDay.push({
-                      section: preview.paired.section,
+                      section: { ...preview.paired.section, ...meeting },
                       course: preview.course,
                       conflict: preview.paired.conflict,
                       isPaired: true,
                     });
+                  }
                   }
                 }
 
@@ -552,7 +559,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
 
                       return (
                         <div
-                          key={`${sec.crn}-${dayName}`}
+                          key={`${sec.crn}-${dayName}-${sec.startTime}-${sec.endTime}`}
                           className={`absolute left-0.5 right-0.5 rounded shadow-xs z-10 transition-all duration-200 ease-in-out group overflow-hidden cursor-default ${
                             isConflictedWithPreview
                               ? 'ring-2 ring-red-500 animate-pulse'
@@ -560,8 +567,8 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                           }`}
                           style={{
                             ...style,
-                            backgroundColor: '#a3c995',
-                            border: '1px solid #7da36f',
+                            backgroundColor: '#ffffff',
+                            border: '1px solid #94a3b8',
                           }}
                           title={blockTooltip}
                         >
@@ -695,7 +702,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
 
                       return (
                         <div
-                          key={`preview-${pItem.section.crn}-${pItem.isPaired ? 'paired' : 'primary'}`}
+                          key={`preview-${pItem.section.crn}-${pItem.section.startTime}-${pItem.isPaired ? 'paired' : 'primary'}`}
                           className={`absolute left-0.5 right-0.5 rounded z-20 transition-all duration-200 ease-in-out pointer-events-none ${
                             hasConflict
                               ? 'bg-[#fce8e6] border-2 border-dashed border-[#ea4335] text-[#b3261e] shadow-md'
@@ -814,12 +821,12 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
           <div className="border-t border-slate-200 bg-slate-50 px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-600">
             <div className="flex items-center gap-4 flex-wrap">
               <div className="flex items-center gap-1.5">
-                <span className="w-3.5 h-3.5 rounded border border-[#7da36f] bg-[#a3c995] inline-block" />
-                <span>Enrolled Class</span>
+                <span className="w-3.5 h-3.5 rounded border border-slate-400 bg-white inline-block" />
+                <span>Planned class</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3.5 h-3.5 rounded border-2 border-dashed border-blue-500 bg-blue-100/70 inline-block" />
-                <span>Ghost Hover Preview</span>
+                <span>Section preview</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3.5 h-3.5 rounded border-2 border-dashed border-[#ea4335] bg-[#fce8e6] inline-block" />

@@ -3,6 +3,13 @@ import { studyPlans } from './studyPlansData';
 import { mergeStudyPlanCourses, normalizeCourseCode } from '../utils/studyPlan';
 
 interface RawSection {
+  campus?: string;
+  campusCode?: string;
+  enrollmentRequirements?: string;
+  prerequisites?: string;
+  classComponents?: string;
+  description?: string;
+  dates?: string;
   crn: string | number;
   section: string;
   type: string;
@@ -13,6 +20,7 @@ interface RawSection {
   room?: string;
   instructor?: string;
   notes?: string;
+  meetings?: CourseSection['meetings'];
   maxSeats?: number;
   availableSeats?: number;
 }
@@ -23,6 +31,8 @@ interface RawCourse {
   courseName: string;
   credits: number | string;
   sections: RawSection[];
+  prerequisites?: string;
+  corequisites?: string;
 }
 
 function normalizeSection(raw: RawSection): CourseSection {
@@ -37,6 +47,16 @@ function normalizeSection(raw: RawSection): CourseSection {
     room: raw.room ? String(raw.room).trim() : 'TBA',
     instructor: raw.instructor ? String(raw.instructor).trim() : 'TBA',
     notes: raw.notes ? String(raw.notes).trim() : undefined,
+    maxSeats: raw.maxSeats ?? null,
+    availableSeats: raw.availableSeats ?? null,
+    meetings: raw.meetings,
+    campus: raw.campus,
+    campusCode: raw.campusCode,
+    enrollmentRequirements: raw.enrollmentRequirements,
+    prerequisites: raw.prerequisites,
+    classComponents: raw.classComponents,
+    description: raw.description,
+    dates: raw.dates,
   };
 }
 
@@ -47,6 +67,8 @@ function normalizeCourse(raw: RawCourse, fallbackDept: DepartmentCode): Course {
     courseName: String(raw.courseName ?? '').trim(),
     credits: typeof raw.credits === 'number' ? raw.credits : Number(raw.credits) || 3,
     sections: Array.isArray(raw.sections) ? raw.sections.map(normalizeSection) : [],
+    prerequisites: raw.prerequisites,
+    corequisites: raw.corequisites,
   };
 }
 
@@ -55,12 +77,16 @@ const jsonModules = import.meta.glob<RawCourse[] | { courses?: RawCourse[] }>(
   './json/*.json',
   { eager: true, import: 'default' }
 );
+const liveModules = import.meta.glob<RawCourse[]>('../../../data_Schedule/live/2621/*.json', { eager: true, import: 'default' });
+const manifests = import.meta.glob<{ complete: boolean; termLabel: string; collectedAt: string; scope: string }>('../../../data_Schedule/live/2621/manifest.json', { eager: true, import: 'default' });
+export const offeringSnapshot = Object.values(manifests)[0];
+const selectedModules = offeringSnapshot?.complete ? Object.fromEntries(Object.entries(liveModules).filter(([file]) => !file.endsWith('/manifest.json'))) : jsonModules;
 
 // Map of unique courses keyed by upper-cased courseCode
 const courseMap = new Map<string, Course>();
 
 // Prioritize uppercase canonical files (e.g. AI.json over ai_courses.json)
-const moduleEntries = Object.entries(jsonModules).sort(([pathA], [pathB]) => {
+const moduleEntries = Object.entries(selectedModules).sort(([pathA], [pathB]) => {
   const isUpperA = !pathA.includes('_courses');
   const isUpperB = !pathB.includes('_courses');
   if (isUpperA && !isUpperB) return -1;
@@ -97,7 +123,7 @@ for (const [path, rawData] of moduleEntries) {
   }
 }
 
-const allCourses: Course[] = mergeStudyPlanCourses(Array.from(courseMap.values()), studyPlans);
+const allCourses: Course[] = mergeStudyPlanCourses(Array.from(courseMap.values()), studyPlans, offeringSnapshot?.complete === true);
 
 /**
  * Returns all normalized courses from all departments.

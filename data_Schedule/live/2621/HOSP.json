@@ -1,0 +1,694 @@
+[
+  {
+    "department": "HOSP",
+    "courseCode": "HOSP 101",
+    "courseName": "Kitchen Production I",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2142",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BE203",
+        "instructor": "Abdulmohsen Ebrahim M Almasudi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BE203",
+            "instructor": "Abdulmohsen Ebrahim M Almasudi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 20,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course explains focuses on following:\n\n- the basic principles of management and operation of fine dining restaurants, as well as\n\nthe study of major cuisines and classical cookery.\n\n- Demonstrate appropriate methods in specific work sections of the kitchen, it analyses the\n\nqualitative aspects of the restaurant business, ambience, total service package, and the\n\ndynamic relationship between service and the production of food.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      },
+      {
+        "crn": "2143",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BE109",
+        "instructor": "Abdulmohsen Ebrahim M Almasudi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BE109",
+            "instructor": "Abdulmohsen Ebrahim M Almasudi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 20,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course explains focuses on following:\n\n- the basic principles of management and operation of fine dining restaurants, as well as\n\nthe study of major cuisines and classical cookery.\n\n- Demonstrate appropriate methods in specific work sections of the kitchen, it analyses the\n\nqualitative aspects of the restaurant business, ambience, total service package, and the\n\ndynamic relationship between service and the production of food.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "HOSP",
+    "courseCode": "HOSP 102",
+    "courseName": "Kitchen Production II",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2144",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BE203",
+        "instructor": "Afraa Naji A Albakri",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BE203",
+            "instructor": "Afraa Naji A Albakri",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The management and operation of premium baked products, pastries, and\n\ndesserts are the focus of this course. The use of bakery-specific hand tools and\n\nequipment as well as an investigation of the substances used in baking and\n\npastries are among the subjects covered. The main techniques, including\n\ncreaming, blending, foaming, meringues, pre-cooked, cut-in, lamination, straight\n\ndough, custards, frozen desserts, chocolates, and sauces, will become operational\n\nknowledge for the students.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      },
+      {
+        "crn": "2145",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BE110",
+        "instructor": "To be Announced",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BE110",
+            "instructor": "To be Announced",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The management and operation of premium baked products, pastries, and\n\ndesserts are the focus of this course. The use of bakery-specific hand tools and\n\nequipment as well as an investigation of the substances used in baking and\n\npastries are among the subjects covered. The main techniques, including\n\ncreaming, blending, foaming, meringues, pre-cooked, cut-in, lamination, straight\n\ndough, custards, frozen desserts, chocolates, and sauces, will become operational\n\nknowledge for the students.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "HOSP",
+    "courseCode": "HOSP 103",
+    "courseName": "Food and Beverage Services",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2146",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BE103",
+        "instructor": "Reham Mohammed A Sahhari",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BE103",
+            "instructor": "Reham Mohammed A Sahhari",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The main objectives of the course are to help to prepare students to meet the challenges associated\n\nwith the Food and Beverage Industry, develop students’ skills to match with their working\n\nenvironment and comprehend and implement all procedures in relation to fine-dining, food court and coffee shop operations.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      },
+      {
+        "crn": "2147",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BE103",
+        "instructor": "Reham Mohammed A Sahhari",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BE103",
+            "instructor": "Reham Mohammed A Sahhari",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The main objectives of the course are to help to prepare students to meet the challenges associated\n\nwith the Food and Beverage Industry, develop students’ skills to match with their working\n\nenvironment and comprehend and implement all procedures in relation to fine-dining, food court and coffee shop operations.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "HOSP",
+    "courseCode": "HOSP 104",
+    "courseName": "Stewarding",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2335",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "TBA",
+        "instructor": "Zainudeen Mohamed Rauf Marfyne",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "TBA",
+            "instructor": "Zainudeen Mohamed Rauf Marfyne",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 20,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Students learn about the stewarding department's policies and procedures in this course.\n\nThe emphasis of the kitchen stewarding course is on facility upkeep and cleaning,\n\ndishwashing operations, and the stewarding department's supporting function in kitchen\n\noperations.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      },
+      {
+        "crn": "2225",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BE104",
+        "instructor": "Zainudeen Mohamed Rauf Marfyne",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BE104",
+            "instructor": "Zainudeen Mohamed Rauf Marfyne",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 20,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Students learn about the stewarding department's policies and procedures in this course.\n\nThe emphasis of the kitchen stewarding course is on facility upkeep and cleaning,\n\ndishwashing operations, and the stewarding department's supporting function in kitchen\n\noperations.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "HOSP",
+    "courseCode": "HOSP 105",
+    "courseName": "Room Division",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2148",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BE400",
+        "instructor": "Nouralislam Mohamed Ghanem",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BE400",
+            "instructor": "Nouralislam Mohamed Ghanem",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "In this course, students will become familiar with the rooms division organization in\n\nthe lodging establishments. During this course, students are introduced to the\n\nessential daily procedures within the Front Office such as a reservation, check-in,\n\nhandling requests, and check out, in addition to concierge and guest relations\n\nfunctions in full-service hotels. Students are also introduced to the role,\n\nresponsibilities, and overall organization of the housekeeping department within\n\nlodging establishments such as laundry operations and guestrooms and public\n\nareas cleaning operations",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      },
+      {
+        "crn": "2149",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BE400",
+        "instructor": "Nouralislam Mohamed Ghanem",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BE400",
+            "instructor": "Nouralislam Mohamed Ghanem",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "In this course, students will become familiar with the rooms division organization in\n\nthe lodging establishments. During this course, students are introduced to the\n\nessential daily procedures within the Front Office such as a reservation, check-in,\n\nhandling requests, and check out, in addition to concierge and guest relations\n\nfunctions in full-service hotels. Students are also introduced to the role,\n\nresponsibilities, and overall organization of the housekeeping department within\n\nlodging establishments such as laundry operations and guestrooms and public\n\nareas cleaning operations",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "HOSP",
+    "courseCode": "HOSP 107",
+    "courseName": "Hygiene, Safety & Nutrition",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1572",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "ONLINE",
+        "instructor": "Youssef Ibrahim Karam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "ONLINE",
+            "instructor": "Youssef Ibrahim Karam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Students are introduced to the importance of safety, hygiene, and good practices\n\nin this subject. It gives a general overview of the several kinds of hazards,\n\nincluding how to properly dispose of waste, how to manage pests in an enterprise,\n\nhow to prevent accidents, and how to ensure food safety to avoid foodborne illness\n\nand intoxication outbreaks.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "HOSP",
+    "courseCode": "HOSP 110",
+    "courseName": "Field Trip",
+    "credits": 0,
+    "sections": [
+      {
+        "crn": "2668",
+        "section": "L01-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "20:00",
+        "endTime": "20:50",
+        "room": "ONLINE",
+        "instructor": "Marwan Abdullah Zaid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00PM - 8:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "20:00",
+            "endTime": "20:50",
+            "room": "ONLINE",
+            "instructor": "Marwan Abdullah Zaid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00PM - 8:50PM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 3,
+        "enrollmentTotal": 37,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "A field trip is an off-campus group learning activity, designed to give the first-year students the\n\nopportunity to explore the real world of hospitality operations, led by a faculty or staff member who\n\nsupervises the group. Despite of not being a graded and credited course, the field trip course is clearly\n\nlinked with the IHM program learning outcomes. Students will be able to better visualize, understand and\n\napply what they have learnt during the field trip.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2538",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "To be Announced",
+        "dates": "TBA",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "To be Announced",
+            "dates": "TBA",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 20,
+        "enrollmentTotal": 0,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "A field trip is an off-campus group learning activity, designed to give the first-year students the\n\nopportunity to explore the real world of hospitality operations, led by a faculty or staff member who\n\nsupervises the group. Despite of not being a graded and credited course, the field trip course is clearly\n\nlinked with the IHM program learning outcomes. Students will be able to better visualize, understand and\n\napply what they have learnt during the field trip.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2669",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "To be Announced",
+        "dates": "TBA",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "To be Announced",
+            "dates": "TBA",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 3,
+        "enrollmentTotal": 37,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "A field trip is an off-campus group learning activity, designed to give the first-year students the\n\nopportunity to explore the real world of hospitality operations, led by a faculty or staff member who\n\nsupervises the group. Despite of not being a graded and credited course, the field trip course is clearly\n\nlinked with the IHM program learning outcomes. Students will be able to better visualize, understand and\n\napply what they have learnt during the field trip.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      }
+    ]
+  },
+  {
+    "department": "HOSP",
+    "courseCode": "HOSP 394",
+    "courseName": "Industry Internship II",
+    "credits": 6,
+    "sections": [
+      {
+        "crn": "2401",
+        "section": "L01-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "ONLINE",
+        "instructor": "Zainudeen Mohamed Rauf Marfyne",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "ONLINE",
+            "instructor": "Zainudeen Mohamed Rauf Marfyne",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 18,
+        "enrollmentTotal": 2,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "HOSP 192:Industry Internship I (668397).",
+        "prerequisites": "HOSP 192",
+        "description": "In this course students join the operation of a host property related to hospitality, having to\ncomplete 1000 hours of supervisory and managerial tasks, such as the functions of food and\nbeverage management, rooms division management, accounting, sales and marketing, human\nresources, leadership, and strategy. This internship builds upon HOSP 192’s operational tasks,\nserving as a development to students’ professional career and a baseline for practicing\nacquired theoretical knowledge.",
+        "notes": "Textbooks to be determined",
+        "units": 6
+      }
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "department": "GEO",
+    "courseCode": "GEO 144",
+    "courseName": "Geology",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2109",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "20:00",
+        "endTime": "20:50",
+        "room": "ONLINE",
+        "instructor": "Hassan Ali Abbas",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 8:00PM - 8:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "20:00",
+            "endTime": "20:50",
+            "room": "ONLINE",
+            "instructor": "Hassan Ali Abbas",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 8:00PM - 8:50PM"
+          }
+        ],
+        "maxSeats": 87,
+        "availableSeats": 0,
+        "enrollmentTotal": 97,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course consists of two sections: basic geology and engineering geology. The\nbasic geology section includes formation and evolution of the earth, common rocks\nand minerals, internal and external dynamic geological process, geological\nstructures, geological maps and other basic knowledge of the earth’s geology. The\nengineering geology section includes engineering geological natures of\ngroundwater, rock and soil, stability analysis of slope, surrounding rock of\nunderground cavern and rock foundation, geological analysis, subsidence;\nearthquakes; strong ground motion.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

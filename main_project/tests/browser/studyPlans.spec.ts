@@ -11,6 +11,7 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', error => messages.push(error.message));
   await page.goto('/');
   await page.evaluate(user => localStorage.setItem('upm_auth_user', JSON.stringify(user)), student);
+  await page.evaluate(() => localStorage.setItem('upm_transcripts', JSON.stringify({'999999999': {confirmed:true,sourceName:'fixture.csv',entries:['MATH 002','MATH 204','CS 112','CS 201','CS 211','SE 262','ENGL 005','ENGL 101','AI 381','AI 306'].map(courseCode=>({courseCode,title:'Prerequisite fixture',credits:3,grade:'A',outcome:'passed'}))}})));
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Major study plans', exact: true })).toBeVisible();
 });
@@ -56,8 +57,14 @@ test('co-op selection survives catalog navigation and unresolved identities neve
   for (const [major,code] of [['CE','CE 201'],['CE','CE 203'],['EE','EE 203'],['BSA','MATH 111']]) {
     await page.locator('#plan-major').selectOption(major);
     await page.getByRole('textbox',{name:'Search study plan'}).fill(code);
-    await expect(page.getByRole('button',{name:`View ${code} sections`})).toHaveCount(0);
-    await expect(page.getByText(/different course title/)).toBeVisible();
+    const resolved=await page.evaluate(async code=>{
+      const {getAllCourses}=await import('/src/data/coursesData.ts');
+      const {studyPlans}=await import('/src/data/studyPlansData.ts');
+      const {resolveStudyPlanIdentities,getRequirementCodes}=await import('/src/utils/studyPlan.ts');
+      return resolveStudyPlanIdentities(studyPlans,getAllCourses()).flatMap(plan=>plan.periods.flatMap(period=>period.requirements)).some(req=>req.code===code&&getRequirementCodes(req).includes(code)&&getAllCourses().some(course=>course.courseCode===code&&course.sections.length>0));
+    },code);
+    await expect(page.getByRole('button',{name:`View ${code} sections`})).toHaveCount(resolved?1:0);
+    if(!resolved) await expect(page.getByText(/different course title/)).toBeVisible();
   }
   await page.locator('#plan-major').selectOption('AI');
   await page.locator('#plan-version').selectOption('ai-normal');
@@ -68,15 +75,24 @@ test('co-op selection survives catalog navigation and unresolved identities neve
 test('plan navigation, quick-jump reset, paired registration/drop, duplicate rejection, and closed-section rejection', async ({ page }) => {
   await page.getByRole('textbox',{name:'Search study plan'}).fill('AI 305');
   await page.getByRole('button',{name:'View AI 305 sections'}).click();
+  await page.getByText('Browse departments and filters',{exact:true}).click();
   await page.getByRole('button',{name:'MATH',exact:true}).click();
   await expect(page.getByText('No matching courses found',{exact:true})).toHaveCount(0);
   await expect(page.getByText('Sections for AI 305',{exact:true})).toHaveCount(0);
   await catalog(page,'MATH','MATH 101');
-  await sectionCard(page,'2163').getByRole('button',{name:/Select Section/}).click();
+  const pair=await page.evaluate(async()=>{
+    const {getAllCourses}=await import('/src/data/coursesData.ts');
+    const {getPairedSection,checkCoupledSectionConflict}=await import('/src/utils/conflictDetector.ts');
+    const course=getAllCourses().find(course=>course.courseCode==='MATH 101')!;
+    const section=course.sections.find(section=>section.type==='Lecture'&&!checkCoupledSectionConflict(section,course,[]).hasConflict)!;
+    if(!section)throw Error('No open paired math fixture');
+    return {primary:section.crn,paired:getPairedSection(section,course)!.crn};
+  });
+  await sectionCard(page,pair.primary).getByRole('button',{name:/Select Section/}).click();
   await expect(page.getByText('4 / 18 Max',{exact:true})).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('upm_schedule_999999999_2026-Fall')!).crnList)).toEqual(['2163','2170']);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('upm_schedule_999999999_2026-Fall')!).crnList)).toEqual([pair.primary,pair.paired]);
   await expect(sectionCard(page,'2357').getByRole('button')).toBeDisabled();
-  await sectionCard(page,'2163').getByRole('button',{name:/Drop Section/}).click();
+  await sectionCard(page,pair.primary).getByRole('button',{name:/Drop Section/}).click();
   await expect(page.getByText('0 / 18 Max',{exact:true})).toBeVisible();
   await page.reload();
   await expect(page.getByText('0 / 18 Max',{exact:true})).toBeVisible();
@@ -89,11 +105,14 @@ test('18-credit boundary accepts a valid last course and rejects an otherwise co
     // Read the production catalog; prepare a feasible schedule rather than bypassing time checks.
     const {getAllCourses} = await import('/src/data/coursesData.ts');
     const {checkCoupledSectionConflict,getPairedSection} = await import('/src/utils/conflictDetector.ts');
-    const courses=getAllCourses().filter(course => course.credits>0 && course.sections.some(section => section.status==='open'));
+    const {getCourseEligibility,sectionAvailability} = await import('/src/utils/eligibility.ts');
+    const {studyPlans} = await import('/src/data/studyPlansData.ts');
+    const transcript=JSON.parse(localStorage.getItem('upm_transcripts')!)['999999999'];
+    const courses=getAllCourses().filter(course => course.credits>0 && getCourseEligibility(course,transcript,studyPlans.find(plan=>plan.id==='ai-v2')).state==='eligible' && course.sections.some(section => sectionAvailability(section).state==='eligible'));
     function search(index:number, entries:any[], total:number):any {
       if (total===18) {
         const overflow=courses.flatMap(course => course.sections.map(section => ({course,section}))).find(({course,section}) =>
-          !entries.some(item=>item.course.courseCode===course.courseCode) && !checkCoupledSectionConflict(section,course,entries.flatMap(item=>item.enrolled)).hasConflict);
+          sectionAvailability(section).state==='eligible' && !entries.some(item=>item.course.courseCode===course.courseCode) && !checkCoupledSectionConflict(section,course,entries.flatMap(item=>item.enrolled)).hasConflict);
         return overflow ? {entries,overflow} : null;
       }
       for (let i=index;i<courses.length;i++) {
@@ -101,7 +120,7 @@ test('18-credit boundary accepts a valid last course and rejects an otherwise co
         if (total+course.credits>18) continue;
         const enrolled=entries.flatMap(item=>item.enrolled);
         for (const section of course.sections.filter(section=>section.type==='Lecture')) {
-          if(checkCoupledSectionConflict(section,course,enrolled).hasConflict) continue;
+          if(sectionAvailability(section).state!=='eligible' || checkCoupledSectionConflict(section,course,enrolled).hasConflict) continue;
           const paired=getPairedSection(section,course);
           const group=[section,...(paired?[paired]:[])].map(section=>({...section,courseCode:course.courseCode,courseName:course.courseName,department:course.department,credits:course.credits}));
           const found=search(i+1,[...entries,{course,section,enrolled:group}],total+course.credits);
@@ -130,7 +149,8 @@ test('18-credit boundary accepts a valid last course and rejects an otherwise co
 test('real demo sign-in restores valid defaults, clear stays cleared, and account switching isolates schedules', async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await page.getByRole('button',{name:'Quick Demo Sign In (441019283)',exact:true}).click();
+  await page.getByText('Explore demo profiles',{exact:true}).click();
+  await page.getByRole('button',{name:'Abdulrahman Al-Ghamdi',exact:true}).click();
   await expect(page.getByText('7 / 18 Max',{exact:true})).toBeVisible();
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Clear',exact:true}).click();
@@ -148,7 +168,8 @@ test('real demo sign-in restores valid defaults, clear stays cleared, and accoun
 test('confirmation identifies the correct student, states local saving accurately, and exports the actual schedule', async ({ page }) => {
   await catalog(page,'AI','AI 305');
   await sectionCard(page,'1823').getByRole('button',{name:'Select Section',exact:true}).click();
-  await page.getByRole('button',{name:/Confirm Registration/}).click();
+  await sectionCard(page,'2226').getByRole('button',{name:'Select Section',exact:true}).click();
+  await page.getByRole('button',{name:'Save schedule',exact:true}).click();
   await page.getByRole('button',{name:'Confirm Schedule',exact:true}).click();
   await expect(page.getByText('Schedule Confirmed Locally',{exact:true})).toBeVisible();
   await expect(page.getByText(/LOCAL-2026F-999999999-/)).toBeVisible();
@@ -160,9 +181,9 @@ test('confirmation identifies the correct student, states local saving accuratel
   const content=await readFile(path!,'utf8');
   expect(content).toContain('SUMMARY:AI 305 - L01-LEC');
   expect(content).toContain('Credits: 4 Cr');
-  expect(content.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+  expect(content.match(/BEGIN:VEVENT/g)).toHaveLength(2);
   await page.getByRole('button',{name:'Done / Return to Schedule',exact:true}).click();
-  await page.getByRole('button',{name:/Confirm Registration/}).click();
+  await page.getByRole('button',{name:'Save schedule',exact:true}).click();
   await expect(page.getByRole('button',{name:'Confirm Schedule',exact:true})).toBeVisible();
 });
 
@@ -170,8 +191,9 @@ test('blocked browser storage cannot produce a false saved or confirmed status',
   await page.evaluate(() => { Storage.prototype.setItem=()=>{ throw new DOMException('Storage blocked','QuotaExceededError'); }; });
   await catalog(page,'AI','AI 305');
   await sectionCard(page,'1823').getByRole('button',{name:'Select Section',exact:true}).click();
+  await sectionCard(page,'2226').getByRole('button',{name:'Select Section',exact:true}).click();
   await expect(page.getByText('Unable to save this schedule in your browser. Changes will not survive a reload.',{exact:true})).toBeVisible();
-  await page.getByRole('button',{name:/Confirm Registration/}).click();
+  await page.getByRole('button',{name:'Save schedule',exact:true}).click();
   await page.getByRole('button',{name:'Confirm Schedule',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('Unable to save your schedule');
   await expect(page.getByText('Schedule Confirmed Locally',{exact:true})).toHaveCount(0);

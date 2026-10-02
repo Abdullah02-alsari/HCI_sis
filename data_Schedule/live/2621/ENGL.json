@@ -1,0 +1,2559 @@
+[
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 101",
+    "courseName": "First Year Composition",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2047",
+        "section": "T13-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB107",
+        "instructor": "Taha Mohmmad Osman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB107",
+            "instructor": "Taha Mohmmad Osman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2041",
+        "section": "L12-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BC265",
+        "instructor": "Ahmed Taha Musa Braima",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BC265",
+            "instructor": "Ahmed Taha Musa Braima",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 40,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2042",
+        "section": "L13-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC223",
+        "instructor": "Taha Mohmmad Osman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC223",
+            "instructor": "Taha Mohmmad Osman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2043",
+        "section": "T09-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BB212",
+        "instructor": "Taha Mohmmad Osman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BB212",
+            "instructor": "Taha Mohmmad Osman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 38,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2038",
+        "section": "L09-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC231",
+        "instructor": "Taha Mohmmad Osman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC231",
+            "instructor": "Taha Mohmmad Osman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 38,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2039",
+        "section": "L10-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:15",
+        "room": "BC265",
+        "instructor": "Ahmed Taha Musa Braima",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:15",
+            "room": "BC265",
+            "instructor": "Ahmed Taha Musa Braima",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2040",
+        "section": "L11-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC265",
+        "instructor": "Taha Mohmmad Osman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC265",
+            "instructor": "Taha Mohmmad Osman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2044",
+        "section": "T10-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB213",
+        "instructor": "Ahmed Taha Musa Braima",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB213",
+            "instructor": "Ahmed Taha Musa Braima",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2045",
+        "section": "T11-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB211",
+        "instructor": "Taha Mohmmad Osman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB211",
+            "instructor": "Taha Mohmmad Osman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2046",
+        "section": "T12-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "15:00",
+        "endTime": "15:50",
+        "room": "BB208",
+        "instructor": "Ahmed Taha Musa Braima",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 3:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "BB208",
+            "instructor": "Ahmed Taha Musa Braima",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 3:00PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 40,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 101 Pre-Requisite",
+        "prerequisites": "ENGL 101 Pre-Requisite",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 102",
+    "courseName": "Introduction to Report Writing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2048",
+        "section": "L08-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC267",
+        "instructor": "Ahmad Dhyaa Alshaghel",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC267",
+            "instructor": "Ahmad Dhyaa Alshaghel",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 23,
+        "enrollmentTotal": 7,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2049",
+        "section": "L09-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC225",
+        "instructor": "Mr Sharif Usama Syed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC225",
+            "instructor": "Mr Sharif Usama Syed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 4,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2050",
+        "section": "L10-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BC230",
+        "instructor": "Ahmad Dhyaa Alshaghel",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BC230",
+            "instructor": "Ahmad Dhyaa Alshaghel",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2054",
+        "section": "T09-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB211",
+        "instructor": "Mr Sharif Usama Syed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB211",
+            "instructor": "Mr Sharif Usama Syed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 4,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2055",
+        "section": "T10-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BC225",
+        "instructor": "Ahmad Dhyaa Alshaghel",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BC225",
+            "instructor": "Ahmad Dhyaa Alshaghel",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2056",
+        "section": "T11-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB105",
+        "instructor": "Ahmad Dhyaa Alshaghel",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB105",
+            "instructor": "Ahmad Dhyaa Alshaghel",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 6,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2051",
+        "section": "L11-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC267",
+        "instructor": "Ahmad Dhyaa Alshaghel",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC267",
+            "instructor": "Ahmad Dhyaa Alshaghel",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 6,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2052",
+        "section": "L12-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "15:25",
+        "endTime": "16:40",
+        "room": "BC231",
+        "instructor": "Mr Sharif Usama Syed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 3:25PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "15:25",
+            "endTime": "16:40",
+            "room": "BC231",
+            "instructor": "Mr Sharif Usama Syed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 3:25PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 26,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2053",
+        "section": "T08-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB212",
+        "instructor": "Ahmad Dhyaa Alshaghel",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB212",
+            "instructor": "Ahmad Dhyaa Alshaghel",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 23,
+        "enrollmentTotal": 7,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2057",
+        "section": "T12-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "BB117",
+        "instructor": "Mr Sharif Usama Syed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "BB117",
+            "instructor": "Mr Sharif Usama Syed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 26,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL101: First Year Composition (100011)",
+        "prerequisites": "ENGL 101",
+        "description": "This course teaches students how to write a term report on a themed topic. Students select individual topics within themes assigned and approved by the teacher. They are introduced to basic research skills involving the internet and the University’s available databases or print collections. They are taught about research report design: the MLA (Modern Language Association) style of documentation and citation, evaluating sources,\nsummarizing, outlining, note taking, drafting, revising and editing. Academic integrity in\nreport writing is strongly emphasized. Students’ reading skills are further enhanced through exposure to a variety of reading materials on their research topics. The ENGL 102 course also explores three common academic writing skills: paraphrasing, summary, and synthesis in report writing. Students practice writing, evaluating, and revising during the research report process. Students will advance their skills in introducing, developing, and concluding their term reports, and present them orally. Students are taught presentation skills culminating in a PowerPoint presentation based on their term report.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 000",
+    "courseName": "English for Beginners",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2333",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB107",
+        "instructor": "Kalimullah Khan",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB107",
+            "instructor": "Kalimullah Khan",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB212",
+            "instructor": "Kalimullah Khan",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "English for Beginners",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2334",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB211",
+        "instructor": "Mr Nabeel Hashim",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB211",
+            "instructor": "Mr Nabeel Hashim",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB107",
+            "instructor": "Mr Nabeel Hashim",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "English for Beginners",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2332",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB213",
+        "instructor": "Yasser  Rahman",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB213",
+            "instructor": "Yasser  Rahman",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB106",
+            "instructor": "Yasser  Rahman",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "English for Beginners",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 001",
+    "courseName": "Preparatory English I",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2327",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB212",
+        "instructor": "Dr Albara' Altaher Hafiz",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB212",
+            "instructor": "Dr Albara' Altaher Hafiz",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB213",
+            "instructor": "Dr Albara' Altaher Hafiz",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 7,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2326",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB117",
+        "instructor": "Abdulaziz Mohammed",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB117",
+            "instructor": "Abdulaziz Mohammed",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB105",
+            "instructor": "Abdulaziz Mohammed",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 002",
+    "courseName": "Preparatory English II",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2337",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB208",
+        "instructor": "Mohammed Ali Aziz",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB208",
+            "instructor": "Mohammed Ali Aziz",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB204",
+            "instructor": "Mohammed Ali Aziz",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 33,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English II",
+        "prerequisites": "Preparatory English II",
+        "description": "",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2631",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB106",
+        "instructor": "Omar Abdussalim",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB106",
+            "instructor": "Omar Abdussalim",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB203",
+            "instructor": "Omar Abdussalim",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 33,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English II",
+        "prerequisites": "Preparatory English II",
+        "description": "",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2584",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB105",
+        "instructor": "Gamal Rabeea Mohamed,\nAsad Feroz Shafi",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB105",
+            "instructor": "Gamal Rabeea Mohamed,\nAsad Feroz Shafi",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB205",
+            "instructor": "Gamal Rabeea Mohamed,\nAsad Feroz Shafi",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English II",
+        "prerequisites": "Preparatory English II",
+        "description": "",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 003",
+    "courseName": "Preparatory English III",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2340",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB211",
+        "instructor": "Mr Syed Asghar Nazir",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB211",
+            "instructor": "Mr Syed Asghar Nazir",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:40",
+            "room": "BB204",
+            "instructor": "Mr Syed Asghar Nazir",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 4:00PM - 5:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English III",
+        "prerequisites": "Preparatory English III",
+        "description": "",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2640",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB107",
+        "instructor": "Mr Anis Hassan Awali",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB107",
+            "instructor": "Mr Anis Hassan Awali",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:40",
+            "room": "BB105",
+            "instructor": "Mr Anis Hassan Awali",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 4:00PM - 5:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 22,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English III",
+        "prerequisites": "Preparatory English III",
+        "description": "",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2341",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB117",
+        "instructor": "Mr Rachid zahir",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB117",
+            "instructor": "Mr Rachid zahir",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:40",
+            "room": "BB205",
+            "instructor": "Lyndon Ocansey",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 4:00PM - 5:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English III",
+        "prerequisites": "Preparatory English III",
+        "description": "",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 004",
+    "courseName": "Preparatory English IV",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2346",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB213",
+        "instructor": "Aboubaker Mahmoud Lobinet",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB213",
+            "instructor": "Aboubaker Mahmoud Lobinet",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:40",
+            "room": "BB213",
+            "instructor": "Aboubaker Mahmoud Lobinet",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 4:00PM - 5:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English IV",
+        "prerequisites": "Preparatory English IV",
+        "description": "Preparatory English IV 09/05/2016",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2344",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB208",
+        "instructor": "Mr Mohamed Elkhamloussy",
+        "dates": "2026/08/30 - 2026/10/15",
+        "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB208",
+            "instructor": "Mr Mohamed Elkhamloussy",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:40",
+            "room": "BB203",
+            "instructor": "Mr Mohamed Elkhamloussy",
+            "dates": "2026/08/30 - 2026/10/15",
+            "rawSchedule": "MoTuWeThSu 4:00PM - 5:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 37,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English IV",
+        "prerequisites": "Preparatory English IV",
+        "description": "Preparatory English IV 09/05/2016",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 005",
+    "courseName": "Preparatory English V",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2630",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB106",
+        "instructor": "Mr Zaky Balaswad",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB106",
+            "instructor": "Mr Zaky Balaswad",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoTuWeThSu 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 29,
+        "availableSeats": 5,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English V",
+        "prerequisites": "Preparatory English V",
+        "description": "06/21/2016",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1076",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BB117",
+        "instructor": "Mr Mohammed Abdulsaboor",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoTuWeThSu 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "BB117",
+            "instructor": "Mr Mohammed Abdulsaboor",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoTuWeThSu 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English V",
+        "prerequisites": "Preparatory English V",
+        "description": "06/21/2016",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1077",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BB115",
+        "instructor": "Osama Mohammad",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoTuWeThSu 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "BB115",
+            "instructor": "Osama Mohammad",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoTuWeThSu 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Preparatory English V",
+        "prerequisites": "Preparatory English V",
+        "description": "06/21/2016",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 103",
+    "courseName": "Applied English I",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2058",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BE216",
+        "instructor": "Mr Donald Flood",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BE216",
+            "instructor": "Mr Donald Flood",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course introduces students to the four English language skills to prepare them for\n\ncommunicative and cultural competence in the hospitality and tourism fields. Students compare\n\nhotel services and facilities, interpret hotel trends, deal with customer complaints, categorize food\n\nand beverages, and evaluate hotel operations. They learn about the benefits of tourism, analyze\n\nthe marketing mix in the tourism industry, and present a proposal on cultural tourism. Students\n\nalso engage in hospitality-related scenarios as projects in a hotel setting, which consolidates\n\ncourse content and develops problem-solving and teamwork skills.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      },
+      {
+        "crn": "2059",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BE203",
+        "instructor": "Mr Donald Flood",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BE203",
+            "instructor": "Mr Donald Flood",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course introduces students to the four English language skills to prepare them for\n\ncommunicative and cultural competence in the hospitality and tourism fields. Students compare\n\nhotel services and facilities, interpret hotel trends, deal with customer complaints, categorize food\n\nand beverages, and evaluate hotel operations. They learn about the benefits of tourism, analyze\n\nthe marketing mix in the tourism industry, and present a proposal on cultural tourism. Students\n\nalso engage in hospitality-related scenarios as projects in a hotel setting, which consolidates\n\ncourse content and develops problem-solving and teamwork skills.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 201",
+    "courseName": "Technical Writing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2060",
+        "section": "L09-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC131",
+        "instructor": "Mr Sharif Usama Syed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC131",
+            "instructor": "Mr Sharif Usama Syed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 10,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2061",
+        "section": "L10-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BC228",
+        "instructor": "Taha Mohmmad Osman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BC228",
+            "instructor": "Taha Mohmmad Osman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 3,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2062",
+        "section": "L11-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "BC231",
+        "instructor": "Ahmed Taha Musa Braima",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "BC231",
+            "instructor": "Ahmed Taha Musa Braima",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2063",
+        "section": "L12-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC231",
+        "instructor": "Ahmed Taha Musa Braima",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC231",
+            "instructor": "Ahmed Taha Musa Braima",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 4,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2064",
+        "section": "L13-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "BC231",
+        "instructor": "Mr Sharif Usama Syed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "BC231",
+            "instructor": "Mr Sharif Usama Syed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 21,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2065",
+        "section": "T09-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB107",
+        "instructor": "Mr Sharif Usama Syed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB107",
+            "instructor": "Mr Sharif Usama Syed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 10,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2066",
+        "section": "T10-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB213",
+        "instructor": "Taha Mohmmad Osman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB213",
+            "instructor": "Taha Mohmmad Osman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 3,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2067",
+        "section": "T11-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB105",
+        "instructor": "Ahmed Taha Musa Braima",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB105",
+            "instructor": "Ahmed Taha Musa Braima",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2068",
+        "section": "T12-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB211",
+        "instructor": "Ahmed Taha Musa Braima",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB211",
+            "instructor": "Ahmed Taha Musa Braima",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 4,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2069",
+        "section": "T13-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "15:50",
+        "room": "BB208",
+        "instructor": "Mr Sharif Usama Syed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 3:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "BB208",
+            "instructor": "Mr Sharif Usama Syed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 3:00PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 21,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL102 :Introduction to Report Writing (100012)",
+        "prerequisites": "ENGL102 :Introduction to Report Writing (100012)",
+        "description": "Students write a 1500-word themed, source-based report on a problem-solution topic related to their majors. They are taught the APA style of documentation and advanced internet research skills. Instruction focuses on a process-based approach, including audience analysis, narrowing and focusing a report topic, citation methods and referencing, document design, paraphrasing, summarizing, andwriting an abstract. Additional instruction is given on advanced presentation skills for their research reports. In the second half of the course, students are taught the job application process involving cover letters,résumés and interviews leading to important aspects of business correspondence, such as letter format, style, tone and two important business letters (inquiry and complaint). Furthermore, students are instructed to realize the importance of academic honesty in oral and written communication.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "ENGL",
+    "courseCode": "ENGL 203",
+    "courseName": "Applied English 2",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1863",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BE203",
+        "instructor": "Mr Donald Flood",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BE203",
+            "instructor": "Mr Donald Flood",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 16,
+        "enrollmentTotal": 14,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 103 Applied English I (668366)",
+        "prerequisites": "ENGL 103 Applied English I (668366)",
+        "description": "ENGL 203 builds on the language skills and hospitality content students have learned in ENGL 103.\n\nENGL 203 enables lеаrпеrs to develop a higher level of listening and reading comprehension,\n\napply more speciaIized vocabulary and grammatical functions in the tourism sector, and write\n\nmore critically on hospitality-related issues. Students also demonstrate greater competence in\n\ncommunication skills, in preparation for the more advanced language requirements of subsequent\n\ncourses, and in preparation for the professional skills needed in the hospitality and tourism\n\nindustry.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2369",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Mr Donald Flood",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Mr Donald Flood",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 16,
+        "enrollmentTotal": 14,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGL 103 Applied English I (668366)",
+        "prerequisites": "ENGL 103 Applied English I (668366)",
+        "description": "ENGL 203 builds on the language skills and hospitality content students have learned in ENGL 103.\n\nENGL 203 enables lеаrпеrs to develop a higher level of listening and reading comprehension,\n\napply more speciaIized vocabulary and grammatical functions in the tourism sector, and write\n\nmore critically on hospitality-related issues. Students also demonstrate greater competence in\n\ncommunication skills, in preparation for the more advanced language requirements of subsequent\n\ncourses, and in preparation for the professional skills needed in the hospitality and tourism\n\nindustry.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

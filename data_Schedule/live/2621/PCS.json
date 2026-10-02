@@ -1,0 +1,491 @@
+[
+  {
+    "department": "PCS",
+    "courseCode": "PCS 001",
+    "courseName": "Preparatory Computer Skills",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2379",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "Coursera platform",
+        "instructor": "To be Announced",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "Coursera platform",
+            "instructor": "To be Announced",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2381",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "Coursera platform",
+        "instructor": "To be Announced",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "Coursera platform",
+            "instructor": "To be Announced",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 5,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2382",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "Coursera platform",
+        "instructor": "To be Announced",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "Coursera platform",
+            "instructor": "To be Announced",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2383",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "Coursera platform",
+        "instructor": "To be Announced",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "Coursera platform",
+            "instructor": "To be Announced",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2384",
+        "section": "L05-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "Coursera platform",
+        "instructor": "To be Announced",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "Coursera platform",
+            "instructor": "To be Announced",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 1,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2389",
+        "section": "L10-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "Coursera platform",
+        "instructor": "To be Announced",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "Coursera platform",
+            "instructor": "To be Announced",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 6,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1382",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BB113",
+        "instructor": "Mohammed Alturi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BB113",
+            "instructor": "Mohammed Alturi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2183",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB113",
+        "instructor": "Mohammed Alturi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB113",
+            "instructor": "Mohammed Alturi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 5,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1383",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB114",
+        "instructor": "Mohammed Alturi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB114",
+            "instructor": "Mohammed Alturi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2184",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB113",
+        "instructor": "Mohammed Alturi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB113",
+            "instructor": "Mohammed Alturi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2185",
+        "section": "LB05-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB113",
+        "instructor": "Mohammed Alturi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB113",
+            "instructor": "Mohammed Alturi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 1,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2187",
+        "section": "LB10-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BB114",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB114",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 6,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL002 : Preparatory English II (668088)",
+        "prerequisites": "ENGL 002",
+        "description": "This course is an introduction to basic computer principles, such as information processing, problem solving, microcomputer, and software applications. The course covers essential topics of interest for a wide span of users. These topics include Microsoft Windows operating system, and Microsoft office in details. Using a step-by-step approach, students will learn to use basic features of MS Word to create documents, MS Excel to create spread sheets and macros. Students will also learn how to use Microsoft PowerPoint to create, edit and format creative presentations. The course will help students improve their English language skills and to get familiar with terminology related to the computer domain.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "department": "ENGG",
+    "courseCode": "ENGG 203",
+    "courseName": "Statics and Dynamics",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2472",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BE300",
+        "instructor": "Dr Mohamed Laissy",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BE300",
+            "instructor": "Dr Mohamed Laissy",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "08:50",
+            "room": "BE300",
+            "instructor": "Dr Mohamed Laissy",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 8:50AM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 44,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 101 General Physics I (100036)",
+        "prerequisites": "PHYS 101 General Physics I (100036)",
+        "description": "This Course is a combination of statics and dynamics for non-CE Majors. The\nobjective is to prepare students for courses dealing with engineering design of\ncomponents and systems based on the fundamentals of statics and dynamics. The\ncourse covers principles of forces and force systems, resultants and components of\nforce systems, forces due to friction, condition of equilibrium, forces acting on\nmembers of trusses and frame structures, centroids and moments of inertia, review\nof kinematics and kinetics of particle motion, two-dimensional motion of rigid\nbodies.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2473",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BC229",
+        "instructor": "Yahya Mohammed Alshanqiti",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BC229",
+            "instructor": "Yahya Mohammed Alshanqiti",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 14,
+        "enrollmentTotal": 6,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 101 General Physics I (100036)",
+        "prerequisites": "PHYS 101 General Physics I (100036)",
+        "description": "This Course is a combination of statics and dynamics for non-CE Majors. The\nobjective is to prepare students for courses dealing with engineering design of\ncomponents and systems based on the fundamentals of statics and dynamics. The\ncourse covers principles of forces and force systems, resultants and components of\nforce systems, forces due to friction, condition of equilibrium, forces acting on\nmembers of trusses and frame structures, centroids and moments of inertia, review\nof kinematics and kinetics of particle motion, two-dimensional motion of rigid\nbodies.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

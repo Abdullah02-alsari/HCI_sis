@@ -1,0 +1,240 @@
+{
+  "term": "2621",
+  "termLabel": "Acad Year 2026 - 2027 Fall",
+  "collectedAt": "2026-10-02T14:44:08.384Z",
+  "source": "https://sis.upm.edu.sa",
+  "scope": "Classes visible to the authenticated account; SIS applies campus restrictions",
+  "subjects": [
+    {
+      "code": "AI",
+      "name": "Artificial Intelligence",
+      "sections": 23,
+      "courses": 9,
+      "criteria": "The following classes match your search criteria Course Subject: Artificial Intelligence,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "ACCT",
+      "name": "Accounting",
+      "sections": 8,
+      "courses": 7,
+      "criteria": "The following classes match your search criteria Course Subject: Accounting,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "AE",
+      "name": "Architectural Engineering",
+      "sections": 24,
+      "courses": 18,
+      "criteria": "The following classes match your search criteria Course Subject: Architectural Engineering,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "CHEM",
+      "name": "Chemistry",
+      "sections": 5,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: Chemistry,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "CE",
+      "name": "Civil Engineering",
+      "sections": 27,
+      "courses": 17,
+      "criteria": "The following classes match your search criteria Course Subject: Civil Engineering,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "CS",
+      "name": "Computer Science",
+      "sections": 69,
+      "courses": 15,
+      "criteria": "The following classes match your search criteria Course Subject: Computer Science,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "ECON",
+      "name": "Economics",
+      "sections": 1,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: Economics,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "EE",
+      "name": "Electrical Engineering",
+      "sections": 25,
+      "courses": 17,
+      "criteria": "The following classes match your search criteria Course Subject: Electrical Engineering,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "ENGL",
+      "name": "English",
+      "sections": 50,
+      "courses": 11,
+      "criteria": "The following classes match your search criteria Course Subject: English,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "ENT",
+      "name": "Entrepreneurship",
+      "sections": 1,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: Entrepreneurship,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "FIN",
+      "name": "Finance",
+      "sections": 7,
+      "courses": 6,
+      "criteria": "The following classes match your search criteria Course Subject: Finance,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "FC",
+      "name": "Forensic Computing & Cyber Se",
+      "sections": 93,
+      "courses": 31,
+      "criteria": "The following classes match your search criteria Course Subject: Forensic Computing & Cyber Se,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "GDMC",
+      "name": "General Education - Diversity",
+      "sections": 3,
+      "courses": 2,
+      "criteria": "The following classes match your search criteria Course Subject: General Education - Diversity,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "GIAS",
+      "name": "General Education - Islamic",
+      "sections": 7,
+      "courses": 4,
+      "criteria": "The following classes match your search criteria Course Subject: General Education - Islamic,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "GSOS",
+      "name": "General Education - Social Sc",
+      "sections": 2,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: General Education - Social Sc,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "ENGG",
+      "name": "General Engineering",
+      "sections": 2,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: General Engineering,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "GEO",
+      "name": "Geology",
+      "sections": 1,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: Geology,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "HMGT",
+      "name": "HMGT",
+      "sections": 22,
+      "courses": 18,
+      "criteria": "The following classes match your search criteria Course Subject: HMGT,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "HOSP",
+      "name": "Hospitality Management",
+      "sections": 15,
+      "courses": 8,
+      "criteria": "The following classes match your search criteria Course Subject: Hospitality Management,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "GHAL",
+      "name": "Humanities Arts and Languages",
+      "sections": 6,
+      "courses": 4,
+      "criteria": "The following classes match your search criteria Course Subject: Humanities Arts and Languages,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n"
+    },
+    {
+      "code": "INTD",
+      "name": "Interior Design",
+      "sections": 0,
+      "courses": 0,
+      "criteria": "",
+      "checkedAt": "2026-10-02T14:56:30.166Z"
+    },
+    {
+      "code": "PHSC",
+      "name": "Into. to Physical  Science",
+      "sections": 2,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: Into. to Physical Science,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T14:56:35.015Z"
+    },
+    {
+      "code": "MIS",
+      "name": "Management Info System",
+      "sections": 1,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: Management Info System,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T14:56:42.103Z"
+    },
+    {
+      "code": "MGT",
+      "name": "Management",
+      "sections": 10,
+      "courses": 10,
+      "criteria": "The following classes match your search criteria Course Subject: Management,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T14:57:01.186Z"
+    },
+    {
+      "code": "MKT",
+      "name": "Marketing",
+      "sections": 5,
+      "courses": 5,
+      "criteria": "The following classes match your search criteria Course Subject: Marketing,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T14:57:16.342Z"
+    },
+    {
+      "code": "MATH",
+      "name": "Mathematics",
+      "sections": 64,
+      "courses": 12,
+      "criteria": "The following classes match your search criteria Course Subject: Mathematics,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T14:59:13.179Z"
+    },
+    {
+      "code": "ME",
+      "name": "Mechanical Engineering",
+      "sections": 2,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: Mechanical Engineering,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T14:59:17.391Z"
+    },
+    {
+      "code": "PHYS",
+      "name": "Physics",
+      "sections": 15,
+      "courses": 3,
+      "criteria": "The following classes match your search criteria Course Subject: Physics,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T14:59:37.278Z"
+    },
+    {
+      "code": "PCS",
+      "name": "Preparatory Computer Skills",
+      "sections": 12,
+      "courses": 1,
+      "criteria": "The following classes match your search criteria Course Subject: Preparatory Computer Skills,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T14:59:57.814Z"
+    },
+    {
+      "code": "SE",
+      "name": "Software Engineering",
+      "sections": 20,
+      "courses": 9,
+      "criteria": "The following classes match your search criteria Course Subject: Software Engineering,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T15:00:42.975Z"
+    },
+    {
+      "code": "STAT",
+      "name": "Statistics",
+      "sections": 10,
+      "courses": 4,
+      "criteria": "The following classes match your search criteria Course Subject: Statistics,  Show Open Classes Only: No,  Campus: Madinah Munawara Campus -Boys\n",
+      "checkedAt": "2026-10-02T15:01:16.921Z"
+    }
+  ],
+  "complete": true,
+  "completedAt": "2026-10-02T15:01:16.923Z",
+  "componentCreditsVerifiedAt": "2026-10-02T15:11:58.975Z"
+}

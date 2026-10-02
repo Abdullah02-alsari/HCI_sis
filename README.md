@@ -1,90 +1,45 @@
-# HCI_sis - Smart SIS Course Registration Portal 🎓
+# UPM Course Planner
 
-An interactive, human-centered Student Information System (SIS) course registration portal and automated schedule builder built for **Prince Mugrin University (UPM)**.
+A responsive course planning system built with React 19, TypeScript, Vite, and Tailwind. It combines the uploaded UPM study plans with SIS course offerings and a student-reviewed transcript.
 
----
+- Nine major study plans, ten versions, elective requirements, and AI co-op routes.
+- Local PDF/CSV/TSV/text transcript upload and review before eligibility checks.
+- Green passed courses, red unavailable or blocked courses, and white eligible courses, with readable explanations.
+- Every account-visible current-term section, including closed/full classes, with actual seats, instructors, times, campus, and SIS requirements.
+- Compatible sections first, optional conflict filtering, keyboard/hover calendar previews, paired math sections, and required lab/tutorial checks.
+- Per-student local schedules, an 18-credit planning ceiling, printable summaries, and calendar exports using SIS dates and Riyadh times.
 
-## 🌟 Key Features
+This is an independent planner. Profiles, reviewed transcripts, and schedules stay in the browser. Local confirmation does not submit registration to SIS; university authentication happens only in the separate university browser session.
 
-- **Major study plans**: All nine majors from the uploaded university plans, with both AI worksheet versions, semester requirements, credits, prerequisites, co-requisites, elective slots, and co-op routes. Plan courses link to existing offered sections. Courses without current sections remain visible without fabricated registration data. See [curriculum sources and integration notes](docs/study-plans.md).
+## Run locally
 
-- **🏛️ Institutional Categorization**:
-  - **⚙️ College of Engineering**: Electrical (`EE`), Mechanical (`ME`), Civil (`CE`), Architectural (`ARE`), and General Engineering (`GE`).
-  - **💻 College of Computing & IT**: Software Engineering (`SE`), Computer Science (`CS`), Artificial Intelligence (`AI`), Cyber Security & Forensics (`FC`), and Information Systems (`IS`).
-  - **🔬 Sciences & Preparatory Studies**: Mathematics (`MATH`), Physics (`PHYS`), Statistics (`STAT`), Chemistry (`CHEM`), and Preparatory Computer Skills (`PCOM`).
-  - **📚 Core University General Education**: Arabic & Languages (`HAL`), Social Sciences (`SOC`), Diversity (`GED`), and Islamic Studies (`ISLM`).
-
-- **⚡ Interactive Catalog & 1-Click Quick-Jump**:
-  - Instant filtering across college categories with quick-jump pill buttons.
-  - Live search by course code, title, instructor, or CRN.
-  - Time-of-day filters (Morning, Afternoon, Evening) and credit sorting.
-
-- **📅 Real-Time Calendar & Conflict Prevention**:
-  - Weekly schedule grid with color-coded course blocks.
-  - Zero-conflict validation preventing time overlap and duplicate sections.
-  - Co-requisite Section Coupling (automatically pairs Math lectures with corresponding tutorials).
-
-- **🔐 Institutional Authentication & Review Flow**:
-  - Authentic UPM SIS Login portal with local session persistence.
-  - Live Credit Limit Tracker (12–18 credits validation).
-  - Schedule Verification & Confirmation modal with printable/downloadable summary.
-
-- **🤖 Automated SIS Web Scraper Pipeline**:
-  - Headless/Headed Playwright Chromium scraper for extracting live course offerings from the university portal.
-  - Automated parser/normalizer translating raw data into standard frontend JSON schemas.
-  - One-click browser console fallback script (`console_dump.js`).
-
----
-
-## 🚀 Getting Started
-
-### 1. Web Application (Frontend)
-
-```bash
-# Navigate to the frontend directory
+```sh
 cd main_project
-
-# Install dependencies
-npm install
-
-# Start the development server
+npm ci
 npm run dev
-
-# Or start with network access enabled
-npm run dev -- --host
 ```
 
-Open [http://localhost:5173/](http://localhost:5173/) in your browser.
+Open [localhost:5173](http://localhost:5173). Enter a student ID, select a major, upload and confirm the transcript, then build the schedule. Demo profiles are available for browsing.
 
----
+## Verify
 
-### 2. Automated Web Scraper Pipeline
-
-```bash
-# Navigate to the scraper directory
-cd scripts/scraper
-
-# Install Python dependencies
-pip install -r requirements.txt
-playwright install chromium
-
-# Copy and configure environment variables
-cp .env.example .env
-
-# Run the automated scraper
-python scrape_sis.py
-
-# Or scrape only Core General Education modules
-python scrape_sis.py --gen-ed
-
-# Parse and normalize any raw dump into the frontend data store
-python parse_data.py
+```sh
+npm test
+npm run test:e2e
+npm run build
+npm run lint
 ```
 
----
+Browser tests use Microsoft Edge on Windows. On another platform, install the Playwright Chromium browser or configure `SIS_BROWSER_CHANNEL`.
 
-## 🛠️ Tech Stack
+## Refresh SIS data
 
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Lucide React
-- **Scraper & Data Pipeline**: Python 3.12, Playwright, Python-Dotenv
-- **Architecture**: Modular schema-driven JSON data layer with Vite dynamic imports (`import.meta.glob`)
+Use the user-authenticated, read-only Node collector:
+
+```sh
+node scripts/scraper/collect_live_sis.cjs 2621
+```
+
+See [setup, transcript behavior, collection scope, and limitations](docs/course-planner.md) before refreshing. The frontend uses a live snapshot only after every subject search has completed and its counts have been verified. Legacy datasets remain as a fallback for incomplete collection.
+
+See [study-plan sources](docs/study-plans.md) and the [original curriculum audit](docs/verification.md). Source ambiguities remain visible; university permissions, approvals, and unrecognized eligibility rules require confirmation.

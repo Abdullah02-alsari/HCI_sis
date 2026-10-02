@@ -33,6 +33,16 @@ export interface CourseSection {
   room: string;
   instructor: string;
   notes?: string;
+  maxSeats?: number | null;
+  availableSeats?: number | null;
+  campus?: string;
+  campusCode?: string;
+  enrollmentRequirements?: string;
+  prerequisites?: string;
+  classComponents?: string;
+  description?: string;
+  dates?: string;
+  meetings?: { days: string[]; startTime: string; endTime: string; room: string; instructor: string; dates?: string }[];
 }
 
 export interface Course {
@@ -41,6 +51,8 @@ export interface Course {
   courseName: string;
   credits: number;
   sections: CourseSection[];
+  prerequisites?: string;
+  corequisites?: string;
 }
 
 export interface EnrolledSection extends CourseSection {

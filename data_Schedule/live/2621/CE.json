@@ -1,0 +1,1369 @@
+[
+  {
+    "department": "CE",
+    "courseCode": "CE 301",
+    "courseName": "Civil Engineering Materials",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2579",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "15:00",
+        "endTime": "15:50",
+        "room": "ONLINE",
+        "instructor": "Ibrahim Ahmed Khader Mahamid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 3:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Ahmed Khader Mahamid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 3:00PM - 3:50PM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "09:50",
+            "endTime": "10:40",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Ahmed Khader Mahamid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 9:50AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 4,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CE 212: Mechanics of Materials (668528) Pre-Requisite",
+        "prerequisites": "CE 212",
+        "description": "This course examines the physical, mechanical, and time-dependent behavior of civil engineering materials, including aggregates, Portland cement, concrete, asphalt, steel, aluminum, wood, and fiber composites. It addresses material constituents, production, properties, specifications, durability, response to service environments, and concrete and asphalt mixture proportioning. Laboratory activities develop standardized testing, data analysis, interpretation, quality evaluation, and technical reporting skills. 5. Pre-requirements for this course",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2368",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC129",
+        "instructor": "Hassan Ali Abbas",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC129",
+            "instructor": "Hassan Ali Abbas",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 2,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CE 212 Strength of Materials (668062)",
+        "prerequisites": "CE 212 Strength of Materials (668062)",
+        "description": "Discussion of basic mechanical and physical properties of a variety of civil engineering\nmaterials such as concrete, asphalt, wood, and fiber composites. Evaluation and design\nfor properties, load‐time deformation characteristics, response to typical service\nenvironments.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1850",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "15:00",
+        "endTime": "15:50",
+        "room": "ONLINE",
+        "instructor": "Ibrahim Ahmed Khader Mahamid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 3:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Ahmed Khader Mahamid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 3:00PM - 3:50PM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "09:50",
+            "endTime": "10:40",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Ahmed Khader Mahamid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 9:50AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 4,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CE 212 Strength of Materials (668062)",
+        "prerequisites": "CE 212 Strength of Materials (668062)",
+        "description": "Discussion of basic mechanical and physical properties of a variety of civil engineering\nmaterials such as concrete, asphalt, wood, and fiber composites. Evaluation and design\nfor properties, load‐time deformation characteristics, response to typical service\nenvironments.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 302",
+    "courseName": "Civil Engineering Materials Laboratory",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2580",
+        "section": "LB01-LBT",
+        "type": "LBT",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC129",
+        "instructor": "Hassan Ali Abbas",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC129",
+            "instructor": "Hassan Ali Abbas",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 2,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Laboratory Required",
+        "enrollmentRequirements": "CE 301 :Civil Engineering Materials (668537) Co-requisite",
+        "prerequisites": "CE 301",
+        "description": "Standards-based laboratory testing of aggregates, hydraulic cement, concrete, and asphalt binders. Students prepare and test specimens; operate equipment; record, validate, and analyze data; evaluate uncertainty; compare results with applicable requirements; and communicate conclusions and recommendations while working safely, professionally, and effectively in teams.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 343",
+    "courseName": "Hydraulics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2265",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC119",
+        "instructor": "Ahmed Mohammed Taha",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC119",
+            "instructor": "Ahmed Mohammed Taha",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 7,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Laboratory Required, Lecture Required",
+        "enrollmentRequirements": "CE 303 Fluid Mechanics (668067)",
+        "prerequisites": "CE 303 Fluid Mechanics (668067)",
+        "description": "The course covers: energy equation, friction losses, minor losses, types of pipe flow\n\n& Reynolds number, series piping, parallel piping, pump power, unsteady pipe flow\n\n(water hammer), classification of free-surface flows, Froude number, uniform flow,\n\ncritical flow, basics of channel design, specific energy, non-uniform rapidly varied\n\nflow (hydraulic jump), introduction to non-uniform gradually varied flow",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2266",
+        "section": "LB01-LBT",
+        "type": "LBT",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "17:30",
+        "room": "BC119",
+        "instructor": "Ahmed Mohammed Taha",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 3:00PM - 5:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "17:30",
+            "room": "BC119",
+            "instructor": "Ahmed Mohammed Taha",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 3:00PM - 5:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 7,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Laboratory Required, Lecture Required",
+        "enrollmentRequirements": "CE 303 Fluid Mechanics (668067)",
+        "prerequisites": "CE 303 Fluid Mechanics (668067)",
+        "description": "The course covers: energy equation, friction losses, minor losses, types of pipe flow\n\n& Reynolds number, series piping, parallel piping, pump power, unsteady pipe flow\n\n(water hammer), classification of free-surface flows, Froude number, uniform flow,\n\ncritical flow, basics of channel design, specific energy, non-uniform rapidly varied\n\nflow (hydraulic jump), introduction to non-uniform gradually varied flow",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 363",
+    "courseName": "Transportation Systems",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2267",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "08:50",
+        "room": "BE203",
+        "instructor": "Hassan Ali Abbas",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 8:00AM - 8:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "08:50",
+            "room": "BE203",
+            "instructor": "Hassan Ali Abbas",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 8:00AM - 8:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 9,
+        "enrollmentTotal": 11,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CE 262 Surveying (668063)",
+        "prerequisites": "CE 262 Surveying (668063)",
+        "description": "This course provides students an introduction to analysis and design of the\n\nfundamental elements of transportation system, such as highways and traffic\n\nsystems, transit system, elementary geometric design, capacity analysis and flow\n\nrelations, urban transportation planning and traffic forecasting.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 472",
+    "courseName": "Construction Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2581",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "ONLINE",
+        "instructor": "Ibrahim Ahmed Khader Mahamid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Ahmed Khader Mahamid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 20,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course examines management of civil engineering construction projects across the project life cycle. Topics include construction-industry organization; project delivery methods; contracts, tendering, procurement, and professional liabilities; planning and work breakdown structures; bar-chart, CPM, and PERT scheduling; resource allocation and leveling; equipment productivity and cost; quantity takeoff, bills of quantities, and cost estimating; basic project control; technical communication; and responsible decisions considering safety, sustainability, and project impacts.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1860",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "ONLINE",
+        "instructor": "Ibrahim Ahmed Khader Mahamid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Ahmed Khader Mahamid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 20,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "An overview of construction industry, contracts, contract documents and professional\nliabilities, tendering process, planning, and scheduling, resource leveling, equipment cost and productivity, bill of quantity, quantity take off, and cost estimating..",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 474",
+    "courseName": "Construction Contracts",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2474",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "ONLINE",
+        "instructor": "Ibrahim Ahmed Khader Mahamid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Ahmed Khader Mahamid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 11,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course will provide the understanding of Types of\nconstruction contracts, contractual relationship between general contractor and owner, contractual\nrelationship between general contractor and subcontractors, legal issues in construction administration,\ninsurance, bonds, tendering process, delivery methods, construction documents, drawings, specifications,\ncontract management and BOQ.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 201",
+    "courseName": "Statics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1846",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BE300",
+        "instructor": "Dr Mohamed Laissy",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BE300",
+            "instructor": "Dr Mohamed Laissy",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "08:50",
+            "room": "BE300",
+            "instructor": "Dr Mohamed Laissy",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 8:50AM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 44,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 101 General Physics I (100036)",
+        "prerequisites": "PHYS 101 General Physics I (100036)",
+        "description": "This course discusses the following topics: Basic concepts and principles of mechanics; vector algebra;\nequilibrium of particles in two and three dimensions; definition of moment and couple; reduction of systems forces;\nequilibrium of rigid bodies; statically determinate structures including beams, trusses, frames, and machines; internal\nforces; shear force and bending moment diagrams in beams; friction and its applications, centroid and center of gravity\nof lines, areas, and volumes; moment of inertia and radius of gyration.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1957",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "To be Announced",
+        "dates": "TBA",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "To be Announced",
+            "dates": "TBA",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 38,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 101 General Physics I (100036)",
+        "prerequisites": "PHYS 101 General Physics I (100036)",
+        "description": "This course discusses the following topics: Basic concepts and principles of mechanics; vector algebra;\nequilibrium of particles in two and three dimensions; definition of moment and couple; reduction of systems forces;\nequilibrium of rigid bodies; statically determinate structures including beams, trusses, frames, and machines; internal\nforces; shear force and bending moment diagrams in beams; friction and its applications, centroid and center of gravity\nof lines, areas, and volumes; moment of inertia and radius of gyration.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 203",
+    "courseName": "Computer Graphics",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2599",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "17:20",
+        "room": "BC259",
+        "instructor": "Ali Ahmed Bahdad",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 5:20PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "17:20",
+            "room": "BC259",
+            "instructor": "Ali Ahmed Bahdad",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 5:20PM"
+          },
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:40",
+            "room": "BC260",
+            "instructor": "Ali Ahmed Bahdad",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 4:00PM - 5:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "ENGG 103 Intro to Engineering Drawing (100006)",
+        "prerequisites": "ENGG 103 Intro to Engineering Drawing (100006)",
+        "description": "The course focuses on the following topics: Introduction to Computer-Aided Design\nand Drafting for Civil Engineers (CAD), 2D Drawings with AutoCAD includes Multiview\nprojection, dimensions, and sections, Introduction to Civil and architectural Drawings,\npreparing CAD documents for civil and architectural engineering.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 303",
+    "courseName": "Fluid Mechanics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1851",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC267",
+        "instructor": "Mr Hamdi Alsakkaf",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC267",
+            "instructor": "Mr Hamdi Alsakkaf",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 3,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "CE 202 Dynamics (668061) &\nME 201 Thermodynamics (667936)",
+        "prerequisites": "CE 202 Dynamics (668061) &\nME 201 Thermodynamics (667936)",
+        "description": "Properties of fluids, hydrostatics with applications to manometers, forces on plane and\ncurved surfaces, buoyancy, equations of continuity, energy and linear momentum with\napplications, dimensional analysis, dynamic similarity, conduit flow, open channel flow.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1958",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC267",
+        "instructor": "Mr Hamdi Alsakkaf",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BC267",
+            "instructor": "Mr Hamdi Alsakkaf",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 3,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "CE 202 Dynamics (668061) &\nME 201 Thermodynamics (667936)",
+        "prerequisites": "CE 202 Dynamics (668061) &\nME 201 Thermodynamics (667936)",
+        "description": "Properties of fluids, hydrostatics with applications to manometers, forces on plane and\ncurved surfaces, buoyancy, equations of continuity, energy and linear momentum with\napplications, dimensional analysis, dynamic similarity, conduit flow, open channel flow.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 311",
+    "courseName": "Structural Analysis",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2550",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "BE300",
+        "instructor": "Mr Hamdi Alsakkaf,\nHala Yousef Alharib",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "BE300",
+            "instructor": "Mr Hamdi Alsakkaf,\nHala Yousef Alharib",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 2:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 59,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "CE 212: Mechanics of Materials (668528)\nor CE 212: Strength of Materials (668062)\nor ENGG 221: Statics and Strength of Materials (668485)",
+        "prerequisites": "CE 212: Mechanics of Materials (668528)\nor CE 212: Strength of Materials (668062)\nor ENGG 221: Statics and Strength of Materials (668485)",
+        "description": "Shear force and bending moment diagrams for frames; Influence lines for beams and trusses; Displacement analysis for beams; Virtual work method for beams, Frames and trusses; Castigliano’s Theorem; Analysis of statically indeterminate structures; the Force Method; the Slope-Deflection Method, the Moment Distribution Method; Introduction to Stiffness Method for beams and frames.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2549",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "13:10",
+        "endTime": "14:25",
+        "room": "BE300",
+        "instructor": "Mr Hamdi Alsakkaf,\nHala Yousef Alharib",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 1:10PM - 2:25PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "13:10",
+            "endTime": "14:25",
+            "room": "BE300",
+            "instructor": "Mr Hamdi Alsakkaf,\nHala Yousef Alharib",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 1:10PM - 2:25PM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 59,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "CE 212: Mechanics of Materials (668528)\nor CE 212: Strength of Materials (668062)\nor ENGG 221: Statics and Strength of Materials (668485)",
+        "prerequisites": "CE 212: Mechanics of Materials (668528)\nor CE 212: Strength of Materials (668062)\nor ENGG 221: Statics and Strength of Materials (668485)",
+        "description": "Shear force and bending moment diagrams for frames; Influence lines for beams and trusses; Displacement analysis for beams; Virtual work method for beams, Frames and trusses; Castigliano’s Theorem; Analysis of statically indeterminate structures; the Force Method; the Slope-Deflection Method, the Moment Distribution Method; Introduction to Stiffness Method for beams and frames.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 312",
+    "courseName": "Reinforced Concrete Design",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1854",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "GC118",
+        "instructor": "Dr Mohamed Laissy",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "GC118",
+            "instructor": "Dr Mohamed Laissy",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 10:00AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 7,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "CE 311: Structural Analysis (668068)",
+        "prerequisites": "CE 311",
+        "description": "Introduction to reinforced concrete structures; Basic material properties; Loads; Design codes; Design for flexure.\nDesign for shear; Design for compression; bond and detailing. Design of rectangular beams, flanged sections, short columns, one-way slabs, two-way slabs, isolated footings, serviceability considerations, Design project.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1961",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "GC118",
+        "instructor": "Dr Mohamed Laissy",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "GC118",
+            "instructor": "Dr Mohamed Laissy",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 7,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "CE 311: Structural Analysis (668068)",
+        "prerequisites": "CE 311",
+        "description": "Introduction to reinforced concrete structures; Basic material properties; Loads; Design codes; Design for flexure.\nDesign for shear; Design for compression; bond and detailing. Design of rectangular beams, flanged sections, short columns, one-way slabs, two-way slabs, isolated footings, serviceability considerations, Design project.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 372",
+    "courseName": "Introduction to Engineering Design",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2608",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "21:00",
+        "endTime": "21:50",
+        "room": "ONLINE",
+        "instructor": "Mr Hamdi Alsakkaf",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 9:00PM - 9:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "21:00",
+            "endTime": "21:50",
+            "room": "ONLINE",
+            "instructor": "Mr Hamdi Alsakkaf",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 9:00PM - 9:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "A broad introduction to design in all four disciplines; design and requirements related to\ndata, information, specification and codes, methods and tools, design considerations and\nconstraints; issues related to safety, economy, and impact; professional ethics and\nresponsibility; design drawings; a small project work to complement student’s\nunderstanding.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 411",
+    "courseName": "Foundation Design",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1856",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:15",
+        "room": "BC119",
+        "instructor": "Hassan Ali Abbas",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 2:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:15",
+            "room": "BC119",
+            "instructor": "Hassan Ali Abbas",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 2:15PM"
+          },
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:15",
+            "room": "BC119",
+            "instructor": "Hassan Ali Abbas",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 3:15PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 11,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CE 332 Soil Mechanics (668070)",
+        "prerequisites": "CE 332 Soil Mechanics (668070)",
+        "description": "Site investigation, including determination of soil properties for design; bearing capacity theory of shallow foundation;\nsettlement of building foundations; design and analysis of retaining walls, sheet piles and braced excavations; design\nof pile and pier foundations.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 413",
+    "courseName": "Steel Design",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1858",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BE201",
+        "instructor": "Ahmed Mohammed Taha,\nHala Yousef Alharib",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BE201",
+            "instructor": "Ahmed Mohammed Taha,\nHala Yousef Alharib",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 0,
+        "enrollmentTotal": 47,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CE 311 Structural Analysis (667954)",
+        "prerequisites": "CE 311 Structural Analysis (667954)",
+        "description": "This course is designed to introduce the behavior and design of steel structural\nmembers according to the limit states design concept. The course includes behavior\nand design of tension members, compression members, laterally restrained and\nunrestrained beams, beam-columns and design of connections as per American\nInstitute of Steel Construction (AISC) code. Students are expected to obtain basic\nknowledge about the design and failure mode of steel structural members after\nfinishing this course.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 451",
+    "courseName": "Environmental Engineering",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1859",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BE206",
+        "instructor": "Ahmed Mohammed Taha",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BE206",
+            "instructor": "Ahmed Mohammed Taha",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 11,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CHEM 101 General Chemistry (100001)",
+        "prerequisites": "CHEM 101 General Chemistry (100001)",
+        "description": "Concepts of aqueous chemistry, biology, and physics applied in a quantitative\nmanner to environmental problems and solutions. Mass and energy balances,\nchemical reaction engineering. Quantitative and fundamental description of water\nand air pollution problems. Environmental regulations and policy, pollution\nprevention, risk assessment. Written and oral reports",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 491",
+    "courseName": "Capstone Project I",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2605",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:50",
+        "room": "TBA",
+        "instructor": "Dr Mohamed Laissy",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:50",
+            "room": "TBA",
+            "instructor": "Dr Mohamed Laissy",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 19,
+        "enrollmentTotal": 1,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Pre-Requisite:\n( CE 312: Reinforced Concrete Design (667960) Or\nCE 413:Steel Design (668075) ) and\nCE 362 :Transportation Engineering (668072)\nCo-Requisite:\nCE 411: Foundation Design (668074)",
+        "prerequisites": "Pre-Requisite:\n( CE 312: Reinforced Concrete Design (667960) Or\nCE 413:Steel Design (668075) ) and\nCE 362 :Transportation Engineering (668072)\nCo-Requisite:\nCE 411: Foundation Design (668074)",
+        "description": "Design of Civil Engineering Projects. Students working to produce solutions to Civil\nEngineering problems based on engineering principles and technical knowledge\nthrough preliminary proposals, sketches, cost estimations, design, evaluation, oral\npresentation and written reports.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      },
+      {
+        "crn": "2726",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "16:00",
+        "endTime": "18:50",
+        "room": "TBA",
+        "instructor": "Ibrahim Mahamid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 4:00PM - 6:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "16:00",
+            "endTime": "18:50",
+            "room": "TBA",
+            "instructor": "Ibrahim Mahamid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 4:00PM - 6:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 17,
+        "enrollmentTotal": 3,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Pre-Requisite:\n( CE 312: Reinforced Concrete Design (667960) Or\nCE 413:Steel Design (668075) ) and\nCE 362 :Transportation Engineering (668072)\nCo-Requisite:\nCE 411: Foundation Design (668074)",
+        "prerequisites": "Pre-Requisite:\n( CE 312: Reinforced Concrete Design (667960) Or\nCE 413:Steel Design (668075) ) and\nCE 362 :Transportation Engineering (668072)\nCo-Requisite:\nCE 411: Foundation Design (668074)",
+        "description": "Design of Civil Engineering Projects. Students working to produce solutions to Civil\nEngineering problems based on engineering principles and technical knowledge\nthrough preliminary proposals, sketches, cost estimations, design, evaluation, oral\npresentation and written reports.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2727",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:50",
+        "room": "TBA",
+        "instructor": "Hassan Ali Abbas",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:50",
+            "room": "TBA",
+            "instructor": "Hassan Ali Abbas",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 16,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Pre-Requisite:\n( CE 312: Reinforced Concrete Design (667960) Or\nCE 413:Steel Design (668075) ) and\nCE 362 :Transportation Engineering (668072)\nCo-Requisite:\nCE 411: Foundation Design (668074)",
+        "prerequisites": "Pre-Requisite:\n( CE 312: Reinforced Concrete Design (667960) Or\nCE 413:Steel Design (668075) ) and\nCE 362 :Transportation Engineering (668072)\nCo-Requisite:\nCE 411: Foundation Design (668074)",
+        "description": "Design of Civil Engineering Projects. Students working to produce solutions to Civil\nEngineering problems based on engineering principles and technical knowledge\nthrough preliminary proposals, sketches, cost estimations, design, evaluation, oral\npresentation and written reports.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CE",
+    "courseCode": "CE 492",
+    "courseName": "Capstone Project II",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2606",
+        "section": "L01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:50",
+        "room": "TBA",
+        "instructor": "Dr Mohamed Laissy",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:50",
+            "room": "TBA",
+            "instructor": "Dr Mohamed Laissy",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 19,
+        "enrollmentTotal": 1,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "CE 491 Capstone Project I (668077)",
+        "prerequisites": "CE 491 Capstone Project I (668077)",
+        "description": "Design of Civil Engineering Projects. Students working in groups to produce\nsolutions to Civil Engineering problems based on engineering principles and\ntechnical knowledge through proposals, sketches, cost estimations, design,\nevaluation, oral presentation, and written reports.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

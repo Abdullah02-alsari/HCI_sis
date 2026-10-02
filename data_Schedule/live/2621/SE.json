@@ -1,0 +1,914 @@
+[
+  {
+    "department": "SE",
+    "courseCode": "SE 262",
+    "courseName": "Software Engineering",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2193",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC223",
+        "instructor": "Abdurazzag Suliman Almiladi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC223",
+            "instructor": "Abdurazzag Suliman Almiladi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 17,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112",
+        "description": "This course introduces students to software engineering principles. The students will be exposed to software life cycle and processes. This covers requirements engineering, system analysis and design, modeling using the Unified Modeling Language (UML), and software project management. Students will have the chance to practice systems analysis and design for simple systems that serve real-world scenarios.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2195",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC229",
+        "instructor": "Khaled Boukesra",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC229",
+            "instructor": "Khaled Boukesra",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 13,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112",
+        "description": "This course introduces students to software engineering principles. The students will be exposed to software life cycle and processes. This covers requirements engineering, system analysis and design, modeling using the Unified Modeling Language (UML), and software project management. Students will have the chance to practice systems analysis and design for simple systems that serve real-world scenarios.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2557",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC223",
+        "instructor": "Abdurazzag Suliman Almiladi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC223",
+            "instructor": "Abdurazzag Suliman Almiladi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 17,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112",
+        "description": "This course introduces students to software engineering principles. The students will be exposed to software life cycle and processes. This covers requirements engineering, system analysis and design, modeling using the Unified Modeling Language (UML), and software project management. Students will have the chance to practice systems analysis and design for simple systems that serve real-world scenarios.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2558",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC229",
+        "instructor": "Khaled Boukesra",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC229",
+            "instructor": "Khaled Boukesra",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 13,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112",
+        "description": "This course introduces students to software engineering principles. The students will be exposed to software life cycle and processes. This covers requirements engineering, system analysis and design, modeling using the Unified Modeling Language (UML), and software project management. Students will have the chance to practice systems analysis and design for simple systems that serve real-world scenarios.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "SE",
+    "courseCode": "SE 311",
+    "courseName": "Software Requirements Engineering",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2197",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "BC231",
+        "instructor": "Basit Shahzad",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 2:35PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "14:35",
+            "endTime": "15:50",
+            "room": "BC231",
+            "instructor": "Basit Shahzad",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 2:35PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 2,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "SE 262 :Software Engineering (668530)",
+        "prerequisites": "SE 262",
+        "description": "This course introduces students to software engineering principles. The students will be exposed to software life cycle and processes. This covers requirements engineering, system analysis and design, modeling using the Unified Modeling Language (UML), and software project management. Students will have the chance to practice systems analysis and design for simple systems that serve real-world scenarios.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "SE",
+    "courseCode": "SE 323",
+    "courseName": "Software process and Modeling",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2199",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "13:10",
+        "endTime": "14:25",
+        "room": "BC267",
+        "instructor": "Basit Shahzad",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 1:10PM - 2:25PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "13:10",
+            "endTime": "14:25",
+            "room": "BC267",
+            "instructor": "Basit Shahzad",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 1:10PM - 2:25PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 1,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "SE 262 :Software Engineering (668530)",
+        "prerequisites": "SE 262",
+        "description": "This course introduces students to the concepts, methods, techniques, and tools for analyzing and designing software systems. It will focus on the object-oriented approach and the UML notation.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2201",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BC270",
+        "instructor": "Basit Shahzad",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "BC270",
+            "instructor": "Basit Shahzad",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 1,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "SE 262 :Software Engineering (668530)",
+        "prerequisites": "SE 262",
+        "description": "This course introduces students to the concepts, methods, techniques, and tools for analyzing and designing software systems. It will focus on the object-oriented approach and the UML notation.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "SE",
+    "courseCode": "SE 431",
+    "courseName": "Software Maintenance and Evolution",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2526",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "16:40",
+        "endTime": "17:55",
+        "room": "ONLINE",
+        "instructor": "Saima Shaheen",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 4:40PM - 5:55PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "16:40",
+            "endTime": "17:55",
+            "room": "ONLINE",
+            "instructor": "Saima Shaheen",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 4:40PM - 5:55PM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 43,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "SE 362: Software Engineering (667855)",
+        "prerequisites": "SE 362",
+        "description": "This course is an introduction to the main issues related to software systems aging and evolution. Software systems continuously change and, eventually, they become difficult and costly to comprehend and maintain. Consequently, software maintenance and evolution are essential activities that account for more than half of the resources invested in the development of a software system. To reduce such costs, different strategies can be adopted by software practitioners",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "SE",
+    "courseCode": "SE 464",
+    "courseName": "Software Project Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2205",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "BC225",
+        "instructor": "Khaled Boukesra",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "BC225",
+            "instructor": "Khaled Boukesra",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 13,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "SE 262: Software Engineering (667855) or\nSE 262: Software Engineering (668530)",
+        "prerequisites": "SE 262: Software Engineering (667855) or\nSE 262: Software Engineering (668530)",
+        "description": "This course introduces project management concepts, tools, and techniques. With\na focus on the essentials of software project management, the course discusses\nproject planning, scope management, scheduling, estimation, human resource\nmanagement, communication management, risk analysis and management, and project quality management.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "SE",
+    "courseCode": "SE 473",
+    "courseName": "Data Warehousing and Data Analytics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2207",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "ONLINE",
+        "instructor": "Khaled Boukesra",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "ONLINE",
+            "instructor": "Khaled Boukesra",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 6,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The main objective of this course is to provide students with an in-depth understanding of the design and implementation of database warehousing and analytics database systems. Students will also be introduced to distributed database systems through cutting edge technologies.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "SE",
+    "courseCode": "SE 491",
+    "courseName": "Capstone Project I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2709",
+        "section": "L01-FLD",
+        "type": "Field",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 1,
+        "availableSeats": 0,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "se 394: Practical Training (668206)",
+        "prerequisites": "se 394: Practical Training (668206)",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this\ncourse the students integrate the knowledge areas they learnt into a development-based project in which they\nwill deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects (an implementation and testing of parts of the system will also be developed in this course in case of following the agile development methodology)",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2710",
+        "section": "L02-FLD",
+        "type": "Field",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Dr Hazrina Binti Sofian",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Dr Hazrina Binti Sofian",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 4,
+        "availableSeats": 0,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "se 394: Practical Training (668206)",
+        "prerequisites": "se 394: Practical Training (668206)",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this\ncourse the students integrate the knowledge areas they learnt into a development-based project in which they\nwill deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects (an implementation and testing of parts of the system will also be developed in this course in case of following the agile development methodology)",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2711",
+        "section": "L03-FLD",
+        "type": "Field",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Adnan Ahmed Abi Sen",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Adnan Ahmed Abi Sen",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 2,
+        "availableSeats": 0,
+        "enrollmentTotal": 2,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "se 394: Practical Training (668206)",
+        "prerequisites": "se 394: Practical Training (668206)",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this\ncourse the students integrate the knowledge areas they learnt into a development-based project in which they\nwill deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects (an implementation and testing of parts of the system will also be developed in this course in case of following the agile development methodology)",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2712",
+        "section": "L04-FLD",
+        "type": "Field",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Basit Shahzad",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Basit Shahzad",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 4,
+        "availableSeats": 0,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "se 394: Practical Training (668206)",
+        "prerequisites": "se 394: Practical Training (668206)",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this\ncourse the students integrate the knowledge areas they learnt into a development-based project in which they\nwill deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects (an implementation and testing of parts of the system will also be developed in this course in case of following the agile development methodology)",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2713",
+        "section": "L05-FLD",
+        "type": "Field",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Adnan Ahmed Abi Sen",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Adnan Ahmed Abi Sen",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 3,
+        "availableSeats": 0,
+        "enrollmentTotal": 3,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "se 394: Practical Training (668206)",
+        "prerequisites": "se 394: Practical Training (668206)",
+        "description": "This course is the first part of a sequence of two courses that constitute the graduation capstone project. In this\ncourse the students integrate the knowledge areas they learnt into a development-based project in which they\nwill deliver proposals, reports, and oral presentations. The course topics cover planning, analysis, and design phases of the projects (an implementation and testing of parts of the system will also be developed in this course in case of following the agile development methodology)",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "SE",
+    "courseCode": "SE 493",
+    "courseName": "Selected Topics in Software Engineering",
+    "credits": 9,
+    "sections": [
+      {
+        "crn": "2750",
+        "section": "F01-FLD",
+        "type": "Field",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "To be Announced",
+        "dates": "TBA",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "To be Announced",
+            "dates": "TBA",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 14,
+        "enrollmentTotal": 6,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course, Selected Topics in Software Engineering (SE 493), provides students with an opportunity to integrate theory and practice by working in a supervised environment for a full semester. The College Career Services Committee arranges student placements in relevant industry for obtaining practical\nexperience. The practical or field placement agreements serve as a contract between the University and the training organization. Each student undertakes full time training for a duration of sixteen weeks, 40 hours a week, during fall semester in organizations that deal with software engineering projects. The experience offers practical applications of theoretical studies in the areas of software project management and software design and development. The supervisor at the workplace is responsible for guiding and assigning tasks to the student as well as reporting the student’s progress to the faculty advisor at the SE Program. The general guidelines about the types of outcomes student are required to produce are provided by the college to the supervisor at the workplace. Upon the completion of the industry experience, students are required to submit technical reports to both on-site supervisor and faculty advisor and give an oral presentation in the presence of the same.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2708",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "To be Announced",
+        "dates": "TBA",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "To be Announced",
+            "dates": "TBA",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 14,
+        "enrollmentTotal": 6,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course, Selected Topics in Software Engineering (SE 493), provides students with an opportunity to integrate theory and practice by working in a supervised environment for a full semester. The College Career Services Committee arranges student placements in relevant industry for obtaining practical\nexperience. The practical or field placement agreements serve as a contract between the University and the training organization. Each student undertakes full time training for a duration of sixteen weeks, 40 hours a week, during fall semester in organizations that deal with software engineering projects. The experience offers practical applications of theoretical studies in the areas of software project management and software design and development. The supervisor at the workplace is responsible for guiding and assigning tasks to the student as well as reporting the student’s progress to the faculty advisor at the SE Program. The general guidelines about the types of outcomes student are required to produce are provided by the college to the supervisor at the workplace. Upon the completion of the industry experience, students are required to submit technical reports to both on-site supervisor and faculty advisor and give an oral presentation in the presence of the same.",
+        "notes": "Textbooks to be determined",
+        "units": 9
+      }
+    ]
+  },
+  {
+    "department": "SE",
+    "courseCode": "SE 495",
+    "courseName": "Introduction to Cloud Computing and Security",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2527",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 44,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course, Selected Topics in Software Engineering (SE 493), provides students with an opportunity to integrate theory and practice by working in a supervised environment for a full semester. The College Career Services Committee arranges student placements in relevant industry for obtaining practical experience. The practical or field placement agreements serve as a contract between the University and the training organization. Each student undertakes full time training for a duration of sixteen weeks, 40 hours a week, during fall semester in organizations that deal with software engineering projects. The experience offers practical applications of theoretical studies in the areas of software project management and software design and development. The supervisor at the workplace is responsible for guiding and assigning tasks to the student as well as reporting the student’s progress to the faculty advisor at the SE Program. The general guidelines about the types of outcomes student is required to produce are provided by the college to the supervisor at the workplace. Upon the completion of the industry experience, students are required to submit technical reports to both on-site supervisor and faculty advisor and give an oral presentation in the presence of the same.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2528",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 9,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course, Selected Topics in Software Engineering (SE 493), provides students with an opportunity to integrate theory and practice by working in a supervised environment for a full semester. The College Career Services Committee arranges student placements in relevant industry for obtaining practical experience. The practical or field placement agreements serve as a contract between the University and the training organization. Each student undertakes full time training for a duration of sixteen weeks, 40 hours a week, during fall semester in organizations that deal with software engineering projects. The experience offers practical applications of theoretical studies in the areas of software project management and software design and development. The supervisor at the workplace is responsible for guiding and assigning tasks to the student as well as reporting the student’s progress to the faculty advisor at the SE Program. The general guidelines about the types of outcomes student is required to produce are provided by the college to the supervisor at the workplace. Upon the completion of the industry experience, students are required to submit technical reports to both on-site supervisor and faculty advisor and give an oral presentation in the presence of the same.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2672",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "19:30",
+        "endTime": "21:10",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 7:30PM - 9:10PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "19:30",
+            "endTime": "21:10",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 7:30PM - 9:10PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course, Selected Topics in Software Engineering (SE 493), provides students with an opportunity to integrate theory and practice by working in a supervised environment for a full semester. The College Career Services Committee arranges student placements in relevant industry for obtaining practical experience. The practical or field placement agreements serve as a contract between the University and the training organization. Each student undertakes full time training for a duration of sixteen weeks, 40 hours a week, during fall semester in organizations that deal with software engineering projects. The experience offers practical applications of theoretical studies in the areas of software project management and software design and development. The supervisor at the workplace is responsible for guiding and assigning tasks to the student as well as reporting the student’s progress to the faculty advisor at the SE Program. The general guidelines about the types of outcomes student is required to produce are provided by the college to the supervisor at the workplace. Upon the completion of the industry experience, students are required to submit technical reports to both on-site supervisor and faculty advisor and give an oral presentation in the presence of the same.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

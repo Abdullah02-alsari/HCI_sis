@@ -1,0 +1,1084 @@
+[
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 101",
+    "courseName": "Introduction to Hospitality Business",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1574",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BE201",
+        "instructor": "Mohammad Ahmad Nabil",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BE201",
+            "instructor": "Mohammad Ahmad Nabil",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course provides a comprehensive overview of the hospitality and tourism industry, covering\n\nits historical context, segments, and current trends. Students will gain insights into the economic,\n\nsocial, and environmental impacts of tourism, as well as career opportunities within the industry.\n\nThe course combines theoretical knowledge with practical applications, case studies, and\n\ninteractive activities to equip students with the necessary skills to navigate this dynamic sector",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 103",
+    "courseName": "International Business Protocol",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1573",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "17:30",
+        "endTime": "19:10",
+        "room": "ONLINE",
+        "instructor": "Youssef Ibrahim Karam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 5:30PM - 7:10PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "17:30",
+            "endTime": "19:10",
+            "room": "ONLINE",
+            "instructor": "Youssef Ibrahim Karam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 5:30PM - 7:10PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 3,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course will explain and define the internationally practiced standards of “importance\n\nof Business Etiquette in today’s business environment. Students are introduced to theories\n\nand methodologies related to cross-cultural communication in hospitality and the necessity\n\nfor such communication strategies in a 'globalized' world.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 201",
+    "courseName": "Accomodation Theory: PMS",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2400",
+        "section": "L01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "ONLINE",
+        "instructor": "Nouralislam Mohamed Ghanem",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "ONLINE",
+            "instructor": "Nouralislam Mohamed Ghanem",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "HOSP 105 Room Division (668369)",
+        "prerequisites": "HOSP 105 Room Division (668369)",
+        "description": "This course Property Management System (PS-PMS) has been designed with the goal to help/assist students and\ncompanies with a good number of hotels especially star categories at different location worldwide to manage\nmultiple properties through a single database. Its design allows you to use a centralized database for multiple\nPMS installations. Centralized software and hardware make system support and upgrades easier by containing\nthem to one central location. It covers all the operational aspects of Front Office, Housekeeping, Laundry and\nAccounting.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 203",
+    "courseName": "Food & Beverage Management",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2125",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BE216",
+        "instructor": "Zainudeen Mohamed Rauf Marfyne",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BE216",
+            "instructor": "Zainudeen Mohamed Rauf Marfyne",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 14,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "HOSP 103 Food and Beverage Services (668368)",
+        "prerequisites": "HOSP 103 Food and Beverage Services (668368)",
+        "description": "This course provides students with all the cost control–related information and tools they need to achieve\n\nsuccess levels that match highest career goals. Students will gain an invaluable set of management skills and\n\ntools that will enhance students’ knowledge of the Food & Beverage cost control. Moreover, the course\n\naims to develop skills and techniques in the operational activities of food and beverage banqueting and\n\ncatering. The course will cover different subjects that can be used in both culinary and hospitality careers.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      },
+      {
+        "crn": "2548",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "To be Announced",
+        "dates": "TBA",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "To be Announced",
+            "dates": "TBA",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 14,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "HOSP 103 Food and Beverage Services (668368)",
+        "prerequisites": "HOSP 103 Food and Beverage Services (668368)",
+        "description": "This course provides students with all the cost control–related information and tools they need to achieve\n\nsuccess levels that match highest career goals. Students will gain an invaluable set of management skills and\n\ntools that will enhance students’ knowledge of the Food & Beverage cost control. Moreover, the course\n\naims to develop skills and techniques in the operational activities of food and beverage banqueting and\n\ncatering. The course will cover different subjects that can be used in both culinary and hospitality careers.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 205",
+    "courseName": "Rooms Division Management (Supervision)",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2127",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BE400",
+        "instructor": "Nouralislam Mohamed Ghanem",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BE400",
+            "instructor": "Nouralislam Mohamed Ghanem",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 13,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "HOSP 105 Room Division (668369)",
+        "prerequisites": "HOSP 105 Room Division (668369)",
+        "description": "The Rooms Division Management (Supervision) course typically covers the\n\nfundamentals of managing the rooms division in a hospitality establishment, with a\n\nfocus on developing supervisory skills. The course may include topics such as\n\nfront office operations, housekeeping management, reservations management,\n\nrevenue management, and guest services.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 231",
+    "courseName": "Event Management and Operations",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1575",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:40",
+        "room": "ONLINE",
+        "instructor": "Youssef Ibrahim Karam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 6:00PM - 7:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:40",
+            "room": "ONLINE",
+            "instructor": "Youssef Ibrahim Karam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 6:00PM - 7:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 34,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course helps students to build their understanding of the foundational knowledge,\n\ntheory and methodology underpinning modern event management and operation.\n\nStudents will gain a comprehensive understanding of the planning and logistics and\n\noperation of event management.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 311",
+    "courseName": "Luxury Brand Management in Hospitality",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2129",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "ONLINE",
+        "instructor": "Elhussein Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "ONLINE",
+            "instructor": "Elhussein Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 1,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "HMGT 101: Introduction to Hospitality Business (668371)",
+        "prerequisites": "HMGT 101",
+        "description": "This course is designed to permit students to understand the concepts, definitions,\n\nand approaches of luxury as well as the power of a luxury brand, and to gain the\n\nrequired management skills needed to provide premium, exclusive products and\n\npathbreaking services for privileged clients. Additionally, students will be introduced\n\nto principles of brand management, luxury brand management strategies, luxury\n\nconsumer behavior, and luxury relationship management. They also will be\n\nprepared to use the market segmentation, marketing mix, digital marketing\n\ntechniques in luxury hospitality markets.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 313",
+    "courseName": "Service Operations Management",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2130",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BE203",
+        "instructor": "Mohammad Ahmad Nabil",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "BE203",
+            "instructor": "Mohammad Ahmad Nabil",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 20,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "HMGT 101: Introduction to Hospitality Business (668371)",
+        "prerequisites": "HMGT 101",
+        "description": "The intent of the service operations management course is to provide students with an understanding of the analysis, decision making, and implementation issues of\nmanaging the operational aspects of a service. There must be a strategy for providing service, which matches the target market with the strengths of the Service Company. Studies show that a \"strategic service vision\" is a necessity for successful service companies, whether they are banks, airlines, hospitals, utilities, retailing,\nrestaurants, or theatre groups. Consequently, the course will explore basic elements of the service operations strategy. Further, the operational decision-making must support the service strategy of the company. Decisions such as location, layout, capacity, inventory, distribution, and quality assurance must be in place. We must effectively address the management of technologies and human resources. Borrowing techniques from the manufacturing sector can resolve some issues; others are uniquely service oriented and require special consideration.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 327",
+    "courseName": "Fundamentals of Project Management",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2132",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "ONLINE",
+        "instructor": "Elhussein Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "ONLINE",
+            "instructor": "Elhussein Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 1,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course provides students with the fundamental principles and practices of project management, following the established standards of the Project Management Institute. Students will learn how to develop a clear mission statement, vision, goals, and objectives for a project and create comprehensive project plans that address scope, resources, timelines, and risk management.\nThe course also covers the work breakdown structure (WBS), scheduling techniques, and earned value analysis for monitoring project performance. In addition, students will acquire critical skills in\nteam building, communication, and conflict resolution to effectively manage a project team.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 371",
+    "courseName": "Event Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2702",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "16:30",
+        "endTime": "19:00",
+        "room": "ONLINE",
+        "instructor": "Marwan Abdullah Zaid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 4:30PM - 7:00PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "16:30",
+            "endTime": "19:00",
+            "room": "ONLINE",
+            "instructor": "Marwan Abdullah Zaid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 4:30PM - 7:00PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 5,
+        "enrollmentTotal": 25,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to help students to enhance their management skills &\ncompetences underpinning modern event management. Students will gain a\ncomprehensive understanding of event business impacts and legacies, and\nconceptualization process of events. They also will be able to staff and manage human resources of event business, to work with the event strategic planning, marketing plans, and event sponsorship. This course will help students also to manage event financial and legal issues, event evaluation and research, as well as working with event sustainable management and event project management practices.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 372",
+    "courseName": "Managing the Travel Business",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2133",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "ONLINE",
+        "instructor": "Mohammad Ahmad Nabil",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "ONLINE",
+            "instructor": "Mohammad Ahmad Nabil",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course introduces learners to various types of tourism, destination\nawareness, development, and management, market segmentation, tourism\nproducts and services, impacts of tourism, and trends in tourism.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 411",
+    "courseName": "Resort & Destination Management",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2134",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BE205",
+        "instructor": "Mohammad Ahmad Nabil",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BE205",
+            "instructor": "Mohammad Ahmad Nabil",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 14,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "HMGT 101: Introduction to Hospitality Business (668371)",
+        "prerequisites": "HMGT 101",
+        "description": "The course provides in-depth study of resorts and destinations with respect to their\nplanning, development, organization, management, marketing, visitor\ncharacteristics, and environmental consequences",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 422",
+    "courseName": "Innovation Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2136",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "ONLINE",
+        "instructor": "Elhussein Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "ONLINE",
+            "instructor": "Elhussein Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 20,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "HMGT 101: Introduction to Hospitality Business (668371)",
+        "prerequisites": "HMGT 101",
+        "description": "This course explores the principles and practices of innovation management within\n\nthe hospitality industry. Students will examine strategies for fostering creativity,\n\nimplementing new technologies, and enhancing guest experiences. Topics include\n\ndiscover the relationship between change, creativity, and innovation in hospitality,\n\ntechnology and digital innovation, analyzing global trends and future of innovation,\n\nand case studies of successful innovations in the hospitality sector.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 428",
+    "courseName": "Sustainable Development of Hospitality and Tourism Offers",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2137",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "09:00",
+        "endTime": "11:30",
+        "room": "ONLINE",
+        "instructor": "Mohammad Ahmad Nabil",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 9:00AM - 11:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "09:00",
+            "endTime": "11:30",
+            "room": "ONLINE",
+            "instructor": "Mohammad Ahmad Nabil",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 9:00AM - 11:30AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 9,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "HMGT 313: Service Operations Management (668438)",
+        "prerequisites": "HMGT 313",
+        "description": "This course aim at introducing the concept of sustainable tourism development to learners. The course will tackle and examine sustainable tourism planning and management in terms of its history and evolution, practice, and its holistic impact on local and national tourism and livelihoods. Core course’s elements will involve tourism impacts (economic, social and environmental), sustainability issues, measuring & monitoring performance, eco-tourism, alternative, sustainable forms and models of tourism, and planning for and managing sustainable tourism activities.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 432",
+    "courseName": "Cross-Cultural Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2138",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "16:00",
+        "endTime": "18:30",
+        "room": "ONLINE",
+        "instructor": "Youssef Ibrahim Karam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 4:00PM - 6:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "18:30",
+            "room": "ONLINE",
+            "instructor": "Youssef Ibrahim Karam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 4:00PM - 6:30PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 12,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "HMGT 101: Introduction to Hospitality Business (668371)",
+        "prerequisites": "HMGT 101",
+        "description": "This course explores the impact of cultural differences on international business and\n\nmanagement, providing conceptual frameworks for understanding and addressing\n\nintercultural challenges. It covers topics such as managing multicultural workforces,\n\nnegotiation in a cross-cultural context, and the implications of culture on managerial\n\ndecision-making. Students should be able to gain cross-cultural skills to navigate the global\n\nbusiness environment and analyze recent developments, including emerging economies\n\nand their impact on international business and management.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 471",
+    "courseName": "Trends in Hospitality Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2139",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:30",
+        "room": "ONLINE",
+        "instructor": "Elhussein Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 9:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:30",
+            "room": "ONLINE",
+            "instructor": "Elhussein Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 9:30AM"
+          }
+        ],
+        "maxSeats": 35,
+        "availableSeats": 0,
+        "enrollmentTotal": 41,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The Trends in Hospitality Management course typically covers emerging trends\nand best practices in the hospitality industry. The course may include topics such\nas sustainability, technology, customer experience, revenue management, and\nglobal trends.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 485",
+    "courseName": "Advanced International Travel Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2140",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "ONLINE",
+        "instructor": "Zainudeen Mohamed Rauf Marfyne",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "ONLINE",
+            "instructor": "Zainudeen Mohamed Rauf Marfyne",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 43,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course presents the importance of linking strategic thinking with action in the\nmanagement of travel and tourism. It provides an analytical evaluation of the most\nimportant global trends, and an analysis of the impact of crucial environmental\nissues and their implications",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "HMGT",
+    "courseCode": "HMGT 492",
+    "courseName": "Hospitality/Tourism Students Business Project",
+    "credits": 6,
+    "sections": [
+      {
+        "crn": "2141",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "21:00",
+        "endTime": "23:30",
+        "room": "ONLINE",
+        "instructor": "Mohammad Ahmad Nabil",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 9:00PM - 11:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "21:00",
+            "endTime": "23:30",
+            "room": "ONLINE",
+            "instructor": "Mohammad Ahmad Nabil",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 9:00PM - 11:30PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 24,
+        "enrollmentTotal": 6,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MGT 325: Career Management (668434)",
+        "prerequisites": "MGT 325",
+        "description": "This course aims at enabling students to effectively engage in steps and procedures necessary to\ndevelop an entrepreneurial project within a ‘real-life’ setting. The project is about to set up a successful value-creating business plan in the tourism and hospitality sector.\nThe objective is to incorporate integrate all interdisciplinary concepts, skills and values that have been learned in previous semesters. The course thus enables students evaluate and synchronizen the factors that favor both the emergence and sustainability of business opportunities, both commercially, and societally. Students will determine and sketch the project idea, plan for it, and execute, guided and supervised by faculty members. Typically, project ideas will involve concept development, marketing and financial planning, or event creation, backed by properly executed market-analysis and due financial projections to support students’ rationale.\nOral and written presentations about all the above will be eventually conducted.",
+        "notes": "Textbooks to be determined",
+        "units": 6
+      },
+      {
+        "crn": "2703",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "16:00",
+        "endTime": "19:30",
+        "room": "ONLINE",
+        "instructor": "Elhussein Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 4:00PM - 7:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "16:00",
+            "endTime": "19:30",
+            "room": "ONLINE",
+            "instructor": "Elhussein Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 4:00PM - 7:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 15,
+        "enrollmentTotal": 5,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MGT 325: Career Management (668434)",
+        "prerequisites": "MGT 325",
+        "description": "This course aims at enabling students to effectively engage in steps and procedures necessary to\ndevelop an entrepreneurial project within a ‘real-life’ setting. The project is about to set up a successful value-creating business plan in the tourism and hospitality sector.\nThe objective is to incorporate integrate all interdisciplinary concepts, skills and values that have been learned in previous semesters. The course thus enables students evaluate and synchronizen the factors that favor both the emergence and sustainability of business opportunities, both commercially, and societally. Students will determine and sketch the project idea, plan for it, and execute, guided and supervised by faculty members. Typically, project ideas will involve concept development, marketing and financial planning, or event creation, backed by properly executed market-analysis and due financial projections to support students’ rationale.\nOral and written presentations about all the above will be eventually conducted.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2704",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "17:00",
+        "endTime": "19:30",
+        "room": "ONLINE",
+        "instructor": "Nouralislam Mohamed Ghanem",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 5:00PM - 7:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "17:00",
+            "endTime": "19:30",
+            "room": "ONLINE",
+            "instructor": "Nouralislam Mohamed Ghanem",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 5:00PM - 7:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 17,
+        "enrollmentTotal": 3,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MGT 325: Career Management (668434)",
+        "prerequisites": "MGT 325",
+        "description": "This course aims at enabling students to effectively engage in steps and procedures necessary to\ndevelop an entrepreneurial project within a ‘real-life’ setting. The project is about to set up a successful value-creating business plan in the tourism and hospitality sector.\nThe objective is to incorporate integrate all interdisciplinary concepts, skills and values that have been learned in previous semesters. The course thus enables students evaluate and synchronizen the factors that favor both the emergence and sustainability of business opportunities, both commercially, and societally. Students will determine and sketch the project idea, plan for it, and execute, guided and supervised by faculty members. Typically, project ideas will involve concept development, marketing and financial planning, or event creation, backed by properly executed market-analysis and due financial projections to support students’ rationale.\nOral and written presentations about all the above will be eventually conducted.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2705",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "17:00",
+        "endTime": "19:30",
+        "room": "ONLINE",
+        "instructor": "Zainudeen Mohamed Rauf Marfyne",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 5:00PM - 7:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "17:00",
+            "endTime": "19:30",
+            "room": "ONLINE",
+            "instructor": "Zainudeen Mohamed Rauf Marfyne",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 5:00PM - 7:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 17,
+        "enrollmentTotal": 3,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MGT 325: Career Management (668434)",
+        "prerequisites": "MGT 325",
+        "description": "This course aims at enabling students to effectively engage in steps and procedures necessary to\ndevelop an entrepreneurial project within a ‘real-life’ setting. The project is about to set up a successful value-creating business plan in the tourism and hospitality sector.\nThe objective is to incorporate integrate all interdisciplinary concepts, skills and values that have been learned in previous semesters. The course thus enables students evaluate and synchronizen the factors that favor both the emergence and sustainability of business opportunities, both commercially, and societally. Students will determine and sketch the project idea, plan for it, and execute, guided and supervised by faculty members. Typically, project ideas will involve concept development, marketing and financial planning, or event creation, backed by properly executed market-analysis and due financial projections to support students’ rationale.\nOral and written presentations about all the above will be eventually conducted.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

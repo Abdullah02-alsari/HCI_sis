@@ -1,0 +1,1257 @@
+[
+  {
+    "department": "EE",
+    "courseCode": "EE 201",
+    "courseName": "Electric Circuits I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1704",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BE205",
+        "instructor": "Mr Basel Jouda",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BE205",
+            "instructor": "Mr Basel Jouda",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 9,
+        "enrollmentTotal": 11,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH102 : Calculus II (100030)\nPHYS102 : General Physics II (100037)",
+        "prerequisites": "MATH102 : Calculus II (100030)\nPHYS102 : General Physics II (100037)",
+        "description": "Analysis of electrical networks incorporating passive and active elements. Basic\nlaws and techniques of analysis. Transient and forced response of linear circuits.\nAC steady state power and three-phase circuits Periodic excitation and frequency\nof response. Computer analysis tools. Design projects are implemented and tested\nin the laboratory. Laboratory reports with revisions are required for each project",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1705",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "BC267",
+        "instructor": "Mr Basel Jouda",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "BC267",
+            "instructor": "Mr Basel Jouda",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 2:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 9,
+        "enrollmentTotal": 11,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH102 : Calculus II (100030)\nPHYS102 : General Physics II (100037)",
+        "prerequisites": "MATH102 : Calculus II (100030)\nPHYS102 : General Physics II (100037)",
+        "description": "Analysis of electrical networks incorporating passive and active elements. Basic\nlaws and techniques of analysis. Transient and forced response of linear circuits.\nAC steady state power and three-phase circuits Periodic excitation and frequency\nof response. Computer analysis tools. Design projects are implemented and tested\nin the laboratory. Laboratory reports with revisions are required for each project",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 203",
+    "courseName": "Electric Circuits I lab",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1708",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC123",
+        "instructor": "Ghassan Mohammed Aakef Qourban",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC123",
+            "instructor": "Ghassan Mohammed Aakef Qourban",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 10,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE201 :Electric Circuits I (667984)",
+        "prerequisites": "EE 201",
+        "description": "In this course, the student will acquire hands-on experience with electrical circuits\ndiscussed in EE 201.\nExperiments include Ohm's law, Kirchhoff's laws, series and parallel resistors,\nvoltage divider, superposition, Thevenin equivalent circuit, transformer operation,\nthree-phase systems and series RC and RL circuits.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 231",
+    "courseName": "Logic Circuits Design",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1706",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BE206",
+        "instructor": "Ahsan Rahman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BE206",
+            "instructor": "Ahsan Rahman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 11,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "CS141 :Introduction to Computing for Engineers (667834)",
+        "prerequisites": "CS141 :Introduction to Computing for Engineers (667834)",
+        "description": "Representation of digital information. Number systems & codes. Logic gates.\nBoolean algebra. Karnaugh maps. Analysis, design, and evaluation of\ncombinational systems, decoder, multiplexers, adders and sub tractors, PLAs.\nType of flip-flop. Memory concept. Counters, registers, and sequential logic circuits",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1707",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "15:00",
+        "endTime": "15:50",
+        "room": "BC131",
+        "instructor": "Ahsan Rahman",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 3:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "BC131",
+            "instructor": "Ahsan Rahman",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 3:00PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 11,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "CS141 :Introduction to Computing for Engineers (667834)",
+        "prerequisites": "CS141 :Introduction to Computing for Engineers (667834)",
+        "description": "Representation of digital information. Number systems & codes. Logic gates.\nBoolean algebra. Karnaugh maps. Analysis, design, and evaluation of\ncombinational systems, decoder, multiplexers, adders and sub tractors, PLAs.\nType of flip-flop. Memory concept. Counters, registers, and sequential logic circuits",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 233",
+    "courseName": "Logic Circuits Design Laboratory",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1709",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC133",
+        "instructor": "Ghassan Mohammed Aakef Qourban",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC133",
+            "instructor": "Ghassan Mohammed Aakef Qourban",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 9,
+        "enrollmentTotal": 11,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE231: Logic Circuit Design (667988)",
+        "prerequisites": "EE 231",
+        "description": "In this lab, students learn how to design, build and troubleshoot digital logic\ncircuits. Students work with ready-to use modules and also build circuits using\ndiscrete components such as TTL Integrated Circuits (ICs). The experience gained\nin this lab is indispensable for students working on senior design projects.\nStudents also learn to simulate their design using MultiSim before implementing\nthe circuit in hardware",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 313",
+    "courseName": "Electromagnetic Fields and Waves",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1712",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC263",
+        "instructor": "Noura Alhazmi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BC263",
+            "instructor": "Noura Alhazmi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 10:00AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "PHYS102 : General Physics II (100037)",
+        "prerequisites": "PHYS 102",
+        "description": "In this course students will review to mathematics scalar and vector calculus and then\nlearn about Electrostatic fields; Coulomb’s law; Gauss’s law and divergence; Electric\npotential; Dielectrics and capacitance; Poisson's and Laplace's equations; Charge\nimages; Current density and conductors; Magneto static fields; Biot-Savart and Ampere's\nlaws; Curl and Stoke's theorem; Magnetic materials and circuits; Self and mutual\ninductances and Energy in static fields.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 321",
+    "courseName": "Electronic Circuit II",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1713",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "BC224",
+        "instructor": "Mr Basel Jouda",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "BC224",
+            "instructor": "Mr Basel Jouda",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 2:00PM - 2:50PM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BC224",
+            "instructor": "Mr Basel Jouda",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "EE222: Electronic Circuits I (667995)",
+        "prerequisites": "EE 222",
+        "description": "This course focuses on the frequency-based analysis and design of linear\namplifiers networks. Considering The effect of feedback and stability in tuned and\namplifier networks and surrounding interference such as noise and frequency\ncompensation. The applications encompass active filters, oscillators, and phase\nlock loops and nonlinear operations such as multiplication, sampling, and analog\u0002to-digital conversion.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 323",
+    "courseName": "Electronic Circuit II Lab",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1714",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC132",
+        "instructor": "Ghassan Mohammed Aakef Qourban",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC132",
+            "instructor": "Ghassan Mohammed Aakef Qourban",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE 321: Electronic Circuits II (667998)",
+        "prerequisites": "EE 321",
+        "description": "Analysis and design of linear amplifiers. The effect of feedback in tuned, video, and\noperational amplifiers. Noise, stability, and frequency compensation. Applications\nencompass active filters, oscillators, phase lock loops and nonlinear operations such as multiplication, sampling, and analog-to-digital conversion.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 341",
+    "courseName": "Signals and Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1711",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BC230",
+        "instructor": "Mr Basel Jouda",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BC230",
+            "instructor": "Mr Basel Jouda",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "EE 201 :Electric Circuits I (667984)\nMATH 201: Differential Equation (667843)",
+        "prerequisites": "EE 201 :Electric Circuits I (667984)\nMATH 201: Differential Equation (667843)",
+        "description": "Representation of signals in the time and frequency domains. Fourier series.\nFourier and Laplace transform methods for analysis of linear systems. Introduction\nto state space models. Introduction to sampling and discrete systems analysis via\nz transforms.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 342",
+    "courseName": "Introduction to Digital Signal Processing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1686",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC232",
+        "instructor": "Alhussain Ali A Almarhabi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC232",
+            "instructor": "Alhussain Ali A Almarhabi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 9,
+        "enrollmentTotal": 11,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "EE341 :Signals and Systems (668000)",
+        "prerequisites": "EE341 :Signals and Systems (668000)",
+        "description": "Discrete-time signals and systems. The z-transform. Digital filters; stability, frequency\nresponse, canonic realizations and state equations. Fourier methods for discrete signal\nrepresentation; Fourier transform of sequences, the discrete Fourier transform, and the FFT.\nDesign of linear digital filters in time and frequency domains. Spectrum analysis and filtering\nvia the FFT.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 351",
+    "courseName": "Electric Machines",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1710",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BC225",
+        "instructor": "Saleh Omar Saleh Edhah",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BC225",
+            "instructor": "Saleh Omar Saleh Edhah",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 4:00PM - 4:50PM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "BC225",
+            "instructor": "Saleh Omar Saleh Edhah",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "EE 201 :Electric Circuits I (667984)",
+        "prerequisites": "EE 201",
+        "description": "Concept of a three-Phase Circuits and Balanced systems; introduction to the Per\u0002 Unit Systems; Magnetic Circuits, mmf, reluctance, flux; Concept of single-phase transformers; Introduction to the single and three-phase transformers. Concept of AC Machinery; fundamentals of synchronous machines; the three-phase synchronous generator: operation, parallel operation; concept of three-phase asynchronous motors; introduction to DC Machines: DC Generator and DC Motor.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 353",
+    "courseName": "Electric Machines Lab",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1715",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:50",
+        "room": "BC134",
+        "instructor": "Muath Ghazi A Alsharif",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:50",
+            "room": "BC134",
+            "instructor": "Muath Ghazi A Alsharif",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE 351: Electric Machines (668001)",
+        "prerequisites": "EE 351",
+        "description": "In this course, the student will acquire hands-on experience with electrical machines that\nare discussed in EE 351. It has the following:\nElectric Machines Experiments: magnetic circuits and Transformer\ncharacteristics and Electric machines DC characteristics, Experiments on AC\nmachines synchronous and asynchronous characteristics.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      },
+      {
+        "crn": "2681",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "09:30",
+        "endTime": "12:00",
+        "room": "BC134",
+        "instructor": "Muath Ghazi A Alsharif",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 9:30AM - 12:00PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "09:30",
+            "endTime": "12:00",
+            "room": "BC134",
+            "instructor": "Muath Ghazi A Alsharif",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 9:30AM - 12:00PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 17,
+        "enrollmentTotal": 3,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE 351: Electric Machines (668001)",
+        "prerequisites": "EE 351",
+        "description": "In this course, the student will acquire hands-on experience with electrical machines that\nare discussed in EE 351. It has the following:\nElectric Machines Experiments: magnetic circuits and Transformer\ncharacteristics and Electric machines DC characteristics, Experiments on AC\nmachines synchronous and asynchronous characteristics.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 404",
+    "courseName": "Solar Cells and Photovoltaic Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2411",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BC232",
+        "instructor": "Noura Alhazmi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BC232",
+            "instructor": "Noura Alhazmi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "EE 222: Electronic Circuit I (667995)",
+        "prerequisites": "EE 222",
+        "description": "The course will discuss the fundamental operation techniques of solar cells and how this device converts light into electricity. Materials required to make photovoltaic devices will be addressed. The general IV characteristic curve and main parameter to produce highly efficient photovoltaic devices will take part in the course. The course will explain the three solar cells generation including organic and hybrid perovskite solar cells.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2412",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC122",
+        "instructor": "Noura Alhazmi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BC122",
+            "instructor": "Noura Alhazmi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 18,
+        "enrollmentTotal": 2,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "EE 222: Electronic Circuit I (667995)",
+        "prerequisites": "EE 222",
+        "description": "The course will discuss the fundamental operation techniques of solar cells and how this device converts light into electricity. Materials required to make photovoltaic devices will be addressed. The general IV characteristic curve and main parameter to produce highly efficient photovoltaic devices will take part in the course. The course will explain the three solar cells generation including organic and hybrid perovskite solar cells.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2418",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BC122",
+        "instructor": "Noura Alhazmi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "BC122",
+            "instructor": "Noura Alhazmi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 10,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "EE 222: Electronic Circuit I (667995)",
+        "prerequisites": "EE 222",
+        "description": "The course will discuss the fundamental operation techniques of solar cells and how this device converts light into electricity. Materials required to make photovoltaic devices will be addressed. The general IV characteristic curve and main parameter to produce highly efficient photovoltaic devices will take part in the course. The course will explain the three solar cells generation including organic and hybrid perovskite solar cells.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 429",
+    "courseName": "Power Electronics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1683",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC232",
+        "instructor": "Saleh Omar Saleh Edhah",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BC232",
+            "instructor": "Saleh Omar Saleh Edhah",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 10:50AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "TBA",
+            "instructor": "Saleh Omar Saleh Edhah",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 6,
+        "enrollmentTotal": 14,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "EE 222 Electronic Circuits I (667995)",
+        "prerequisites": "EE 222 Electronic Circuits I (667995)",
+        "description": "Power electronics is the technology associated with the efficient conversion, control,\nand conditioning of electronic power by static means from its available input form\ninto the desired electrical output form. First, power electronic devices and solid-state\ndrive packages are introduced. Different converters (rectifier and inverter) circuits\nare studied, they comprise the power and control for these drive packages. This\nincludes power electronics circuits, power semiconductor devices, and converter\ntopologies. The student will learn analysis and design techniques for switch mode\nconverters using the buck, boost, and buck-boost topologies. The course will\nemphasize complex theoretical analysis and computer simulation tools as course\nprojects.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "1684",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BC134",
+        "instructor": "Saleh Omar Saleh Edhah",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BC134",
+            "instructor": "Saleh Omar Saleh Edhah",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 15,
+        "enrollmentTotal": 5,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "EE 222 Electronic Circuits I (667995)",
+        "prerequisites": "EE 222 Electronic Circuits I (667995)",
+        "description": "Power electronics is the technology associated with the efficient conversion, control,\nand conditioning of electronic power by static means from its available input form\ninto the desired electrical output form. First, power electronic devices and solid-state\ndrive packages are introduced. Different converters (rectifier and inverter) circuits\nare studied, they comprise the power and control for these drive packages. This\nincludes power electronics circuits, power semiconductor devices, and converter\ntopologies. The student will learn analysis and design techniques for switch mode\nconverters using the buck, boost, and buck-boost topologies. The course will\nemphasize complex theoretical analysis and computer simulation tools as course\nprojects.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1685",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC134",
+        "instructor": "Saleh Omar Saleh Edhah",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BC134",
+            "instructor": "Saleh Omar Saleh Edhah",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 11,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "EE 222 Electronic Circuits I (667995)",
+        "prerequisites": "EE 222 Electronic Circuits I (667995)",
+        "description": "Power electronics is the technology associated with the efficient conversion, control,\nand conditioning of electronic power by static means from its available input form\ninto the desired electrical output form. First, power electronic devices and solid-state\ndrive packages are introduced. Different converters (rectifier and inverter) circuits\nare studied, they comprise the power and control for these drive packages. This\nincludes power electronics circuits, power semiconductor devices, and converter\ntopologies. The student will learn analysis and design techniques for switch mode\nconverters using the buck, boost, and buck-boost topologies. The course will\nemphasize complex theoretical analysis and computer simulation tools as course\nprojects.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 471",
+    "courseName": "Communication Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1687",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:15",
+        "room": "BC232",
+        "instructor": "Alhussain Ali A Almarhabi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 2:00PM - 3:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:15",
+            "room": "BC232",
+            "instructor": "Alhussain Ali A Almarhabi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 2:00PM - 3:15PM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:30",
+            "endTime": "09:45",
+            "room": "BC232",
+            "instructor": "Alhussain Ali A Almarhabi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:30AM - 9:45AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 7,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "EE341 :Signals and Systems (668000)\nSTAT342 :Statistical Methods for Engineers (668046)",
+        "prerequisites": "EE341 :Signals and Systems (668000)\nSTAT342 :Statistical Methods for Engineers (668046)",
+        "description": "Communication of information over noisy channels. Fourier transform review, spectral analysis,\nand sampling. Amplitude, phase, and frequency modulation of a sinusoidal carrier. Time and\nfrequency",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 473",
+    "courseName": "Communication Systems Lab",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2037",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC124",
+        "instructor": "Muath Ghazi A Alsharif",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC124",
+            "instructor": "Muath Ghazi A Alsharif",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 10,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE471: Communication Systems (668012)",
+        "prerequisites": "EE 471",
+        "description": "This Lab covers a wide range of experiments in analog and digital communication systems\nincluding Amplitude Modulation types and demodulation, angle modulation and demodulation,\nsampling and quantization, and Pulse code modulation encoder and decoder. Lab experiments\nemphasis on design aspects and performance analysis of different systems, techniques and methods\nin modern communication systems.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 491",
+    "courseName": "Capstone Project I",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2619",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Alhussain Ali A Almarhabi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Alhussain Ali A Almarhabi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 15,
+        "enrollmentTotal": 5,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE 491 Minimum Unit (98)",
+        "prerequisites": "EE 491 Minimum Unit (98)",
+        "description": "Discussion of the design process; project statement, specifications, project\nplanning, scheduling and division of responsibility, ethics in engineering design,\nsafety, environmental considerations, economic constraints, liability,\nmanufacturing, and marketing. Projects are carried out using a team-based\napproach. Written progress reports, a proposal, an interim project report, a final\nreport, and oral presentations are required.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      },
+      {
+        "crn": "2620",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Mr Basel Jouda",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Mr Basel Jouda",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 16,
+        "enrollmentTotal": 4,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE 491 Minimum Unit (98)",
+        "prerequisites": "EE 491 Minimum Unit (98)",
+        "description": "Discussion of the design process; project statement, specifications, project\nplanning, scheduling and division of responsibility, ethics in engineering design,\nsafety, environmental considerations, economic constraints, liability,\nmanufacturing, and marketing. Projects are carried out using a team-based\napproach. Written progress reports, a proposal, an interim project report, a final\nreport, and oral presentations are required.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "EE",
+    "courseCode": "EE 492",
+    "courseName": "Capstone Project II",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2622",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Alhussain Ali A Almarhabi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Alhussain Ali A Almarhabi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 2,
+        "availableSeats": 0,
+        "enrollmentTotal": 2,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "EE 491 :Capstone Project I (668014)",
+        "prerequisites": "EE 491",
+        "description": "Design of a device, circuit, system, process, or algorithm. Team solution to an engineering design\nproblem as formulated in EE491, from first concepts through evaluation and documentation.\nWritten progress reports, a final report, and an oral presentation are required.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

@@ -1,0 +1,358 @@
+[
+  {
+    "department": "FIN",
+    "courseCode": "FIN 301",
+    "courseName": "Financial Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1909",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BC131",
+        "instructor": "Maaz Javed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BC131",
+            "instructor": "Maaz Javed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 3,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ACCT 201: Introduction to Financial Accounting (668303)",
+        "prerequisites": "ACCT 201",
+        "description": "In this course, students will develop financial literacy as they learn about the\nfunctions of finance in society, financial institutions, and the role of finance in\norganizations. It includes budgeting, personal banking, credit and borrowing, and\nplanning for retirement. The students will explore basic functions of finance\nincluding financial analysis, valuation, risk, and return. Finally, the students will be\nintroduced to capital budgeting which will involve decision-making about accepting\nor rejecting projects.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "FIN",
+    "courseCode": "FIN 311",
+    "courseName": "Revenue Management",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1912",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BE400",
+        "instructor": "Nouralislam Mohamed Ghanem",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BE400",
+            "instructor": "Nouralislam Mohamed Ghanem",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "FIN 202: Financial Analysis (668417) &\nMKT 212: Hospitality Marketing and Sale (668423)",
+        "prerequisites": "FIN 202: Financial Analysis (668417) &\nMKT 212: Hospitality Marketing and Sale (668423)",
+        "description": "This course is an introduction to the fundamentals of revenue management in the hotel\n\nindustry. Students will learn how to apply pricing and length-of-stay tools, measure hotels'\n\nrevenue management performance, and shift their focus from occupancy and average room\n\nrate to revenue available per room. Topics covered include internal and external metrics,\n\nforecasting, and the application of statistical tools. Additionally, students will gain an\n\nunderstanding of the basic concepts of revenue management and discover the best\n\nprocesses to prepare forecasts, benchmarks, pricing strategies, and other related topics.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "FIN",
+    "courseCode": "FIN 312",
+    "courseName": "Corporate Finance",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2097",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "17:30",
+        "room": "BE201",
+        "instructor": "Javeria Tariq Malik",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 3:00PM - 5:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "17:30",
+            "room": "BE201",
+            "instructor": "Javeria Tariq Malik",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 3:00PM - 5:30PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ACCT 203: Financial Accounting (668400)\nOr\nFIN 301: Financial Management (667906)",
+        "prerequisites": "ACCT 203: Financial Accounting (668400)\nOr\nFIN 301: Financial Management (667906)",
+        "description": "This course will introduce the students to understand and analyze major financial aspect of hospitality corporate environment. The course covers basic topics of financial risk management, discounted cash flow (DCF) and long-term financial planning and investment decisions. This course is designed to introduce essential aspects of financial decision-making in hospitality business.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2098",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BE215",
+        "instructor": "Javeria Tariq Malik",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BE215",
+            "instructor": "Javeria Tariq Malik",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 15,
+        "enrollmentTotal": 15,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ACCT 203: Financial Accounting (668400)\nOr\nFIN 301: Financial Management (667906)",
+        "prerequisites": "ACCT 203: Financial Accounting (668400)\nOr\nFIN 301: Financial Management (667906)",
+        "description": "This course will introduce the students to understand and analyze major financial aspect of hospitality corporate environment. The course covers basic topics of financial risk management, discounted cash flow (DCF) and long-term financial planning and investment decisions. This course is designed to introduce essential aspects of financial decision-making in hospitality business.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "FIN",
+    "courseCode": "FIN 431",
+    "courseName": "Investment",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2099",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC263",
+        "instructor": "Maaz Javed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC263",
+            "instructor": "Maaz Javed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 13,
+        "enrollmentTotal": 7,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "FIN 301: Financial Management (667906) &\nSTAT 311: Statistics for Business II (668167)",
+        "prerequisites": "FIN 301: Financial Management (667906) &\nSTAT 311: Statistics for Business II (668167)",
+        "description": "This course focuses on practical applications as well as analytical analyses of investment\ntheories. It provides the knowledge about financial market, valuation of investment tools,\nand different investment strategies. Those students who want to start a career as investment\nprofessionals or who want to improve their decision-making as individual investors will\nfind this course very useful. The major topics include financial markets, capital markets,\nmoney markets and their instrument along with risk and return calculations, portfolio\ntheory, efficient market hypothesis, and capital asset pricing model.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "FIN",
+    "courseCode": "FIN 436",
+    "courseName": "Islamic Finance",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2102",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "BC263",
+        "instructor": "Maaz Javed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 2:35PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "14:35",
+            "endTime": "15:50",
+            "room": "BC263",
+            "instructor": "Maaz Javed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 2:35PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 15,
+        "enrollmentTotal": 5,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Islamic Finance",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "FIN",
+    "courseCode": "FIN 451",
+    "courseName": "International Finance",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2104",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:15",
+        "room": "BE215",
+        "instructor": "Miss Abeer Awad Alqayidi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:15",
+            "room": "BE215",
+            "instructor": "Miss Abeer Awad Alqayidi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:15PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 10,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "FIN 301 Financial Management (667906)",
+        "prerequisites": "FIN 301 Financial Management (667906)",
+        "description": "This course aims to help students understand the principles of international finance and\nfinancial management. It starts by considering the macroeconomic aspects of international\nfinance and the markets for foreign exchange. It goes on to discuss several types of\nexchange rate risk, and methods available to manage them. It concludes with a review of\ninternational financial markets and by considering international investment.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

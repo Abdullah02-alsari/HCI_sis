@@ -1,0 +1,265 @@
+[
+  {
+    "department": "MKT",
+    "courseCode": "MKT 203",
+    "courseName": "Introduction to Marketing",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1930",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "ONLINE",
+        "instructor": "Taheseen Shaikh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "ONLINE",
+            "instructor": "Taheseen Shaikh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course provides a profound understanding of the fundamental principles of\n\nMarketing, with a strategic focus on effective management of marketing activities and its\n\nintegral role in organizational functioning. Students will explore environmental analysis,\n\nindustry and competitor analysis, objective setting, marketing strategies, and the market\n\nmix components. Through theoretical frameworks, case studies, and practical exercises,\n\nstudents will develop skills to critically analyze marketing scenarios and articulate\n\ncomprehensive marketing plans. By the end of the course, students will possess a well-\n\nrounded understanding of marketing principles and the tools necessary to navigate the\n\never-evolving landscape of the marketing field.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "MKT",
+    "courseCode": "MKT 421",
+    "courseName": "Marketing Communication",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1932",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "17:30",
+        "endTime": "18:20",
+        "room": "ONLINE",
+        "instructor": "Nasser Defallah M Alsahli",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 5:30PM - 6:20PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "17:30",
+            "endTime": "18:20",
+            "room": "ONLINE",
+            "instructor": "Nasser Defallah M Alsahli",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 5:30PM - 6:20PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 17,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MKT 421 Prerequisite",
+        "prerequisites": "MKT 421 Prerequisite",
+        "description": "",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "MKT",
+    "courseCode": "MKT 432",
+    "courseName": "Marketing Research",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1933",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:15",
+        "room": "GC118",
+        "instructor": "Afroz Ghulam Hasnain",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:15",
+            "room": "GC118",
+            "instructor": "Afroz Ghulam Hasnain",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 11,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MKT  432 Pre-Requsite",
+        "prerequisites": "MKT  432 Pre-Requsite",
+        "description": "Marketing Research",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "MKT",
+    "courseCode": "MKT 453",
+    "courseName": "International Marketing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2181",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "17:00",
+        "endTime": "18:15",
+        "room": "ONLINE",
+        "instructor": "Nasser Defallah M Alsahli",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 5:00PM - 6:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "17:00",
+            "endTime": "18:15",
+            "room": "ONLINE",
+            "instructor": "Nasser Defallah M Alsahli",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 5:00PM - 6:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 13,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MKT 201 Introduction to Marketing (667854)",
+        "prerequisites": "MKT 201 Introduction to Marketing (667854)",
+        "description": "This unit aims to explore all aspects of the international marketing environment,\n\nand the identification of opportunities and threats emerging from diverse cultural,\n\neconomic, demographic, political/legal, and competitive environments. Explore the\n\nability to develop, offer and effectively manage the marketing mix in complex\n\ninternational environments.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "MKT",
+    "courseCode": "MKT 462",
+    "courseName": "Service Marketing Strategy",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2182",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:40",
+        "room": "ONLINE",
+        "instructor": "Youssef Ibrahim Karam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 6:00PM - 7:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:40",
+            "room": "ONLINE",
+            "instructor": "Youssef Ibrahim Karam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 6:00PM - 7:40PM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 45,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MKT 203: Introduction to Marketing (668403)",
+        "prerequisites": "MKT 203",
+        "description": "This course offers a comprehensive introduction to the marketing of services, focusing specifically on hospitality services. Participants will gain a deep understanding of the unique challenges and opportunities associated with marketing intangible products. The course covers key areas such as market segmentation, marketing research, public relations, promotions, pricing strategies, current trends, and the future of services marketing.\n\nParticipants will learn how to identify and target specific customer segments within the hospitality industry, conduct effective market research, develop impactful public relations strategies, design compelling promotional campaigns, implement pricing strategies, and stay abreast of current trends in the rapidly evolving services marketing landscape.\n\nBy the end of the course, participants will possess the knowledge and skills necessary to create and execute successful marketing strategies tailored to the hospitality sector.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  }
+]

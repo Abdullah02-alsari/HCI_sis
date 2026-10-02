@@ -4,7 +4,10 @@ import React, { useState, useMemo } from 'react';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import { checkCoupledSectionConflict, getPairedSection } from '../utils/conflictDetector';
 import { StudyPlanView } from './StudyPlanView';
-import { getDefaultPlanId } from '../data/studyPlansData';
+import { studyPlans } from '../data/studyPlansData';
+import type { Transcript } from '../types/transcript';
+import { getCourseEligibility, sectionAvailability } from '../utils/eligibility';
+import { resolveStudyPlanIdentities } from '../utils/studyPlan';
 import {
   Search,
   X,
@@ -37,6 +40,11 @@ interface CourseCatalogProps {
   activeDept: string;
   onSelectDept: (dept: string) => void;
   studentDepartment?: string;
+  transcript: Transcript | null;
+  planId: string;
+  onSelectPlan: (id: string) => void;
+  planRoute: 'standard' | 'coop';
+  onSelectRoute: (route: 'standard' | 'coop') => void;
 }
 
 export type CreditSortOption = 'DEFAULT' | 'LOW_TO_HIGH' | 'HIGH_TO_LOW';
@@ -50,6 +58,7 @@ export type TimeFilterOption = 'ALL' | 'MORNING' | 'AFTERNOON' | 'EVENING';
  */
 const isSectionInTimeSlot = (sec: CourseSection, filter: TimeFilterOption): boolean => {
   if (!filter || filter === 'ALL') return true;
+  if (sec.meetings?.length) return sec.meetings.some(meeting => isSectionInTimeSlot({ ...sec, ...meeting, meetings: undefined }, filter));
   if (!sec.startTime || sec.startTime === 'TBA') return false;
   const [h] = sec.startTime.split(':').map(Number);
   if (filter === 'MORNING') return h >= 8 && h < 12;
@@ -69,11 +78,11 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   pairedHoveredSectionCrn,
   activeDept,
   onSelectDept,
-  studentDepartment = 'AI',
+  transcript, planId, onSelectPlan, planRoute, onSelectRoute,
 }) => {
   const [catalogMode, setCatalogMode] = useState<'catalog' | 'plan'>('plan');
-  const [planId, setPlanId] = useState(() => getDefaultPlanId(studentDepartment));
-  const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
+  const plan = resolveStudyPlanIdentities(studyPlans, courses).find(item => item.id === planId);
+  const [compatibleOnly, setCompatibleOnly] = useState(false);
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [creditSort, setCreditSort] = useState<CreditSortOption>('DEFAULT');
@@ -105,14 +114,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     // 3. فلترة الوقت (تعمل بشكل مستقل، إذا كانت All يتم تجاهلها)
     if (timeFilter && timeFilter !== 'ALL') {
       result = result.filter((course) =>
-        course.sections.some((sec) => {
-          if (!sec.startTime || sec.startTime === 'TBA') return false;
-          const [h] = sec.startTime.split(':').map(Number);
-          if (timeFilter === 'MORNING') return h >= 8 && h < 12;
-          if (timeFilter === 'AFTERNOON') return h >= 12 && h < 17;
-          if (timeFilter === 'EVENING') return h >= 17;
-          return true;
-        })
+        course.sections.some(sec => isSectionInTimeSlot(sec, timeFilter))
       );
     }
 
@@ -229,7 +231,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
 
   if (catalogMode === 'plan') return <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
     {modeTabs}
-    <StudyPlanView planId={planId} onSelectPlan={setPlanId} route={planRoute} onSelectRoute={setPlanRoute} courses={courses} enrolledSections={enrolledSections} onBrowseCourse={code => {
+    <StudyPlanView transcript={transcript} planId={planId} onSelectPlan={onSelectPlan} route={planRoute} onSelectRoute={onSelectRoute} courses={courses} enrolledSections={enrolledSections} onBrowseCourse={code => {
       onSelectDept(code.split(' ')[0]);
       setFocusedCourse(code);
       setSearchQuery('');
@@ -248,6 +250,8 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
         <button type="button" onClick={() => setFocusedCourse(null)} className="underline text-emerald-800">Show department</button>
       </div>}
       {/* Header: Title & Department Selector */}
+      <details open={!focusedCourse} className="border-b border-slate-200 bg-slate-50">
+      <summary className="px-4 py-2 text-xs font-semibold cursor-pointer">Browse departments and filters</summary>
       <div className="bg-slate-50 border-b border-slate-200 p-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
@@ -614,6 +618,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
         )}
       </div>
 
+      </details>
       {/* Main Catalog Body */}
       <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50/50">
         {/* 2. Empty State behavior: When no department is chosen */}
@@ -656,6 +661,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
         ) : (
           /* 3. Cascading Display: Courses of selected department */
           filteredCourses.map((course) => {
+            const eligibility = getCourseEligibility(course, transcript, plan, planRoute, enrolledSections);
             const isExpanded = !!expandedCourses[course.courseCode];
 
             // Check if any section of this course is already enrolled
@@ -670,9 +676,9 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             return (
               <div
                 key={course.courseCode}
-                className={`bg-white rounded-lg border transition-all ${
+                className={`${eligibility.state === 'completed' ? 'bg-emerald-50' : eligibility.state === 'eligible' ? 'bg-white' : 'bg-red-50'} rounded-lg border transition-all ${
                   isPartiallyEnrolled
-                    ? 'border-emerald-300 ring-1 ring-emerald-200 shadow-2xs'
+                    ? 'border-blue-300 ring-1 ring-blue-200 shadow-2xs'
                     : 'border-slate-200 hover:border-slate-300 shadow-2xs'
                 }`}
               >
@@ -713,6 +719,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     <h3 className="text-xs font-semibold text-slate-800 truncate m-0">
                       {course.courseName}
                     </h3>
+                    <p className={`text-[11px] mt-1 ${eligibility.state === 'completed' ? 'text-emerald-800' : eligibility.state === 'eligible' ? 'text-slate-600' : 'text-red-700'}`}>{eligibility.reason}</p>
                   </div>
 
                   <div className="text-slate-400 hover:text-slate-600 pt-1 shrink-0">
@@ -727,8 +734,14 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                 {/* Expanded Sections */}
                 {isExpanded && (
                   <div className="border-t border-slate-150 bg-slate-50/70 p-2.5 space-y-2">
+                    <label className="flex gap-2 text-xs font-medium p-1"><input type="checkbox" checked={compatibleOnly} onChange={event => setCompatibleOnly(event.target.checked)} />Show only eligible sections that fit my schedule</label>
+                    <p className="text-[11px] text-slate-500">Sections that fit appear first. Hover or focus a section to preview its time.</p>
                     {course.sections.length === 0 && <p className="text-xs text-slate-500 p-2">Study-plan course. No sections in the current offering data.</p>}
-                    {course.sections.map((section) => {
+                    {[...course.sections].sort((a, b) => Number(checkCoupledSectionConflict(a, course, enrolledSections).hasConflict || sectionAvailability(a).state !== 'eligible') - Number(checkCoupledSectionConflict(b, course, enrolledSections).hasConflict || sectionAvailability(b).state !== 'eligible')).filter(section => !compatibleOnly || enrolledSections.some(item => item.crn === section.crn) || (eligibility.state === 'eligible' && sectionAvailability(section).state === 'eligible' && !checkCoupledSectionConflict(section, course, enrolledSections).hasConflict)).map((section) => {
+                      const availability = sectionAvailability(section);
+                      const sectionEligibility = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites }, transcript, plan, planRoute, enrolledSections);
+                      const academicBlocked = sectionEligibility.state !== 'eligible';
+                      const unavailable = availability.state !== 'eligible';
                       const paired = getPairedSection(section, course);
                       const isEnrolled = enrolledSections.some(s => s.crn === section.crn);
                       const isHovered =
@@ -741,16 +754,23 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                       const hasConflict = conflict.hasConflict && !isEnrolled;
 
                       // Status check
-                      const isClosed = section.status.toLowerCase() === 'closed';
+                      const isClosed = unavailable;
 
                       return (
                         <div
                           key={section.crn}
                           onMouseEnter={() => onHoverSection(section, course)}
                           onMouseLeave={onLeaveSection}
+                          tabIndex={0}
+                          onFocus={() => onHoverSection(section, course)}
+                          onBlur={onLeaveSection}
                           className={`p-2.5 rounded-md border text-xs transition-all ${
-                            isEnrolled
-                              ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-200'
+                            eligibility.state === 'completed'
+                              ? 'bg-emerald-50 border-emerald-300'
+                              : academicBlocked || unavailable || hasConflict
+                              ? 'bg-red-50 border-red-200'
+                              : isEnrolled
+                              ? 'bg-white border-blue-300 ring-1 ring-blue-200'
                               : hasConflict && isHovered
                               ? 'bg-red-50 border-[#ea4335] shadow-xs'
                               : isHovered
@@ -848,6 +868,14 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                 Note: {section.notes}
                               </div>
                             )}
+                            <p className={unavailable ? 'text-red-700' : 'text-slate-600'}>{availability.reason}{section.maxSeats != null ? ` / ${section.maxSeats} capacity` : ''}</p>
+                            {section.campus && <p>{section.campus}</p>}
+                            {section.dates && <p>Meeting dates: {section.dates}</p>}
+                            {section.meetings?.slice(1).map((meeting, index) => <div key={index} className="border-t border-slate-200 pt-1"><p className="font-medium">Additional meeting: {meeting.days.join(', ') || 'TBA'} · {meeting.startTime}–{meeting.endTime}</p><p>{meeting.room} · {meeting.instructor}</p>{meeting.dates && <p>{meeting.dates}</p>}</div>)}
+                            {section.classComponents && <p>Required components: {section.classComponents}</p>}
+                            {section.enrollmentRequirements && <p>SIS requirements: {section.enrollmentRequirements}</p>}
+                            {section.description && <details><summary className="cursor-pointer underline">Course description</summary><p className="mt-1 leading-relaxed">{section.description}</p></details>}
+                            {academicBlocked && <p className={sectionEligibility.state === 'completed' ? 'text-emerald-800' : 'text-red-700'}>{sectionEligibility.reason}</p>}
                           </div>
 
                           {/* Dynamic Conflict Warning Banner (shows paired conflict if any) */}
@@ -874,17 +902,17 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                             ) : (
                               <button
                                 type="button"
-                                disabled={hasConflict || isClosed}
+                                disabled={hasConflict || isClosed || academicBlocked}
                                 onClick={() => onSelectSection(section, course)}
                                 className={`w-full flex items-center justify-center gap-1 py-1 px-3 rounded text-xs font-bold transition-all ${
-                                  hasConflict
+                                  academicBlocked || hasConflict
                                     ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
                                     : isClosed
                                     ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
                                     : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs hover:shadow active:scale-[0.99] cursor-pointer'
                                 }`}
                                 title={
-                                  hasConflict
+                                  academicBlocked ? sectionEligibility.reason : hasConflict
                                     ? conflict.conflictReason || `Cannot add: Conflicts with ${conflict.conflictingCourse} - ${conflict.conflictingSection}`
                                     : isClosed
                                     ? 'Section is closed'
@@ -895,7 +923,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                               >
                                 <Plus className="w-3.5 h-3.5" />
                                 <span>
-                                  {hasConflict
+                                  {academicBlocked ? eligibility.state === 'completed' ? 'Already passed' : 'Requirements not met' : hasConflict
                                     ? conflict.conflictReason?.startsWith('Cannot add')
                                       ? conflict.conflictReason
                                       : `Conflicts with ${conflict.conflictingCourse} - ${conflict.conflictingSection}`

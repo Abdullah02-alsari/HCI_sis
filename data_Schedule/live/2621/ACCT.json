@@ -1,0 +1,421 @@
+[
+  {
+    "department": "ACCT",
+    "courseCode": "ACCT 480",
+    "courseName": "Advanced Data Analysis",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2362",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "GC117",
+        "instructor": "Miss Abeer Awad Alqayidi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "GC117",
+            "instructor": "Miss Abeer Awad Alqayidi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 8,
+        "enrollmentTotal": 22,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Advanced Data Analysis",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "ACCT",
+    "courseCode": "ACCT 201",
+    "courseName": "Introduction to Financial Accounting",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1790",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:15",
+        "room": "BC263",
+        "instructor": "Razan Madani S Aloufi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:15",
+            "room": "BC263",
+            "instructor": "Razan Madani S Aloufi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 1,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MATH 111:Applied Calculus I  (100031)",
+        "prerequisites": "MATH 111",
+        "description": "This course covers essential financial accounting knowledge for business students. It should enable them to understand the process of accounting recording and to prepare the financial statements. It covers the accounting cycle, financial statement preparation, revenue and expense recognition, and the role of financial accounting in decision-making. By the end of the course, students will have acquired the knowledge and skills needed to navigate the world of financial accounting.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "ACCT",
+    "courseCode": "ACCT 203",
+    "courseName": "Financial Accounting",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2665",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "09:00",
+        "endTime": "09:50",
+        "room": "BE201",
+        "instructor": "Muhammad Fahad Malik Bakhsh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 9:00AM - 9:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "09:00",
+            "endTime": "09:50",
+            "room": "BE201",
+            "instructor": "Muhammad Fahad Malik Bakhsh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 9:00AM - 9:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 4,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course provides students with necessary concepts to understand basic\n\naccounting information, economic transactions, accounting cycles and financial\n\nreports in context of hospitality industry.",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2664",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "08:50",
+        "room": "BE201",
+        "instructor": "Muhammad Fahad Malik Bakhsh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 8:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "08:50",
+            "room": "BE201",
+            "instructor": "Muhammad Fahad Malik Bakhsh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 8:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 4,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course provides students with necessary concepts to understand basic\n\naccounting information, economic transactions, accounting cycles and financial\n\nreports in context of hospitality industry.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "ACCT",
+    "courseCode": "ACCT 311",
+    "courseName": "Managerial Accounting",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2662",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BE206",
+        "instructor": "Muhammad Fahad Malik Bakhsh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BE206",
+            "instructor": "Muhammad Fahad Malik Bakhsh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 11,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ACCT 203: Financial Accounting (668400)",
+        "prerequisites": "ACCT 203",
+        "description": "This course introduces managerial accounting concepts and techniques used in the hospitality industry. Students will learn how to use financial information to make informed decisions related to planning, controlling, and evaluating the performance of hospitality operations.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "ACCT",
+    "courseCode": "ACCT 321",
+    "courseName": "Intermediate Accounting",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1762",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC230",
+        "instructor": "Muhammad Fahad Malik Bakhsh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC230",
+            "instructor": "Muhammad Fahad Malik Bakhsh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 9,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ACCT 202:Introduction to Managerial Accounting (668304)",
+        "prerequisites": "ACCT 202",
+        "description": "This unit is the backbone of accounting knowledge. It equips accounting students with the required knowledge in accounting measuring, reporting and disclosure. Topics include analyzing financial statements, recording advanced transactions, valuing assets, and accounting for income taxes. Prepare for a deeper understanding of accounting principles and their application in real-world scenarios.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "ACCT",
+    "courseCode": "ACCT 431",
+    "courseName": "Tax Accounting",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1763",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:15",
+        "room": "GC119",
+        "instructor": "Miss Abeer Awad Alqayidi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 2:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:15",
+            "room": "GC119",
+            "instructor": "Miss Abeer Awad Alqayidi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 2:15PM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "14:20",
+            "endTime": "15:35",
+            "room": "GC119",
+            "instructor": "Miss Abeer Awad Alqayidi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 2:20PM - 3:35PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 20,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ACCT 202: Introduction to Managerial Accounting (668304)",
+        "prerequisites": "ACCT 202",
+        "description": "This course provides an understanding of Zakat and Tax concepts and regulations. It\ndescribes how to prepare, account and audit for zakat and tax calculations for different organizations. In addition, it explains the differences between tax planning, tax avoidance, and tax evasion.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "ACCT",
+    "courseCode": "ACCT 441",
+    "courseName": "Auditing",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1758",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "15:30",
+        "endTime": "16:45",
+        "room": "GC118",
+        "instructor": "Muhammad Fahad Malik Bakhsh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 3:30PM - 4:45PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "15:30",
+            "endTime": "16:45",
+            "room": "GC118",
+            "instructor": "Muhammad Fahad Malik Bakhsh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 3:30PM - 4:45PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 19,
+        "enrollmentTotal": 11,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ACCT 321:Intermediate Accounting (667917)",
+        "prerequisites": "ACCT 321",
+        "description": "This course provides students with an understanding of auditing principles and practices.\nTopics covered include audit planning, risk assessment, internal controls, evidence\ngathering, and reporting. Students will develop skills in applying auditing standards to\nassess financial statements and address ethical considerations. Upon completion, students\nwill be prepared to conduct effective audits and contribute to financial reporting quality.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "department": "ME",
+    "courseCode": "ME 201",
+    "courseName": "Thermodynamics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2611",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "09:20",
+        "endTime": "10:35",
+        "room": "GC117",
+        "instructor": "Hussain Alsadiq",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 9:20AM - 10:35AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "09:20",
+            "endTime": "10:35",
+            "room": "GC117",
+            "instructor": "Hussain Alsadiq",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 9:20AM - 10:35AM"
+          },
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "15:25",
+            "endTime": "16:40",
+            "room": "GC119",
+            "instructor": "Hussain Alsadiq",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 3:25PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 102 General Physics II (100037) &\nMATH 102 Calculus II (100030)",
+        "prerequisites": "PHYS 102 General Physics II (100037) &\nMATH 102 Calculus II (100030)",
+        "description": "Introduction and basic thermodynamic concepts and definitions, System and\ncontrol volume concepts. Properties and behavior of a pure substance, equation of\nstates, table of properties Work and heat, The first law of thermodynamics applied\nto a system and control volume, Internal energy, enthalpy, steady state, Unsteady\nstate, the second law of thermodynamics analysis for the control volume, heat\nengines, refrigerators and heat pumps, Carnot cycle, reversible and irreversible\nprocesses, Entropy, Clausius inequality, principle of the increase of entropy,\nEfficiencies. Entropy of ideal gas.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2612",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "GC119",
+        "instructor": "Hussain Alsadiq",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "GC119",
+            "instructor": "Hussain Alsadiq",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 102 General Physics II (100037) &\nMATH 102 Calculus II (100030)",
+        "prerequisites": "PHYS 102 General Physics II (100037) &\nMATH 102 Calculus II (100030)",
+        "description": "Introduction and basic thermodynamic concepts and definitions, System and\ncontrol volume concepts. Properties and behavior of a pure substance, equation of\nstates, table of properties Work and heat, The first law of thermodynamics applied\nto a system and control volume, Internal energy, enthalpy, steady state, Unsteady\nstate, the second law of thermodynamics analysis for the control volume, heat\nengines, refrigerators and heat pumps, Carnot cycle, reversible and irreversible\nprocesses, Entropy, Clausius inequality, principle of the increase of entropy,\nEfficiencies. Entropy of ideal gas.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

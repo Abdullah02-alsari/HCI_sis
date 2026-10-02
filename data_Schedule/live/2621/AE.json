@@ -1,0 +1,1246 @@
+[
+  {
+    "department": "AE",
+    "courseCode": "AE 211",
+    "courseName": "Introduction to Architecture Design and Graphics",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1798",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC251",
+        "instructor": "Khaled Saleh Kurdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC251",
+            "instructor": "Khaled Saleh Kurdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 7,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "ENGG 103: Introduction to Engineering Drawing (100006)",
+        "prerequisites": "ENGG 103",
+        "description": "This course is an introduction to basic principles of design, composition, form\nmaking, freehand drafting techniques, orthographic projections of plans,\nelevations, sections, 3d drawing, and shade and shadow techniques.,. Each of these topics will be examined holistically, beginning with their historical origins,\ncontemporary applications, and finally in the context of the student’s own artistic\npractice. Two- and three-dimensional solutions will be explored. Projects and class\nmeetings will be structured to help students develop a design process and critique\nskills",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 214",
+    "courseName": "History and Theory of Architecture",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1764",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BC251",
+        "instructor": "Afnan Hamdi A Alnefaie",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BC251",
+            "instructor": "Afnan Hamdi A Alnefaie",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 1:50PM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BC251",
+            "instructor": "Afnan Hamdi A Alnefaie",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ENGG 103 Introduction to Engineering Drawing (100006)",
+        "prerequisites": "ENGG 103 Introduction to Engineering Drawing (100006)",
+        "description": "4. Course General Description:\nThis course presents an introduction to architectural history, contexts, and\nsettlement forms from prehistoric beginnings to contemporary architecture. It will\ncover Middle Eastern and North African civilizations of the Nile Valley,\nMesopotamia, Phoenicia, Crete, the Classical civilizations of Greece and Rome,\nByzantium, and Early Christian architecture; the evolution of western architecture:\nRomanesque and Gothic; the development of architecture in the Islamic context;\nmodern architecture; and city evolution from the mid-eighteenth century, i.e., from\nthe Enlightenment and the Industrial Revolution; modernity, post-modernity, and\ndeconstruction.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 215",
+    "courseName": "Professional Practice & Ethics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1803",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BC251",
+        "instructor": "Khaled Saleh Kurdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BC251",
+            "instructor": "Khaled Saleh Kurdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 34,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ENGG 103 Introduction to Engineering Drawing (100006)",
+        "prerequisites": "ENGG 103 Introduction to Engineering Drawing (100006)",
+        "description": "This course exposes students to the business of conducting an architectural\npractice. The emphasis is placed on understanding the licensing of architects, how\nprofessional architectural firms are organized and administered, methods of\nproject management, agreements and contracts, fees and compensation, ethics,\nthe land use process, and relationships with consultants and contractors. The\ncourse provides an overview of the profession's practice on the market while\nkeeping an eye on the 2030 national vision.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 222",
+    "courseName": "Applications of CAD and BIM Systems",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1806",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC259",
+        "instructor": "Khaled Saleh Kurdi,\nRahaf Khalid Alharbi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC259",
+            "instructor": "Khaled Saleh Kurdi,\nRahaf Khalid Alharbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          },
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "Coursera platform",
+            "instructor": "Khaled Saleh Kurdi,\nRahaf Khalid Alharbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "ENGG103: Intro to Engineering Drawing (100006)",
+        "prerequisites": "ENGG 103",
+        "description": "CAD Application is a basic course for all undergraduate Architectural Engineering\n\nprograms. This course is considered as basic course in Computer Added Design and\n\nDrawing. This course is aimed at providing basic mastering of the fundamentals of\n\ndigital Modelling.\n\nThe aim of this course is to explore current CAD technologies and develop realistic\n\nvirtual products. At the end of the course, the students will understand a variety of\n\nterms and terminologies as applied to BIM (Building-Information Modelling). The\n\ncourse demonstrates the use of an industry standard operating system to create\n\n2D and 3D digital fabrication and parametric design.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 301",
+    "courseName": "Fluid Mechanics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2468",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC267",
+        "instructor": "Mr Hamdi Alsakkaf",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC267",
+            "instructor": "Mr Hamdi Alsakkaf",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 3,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGG 203: Statics and Dynamics (668086) &\nME 201: Thermodynamics (667936)",
+        "prerequisites": "ENGG 203: Statics and Dynamics (668086) &\nME 201: Thermodynamics (667936)",
+        "description": "To provide students with a basic understanding of the wide topic of fluid mechanics.\nThroughout the course, students will be equipped with the necessary tools to apply\ndimensional analysis, determine pressure at various locations, use Bernoulli’s\nequation, identify different fluid characteristics, apply continuity, momentum, and\nenergy equations, compute resistance losses in pipe flows, and formulate the\nrequirements for dynamic similarity.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2469",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC267",
+        "instructor": "Mr Hamdi Alsakkaf",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BC267",
+            "instructor": "Mr Hamdi Alsakkaf",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 3,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "ENGG 203: Statics and Dynamics (668086) &\nME 201: Thermodynamics (667936)",
+        "prerequisites": "ENGG 203: Statics and Dynamics (668086) &\nME 201: Thermodynamics (667936)",
+        "description": "To provide students with a basic understanding of the wide topic of fluid mechanics.\nThroughout the course, students will be equipped with the necessary tools to apply\ndimensional analysis, determine pressure at various locations, use Bernoulli’s\nequation, identify different fluid characteristics, apply continuity, momentum, and\nenergy equations, compute resistance losses in pipe flows, and formulate the\nrequirements for dynamic similarity.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 311",
+    "courseName": "Architectural Design II",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2613",
+        "section": "LB05-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "11:20",
+        "room": "BC251",
+        "instructor": "Hosam Mohammed Qadri,\nHala Yousef Alharib",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 8:00AM - 11:20AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "11:20",
+            "room": "BC251",
+            "instructor": "Hosam Mohammed Qadri,\nHala Yousef Alharib",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 11:20AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "11:20",
+            "room": "BC249",
+            "instructor": "Hosam Mohammed Qadri,\nHala Yousef Alharib",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 11:20AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "AE 212: Architectural Design I (667941)",
+        "prerequisites": "AE 212",
+        "description": "This course is an architecture studio that focuses on the environment and\nsustainability. It aims to introduce environmental and sustainable design strategies\nin response to climate, human comfort, energy consumption, and economic and\nsocial aspects. It focuses on integrating sustainable and passive design principles\ninto conceptual and practical architectural design. Topics will include the\nfundamentals of sustainable building and design, energy-efficient design,\ndaylighting, “green” material selection, and other sustainable initiatives. Studio\nwork is individual development of design projects and studies.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 312",
+    "courseName": "Construction Economy",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2516",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:40",
+        "room": "ONLINE",
+        "instructor": "Ammar Alkaseeh,\nRahaf Khalid Alharbi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 6:00PM - 7:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:40",
+            "room": "ONLINE",
+            "instructor": "Ammar Alkaseeh,\nRahaf Khalid Alharbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 6:00PM - 7:40PM"
+          }
+        ],
+        "maxSeats": 70,
+        "availableSeats": 9,
+        "enrollmentTotal": 61,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "AE 232: (667945)",
+        "prerequisites": "AE 232",
+        "description": "Introduction to the basic concepts and principles of engineering and construction economics. It covers the different cost components, cost estimation techniques, cash flow analysis, and time value of money. It also covers the main components of construction cost in relation to quality and time. Cost of materials, labors, equipment, overhead and profit. Work breakdown structure and quantity take off. Bid preparations, tenders, and contracts awards.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 313",
+    "courseName": "Thermofluids",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2614",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Tuesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC251",
+        "instructor": "Hussain Alsadiq",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoTu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Tuesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC251",
+            "instructor": "Hussain Alsadiq",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoTu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 12,
+        "enrollmentTotal": 8,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 102: General Physics II (100037),\nMATH 102: Calculus II (100030), and\nENGG 221: Statics and Strength of Materials (668485)",
+        "prerequisites": "PHYS 102: General Physics II (100037),\nMATH 102: Calculus II (100030), and\nENGG 221: Statics and Strength of Materials (668485)",
+        "description": "This course provides an overview of the basic principles and real-world uses of\nthermodynamics and fluid mechanics. It includes discussions on control mass and\ncontrol volume, thermodynamic characteristics, the laws of thermodynamics,\nintroductory cycle analysis, entropy creation, fluid dynamics, continuity,\nmomentum, and energy equations, dimensional analysis, as well as pipe flow\nanalysis.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2616",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "09:00",
+        "endTime": "10:40",
+        "room": "BC119",
+        "instructor": "Hussain Alsadiq",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 9:00AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "09:00",
+            "endTime": "10:40",
+            "room": "BC119",
+            "instructor": "Hussain Alsadiq",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 9:00AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 12,
+        "enrollmentTotal": 8,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 102: General Physics II (100037),\nMATH 102: Calculus II (100030), and\nENGG 221: Statics and Strength of Materials (668485)",
+        "prerequisites": "PHYS 102: General Physics II (100037),\nMATH 102: Calculus II (100030), and\nENGG 221: Statics and Strength of Materials (668485)",
+        "description": "This course provides an overview of the basic principles and real-world uses of\nthermodynamics and fluid mechanics. It includes discussions on control mass and\ncontrol volume, thermodynamic characteristics, the laws of thermodynamics,\nintroductory cycle analysis, entropy creation, fluid dynamics, continuity,\nmomentum, and energy equations, dimensional analysis, as well as pipe flow\nanalysis.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2615",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "15:50",
+        "room": "BC249",
+        "instructor": "Hussain Alsadiq",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 3:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "BC249",
+            "instructor": "Hussain Alsadiq",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 3:00PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 12,
+        "enrollmentTotal": 8,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 102: General Physics II (100037),\nMATH 102: Calculus II (100030), and\nENGG 221: Statics and Strength of Materials (668485)",
+        "prerequisites": "PHYS 102: General Physics II (100037),\nMATH 102: Calculus II (100030), and\nENGG 221: Statics and Strength of Materials (668485)",
+        "description": "This course provides an overview of the basic principles and real-world uses of\nthermodynamics and fluid mechanics. It includes discussions on control mass and\ncontrol volume, thermodynamic characteristics, the laws of thermodynamics,\nintroductory cycle analysis, entropy creation, fluid dynamics, continuity,\nmomentum, and energy equations, dimensional analysis, as well as pipe flow\nanalysis.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 331",
+    "courseName": "Building Construction, Materials, Technology II",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2261",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BC251",
+        "instructor": "Haitham Farouk Rashed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BC251",
+            "instructor": "Haitham Farouk Rashed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 6,
+        "enrollmentTotal": 14,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "AE 232: Building Construction, Material and Technology I (667945)",
+        "prerequisites": "AE 232: Building Construction, Material and Technology I (667945)",
+        "description": "This course introduces the state-of-the-art and major innovations in building\ntechnologies and structural, enclosure, mechanical, and interior systems. The\ncourse continues the mandate for total building performance, clarifying the full\nrange of building performance mandates required in today's architecture. It also\nfocuses on construction phases, working details, descriptions, and techniques. The\ncourse identifies a variety of systems, methods, and materials used for building\nconstruction technology and develops an understanding of architectural details and\nfinishing. It improves the skills of students in detailed drawings. The course also\nincluded site visits for construction project sites.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      },
+      {
+        "crn": "1815",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC251",
+        "instructor": "Haitham Farouk Rashed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC251",
+            "instructor": "Haitham Farouk Rashed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 6,
+        "enrollmentTotal": 14,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "AE 232: Building Construction, Material and Technology I (667945)",
+        "prerequisites": "AE 232: Building Construction, Material and Technology I (667945)",
+        "description": "This course introduces the state-of-the-art and major innovations in building\ntechnologies and structural, enclosure, mechanical, and interior systems. The\ncourse continues the mandate for total building performance, clarifying the full\nrange of building performance mandates required in today's architecture. It also\nfocuses on construction phases, working details, descriptions, and techniques. The\ncourse identifies a variety of systems, methods, and materials used for building\nconstruction technology and develops an understanding of architectural details and\nfinishing. It improves the skills of students in detailed drawings. The course also\nincluded site visits for construction project sites.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 343",
+    "courseName": "Mechanical Systems in Buildings",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2675",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "16:45",
+        "endTime": "18:00",
+        "room": "ONLINE",
+        "instructor": "Yahya Mohammed Alshanqiti",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 4:45PM - 6:00PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "16:45",
+            "endTime": "18:00",
+            "room": "ONLINE",
+            "instructor": "Yahya Mohammed Alshanqiti",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 4:45PM - 6:00PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGG 203: Static and Dynamic (668086)\nor\nENGG 221 (668485)",
+        "prerequisites": "ENGG 203: Static and Dynamic (668086)\nor\nENGG 221 (668485)",
+        "description": "This course covers an introduction to all the mechanical systems of the building.\nTopics included: Mechanical services required in different building types. Human\nthermal comfort in relation to heating, cooling and humidification; environmental\nsystems and energy consumption; mechanical ventilation and air movement.\nenergy loads and initial costs. Smoke and fire control; the different types of water\npiping; sanitary systems, plumbing, sewerage and health environment concerns.\nUse of vertical transportation systems; water heating and cold storage; solar energy\nand oil and gas storage. It includes the needed computer applications related to the\nfield.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2676",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BC249",
+        "instructor": "Yahya Mohammed Alshanqiti",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BC249",
+            "instructor": "Yahya Mohammed Alshanqiti",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGG 203: Static and Dynamic (668086)\nor\nENGG 221 (668485)",
+        "prerequisites": "ENGG 203: Static and Dynamic (668086)\nor\nENGG 221 (668485)",
+        "description": "This course covers an introduction to all the mechanical systems of the building.\nTopics included: Mechanical services required in different building types. Human\nthermal comfort in relation to heating, cooling and humidification; environmental\nsystems and energy consumption; mechanical ventilation and air movement.\nenergy loads and initial costs. Smoke and fire control; the different types of water\npiping; sanitary systems, plumbing, sewerage and health environment concerns.\nUse of vertical transportation systems; water heating and cold storage; solar energy\nand oil and gas storage. It includes the needed computer applications related to the\nfield.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 344",
+    "courseName": "HVAC Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1820",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "ONLINE",
+        "instructor": "Yahya Mohammed Alshanqiti",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "ONLINE",
+            "instructor": "Yahya Mohammed Alshanqiti",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 3:40PM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "ONLINE",
+            "instructor": "Yahya Mohammed Alshanqiti",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 13,
+        "enrollmentTotal": 7,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "AE 301: Fluid Mechanics (667938)",
+        "prerequisites": "AE 301",
+        "description": "This course introduces the fundamental principles and engineering procedures for\nthe design of heating, ventilating, and air conditioning systems; HVAC system\ncharacteristics; system and equipment selection; and duct design and layout. The\ncourse also covers energy conservation techniques and computer applications and\ntools related to the field.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1944",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BC224",
+        "instructor": "Yahya Mohammed Alshanqiti",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BC224",
+            "instructor": "Yahya Mohammed Alshanqiti",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 13,
+        "enrollmentTotal": 7,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "AE 301: Fluid Mechanics (667938)",
+        "prerequisites": "AE 301",
+        "description": "This course introduces the fundamental principles and engineering procedures for\nthe design of heating, ventilating, and air conditioning systems; HVAC system\ncharacteristics; system and equipment selection; and duct design and layout. The\ncourse also covers energy conservation techniques and computer applications and\ntools related to the field.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 394",
+    "courseName": "Summer Field Experience II",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2679",
+        "section": "L01-FLD",
+        "type": "Field",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Haitham Farouk Rashed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Haitham Farouk Rashed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 1,
+        "availableSeats": 0,
+        "enrollmentTotal": 1,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Field Studies Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Summer Field Experience II",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 418",
+    "courseName": "Advanced Topics in Sustainable Building Design",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1821",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BC249",
+        "instructor": "Aram Malik F Alshareef",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BC249",
+            "instructor": "Aram Malik F Alshareef",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 6,
+        "enrollmentTotal": 14,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course will provide an overview of the social, environmental, and economic\naspects of sustainability and how this pertains to the built environment, with a\nconcentration on “Sustainable Building Design.” Students will consider the\ndevelopment of industrial society and examine key trends and events in the history\nof conservation and environmental reform in order to better understand current\nsocial, environmental, and economic problems. Students will evaluate the long-\nterm sustainability of current systems and practices and propose a solution to a\ncurrent problem that balances economic, environmental, and social interests. The\ncourse covers sustainability, sustainable development, sustainable design,\nsustainable buildings, and sustainable building rating systems.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 433",
+    "courseName": "LEED Laboratory",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2262",
+        "section": "LB01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "20:30",
+        "room": "ONLINE",
+        "instructor": "Rawdah Alzahrani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 6:00PM - 8:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "20:30",
+            "room": "ONLINE",
+            "instructor": "Rawdah Alzahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 6:00PM - 8:30PM"
+          }
+        ],
+        "maxSeats": 50,
+        "availableSeats": 0,
+        "enrollmentTotal": 51,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "AE 232: Building Construction, Materials & Technology I (667945)",
+        "prerequisites": "AE 232",
+        "description": "This course introduces students to the concept of green and sustainable buildings.\nIn this course, students are introduced to the main features of green buildings and\nhow to advance further in sustainable design. This course investigates the basic\nprinciples, theories, and practices of sustainable architecture and design, with an\nemphasis on contemporary approaches. Over the semester, students will become\nfamiliar with the LEED rating system (Scorecard) as well as the context for decisions made in the realm of green buildings. Successful course completion can prepare the student for the LEED Green Associate Exams.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 461",
+    "courseName": "Construction Economy",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1822",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:40",
+        "room": "ONLINE",
+        "instructor": "Ammar Alkaseeh,\nRahaf Khalid Alharbi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 6:00PM - 7:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:40",
+            "room": "ONLINE",
+            "instructor": "Ammar Alkaseeh,\nRahaf Khalid Alharbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 6:00PM - 7:40PM"
+          }
+        ],
+        "maxSeats": 70,
+        "availableSeats": 21,
+        "enrollmentTotal": 49,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Introduction to the basic concepts and principles of engineering and construction\neconomics. It covers the different cost components, cost estimation techniques,\ncash flow analysis, and time value of money. It also covers the main components of\nconstruction cost in relation to quality and time. Cost of materials, labors,\nequipment, overhead and profit. Work breakdown structure and quantity take off.\nBid preparations, tenders, and contracts awards.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 474",
+    "courseName": "Professional Practice and Ethics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2544",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BC251",
+        "instructor": "Khaled Saleh Kurdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BC251",
+            "instructor": "Khaled Saleh Kurdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 34,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "To provide students with a basic understanding of the wide topic of fluid mechanics.\nThroughout the course, students will be equipped with the necessary tools to apply\ndimensional analysis, determine pressure at various locations, use Bernoulli’s\nequation, identify different fluid characteristics, apply continuity, momentum, and\nenergy equations, compute resistance losses in pipe flows, and formulate the\nrequirements for dynamic similarity.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 491",
+    "courseName": "Capstone Project I",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2517",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BC224",
+        "instructor": "Haitham Farouk Rashed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BC224",
+            "instructor": "Haitham Farouk Rashed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 10,
+        "availableSeats": 3,
+        "enrollmentTotal": 7,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "Level 6",
+        "prerequisites": "Level 6",
+        "description": "This course represents the first step of the two (2) parts of graduation projects,\n\nwhere in both parts, students can demonstrate the full extent of their learning. This\n\ncourse (Capstone 1) is structured to familiarize students with identifying and\n\nresearching relevant to their professional goals. The course also brings the students\n\ntogether in a mass lecture and seminar format to achieve central goals: to provide\n\nknowledge and information through research methodology and scholarly writing,\n\nand to understand how records and documentation in organized manners are vital\n\nin the design process. All the research analysis and findings will be the foundation\n\nfor establishing the design project in Capstone 2.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "AE",
+    "courseCode": "AE 492",
+    "courseName": "Capstone Project II",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2523",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "16:20",
+        "room": "TBA",
+        "instructor": "Ammar Alkaseeh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 4:20PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "16:20",
+            "room": "TBA",
+            "instructor": "Ammar Alkaseeh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 4:20PM"
+          },
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "09:00",
+            "endTime": "10:40",
+            "room": "TBA",
+            "instructor": "Ammar Alkaseeh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 9:00AM - 10:40AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "09:00",
+            "endTime": "10:40",
+            "room": "TBA",
+            "instructor": "Ammar Alkaseeh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 9:00AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 12,
+        "enrollmentTotal": 8,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "AE 491: Capstone Project I (667965)",
+        "prerequisites": "AE 491",
+        "description": "This capstone project gives students the opportunity to demonstrate the full extent\n\nof their learning. The course supports this opportunity by teaching students how to\n\nintegrate architectural ideas and technical systems in ways that enrich the\n\narchitectural experience. Students produce a coherent architectural proposal that\n\nuses a critical, disciplinary-based mode of design thinking to frame and direct an\n\nintegrated systems approach to architectural design. This course is the second step\n\nof the Capstone Design Project after the course “Capstone Design Project I.\" This\n\ncourse is a semester-long project that covers three main components. The first part\n\nfocuses on conceptual, strategic, and formal skills. The second part focuses on the\n\ndemonstration of synthesis and integration. The third part (a design project) focuses\n\non process and craft. The project aims to provide the students with an opportunity\n\nto implement the concepts and techniques appropriate to a design. A report on the\n\nproject should be submitted, and the student should be examined orally.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

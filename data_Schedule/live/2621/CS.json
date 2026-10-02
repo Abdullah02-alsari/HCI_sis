@@ -1,0 +1,3103 @@
+[
+  {
+    "department": "CS",
+    "courseCode": "CS 111",
+    "courseName": "Introduction to Computing and Programming",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1577",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC260",
+        "instructor": "Mohammed Esam Temraz",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC260",
+            "instructor": "Mohammed Esam Temraz",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1579",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC269",
+        "instructor": "Mohammed Esam Temraz",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC269",
+            "instructor": "Mohammed Esam Temraz",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1580",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC260",
+        "instructor": "Mohammed Esam Temraz",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC260",
+            "instructor": "Mohammed Esam Temraz",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1581",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC269",
+        "instructor": "Ali Hasan Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC269",
+            "instructor": "Ali Hasan Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 3,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1962",
+        "section": "L05-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC270",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC270",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 6,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2269",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC260",
+        "instructor": "Mohammed Esam Temraz",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC260",
+            "instructor": "Mohammed Esam Temraz",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2270",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC269",
+        "instructor": "Mohammed Esam Temraz",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC269",
+            "instructor": "Mohammed Esam Temraz",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2271",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC260",
+        "instructor": "Mohammed Esam Temraz",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC260",
+            "instructor": "Mohammed Esam Temraz",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2272",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC269",
+        "instructor": "Ali Hasan Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC269",
+            "instructor": "Ali Hasan Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 3,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2273",
+        "section": "LB05-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC270",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC270",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 6,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The course has two main objectives. First is to introduce the general field of computer science.\nLearners will learn about introduction to computing logic, basics of data representation,\ncomputer organization, and problem-solving techniques, leading to writing algorithms. Second\nis to introduce the concept of programming. Programming is the way that computer scientists\nexpress their ideas and implement solutions to problems. Students learn the characteristics of\ncomputer programming using Python, a general-purpose high-level programming language.\nStudents will design, code, and debug computer programs. The course will cover basic\nprogramming constructs including, but not limited to: conditions, iterations, and functions. No\nknowledge of programming is required.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 112",
+    "courseName": "Object Oriented Programming",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1585",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC269",
+        "instructor": "Ali Hasan Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC269",
+            "instructor": "Ali Hasan Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "The course includes principles of object-oriented programming including classes, relationships\nbetween classes, inheritance, polymorphism, encapsulation, and information hiding; Principles of\nobject-oriented design; program debugging; error handling and documentation techniques;\nimplementation and simple analysis of fundamental algorithms for sorting and searching; event driven programming and the use of libraries for user interfaces.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1587",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "BC269",
+        "instructor": "Ali Hasan Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 2:35PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "14:35",
+            "endTime": "15:50",
+            "room": "BC269",
+            "instructor": "Ali Hasan Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 2:35PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 10,
+        "enrollmentTotal": 14,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "The course includes principles of object-oriented programming including classes, relationships\nbetween classes, inheritance, polymorphism, encapsulation, and information hiding; Principles of\nobject-oriented design; program debugging; error handling and documentation techniques;\nimplementation and simple analysis of fundamental algorithms for sorting and searching; event driven programming and the use of libraries for user interfaces.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1588",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC271",
+        "instructor": "AlBara Khalifa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC271",
+            "instructor": "AlBara Khalifa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "The course includes principles of object-oriented programming including classes, relationships\nbetween classes, inheritance, polymorphism, encapsulation, and information hiding; Principles of\nobject-oriented design; program debugging; error handling and documentation techniques;\nimplementation and simple analysis of fundamental algorithms for sorting and searching; event driven programming and the use of libraries for user interfaces.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1586",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC259",
+        "instructor": "Ali Hasan Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC259",
+            "instructor": "Ali Hasan Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 2,
+        "enrollmentTotal": 22,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "The course includes principles of object-oriented programming including classes, relationships\nbetween classes, inheritance, polymorphism, encapsulation, and information hiding; Principles of\nobject-oriented design; program debugging; error handling and documentation techniques;\nimplementation and simple analysis of fundamental algorithms for sorting and searching; event driven programming and the use of libraries for user interfaces.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1590",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC270",
+        "instructor": "Ali Hasan Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC270",
+            "instructor": "Ali Hasan Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 15,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "The course includes principles of object-oriented programming including classes, relationships\nbetween classes, inheritance, polymorphism, encapsulation, and information hiding; Principles of\nobject-oriented design; program debugging; error handling and documentation techniques;\nimplementation and simple analysis of fundamental algorithms for sorting and searching; event driven programming and the use of libraries for user interfaces.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1591",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC270",
+        "instructor": "AlBara Khalifa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC270",
+            "instructor": "AlBara Khalifa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 6,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "The course includes principles of object-oriented programming including classes, relationships\nbetween classes, inheritance, polymorphism, encapsulation, and information hiding; Principles of\nobject-oriented design; program debugging; error handling and documentation techniques;\nimplementation and simple analysis of fundamental algorithms for sorting and searching; event driven programming and the use of libraries for user interfaces.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1592",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC259",
+        "instructor": "AlBara Khalifa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC259",
+            "instructor": "AlBara Khalifa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 8,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "The course includes principles of object-oriented programming including classes, relationships\nbetween classes, inheritance, polymorphism, encapsulation, and information hiding; Principles of\nobject-oriented design; program debugging; error handling and documentation techniques;\nimplementation and simple analysis of fundamental algorithms for sorting and searching; event driven programming and the use of libraries for user interfaces.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 113",
+    "courseName": "Introduction to Programming for Engineers",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1698",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC223",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BC223",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 10:50AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BC228",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 10:00AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 42,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The main objective of this course is to teach Python as a powerful tool for engineers to conduct numerical and scientific calculations, as well as effectively present their results through visualizations to prepare them for future courses or a career that requires knowledge of the language. The focus will be on the core principles of the programming language and its application in scientific and statistical computations. Key libraries commonly used in engineering and data science will be introduced with practical examples, and students will have the opportunity to explore those most relevant to their own work and interests through a project.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1699",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "09:00",
+        "endTime": "09:50",
+        "room": "BC259",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 9:00AM - 9:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "09:00",
+            "endTime": "09:50",
+            "room": "BC259",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 9:00AM - 9:50AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 4,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The main objective of this course is to teach Python as a powerful tool for engineers to conduct numerical and scientific calculations, as well as effectively present their results through visualizations to prepare them for future courses or a career that requires knowledge of the language. The focus will be on the core principles of the programming language and its application in scientific and statistical computations. Key libraries commonly used in engineering and data science will be introduced with practical examples, and students will have the opportunity to explore those most relevant to their own work and interests through a project.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1701",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC269",
+        "instructor": "Ali Makky A Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC269",
+            "instructor": "Ali Makky A Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The main objective of this course is to teach Python as a powerful tool for engineers to conduct numerical and scientific calculations, as well as effectively present their results through visualizations to prepare them for future courses or a career that requires knowledge of the language. The focus will be on the core principles of the programming language and its application in scientific and statistical computations. Key libraries commonly used in engineering and data science will be introduced with practical examples, and students will have the opportunity to explore those most relevant to their own work and interests through a project.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1702",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC269",
+        "instructor": "Ali Makky A Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC269",
+            "instructor": "Ali Makky A Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 1,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The main objective of this course is to teach Python as a powerful tool for engineers to conduct numerical and scientific calculations, as well as effectively present their results through visualizations to prepare them for future courses or a career that requires knowledge of the language. The focus will be on the core principles of the programming language and its application in scientific and statistical computations. Key libraries commonly used in engineering and data science will be introduced with practical examples, and students will have the opportunity to explore those most relevant to their own work and interests through a project.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1703",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC271",
+        "instructor": "Ali Makky A Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC271",
+            "instructor": "Ali Makky A Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 9,
+        "enrollmentTotal": 15,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "The main objective of this course is to teach Python as a powerful tool for engineers to conduct numerical and scientific calculations, as well as effectively present their results through visualizations to prepare them for future courses or a career that requires knowledge of the language. The focus will be on the core principles of the programming language and its application in scientific and statistical computations. Key libraries commonly used in engineering and data science will be introduced with practical examples, and students will have the opportunity to explore those most relevant to their own work and interests through a project.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 115",
+    "courseName": "Introduction to Computing for Business",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1974",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BE213",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BE213",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "This course provides an introduction to computer concepts from a business perspective. The course covers information processing, problem solving, and microcomputer software packages. This course is designed as a first comprehensive business-computing course for students who have some previous computer experience. Emphasis of this course is placed on solving business problems using MICROSOFT® (MS) OFFICE 365 application software.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1978",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BC269",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BC269",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085)",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085)",
+        "description": "This course provides an introduction to computer concepts from a business perspective. The course covers information processing, problem solving, and microcomputer software packages. This course is designed as a first comprehensive business-computing course for students who have some previous computer experience. Emphasis of this course is placed on solving business problems using MICROSOFT® (MS) OFFICE 365 application software.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 117",
+    "courseName": "Computer Application I",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2354",
+        "section": "L01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BE213",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BE213",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 5,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "A basic, introductory course in computers using computer applications. This course focuses on\nbusiness productivity software applications including word processing, spreadsheet, presentations,\nand databases. The student will receive hands on experience in MS Windows, Word, Excel,\nPowerPoint and other programs.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 141",
+    "courseName": "Introduction to Computing for Engineers",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2673",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "15:45",
+        "endTime": "16:35",
+        "room": "ONLINE",
+        "instructor": "Osama Mohammed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 3:45PM - 4:35PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "15:45",
+            "endTime": "16:35",
+            "room": "ONLINE",
+            "instructor": "Osama Mohammed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 3:45PM - 4:35PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 10,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085) &",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085) &",
+        "description": "The course provides an introduction to computing logic, algorithmic thinking, and programming\nconstructs using MATLAB, a programming language and computing environment. Knowledge\nobtained in this course will enable students use computer as an instrument to solve computing\nproblems. Topics include an introduction to programming in MATLAB, including matrix\noperations, functions, arrays, loops and structures, working with data files and plotting. No\nprevious programming experience is required.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2674",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "19:15",
+        "endTime": "21:45",
+        "room": "ONLINE",
+        "instructor": "Osama Mohammed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 7:15PM - 9:45PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "19:15",
+            "endTime": "21:45",
+            "room": "ONLINE",
+            "instructor": "Osama Mohammed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 7:15PM - 9:45PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 10,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "PCS 001: Preparatory Computer Skills (668085) &",
+        "prerequisites": "PCS 001: Preparatory Computer Skills (668085) &",
+        "description": "The course provides an introduction to computing logic, algorithmic thinking, and programming\nconstructs using MATLAB, a programming language and computing environment. Knowledge\nobtained in this course will enable students use computer as an instrument to solve computing\nproblems. Topics include an introduction to programming in MATLAB, including matrix\noperations, functions, arrays, loops and structures, working with data files and plotting. No\nprevious programming experience is required.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 201",
+    "courseName": "Introduction to Discrete Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2657",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:15",
+        "room": "ONLINE",
+        "instructor": "Osama Mohammed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 6:00PM - 7:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:15",
+            "room": "ONLINE",
+            "instructor": "Osama Mohammed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 6:00PM - 7:15PM"
+          }
+        ],
+        "maxSeats": 35,
+        "availableSeats": 0,
+        "enrollmentTotal": 38,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "The course is intended to mainly cover the topics of fundamental mathematical structures and\nlogical principles that are relevant to Computer Science. In this course students will be encouraged\nto develop an appreciation for how modern mathematics provides a sound foundation upon which\nto build a rich and robust understanding of the elements of computing. It also provides students\nwith an introduction to essential elements of mathematics for computing, which include formal\nlogic, sets, relations and functions, elementary theorem-proving methods, with an emphasis on\ninduction, combinatorial, and graph theory.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1593",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "BC217",
+        "instructor": "Osama Mohammed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "BC217",
+            "instructor": "Osama Mohammed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "The course is intended to mainly cover the topics of fundamental mathematical structures and\nlogical principles that are relevant to Computer Science. In this course students will be encouraged\nto develop an appreciation for how modern mathematics provides a sound foundation upon which\nto build a rich and robust understanding of the elements of computing. It also provides students\nwith an introduction to essential elements of mathematics for computing, which include formal\nlogic, sets, relations and functions, elementary theorem-proving methods, with an emphasis on\ninduction, combinatorial, and graph theory.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1595",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC270",
+        "instructor": "Osama Mohammed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC270",
+            "instructor": "Osama Mohammed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "The course is intended to mainly cover the topics of fundamental mathematical structures and\nlogical principles that are relevant to Computer Science. In this course students will be encouraged\nto develop an appreciation for how modern mathematics provides a sound foundation upon which\nto build a rich and robust understanding of the elements of computing. It also provides students\nwith an introduction to essential elements of mathematics for computing, which include formal\nlogic, sets, relations and functions, elementary theorem-proving methods, with an emphasis on\ninduction, combinatorial, and graph theory.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 211",
+    "courseName": "Data Structures and Algorithms",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1597",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "BC259",
+        "instructor": "Masud Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 2:35PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "14:35",
+            "endTime": "15:50",
+            "room": "BC259",
+            "instructor": "Masud Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 2:35PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 0,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "This course discusses fundamental concepts of data structures and the algorithms that proceed from\nthem. Topics to be covered include the implementation and use of linked lists, stacks, queues, trees,\npriority queues, heaps and graphs, with an emphasis on recursion, abstract data types, object-oriented design, and associated algorithms and complexity issues.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1598",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC269",
+        "instructor": "Masud Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC269",
+            "instructor": "Masud Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 9,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "This course discusses fundamental concepts of data structures and the algorithms that proceed from\nthem. Topics to be covered include the implementation and use of linked lists, stacks, queues, trees,\npriority queues, heaps and graphs, with an emphasis on recursion, abstract data types, object-oriented design, and associated algorithms and complexity issues.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1601",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "BC260",
+        "instructor": "Masud Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "BC260",
+            "instructor": "Masud Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 4,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "This course discusses fundamental concepts of data structures and the algorithms that proceed from\nthem. Topics to be covered include the implementation and use of linked lists, stacks, queues, trees,\npriority queues, heaps and graphs, with an emphasis on recursion, abstract data types, object-oriented design, and associated algorithms and complexity issues.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1599",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC217",
+        "instructor": "Masud Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC217",
+            "instructor": "Masud Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 2,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "This course discusses fundamental concepts of data structures and the algorithms that proceed from\nthem. Topics to be covered include the implementation and use of linked lists, stacks, queues, trees,\npriority queues, heaps and graphs, with an emphasis on recursion, abstract data types, object-oriented design, and associated algorithms and complexity issues.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1600",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC217",
+        "instructor": "Masud Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC217",
+            "instructor": "Masud Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 2,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "This course discusses fundamental concepts of data structures and the algorithms that proceed from\nthem. Topics to be covered include the implementation and use of linked lists, stacks, queues, trees,\npriority queues, heaps and graphs, with an emphasis on recursion, abstract data types, object-oriented design, and associated algorithms and complexity issues.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1602",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC271",
+        "instructor": "Masud Hasan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC271",
+            "instructor": "Masud Hasan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 8,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112: Object Oriented Programming (100044)",
+        "prerequisites": "CS 112: Object Oriented Programming (100044)",
+        "description": "This course discusses fundamental concepts of data structures and the algorithms that proceed from\nthem. Topics to be covered include the implementation and use of linked lists, stacks, queues, trees,\npriority queues, heaps and graphs, with an emphasis on recursion, abstract data types, object-oriented design, and associated algorithms and complexity issues.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 217",
+    "courseName": "Computer Application II",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2004",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BE213",
+        "instructor": "Mohammed Alturi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BE213",
+            "instructor": "Mohammed Alturi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 7,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 117: Computer Application I (668367)",
+        "prerequisites": "CS 117",
+        "description": "This course is designed to cover the knowledge and skills in the application of computer. It gives\nnecessary knowledge of computers, computational techniques, file and data structure. Learners will\nalso be trained in the latest trends in spread sheets in MS Excel Programming and make effective\nuse of a table and graphic management package in order to produce quality documents.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      },
+      {
+        "crn": "2542",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Yousef Alghamdi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Yousef Alghamdi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 7,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 117: Computer Application I (668367)",
+        "prerequisites": "CS 117",
+        "description": "This course is designed to cover the knowledge and skills in the application of computer. It gives\nnecessary knowledge of computers, computational techniques, file and data structure. Learners will\nalso be trained in the latest trends in spread sheets in MS Excel Programming and make effective\nuse of a table and graphic management package in order to produce quality documents.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 221",
+    "courseName": "Fundamentals of Operating Systems",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1658",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC223",
+        "instructor": "Mr Mohammed Al-Qadhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC223",
+            "instructor": "Mr Mohammed Al-Qadhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:50AM - 12:05PM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC230",
+            "instructor": "Mr Mohammed Al-Qadhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 0,
+        "enrollmentTotal": 34,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS 112 : Object Oriented Programming (100044)",
+        "description": "This course provides an introduction to operating system design and implementation. The course will start with a brief historical perspective of the evolution of operating systems, and will further discuss the tradeoffs that can be made between performance and functionality during the design and implementation of an operating system. Particular emphasis will be given to three major OS subsystems: process management (processes, threads, CPU scheduling, synchronization, and deadlock), memory management (segmentation, paging, swapping), file systems, and operating systems protection and security.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1659",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BB114",
+        "instructor": "AlBara Khalifa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BB114",
+            "instructor": "AlBara Khalifa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 0,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS 112 : Object Oriented Programming (100044)",
+        "description": "This course provides an introduction to operating system design and implementation. The course will start with a brief historical perspective of the evolution of operating systems, and will further discuss the tradeoffs that can be made between performance and functionality during the design and implementation of an operating system. Particular emphasis will be given to three major OS subsystems: process management (processes, threads, CPU scheduling, synchronization, and deadlock), memory management (segmentation, paging, swapping), file systems, and operating systems protection and security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1660",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BB114",
+        "instructor": "AlBara Khalifa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BB114",
+            "instructor": "AlBara Khalifa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 0,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS 112 : Object Oriented Programming (100044)",
+        "description": "This course provides an introduction to operating system design and implementation. The course will start with a brief historical perspective of the evolution of operating systems, and will further discuss the tradeoffs that can be made between performance and functionality during the design and implementation of an operating system. Particular emphasis will be given to three major OS subsystems: process management (processes, threads, CPU scheduling, synchronization, and deadlock), memory management (segmentation, paging, swapping), file systems, and operating systems protection and security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1664",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC260",
+        "instructor": "Mr Mohammed Al-Qadhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC260",
+            "instructor": "Mr Mohammed Al-Qadhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 11,
+        "enrollmentTotal": 14,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS 112 : Object Oriented Programming (100044)",
+        "description": "This course provides an introduction to operating system design and implementation. The course will start with a brief historical perspective of the evolution of operating systems, and will further discuss the tradeoffs that can be made between performance and functionality during the design and implementation of an operating system. Particular emphasis will be given to three major OS subsystems: process management (processes, threads, CPU scheduling, synchronization, and deadlock), memory management (segmentation, paging, swapping), file systems, and operating systems protection and security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1665",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC217",
+        "instructor": "Mr Mohammed Al-Qadhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC217",
+            "instructor": "Mr Mohammed Al-Qadhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 1,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS 112 : Object Oriented Programming (100044)",
+        "description": "This course provides an introduction to operating system design and implementation. The course will start with a brief historical perspective of the evolution of operating systems, and will further discuss the tradeoffs that can be made between performance and functionality during the design and implementation of an operating system. Particular emphasis will be given to three major OS subsystems: process management (processes, threads, CPU scheduling, synchronization, and deadlock), memory management (segmentation, paging, swapping), file systems, and operating systems protection and security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1666",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC270",
+        "instructor": "AlBara Khalifa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC270",
+            "instructor": "AlBara Khalifa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS 112 : Object Oriented Programming (100044)",
+        "description": "This course provides an introduction to operating system design and implementation. The course will start with a brief historical perspective of the evolution of operating systems, and will further discuss the tradeoffs that can be made between performance and functionality during the design and implementation of an operating system. Particular emphasis will be given to three major OS subsystems: process management (processes, threads, CPU scheduling, synchronization, and deadlock), memory management (segmentation, paging, swapping), file systems, and operating systems protection and security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1667",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC217",
+        "instructor": "AlBara Khalifa",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC217",
+            "instructor": "AlBara Khalifa",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 1,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS 112 : Object Oriented Programming (100044)",
+        "description": "This course provides an introduction to operating system design and implementation. The course will start with a brief historical perspective of the evolution of operating systems, and will further discuss the tradeoffs that can be made between performance and functionality during the design and implementation of an operating system. Particular emphasis will be given to three major OS subsystems: process management (processes, threads, CPU scheduling, synchronization, and deadlock), memory management (segmentation, paging, swapping), file systems, and operating systems protection and security.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 224",
+    "courseName": "Computer Architecture and Organization",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2677",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "ONLINE",
+        "instructor": "Ashraf Hafez Badawi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 2:35PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "14:35",
+            "endTime": "15:50",
+            "room": "ONLINE",
+            "instructor": "Ashraf Hafez Badawi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 2:35PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 20,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 201: Introduction to Discrete Systems (667846)",
+        "prerequisites": "CS 201",
+        "description": "The course introduces students to the basics of modern computer organization and architecture. The\ntopics covered include program performance, instructions sets, programming using assembly\nlanguage, digital design, processor data path and control, pipelining, memory hierarchy and parallel\nprocessors.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2678",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "ONLINE",
+        "instructor": "Ashraf Hafez Badawi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "ONLINE",
+            "instructor": "Ashraf Hafez Badawi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 5,
+        "enrollmentTotal": 25,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 201: Introduction to Discrete Systems (667846)",
+        "prerequisites": "CS 201",
+        "description": "The course introduces students to the basics of modern computer organization and architecture. The\ntopics covered include program performance, instructions sets, programming using assembly\nlanguage, digital design, processor data path and control, pipelining, memory hierarchy and parallel\nprocessors.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 232",
+    "courseName": "Computer Networks",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1605",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "09:35",
+        "endTime": "10:50",
+        "room": "BB114",
+        "instructor": "Jamal Alnour",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 9:35AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "09:35",
+            "endTime": "10:50",
+            "room": "BB114",
+            "instructor": "Jamal Alnour",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 9:35AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 6,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "This course introduces the student to the study of fundamental principles in the design and implementation of computer communication networks, their protocols, and applications. Topics to be covered include layered network architectures, network applications, network programming interfaces (e.g., sockets), transport services, data link protocols, local area networks and network routing. Examples will be drawn primarily from the Internet TCP/IP protocol suite. Through homework assignments and class projects, the students will learn how the Internet works and how to design Internet applications.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1606",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "room": "BC270",
+        "instructor": "Mr Mohammed Al-Qadhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 4:00PM - 5:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "17:15",
+            "room": "BC270",
+            "instructor": "Mr Mohammed Al-Qadhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 4:00PM - 5:15PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 4,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "This course introduces the student to the study of fundamental principles in the design and implementation of computer communication networks, their protocols, and applications. Topics to be covered include layered network architectures, network applications, network programming interfaces (e.g., sockets), transport services, data link protocols, local area networks and network routing. Examples will be drawn primarily from the Internet TCP/IP protocol suite. Through homework assignments and class projects, the students will learn how the Internet works and how to design Internet applications.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1609",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC260",
+        "instructor": "Mr Mohammed Al-Qadhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC260",
+            "instructor": "Mr Mohammed Al-Qadhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "This course introduces the student to the study of fundamental principles in the design and implementation of computer communication networks, their protocols, and applications. Topics to be covered include layered network architectures, network applications, network programming interfaces (e.g., sockets), transport services, data link protocols, local area networks and network routing. Examples will be drawn primarily from the Internet TCP/IP protocol suite. Through homework assignments and class projects, the students will learn how the Internet works and how to design Internet applications.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1608",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC271",
+        "instructor": "Mr Mohammed Al-Qadhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC271",
+            "instructor": "Mr Mohammed Al-Qadhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 2,
+        "enrollmentTotal": 22,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "This course introduces the student to the study of fundamental principles in the design and implementation of computer communication networks, their protocols, and applications. Topics to be covered include layered network architectures, network applications, network programming interfaces (e.g., sockets), transport services, data link protocols, local area networks and network routing. Examples will be drawn primarily from the Internet TCP/IP protocol suite. Through homework assignments and class projects, the students will learn how the Internet works and how to design Internet applications.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2021",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC271",
+        "instructor": "Mr Mohammed Al-Qadhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC271",
+            "instructor": "Mr Mohammed Al-Qadhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 0,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "This course introduces the student to the study of fundamental principles in the design and implementation of computer communication networks, their protocols, and applications. Topics to be covered include layered network architectures, network applications, network programming interfaces (e.g., sockets), transport services, data link protocols, local area networks and network routing. Examples will be drawn primarily from the Internet TCP/IP protocol suite. Through homework assignments and class projects, the students will learn how the Internet works and how to design Internet applications.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2022",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC217",
+        "instructor": "Mohammed Alturi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC217",
+            "instructor": "Mohammed Alturi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 24,
+        "availableSeats": 8,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 111: Introduction to Computing and Programming (100043)",
+        "prerequisites": "CS 111: Introduction to Computing and Programming (100043)",
+        "description": "This course introduces the student to the study of fundamental principles in the design and implementation of computer communication networks, their protocols, and applications. Topics to be covered include layered network architectures, network applications, network programming interfaces (e.g., sockets), transport services, data link protocols, local area networks and network routing. Examples will be drawn primarily from the Internet TCP/IP protocol suite. Through homework assignments and class projects, the students will learn how the Internet works and how to design Internet applications.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 317",
+    "courseName": "Web Application Development",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2632",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "19:00",
+        "endTime": "19:50",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 7:00PM - 7:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "19:00",
+            "endTime": "19:50",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 7:00PM - 7:50PM"
+          }
+        ],
+        "maxSeats": 60,
+        "availableSeats": 0,
+        "enrollmentTotal": 60,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "prerequisites": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the fundamentals of web applications. The course focuses on how to perform architectural planning, technology selection and how to create enterprise-level web sites that use component object model components on both the client and the server. The course also provides the student with knowledge on how to deal with the latest web technology and basic internet security.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2633",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "ThSu 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "ThSu 2:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 60,
+        "availableSeats": 39,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "prerequisites": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the fundamentals of web applications. The course focuses on how to perform architectural planning, technology selection and how to create enterprise-level web sites that use component object model components on both the client and the server. The course also provides the student with knowledge on how to deal with the latest web technology and basic internet security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2634",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "18:50",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 6:00PM - 6:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "18:50",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 6:00PM - 6:50PM"
+          }
+        ],
+        "maxSeats": 60,
+        "availableSeats": 1,
+        "enrollmentTotal": 59,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "prerequisites": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the fundamentals of web applications. The course focuses on how to perform architectural planning, technology selection and how to create enterprise-level web sites that use component object model components on both the client and the server. The course also provides the student with knowledge on how to deal with the latest web technology and basic internet security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2635",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 60,
+        "availableSeats": 29,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "prerequisites": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the fundamentals of web applications. The course focuses on how to perform architectural planning, technology selection and how to create enterprise-level web sites that use component object model components on both the client and the server. The course also provides the student with knowledge on how to deal with the latest web technology and basic internet security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2636",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 60,
+        "availableSeats": 22,
+        "enrollmentTotal": 38,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "prerequisites": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the fundamentals of web applications. The course focuses on how to perform architectural planning, technology selection and how to create enterprise-level web sites that use component object model components on both the client and the server. The course also provides the student with knowledge on how to deal with the latest web technology and basic internet security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2637",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 60,
+        "availableSeats": 7,
+        "enrollmentTotal": 53,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "prerequisites": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the fundamentals of web applications. The course focuses on how to perform architectural planning, technology selection and how to create enterprise-level web sites that use component object model components on both the client and the server. The course also provides the student with knowledge on how to deal with the latest web technology and basic internet security.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2639",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "16:30",
+        "endTime": "19:00",
+        "room": "ONLINE",
+        "instructor": "Ali Ahmed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 4:30PM - 7:00PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "16:30",
+            "endTime": "19:00",
+            "room": "ONLINE",
+            "instructor": "Ali Ahmed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 4:30PM - 7:00PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 2,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "prerequisites": "Co-requisite: CS 351 Fundamental of Database System (667863)\nPre-requisite: CS 112 Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the fundamentals of web applications. The course focuses on how to perform architectural planning, technology selection and how to create enterprise-level web sites that use component object model components on both the client and the server. The course also provides the student with knowledge on how to deal with the latest web technology and basic internet security.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 351",
+    "courseName": "Fundamental of Database Systems",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1688",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC231",
+        "instructor": "Khaled Boukesra",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC231",
+            "instructor": "Khaled Boukesra",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS112 : Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the concepts and design of the database. The course concentrates around core skills of organizational information requirements by modeling data using conceptual data modeling techniques, converting the conceptual data models into relational data models (database schema), and implementing in Structured Query Language (SQL). A team project that builds a database application for a real-world scenario is an important element of the course.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1689",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC231",
+        "instructor": "Khaled Boukesra",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC231",
+            "instructor": "Khaled Boukesra",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 6,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS112 : Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the concepts and design of the database. The course concentrates around core skills of organizational information requirements by modeling data using conceptual data modeling techniques, converting the conceptual data models into relational data models (database schema), and implementing in Structured Query Language (SQL). A team project that builds a database application for a real-world scenario is an important element of the course.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2025",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "13:10",
+        "endTime": "14:25",
+        "room": "BC270",
+        "instructor": "Osama Mohammed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 1:10PM - 2:25PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "13:10",
+            "endTime": "14:25",
+            "room": "BC270",
+            "instructor": "Osama Mohammed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 1:10PM - 2:25PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 21,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS112 : Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the concepts and design of the database. The course concentrates around core skills of organizational information requirements by modeling data using conceptual data modeling techniques, converting the conceptual data models into relational data models (database schema), and implementing in Structured Query Language (SQL). A team project that builds a database application for a real-world scenario is an important element of the course.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1691",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC271",
+        "instructor": "Ali Makky A Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC271",
+            "instructor": "Ali Makky A Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 8,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS112 : Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the concepts and design of the database. The course concentrates around core skills of organizational information requirements by modeling data using conceptual data modeling techniques, converting the conceptual data models into relational data models (database schema), and implementing in Structured Query Language (SQL). A team project that builds a database application for a real-world scenario is an important element of the course.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1692",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC271",
+        "instructor": "Khaled Boukesra",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC271",
+            "instructor": "Khaled Boukesra",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 5,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS112 : Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the concepts and design of the database. The course concentrates around core skills of organizational information requirements by modeling data using conceptual data modeling techniques, converting the conceptual data models into relational data models (database schema), and implementing in Structured Query Language (SQL). A team project that builds a database application for a real-world scenario is an important element of the course.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1693",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC271",
+        "instructor": "Ali Makky A Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC271",
+            "instructor": "Ali Makky A Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 8,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS112 : Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the concepts and design of the database. The course concentrates around core skills of organizational information requirements by modeling data using conceptual data modeling techniques, converting the conceptual data models into relational data models (database schema), and implementing in Structured Query Language (SQL). A team project that builds a database application for a real-world scenario is an important element of the course.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2027",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC271",
+        "instructor": "Ali Makky A Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC271",
+            "instructor": "Ali Makky A Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 12,
+        "enrollmentTotal": 13,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS112 : Object Oriented Programming (100044)",
+        "prerequisites": "CS112 : Object Oriented Programming (100044)",
+        "description": "This course introduces the students to the concepts and design of the database. The course concentrates around core skills of organizational information requirements by modeling data using conceptual data modeling techniques, converting the conceptual data models into relational data models (database schema), and implementing in Structured Query Language (SQL). A team project that builds a database application for a real-world scenario is an important element of the course.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "CS",
+    "courseCode": "CS 487",
+    "courseName": "Internet of Things",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2030",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BC268",
+        "instructor": "Mohamed Mostafa Zayed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BC268",
+            "instructor": "Mohamed Mostafa Zayed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 13,
+        "enrollmentTotal": 7,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 232 :Computer Networks (668099)",
+        "prerequisites": "CS 232 :Computer Networks (668099)",
+        "description": "The \"Internet of Things\" course provides a comprehensive exploration of the exciting world of IoT, covering fundamental concepts, enabling technologies, and practical skills necessary to design and implement IoT solutions. Through a combination of theoretical learning and hands-on projects, students will gain a deep understanding of the key components, protocols, and challenges associated with IoT ecosystems.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2031",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:55",
+        "endTime": "16:25",
+        "room": "BC268",
+        "instructor": "Mohamed Mostafa Zayed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:55PM - 4:25PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:55",
+            "endTime": "16:25",
+            "room": "BC268",
+            "instructor": "Mohamed Mostafa Zayed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:55PM - 4:25PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 13,
+        "enrollmentTotal": 7,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "CS 232 :Computer Networks (668099)",
+        "prerequisites": "CS 232 :Computer Networks (668099)",
+        "description": "The \"Internet of Things\" course provides a comprehensive exploration of the exciting world of IoT, covering fundamental concepts, enabling technologies, and practical skills necessary to design and implement IoT solutions. Through a combination of theoretical learning and hands-on projects, students will gain a deep understanding of the key components, protocols, and challenges associated with IoT ecosystems.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

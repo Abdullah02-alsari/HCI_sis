@@ -1,0 +1,225 @@
+[
+  {
+    "department": "CHEM",
+    "courseCode": "CHEM 101",
+    "courseName": "General Chemistry",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1443",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BE209",
+        "instructor": "Monis Bin Abid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "BE209",
+            "instructor": "Monis Bin Abid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The course is designed to give students a foundation in chemistry by introducing the following areas: atomic theory; physical and chemical properties of gases, liquids, solids, and their solutions; properties of some elements and their compounds, etc. The course laboratory will include some qualitative and quantitative measurements to formulate and analyze chemical reactions. The course material will be presented in lectures (3 hrs./week).\nThe understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1445",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC228",
+        "instructor": "Monis Bin Abid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BC228",
+            "instructor": "Monis Bin Abid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 5,
+        "enrollmentTotal": 25,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The course is designed to give students a foundation in chemistry by introducing the following areas: atomic theory; physical and chemical properties of gases, liquids, solids, and their solutions; properties of some elements and their compounds, etc. The course laboratory will include some qualitative and quantitative measurements to formulate and analyze chemical reactions. The course material will be presented in lectures (3 hrs./week).\nThe understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1444",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC147",
+        "instructor": "Monis Bin Abid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC147",
+            "instructor": "Monis Bin Abid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The course is designed to give students a foundation in chemistry by introducing the following areas: atomic theory; physical and chemical properties of gases, liquids, solids, and their solutions; properties of some elements and their compounds, etc. The course laboratory will include some qualitative and quantitative measurements to formulate and analyze chemical reactions. The course material will be presented in lectures (3 hrs./week).\nThe understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1446",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC147",
+        "instructor": "Monis Bin Abid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC147",
+            "instructor": "Monis Bin Abid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The course is designed to give students a foundation in chemistry by introducing the following areas: atomic theory; physical and chemical properties of gases, liquids, solids, and their solutions; properties of some elements and their compounds, etc. The course laboratory will include some qualitative and quantitative measurements to formulate and analyze chemical reactions. The course material will be presented in lectures (3 hrs./week).\nThe understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1447",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC147",
+        "instructor": "Monis Bin Abid",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC147",
+            "instructor": "Monis Bin Abid",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 9,
+        "enrollmentTotal": 11,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The course is designed to give students a foundation in chemistry by introducing the following areas: atomic theory; physical and chemical properties of gases, liquids, solids, and their solutions; properties of some elements and their compounds, etc. The course laboratory will include some qualitative and quantitative measurements to formulate and analyze chemical reactions. The course material will be presented in lectures (3 hrs./week).\nThe understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

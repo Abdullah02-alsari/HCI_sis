@@ -1,0 +1,490 @@
+[
+  {
+    "department": "STAT",
+    "courseCode": "STAT 211",
+    "courseName": "Statistics for Business I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1464",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "15:50",
+        "room": "BC230",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 3:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "BC230",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 3:00PM - 3:50PM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "BC225",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 2:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Math 111:Applied Calculus II  (100031)",
+        "prerequisites": "Math 111:Applied Calculus II  (100031)",
+        "description": "This course covers Basics of Probability and statistics for business students. It focuses on the collection, presentation, analysis, and interpretation of business-related quantitative data.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1465",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB106",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB106",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Math 111:Applied Calculus II  (100031)",
+        "prerequisites": "Math 111:Applied Calculus II  (100031)",
+        "description": "This course covers Basics of Probability and statistics for business students. It focuses on the collection, presentation, analysis, and interpretation of business-related quantitative data.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "STAT",
+    "courseCode": "STAT 232",
+    "courseName": "Probability and Statistics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2627",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:15",
+        "room": "ONLINE",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 6:00PM - 7:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:15",
+            "room": "ONLINE",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 6:00PM - 7:15PM"
+          }
+        ],
+        "maxSeats": 35,
+        "availableSeats": 0,
+        "enrollmentTotal": 49,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 102:Calculus II (100030)",
+        "prerequisites": "MATH 102",
+        "description": "This course covers Basic and advanced level of Probability and statistics. The course focuses on the use of quantitative data analysis techniques for cyber security and forensic computer applications. In addition, it highlights both the Descriptive and Inferential statistical tools.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2628",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "19:30",
+        "endTime": "20:20",
+        "room": "ONLINE",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 7:30PM - 8:20PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "19:30",
+            "endTime": "20:20",
+            "room": "ONLINE",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 7:30PM - 8:20PM"
+          }
+        ],
+        "maxSeats": 35,
+        "availableSeats": 0,
+        "enrollmentTotal": 49,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 102:Calculus II (100030)",
+        "prerequisites": "MATH 102",
+        "description": "This course covers Basic and advanced level of Probability and statistics. The course focuses on the use of quantitative data analysis techniques for cyber security and forensic computer applications. In addition, it highlights both the Descriptive and Inferential statistical tools.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "STAT",
+    "courseCode": "STAT 311",
+    "courseName": "Statistics for Business II",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2714",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "ONLINE",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "ONLINE",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 37,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "STAT 211:Statistics for Business I (667848)",
+        "prerequisites": "STAT 211",
+        "description": "This course provides students with the necessary tools to analyze statistical information critically. It focuses on the application of quantitative data analysis methods in authentic business cases. The course also emphasizes the use of business applications and advanced statistical tools and techniques for business problem-solving and decision-making.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2715",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "16:10",
+        "endTime": "17:00",
+        "room": "ONLINE",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 4:10PM - 5:00PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "16:10",
+            "endTime": "17:00",
+            "room": "ONLINE",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 4:10PM - 5:00PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 37,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "STAT 211:Statistics for Business I (667848)",
+        "prerequisites": "STAT 211",
+        "description": "This course provides students with the necessary tools to analyze statistical information critically. It focuses on the application of quantitative data analysis methods in authentic business cases. The course also emphasizes the use of business applications and advanced statistical tools and techniques for business problem-solving and decision-making.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "STAT",
+    "courseCode": "STAT 342",
+    "courseName": "Statistical Methods for Engineers",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2706",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "ONLINE",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "ONLINE",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 50,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "STAT 342 Pre-Requisite",
+        "prerequisites": "STAT 342 Pre-Requisite",
+        "description": "This course provides probabilistic modeling and quantitative engineering methods. It focuses on the application of quantitative data analysis methods in all the engineering fields. The course also emphasizes the use of engineering applications and advanced statistical tools and techniques for the data analysis, problem-solving, and decision-making.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1529",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "BC225",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "BC225",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 2:00PM - 2:50PM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "BC230",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 3:00PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "STAT 342 Pre-Requisite",
+        "prerequisites": "STAT 342 Pre-Requisite",
+        "description": "This course provides probabilistic modeling and quantitative engineering methods. It focuses on the application of quantitative data analysis methods in all the engineering fields. The course also emphasizes the use of engineering applications and advanced statistical tools and techniques for the data analysis, problem-solving, and decision-making.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2707",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "21:00",
+        "endTime": "21:50",
+        "room": "ONLINE",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 9:00PM - 9:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "21:00",
+            "endTime": "21:50",
+            "room": "ONLINE",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 9:00PM - 9:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 51,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "STAT 342 Pre-Requisite",
+        "prerequisites": "STAT 342 Pre-Requisite",
+        "description": "This course provides probabilistic modeling and quantitative engineering methods. It focuses on the application of quantitative data analysis methods in all the engineering fields. The course also emphasizes the use of engineering applications and advanced statistical tools and techniques for the data analysis, problem-solving, and decision-making.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1530",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB108",
+        "instructor": "Syed Faizul Islam",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB108",
+            "instructor": "Syed Faizul Islam",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 1,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "STAT 342 Pre-Requisite",
+        "prerequisites": "STAT 342 Pre-Requisite",
+        "description": "This course provides probabilistic modeling and quantitative engineering methods. It focuses on the application of quantitative data analysis methods in all the engineering fields. The course also emphasizes the use of engineering applications and advanced statistical tools and techniques for the data analysis, problem-solving, and decision-making.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

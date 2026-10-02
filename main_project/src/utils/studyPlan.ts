@@ -33,7 +33,7 @@ export function getRequirementCodes(requirement: PlanRequirement): string[] {
 }
 
 /** Extend the catalog without generating CRNs, instructors, times, or elective pseudo-courses. */
-export function mergeStudyPlanCourses(offered: Course[], plans: StudyPlan[]): Course[] {
+export function mergeStudyPlanCourses(offered: Course[], plans: StudyPlan[], preservePublishedCredits = false): Course[] {
   const map = new Map(offered.map(course => [normalizeCourseCode(course.courseCode), course]));
   const planCredits = new Map<string, Set<number>>();
   for (const plan of plans) {
@@ -56,7 +56,20 @@ export function mergeStudyPlanCourses(offered: Course[], plans: StudyPlan[]): Co
   // Use the supplied academic credits when all plans agree, including after schedule reload.
   // Preserve section records and avoid arbitrarily resolving conflicting plan credit values.
   for (const [key, credits] of planCredits) {
-    if (credits.size === 1) map.set(key, { ...map.get(key)!, credits: [...credits][0] });
+    if (credits.size === 1 && !(preservePublishedCredits && map.get(key)!.sections.length > 0)) map.set(key, { ...map.get(key)!, credits: [...credits][0] });
   }
   return [...map.values()];
+}
+
+/** Resolve old dataset identity warnings only when the actual offering title agrees exactly. */
+export function resolveStudyPlanIdentities(plans: StudyPlan[], courses: Course[]): StudyPlan[] {
+  const title = (text: string) => text.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+  return plans.map(plan => ({ ...plan, periods: plan.periods.map(period => ({ ...period, requirements: period.requirements.map(requirement => {
+    if (!requirement.blockedCodes?.length) return requirement;
+    const blockedCodes = requirement.blockedCodes.filter(code => {
+      const offered = courses.find(course => course.courseCode === normalizeCourseCode(code) && course.sections.some(section => section.enrollmentRequirements !== undefined));
+      return !offered || title(offered.courseName) !== title(requirement.title);
+    });
+    return { ...requirement, blockedCodes };
+  }) })) }));
 }

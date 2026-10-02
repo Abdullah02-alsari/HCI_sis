@@ -44,6 +44,14 @@ export function checkSectionConflict(
   targetSection: CourseSection,
   registeredSections: EnrolledSection[]
 ): ConflictResult {
+  if (targetSection.meetings?.length || registeredSections.some(section => section.meetings?.length)) {
+    const expanded = registeredSections.flatMap(section => (section.meetings?.length ? section.meetings : [section]).map(meeting => ({ ...section, ...meeting, meetings: undefined })));
+    for (const meeting of targetSection.meetings?.length ? targetSection.meetings : [targetSection]) {
+      const result = checkSectionConflict({ ...targetSection, ...meeting, meetings: undefined }, expanded);
+      if (result.hasConflict) return result;
+    }
+    return { hasConflict: false };
+  }
   // If target section is already in registered list, it's not a conflict with itself
   // but if we are checking duplicate CRN:
   const isAlreadyRegistered = registeredSections.some(sec => sec.crn === targetSection.crn);
@@ -181,10 +189,10 @@ export function checkCoupledSectionConflict(
   const directConflict = checkSectionConflict(targetSection, registeredSections);
   const paired = getPairedSection(targetSection, course);
 
-  const unavailable = [targetSection, paired].find(section => section && section.status.toLowerCase() !== 'open');
+  const unavailable = [targetSection, paired].find(section => section && (section.status.toLowerCase() !== 'open' || (section.availableSeats != null && section.availableSeats <= 0)));
   if (unavailable) return {
     hasConflict: true, conflictType: 'unavailable_section', pairedSection: paired,
-    conflictReason: `Cannot add ${targetSection.section}: ${unavailable.section} is ${unavailable.status}`,
+    conflictReason: `Cannot add ${targetSection.section}: ${unavailable.section} is ${unavailable.availableSeats === 0 ? 'full' : unavailable.status}`,
   };
 
   const duplicateType = registeredSections.find(section =>

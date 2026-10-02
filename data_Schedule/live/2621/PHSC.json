@@ -1,0 +1,106 @@
+[
+  {
+    "department": "PHSC",
+    "courseCode": "PHSC 113",
+    "courseName": "Conceptual physical science",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2188",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BC230",
+        "instructor": "Mr Mohammed abdullah Abubaker",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BC230",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BC230",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL 005:Preparatory English V (668091)",
+        "prerequisites": "ENGL 005",
+        "description": "This course is designed to introduce business students, with non-scientific background, to the concepts and practical applications of the physical sciences, so that students get acquainted with the impact of science and technology on modern life. Introduction to basic concepts of Physics and Chemistry with selected topics from Earth Science will be covered. Topics include measurement, motion, Newton’s laws of motion, momentum, energy, work, power, heat, waves, light, sound, electricity, magnetism, atoms and periodic table of element and the structure and formation of the solar system. There will be several demonstrations and lab experiments that will enforce the student learning during the\nsemester.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1499",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC137",
+        "instructor": "Mr Mohammed abdullah Abubaker",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC137",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 24,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "ENGL 005:Preparatory English V (668091)",
+        "prerequisites": "ENGL 005",
+        "description": "This course is designed to introduce business students, with non-scientific background, to the concepts and practical applications of the physical sciences, so that students get acquainted with the impact of science and technology on modern life. Introduction to basic concepts of Physics and Chemistry with selected topics from Earth Science will be covered. Topics include measurement, motion, Newton’s laws of motion, momentum, energy, work, power, heat, waves, light, sound, electricity, magnetism, atoms and periodic table of element and the structure and formation of the solar system. There will be several demonstrations and lab experiments that will enforce the student learning during the\nsemester.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

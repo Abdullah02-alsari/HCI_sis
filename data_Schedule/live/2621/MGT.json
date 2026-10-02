@@ -1,0 +1,522 @@
+[
+  {
+    "department": "MGT",
+    "courseCode": "MGT 221",
+    "courseName": "Human Resources Management",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1914",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:40",
+        "room": "ONLINE",
+        "instructor": "Ibrahim Jamal S Alharthi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 6:00PM - 7:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:40",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Jamal S Alharthi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 6:00PM - 7:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 33,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Human Resources Management",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 321",
+    "courseName": "Human Resource Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1915",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "09:30",
+        "endTime": "10:40",
+        "room": "BE215",
+        "instructor": "Taheseen Shaikh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 9:30AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "09:30",
+            "endTime": "10:40",
+            "room": "BE215",
+            "instructor": "Taheseen Shaikh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 9:30AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 19,
+        "enrollmentTotal": 11,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MGT 101 Introduction to Management (100035)",
+        "prerequisites": "MGT 101 Introduction to Management (100035)",
+        "description": "This course is designed to introduce students to the field of human resource management (HRM).\n\nIn general management perspective of HRM, it highlights the role and functions of the various\n\nhuman resource activities in an organization, providing students with a review of key HRM\n\nconcepts, techniques and issues. The course integrates human resource practices and principles in\n\nsuch a way that would indicate that organizations must recognize their employees as their most\n\nvaluable assets. Topics covered include job analysis, selection, performance appraisal and management, and compensation, among others.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 323",
+    "courseName": "Talent Management System",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1917",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "ONLINE",
+        "instructor": "Ibrahim Jamal S Alharthi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Jamal S Alharthi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 3,
+        "enrollmentTotal": 27,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MGT 221: Human Resources Management (668404)",
+        "prerequisites": "MGT 221",
+        "description": "This course will equip students with the necessary skills and knowledge required\nfor talent recognition, management, retention, and development. Students will be\nable to elaborate on the talent management and development process. They also\nwill be able to retain organization’s talents, apply the organization’s recruitment,\njob analysis, employment separation, and performance appraisal processes.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 325",
+    "courseName": "Career Management",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "1918",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "ONLINE",
+        "instructor": "Nouralislam Mohamed Ghanem",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "ONLINE",
+            "instructor": "Nouralislam Mohamed Ghanem",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MGT 221: Human Resources Management (668404)",
+        "prerequisites": "MGT 221",
+        "description": "This course equips students with essential skills to use critical thinking in defining career\n\nobjectives and exploring available opportunities related to their interests and majors. Students\n\nwill gain a comprehensive understanding of the vital connection between internships and full-time\n\ncareers, learn job search techniques, and develop effective communication and presentation skills\n\nnecessary for professional interactions. The course includes interactive activities, career\n\nassessments, and strategies for ongoing career development in today's rapidly changing\n\nworkplace.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 331",
+    "courseName": "Business Communication",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1919",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BE203",
+        "instructor": "Taheseen Shaikh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BE203",
+            "instructor": "Taheseen Shaikh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 18,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "ENGL 201 Technical Writing (667958)",
+        "prerequisites": "ENGL 201 Technical Writing (667958)",
+        "description": "Business Communication is an important course of practical and theoretical instruction that introduces students to and prepares them for supervisory and managerial positions in business. This course provides students with the skills and knowledge of communication in the business\n\nenvironment. There is a strong focus on the understanding the process of communication in the business context and its application to effective business communication in oral and written forms, and interpersonal skills across teams and cultures",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 421",
+    "courseName": "Corporate Strategy",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1922",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "ONLINE",
+        "instructor": "Elhussein Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "ONLINE",
+            "instructor": "Elhussein Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 48,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course typically focuses on the development and implementation of strategies\n\nthat drive long-term success for businesses. The course may cover topics such as\n\nlevels of strategy and strategic management process, strategy formulation, the\n\norganization’s internal and external assessment, competing in global marketplace,\n\nand strategy implantation, review, evaluation, and control.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 425",
+    "courseName": "Crisis and Security Management",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "1923",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "ONLINE",
+        "instructor": "Elhussein Ibrahim",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "ONLINE",
+            "instructor": "Elhussein Ibrahim",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 44,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "HMGT 101: Introduction to Hospitality Business (668371)",
+        "prerequisites": "HMGT 101",
+        "description": "This course is designed to develop the knowledge and skills of hospitality students\nand give them the tools that are fundamental for excelling in managing crisis &\nsecurity in a client-oriented hospitality environment. It will cover topics such as risk\nmanagement, emergency planning, crisis communication, security protocols, and\nincident response. Students will learn how to identify potential risks, develop\neffective strategies to mitigate them, and respond to crises in a timely and efficient\nmanner. The course will also examine the legal and ethical considerations\nassociated with crisis and security management in the hospitality industry.",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 431",
+    "courseName": "Corporate Governance",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1924",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "14:50",
+        "endTime": "16:05",
+        "room": "ONLINE",
+        "instructor": "Ibrahim Jamal S Alharthi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 2:50PM - 4:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "14:50",
+            "endTime": "16:05",
+            "room": "ONLINE",
+            "instructor": "Ibrahim Jamal S Alharthi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 2:50PM - 4:05PM"
+          }
+        ],
+        "maxSeats": 32,
+        "availableSeats": 0,
+        "enrollmentTotal": 36,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "MGT 311 Legal Environment of Business (668105)",
+        "prerequisites": "MGT 311 Legal Environment of Business (668105)",
+        "description": "This course explores the theories and practice of corporate governance. Among the topics include the history of the corporation, boards of directors, the division of profit sharing. It also covers various forms of employee ownership and equity ownership among insiders, regulation, shareholder activism. The last part includes discussions on the impact of takeovers and mergers and acquisitions on governance, ethical issues and policy developments that likely to impact the corporation. It also provides an introduction to the scientific evidence regarding corporate governance practices and economic performance.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 461",
+    "courseName": "Strategic Management",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1925",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "15:25",
+        "endTime": "16:40",
+        "room": "GA108",
+        "instructor": "Ibrahim Jamal S Alharthi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 3:25PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "15:25",
+            "endTime": "16:40",
+            "room": "GA108",
+            "instructor": "Ibrahim Jamal S Alharthi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 3:25PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 32,
+        "availableSeats": 0,
+        "enrollmentTotal": 39,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "Strategic Management is an integrative course for graduating business administration and\n\nmanagement students. This is an exciting and challenging course, which serves as an opportunity to\n\ndevelop skills for strategic thinking and analysis, leadership, communication, teamwork, and cross-\n\nfunctional integration. The course is designed to analyze the sources of competitive advantage\n\namong firms as well as to develop knowledge and skills necessary for effectively analyzing and\n\nformulating strategy. Students will use all the knowledge acquired from prior business courses,\n\ncoupled with new strategic-management techniques learned, to chart the future direction of\n\ndifferent organizations.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "MGT",
+    "courseCode": "MGT 486",
+    "courseName": "Business Ethics and Professionalism",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1926",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "GC120",
+        "instructor": "Taheseen Shaikh",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "GC120",
+            "instructor": "Taheseen Shaikh",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 7,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course provides a conceptual framework, analysis, and discussion of the issues\n\nsurrounding the core concepts of business ethics. An emphasis is placed on business ethics\n\nessentials and how ethics integrates into managerial and organizational decision making.\n\nStudents will understand how to apply those concepts to their professional lives",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

@@ -1,0 +1,359 @@
+[
+  {
+    "department": "GIAS",
+    "courseCode": "GIAS 101",
+    "courseName": "Islamic Culture",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2114",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "18:00",
+        "endTime": "18:50",
+        "room": "ONLINE",
+        "instructor": "Fouad Almugamsi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 6:00PM - 6:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "18:00",
+            "endTime": "18:50",
+            "room": "ONLINE",
+            "instructor": "Fouad Almugamsi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 6:00PM - 6:50PM"
+          }
+        ],
+        "maxSeats": 90,
+        "availableSeats": 0,
+        "enrollmentTotal": 90,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يتناول المقرر مفهوم الثقافة لغة واصطلاحا، وعلاقتها بالحضارة، وعلاقة الثقافة الإسلامية بالثقافات الأخرى، كما\nيتضمن المقرر مفهوم العقيدة الإسلامية ،وخصائصها، وآثارها على الفرد والمجتمع، مستعرضاً الإيمان، وأركانه، وثمار الايمان بكل ركن.\nكذلك يشمل المقرر مفهوم العبادة، وأركانها، وشروطها، إضافة إلى ذلك يسلط المقرر الضوء على\nالأخلاق ومكانتها في الإسلام ،ونماذج من تطبيقاتها في الحياة.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2115",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "19:30",
+        "endTime": "20:45",
+        "room": "ONLINE",
+        "instructor": "Fouad Almugamsi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 7:30PM - 8:45PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "19:30",
+            "endTime": "20:45",
+            "room": "ONLINE",
+            "instructor": "Fouad Almugamsi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 7:30PM - 8:45PM"
+          }
+        ],
+        "maxSeats": 90,
+        "availableSeats": 13,
+        "enrollmentTotal": 77,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يتناول المقرر مفهوم الثقافة لغة واصطلاحا، وعلاقتها بالحضارة، وعلاقة الثقافة الإسلامية بالثقافات الأخرى، كما\nيتضمن المقرر مفهوم العقيدة الإسلامية ،وخصائصها، وآثارها على الفرد والمجتمع، مستعرضاً الإيمان، وأركانه، وثمار الايمان بكل ركن.\nكذلك يشمل المقرر مفهوم العبادة، وأركانها، وشروطها، إضافة إلى ذلك يسلط المقرر الضوء على\nالأخلاق ومكانتها في الإسلام ،ونماذج من تطبيقاتها في الحياة.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2577",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "18:00",
+        "endTime": "18:50",
+        "room": "ONLINE",
+        "instructor": "Basma Ahmed M Jastaniah",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 6:00PM - 6:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "18:00",
+            "endTime": "18:50",
+            "room": "ONLINE",
+            "instructor": "Basma Ahmed M Jastaniah",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 6:00PM - 6:50PM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:40",
+            "room": "ONLINE",
+            "instructor": "Basma Ahmed M Jastaniah",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 6:00PM - 7:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 10,
+        "enrollmentTotal": 20,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يتناول المقرر مفهوم الثقافة لغة واصطلاحا، وعلاقتها بالحضارة، وعلاقة الثقافة الإسلامية بالثقافات الأخرى، كما\nيتضمن المقرر مفهوم العقيدة الإسلامية ،وخصائصها، وآثارها على الفرد والمجتمع، مستعرضاً الإيمان، وأركانه، وثمار الايمان بكل ركن.\nكذلك يشمل المقرر مفهوم العبادة، وأركانها، وشروطها، إضافة إلى ذلك يسلط المقرر الضوء على\nالأخلاق ومكانتها في الإسلام ،ونماذج من تطبيقاتها في الحياة.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "GIAS",
+    "courseCode": "GIAS 102",
+    "courseName": "Arabic Language Skills",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2118",
+        "section": "L05-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "20:00",
+        "endTime": "20:50",
+        "room": "ONLINE",
+        "instructor": "Ahmed Yahya A Alzahrani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 8:00PM - 8:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "20:00",
+            "endTime": "20:50",
+            "room": "ONLINE",
+            "instructor": "Ahmed Yahya A Alzahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 8:00PM - 8:50PM"
+          }
+        ],
+        "maxSeats": 80,
+        "availableSeats": 41,
+        "enrollmentTotal": 39,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يحتوي منهج المهارات اللغوية على أساسيات قواعد اللغة العربية التي يجب على الدارس أن يلم بها ؛ليتمكن من القراءة.والكتابة,وصياغة التراكيب بطريقة صحيحة ,وهناك تدريبات ونصوص تساعد الطالب على التعلم بطريقة سلسة وسهلة .",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2119",
+        "section": "L06-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:15",
+        "room": "ONLINE",
+        "instructor": "Ahmed Yahya A Alzahrani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 6:00PM - 7:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:15",
+            "room": "ONLINE",
+            "instructor": "Ahmed Yahya A Alzahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 6:00PM - 7:15PM"
+          }
+        ],
+        "maxSeats": 80,
+        "availableSeats": 22,
+        "enrollmentTotal": 58,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يحتوي منهج المهارات اللغوية على أساسيات قواعد اللغة العربية التي يجب على الدارس أن يلم بها ؛ليتمكن من القراءة.والكتابة,وصياغة التراكيب بطريقة صحيحة ,وهناك تدريبات ونصوص تساعد الطالب على التعلم بطريقة سلسة وسهلة .",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "GIAS",
+    "courseCode": "GIAS 103",
+    "courseName": "Arabic Language Skills for non-Arabic Speakers-I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2121",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:15",
+        "room": "ONLINE",
+        "instructor": "Miss Lama Abdullah Alotaibi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 6:00PM - 7:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:15",
+            "room": "ONLINE",
+            "instructor": "Miss Lama Abdullah Alotaibi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 6:00PM - 7:15PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 14,
+        "enrollmentTotal": 6,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يهدف منهج تعليم اللغة العربية للناطقين بغيرها إلى تقديم أساسيات اللغة العربية بطريقة ميسرة، تشمل\n\nمهارات القراءة، والكتابة، والاستماع، والمحادثة، مع التركيز على النطق الصحيح وصياغة التراكيب اللغوية بشكل\n\nسليم. كما يحتوي المقرر على تدريبات ونصوص مختارة بعناية لتناسب مستوى الدارسين وتدعمهم في اكتساب\n\nاللغة بشكل تدريجي وفعال، مع تعزيز الجوانب الثقافية لفهم أعمق للغة\n\n.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  },
+  {
+    "department": "GIAS",
+    "courseCode": "GIAS 221",
+    "courseName": "Prophet Mohamed (PBUH) Biography",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2123",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "18:00",
+        "endTime": "19:15",
+        "room": "ONLINE",
+        "instructor": "Fouad Almugamsi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 6:00PM - 7:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "18:00",
+            "endTime": "19:15",
+            "room": "ONLINE",
+            "instructor": "Fouad Almugamsi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 6:00PM - 7:15PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يعني هذا المقرر بالتعرف على سيرة النبي محمد صلى الله عليه وسلم في حياته الشريفة ,وحتى قبل ولادته من خلال تسليط .الضوء على حالة العرب قبل الإسلام\nثم ولادته وما تلاها إلى بعثته صلى الله عليه وسلم ومن بعثته إلى وفاته ,يستعرض المقرر مراحل متعددة مر بها النبي صلى الله عليه وسلم وأصحابه رضي الله عنهم.\nكم يستعرض المقرر بعض شمائله ومعجزاته صلى الله عليه وسلم .",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import type { Course, CourseSection, EnrolledSection, ConflictResult, CalendarPreviewState } from './types/course';
 import type { StudentUser } from './types/auth';
-import { getAllCourses } from './data/coursesData';
+import { getAllCourses, offeringSnapshot } from './data/coursesData';
 import {
   checkSectionConflict,
   calculateTotalCredits,
@@ -15,6 +15,11 @@ import { SisCalendarView } from './components/SisCalendarView';
 import { RegistrationConfirmModal } from './components/RegistrationConfirmModal';
 import { LoginModal } from './components/LoginModal';
 import { LoginPage } from './components/LoginPage';
+import { TranscriptPanel } from './components/TranscriptPanel';
+import type { Transcript } from './types/transcript';
+import { studyPlans, getDefaultPlanId } from './data/studyPlansData';
+import { getCourseEligibility, sectionAvailability, missingComponents } from './utils/eligibility';
+import { resolveStudyPlanIdentities } from './utils/studyPlan';
 import {
   GraduationCap,
   AlertCircle,
@@ -39,6 +44,22 @@ export function App() {
   const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+  const [transcripts, setTranscripts] = useState<Record<string, Transcript>>(() => {
+    try { return JSON.parse(localStorage.getItem('upm_transcripts') ?? '{}'); } catch { return {}; }
+  });
+  const [planId, setPlanId] = useState(() => getDefaultPlanId(currentUser?.department ?? 'AI'));
+  const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
+  const transcript = currentUser ? transcripts[currentUser.id] ?? null : null;
+  const selectedPlan = resolveStudyPlanIdentities(studyPlans, getAllCourses()).find(plan => plan.id === planId);
+  const [showTranscript, setShowTranscript] = useState(false);
+  const updateTranscript = (value: Transcript | null, id = currentUser?.id) => {
+    if (!id) return;
+    const updated = { ...transcripts };
+    if (value) updated[id] = value; else delete updated[id];
+    try { localStorage.setItem('upm_transcripts', JSON.stringify(updated)); }
+    catch { showToast('Transcript could not be saved. Your current upload will be available only until reload.', 'error'); }
+    setTranscripts(updated);
+  };
 
   // All courses loaded from centralized data layer for catalog
   const courses = useMemo(() => {
@@ -130,11 +151,14 @@ export function App() {
     };
   }, [currentUser, courses]);
 
-  const handleLoginSuccess = (user: StudentUser) => {
+  const handleLoginSuccess = (user: StudentUser, uploaded?: Transcript) => {
+    if (uploaded) updateTranscript(uploaded, user.id);
+    setPlanId(getDefaultPlanId(user.department));
+    setPlanRoute('standard');
     setCurrentUser(user);
     setEnrolledSections([]);
     setPreview(null);
-    showToast(`Signed in as ${user.name} (${user.id})`, 'success');
+    showToast(`Opened planning profile for ${user.name} (${user.id})`, 'success');
   };
 
   const handleLogout = async () => {
@@ -142,13 +166,21 @@ export function App() {
     setCurrentUser(null);
     setEnrolledSections([]);
     setPreview(null);
-    showToast('Signed out of UPM Student Portal', 'info');
+    showToast('Planning profile closed', 'info');
   };
 
   // Live total credits calculation
   const totalCredits = useMemo(() => {
     return calculateTotalCredits(enrolledSections);
   }, [enrolledSections]);
+  const scheduleIssues = [...missingComponents(enrolledSections), ...enrolledSections.flatMap(section => {
+    const course = courses.find(item => item.courseCode === section.courseCode);
+    if (!course) return [`${section.courseCode}: offering no longer exists`];
+    const status = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites }, transcript, selectedPlan, planRoute, enrolledSections);
+    const availability = sectionAvailability(section);
+    const conflict = checkSectionConflict(section, enrolledSections.filter(item => item.crn !== section.crn));
+    return status.state !== 'eligible' ? [`${section.courseCode}: ${status.reason}`] : availability.state !== 'eligible' ? [`${section.courseCode}: ${availability.reason}`] : conflict.hasConflict ? [`${section.courseCode}: ${conflict.conflictReason}`] : [];
+  }), ...(totalCredits > MAX_CREDITS ? [`Planned credits exceed ${MAX_CREDITS}`] : [])];
 
   // Handle Hover Section (HCI Ghost Preview & Real-time Conflict Computation with paired support)
   const handleHoverSection = useCallback(
@@ -172,15 +204,21 @@ export function App() {
         paired: pairedInfo,
       });
     },
-    [enrolledSections]
+    [enrolledSections, setPreview]
   );
 
   const handleLeaveSection = useCallback(() => {
     setPreview(null);
-  }, []);
+  }, [setPreview]);
 
   // Handle Enroll / Select Section (Simultaneous paired registration & paired conflict prevention)
   const handleSelectSection = (section: CourseSection, course: Course) => {
+    const eligibility = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites }, transcript, selectedPlan, planRoute, enrolledSections);
+    const availability = sectionAvailability(section);
+    if (eligibility.state !== 'eligible' || availability.state !== 'eligible') {
+      showToast(eligibility.state !== 'eligible' ? eligibility.reason : availability.reason, 'error');
+      return;
+    }
     // 1. Paired Conflict check (checks primary and paired co-requisite)
     const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
     if (conflict.hasConflict) {
@@ -320,10 +358,10 @@ export function App() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-extrabold tracking-tight text-white m-0">
-                  Smart SIS Portal
+                  UPM Course Planner
                 </h1>
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-500/30">
-                  REGISTRATION LIVE
+                  COURSE PLANNER
                 </span>
               </div>
               <p className="text-xs text-slate-400 m-0">
@@ -459,29 +497,26 @@ export function App() {
             </div>
           </div>
 
-          {/* Prominent Confirm Registration Button beside Live Credit Tracker */}
+          {/* Save the planned schedule beside the credit tracker. */}
           <div className="flex items-center">
             <button
               type="button"
-              onClick={() => setIsConfirmModalOpen(true)}
-              disabled={enrolledSections.length === 0}
+              aria-label="Save schedule"
+              onClick={() => { if (scheduleIssues.length) showToast(scheduleIssues[0], 'error'); else setIsConfirmModalOpen(true); }}
+              disabled={enrolledSections.length === 0 || scheduleIssues.length > 0}
               className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs sm:text-sm tracking-tight transition-all duration-200 cursor-pointer shadow-sm ${
-                enrolledSections.length === 0
+                enrolledSections.length === 0 || scheduleIssues.length > 0
                   ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed opacity-60'
                   : totalCredits < 12
                   ? 'bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 hover:shadow-emerald-900/40 hover:shadow-md active:scale-98'
                   : 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400 hover:shadow-emerald-900/50 hover:shadow-lg active:scale-98'
               }`}
               title={
-                enrolledSections.length === 0
-                  ? 'Add at least one course to enable registration confirmation'
-                  : totalCredits < 12
-                  ? 'Warning: Total credits are under the 12-credit full-time minimum load'
-                  : 'Review and confirm your schedule registration'
+                scheduleIssues.length ? scheduleIssues[0] : enrolledSections.length === 0 ? 'Add a course to save a schedule' : 'Review and save your planned schedule in this browser'
               }
             >
               <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
-              <span>Confirm Registration</span>
+              <span>Save schedule</span>
               {totalCredits > 0 && totalCredits < 12 && (
                 <span className="text-[10px] bg-amber-400/25 text-amber-200 border border-amber-400/40 px-1.5 py-0.5 rounded font-mono">
                   {totalCredits} Cr
@@ -496,6 +531,13 @@ export function App() {
           </div>
         </div>
       </header>
+      <div className="max-w-[1720px] w-full mx-auto px-4 pt-3 space-y-3">
+        <p className="text-[11px] text-slate-500">{offeringSnapshot?.complete ? `${offeringSnapshot.termLabel} · SIS snapshot ${new Date(offeringSnapshot.collectedAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Riyadh' })} · ${offeringSnapshot.scope}. Seat counts may change.` : 'Existing offering dataset · live SIS collection not yet complete'}</p>
+        <div className="flex flex-wrap gap-3 items-center text-xs"><span className="font-semibold">Plan → compare sections → build your week</span><span className="text-emerald-800">● Passed</span><span className="text-red-700">● Unavailable / requirements missing</span><span className="border rounded px-2 py-1 bg-white">Eligible</span><button type="button" onClick={() => setShowTranscript(!showTranscript)} className="ml-auto underline font-semibold">{transcript?.confirmed ? 'Review transcript' : 'Upload transcript'}</button></div>
+        <button type="button" onClick={handleLogout} className="md:hidden text-xs underline text-slate-600">Close planning profile</button>
+        {(showTranscript || !transcript?.confirmed) && <TranscriptPanel key={currentUser.id} transcript={transcript} onChange={updateTranscript} />}
+        {scheduleIssues.length > 0 && <details className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs"><summary className="cursor-pointer font-semibold">Schedule needs attention ({new Set(scheduleIssues).size})</summary><ul className="mt-2 space-y-1">{[...new Set(scheduleIssues)].map(issue => <li key={issue}>{issue}</li>)}</ul></details>}
+      </div>
 
       {/* Floating Notification Toast */}
       {toastMessage && (
@@ -524,6 +566,11 @@ export function App() {
           <CourseCatalog
             key={currentUser.id}
             studentDepartment={currentUser.department}
+            transcript={transcript}
+            planId={planId}
+            onSelectPlan={setPlanId}
+            planRoute={planRoute}
+            onSelectRoute={setPlanRoute}
             courses={courses}
             enrolledSections={enrolledSections}
             onSelectSection={handleSelectSection}

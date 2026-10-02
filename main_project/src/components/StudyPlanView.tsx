@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { BookOpen, Search } from 'lucide-react';
 import type { Course, EnrolledSection } from '../types/course';
 import { studyPlans } from '../data/studyPlansData';
-import { getPlanPeriods, getRequiredCredits, getRequirementCodes, normalizeCourseCode } from '../utils/studyPlan';
+import { getPlanPeriods, getRequiredCredits, getRequirementCodes, normalizeCourseCode, resolveStudyPlanIdentities } from '../utils/studyPlan';
+import type { Transcript } from '../types/transcript';
+import { getCourseEligibility, sectionAvailability } from '../utils/eligibility';
 
 interface StudyPlanViewProps {
   planId: string;
@@ -12,12 +14,15 @@ interface StudyPlanViewProps {
   onBrowseCourse: (code: string) => void;
   route: 'standard' | 'coop';
   onSelectRoute: (route: 'standard' | 'coop') => void;
+  transcript: Transcript | null;
 }
 
-export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections, onBrowseCourse, route, onSelectRoute }: StudyPlanViewProps) {
+export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections, onBrowseCourse, route, onSelectRoute, transcript }: StudyPlanViewProps) {
   const [level, setLevel] = useState('all');
   const [query, setQuery] = useState('');
-  const plan = studyPlans.find(item => item.id === planId) ?? studyPlans[0];
+  const [readyOnly, setReadyOnly] = useState(false);
+  const resolvedPlans = useMemo(() => resolveStudyPlanIdentities(studyPlans, courses), [courses]);
+  const plan = resolvedPlans.find(item => item.id === planId) ?? resolvedPlans[0];
   const majorPlans = studyPlans.filter(item => item.majorCode === plan.majorCode);
   const majors = studyPlans.filter((item, index, all) => all.findIndex(p => p.majorCode === item.majorCode) === index);
   const periods = getPlanPeriods(plan, route);
@@ -34,6 +39,7 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
     setLevel('all');
     setQuery('');
     onSelectRoute('standard');
+    setReadyOnly(false);
   };
 
   if (!planId) return <div className="p-4 space-y-3">
@@ -78,6 +84,7 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
           {[1,2,3,4,5,6,7,8].map(value => <option key={value} value={value}>Level {value}</option>)}
         </select>
       </div>
+      <label className="flex items-center gap-2 text-xs font-medium"><input type="checkbox" checked={readyOnly} onChange={event => setReadyOnly(event.target.checked)} />Show courses I can take now</label>
     </div>
     <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3 bg-slate-50/50">
       <details className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
@@ -96,12 +103,20 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
           const codes = getRequirementCodes(requirement);
           const offered = codes.map(code => courseMap.get(normalizeCourseCode(code))).filter((course): course is Course => !!course && course.sections.length > 0);
           const registered = codes.some(code => enrolledCodes.has(normalizeCourseCode(code)));
-          return <div key={requirement.id} className="p-3 border-t border-slate-100 space-y-1.5 text-xs">
+          const choices = codes.map(code => courseMap.get(normalizeCourseCode(code))).filter((course): course is Course => !!course);
+          const states = choices.map(course => getCourseEligibility(course, transcript, plan, route, enrolledSections, requirement));
+          const status = states.find(item => item.state === 'completed') ?? states.find(item => item.state === 'eligible') ?? states[0];
+          const allClosed = offered.length > 0 && offered.every(course => course.sections.every(section => sectionAvailability(section).state !== 'eligible'));
+          const completed = status?.state === 'completed';
+          const ready = status?.state === 'eligible' && !allClosed;
+          if (readyOnly && !ready) return null;
+          return <div key={requirement.id} data-course-state={completed ? 'completed' : ready ? 'eligible' : 'blocked'} className={`p-3 border-t border-slate-100 space-y-1.5 text-xs ${completed ? 'bg-emerald-50' : ready ? 'bg-white' : 'bg-red-50'}`}>
             <div className="flex flex-wrap gap-1.5 items-center">
               <span className="font-mono font-semibold text-slate-700">{requirement.alternatives?.join(' / ') ?? requirement.code ?? 'Elective slot'}</span>
               <span className="ml-auto text-slate-500">{requirement.credits} Cr</span>
             </div>
             <p className="font-semibold text-slate-800 leading-relaxed">{requirement.title}</p>
+            <p className={`text-[11px] font-medium ${completed ? 'text-emerald-800' : ready ? 'text-slate-600' : 'text-red-700'}`}>{completed ? 'Passed · course completed' : allClosed ? 'No available timed sections' : status?.reason ?? (requirement.blockedCodes?.length ? 'Course identity requires confirmation' : 'Select an approved elective with your advisor')}</p>
             {requirement.kind === 'choice' && <p className="text-[11px] text-indigo-700">Choose one of the listed courses.</p>}
             {requirement.kind === 'elective' && <p className="text-[11px] text-indigo-700">Elective requirement; select an approved course.</p>}
             {requirement.kind === 'elective-option' && <p className="text-[11px] text-indigo-700">Elective option; excluded from required-credit total.</p>}

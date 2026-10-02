@@ -1,0 +1,2952 @@
+[
+  {
+    "department": "MATH",
+    "courseCode": "MATH 101",
+    "courseName": "Calculus I",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2170",
+        "section": "T12-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BB115",
+        "instructor": "Abdulelah Mohammed Qadiri",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BB115",
+            "instructor": "Abdulelah Mohammed Qadiri",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 42,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 002: Preparatory Math for Science I (668093)",
+        "prerequisites": "MATH 002",
+        "description": "This course is designed to cover the basic concepts and methods of Calculus. It includes limits, continuity, and differentiability of functions of a single variable: polynomial, exponential, trigonometric, hyperbolic, and their inverses· Applications: related rates, local linear approximation, differentials, curve sketching and optimization problems. During the semester students will learn to recognize and express mathematical ideas graphically, numerically and in\nwriting. The course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2165",
+        "section": "T13-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BC225",
+        "instructor": "Dr Faez Alqarni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BC225",
+            "instructor": "Dr Faez Alqarni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 36,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 002: Preparatory Math for Science I (668093)",
+        "prerequisites": "MATH 002",
+        "description": "This course is designed to cover the basic concepts and methods of Calculus. It includes limits, continuity, and differentiability of functions of a single variable: polynomial, exponential, trigonometric, hyperbolic, and their inverses· Applications: related rates, local linear approximation, differentials, curve sketching and optimization problems. During the semester students will learn to recognize and express mathematical ideas graphically, numerically and in\nwriting. The course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2166",
+        "section": "T14-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "BB112",
+        "instructor": "Mohammed Albaraddouni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "BB112",
+            "instructor": "Mohammed Albaraddouni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 2:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 41,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 002: Preparatory Math for Science I (668093)",
+        "prerequisites": "MATH 002",
+        "description": "This course is designed to cover the basic concepts and methods of Calculus. It includes limits, continuity, and differentiability of functions of a single variable: polynomial, exponential, trigonometric, hyperbolic, and their inverses· Applications: related rates, local linear approximation, differentials, curve sketching and optimization problems. During the semester students will learn to recognize and express mathematical ideas graphically, numerically and in\nwriting. The course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2167",
+        "section": "T15-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BB105",
+        "instructor": "Abdulelah Mohammed Qadiri",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BB105",
+            "instructor": "Abdulelah Mohammed Qadiri",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 002: Preparatory Math for Science I (668093)",
+        "prerequisites": "MATH 002",
+        "description": "This course is designed to cover the basic concepts and methods of Calculus. It includes limits, continuity, and differentiability of functions of a single variable: polynomial, exponential, trigonometric, hyperbolic, and their inverses· Applications: related rates, local linear approximation, differentials, curve sketching and optimization problems. During the semester students will learn to recognize and express mathematical ideas graphically, numerically and in\nwriting. The course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "2163",
+        "section": "L12-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB105",
+        "instructor": "Abdulelah Mohammed Qadiri",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB105",
+            "instructor": "Abdulelah Mohammed Qadiri",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 42,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 002: Preparatory Math for Science I (668093)",
+        "prerequisites": "MATH 002",
+        "description": "This course is designed to cover the basic concepts and methods of Calculus. It includes limits, continuity, and differentiability of functions of a single variable: polynomial, exponential, trigonometric, hyperbolic, and their inverses· Applications: related rates, local linear approximation, differentials, curve sketching and optimization problems. During the semester students will learn to recognize and express mathematical ideas graphically, numerically and in\nwriting. The course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2357",
+        "section": "L13-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BE209",
+        "instructor": "Dr Faez Alqarni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BE209",
+            "instructor": "Dr Faez Alqarni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 36,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 002: Preparatory Math for Science I (668093)",
+        "prerequisites": "MATH 002",
+        "description": "This course is designed to cover the basic concepts and methods of Calculus. It includes limits, continuity, and differentiability of functions of a single variable: polynomial, exponential, trigonometric, hyperbolic, and their inverses· Applications: related rates, local linear approximation, differentials, curve sketching and optimization problems. During the semester students will learn to recognize and express mathematical ideas graphically, numerically and in\nwriting. The course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2358",
+        "section": "L14-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BC223",
+        "instructor": "Mohammed Albaraddouni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BC223",
+            "instructor": "Mohammed Albaraddouni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 41,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 002: Preparatory Math for Science I (668093)",
+        "prerequisites": "MATH 002",
+        "description": "This course is designed to cover the basic concepts and methods of Calculus. It includes limits, continuity, and differentiability of functions of a single variable: polynomial, exponential, trigonometric, hyperbolic, and their inverses· Applications: related rates, local linear approximation, differentials, curve sketching and optimization problems. During the semester students will learn to recognize and express mathematical ideas graphically, numerically and in\nwriting. The course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2359",
+        "section": "L15-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BC230",
+        "instructor": "Abdulelah Mohammed Qadiri",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BC230",
+            "instructor": "Abdulelah Mohammed Qadiri",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 002: Preparatory Math for Science I (668093)",
+        "prerequisites": "MATH 002",
+        "description": "This course is designed to cover the basic concepts and methods of Calculus. It includes limits, continuity, and differentiability of functions of a single variable: polynomial, exponential, trigonometric, hyperbolic, and their inverses· Applications: related rates, local linear approximation, differentials, curve sketching and optimization problems. During the semester students will learn to recognize and express mathematical ideas graphically, numerically and in\nwriting. The course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 102",
+    "courseName": "Calculus II",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1404",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB212",
+        "instructor": "Ahmed Saeed M Al Fares",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB212",
+            "instructor": "Ahmed Saeed M Al Fares",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course is a continuation of Math 101. Topics covered include definite and indefinite integrals of functions of a single variable. Fundamental Theorem of Calculus. Techniques of integration. Applications of the definite integral to area, volume, arc length and surface of revolution. Improper integrals. Sequences and series: convergence tests, integral, comparison, ratio, and root tests. Alternating series. Absolute and conditional convergence. Power series. Taylor and Maclaurin series, Parametric function. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "1405",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC228",
+        "instructor": "Mohammed Albaraddouni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BC228",
+            "instructor": "Mohammed Albaraddouni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course is a continuation of Math 101. Topics covered include definite and indefinite integrals of functions of a single variable. Fundamental Theorem of Calculus. Techniques of integration. Applications of the definite integral to area, volume, arc length and surface of revolution. Improper integrals. Sequences and series: convergence tests, integral, comparison, ratio, and root tests. Alternating series. Absolute and conditional convergence. Power series. Taylor and Maclaurin series, Parametric function. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "1487",
+        "section": "T04-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB108",
+        "instructor": "Lakhdar Ragoub",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB108",
+            "instructor": "Lakhdar Ragoub",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 4,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course is a continuation of Math 101. Topics covered include definite and indefinite integrals of functions of a single variable. Fundamental Theorem of Calculus. Techniques of integration. Applications of the definite integral to area, volume, arc length and surface of revolution. Improper integrals. Sequences and series: convergence tests, integral, comparison, ratio, and root tests. Alternating series. Absolute and conditional convergence. Power series. Taylor and Maclaurin series, Parametric function. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "1489",
+        "section": "T05-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB211",
+        "instructor": "Ahmed Saeed M Al Fares",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB211",
+            "instructor": "Ahmed Saeed M Al Fares",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 9,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course is a continuation of Math 101. Topics covered include definite and indefinite integrals of functions of a single variable. Fundamental Theorem of Calculus. Techniques of integration. Applications of the definite integral to area, volume, arc length and surface of revolution. Improper integrals. Sequences and series: convergence tests, integral, comparison, ratio, and root tests. Alternating series. Absolute and conditional convergence. Power series. Taylor and Maclaurin series, Parametric function. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 0
+      },
+      {
+        "crn": "1401",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BC229",
+        "instructor": "Ahmed Saeed M Al Fares",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BC229",
+            "instructor": "Ahmed Saeed M Al Fares",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course is a continuation of Math 101. Topics covered include definite and indefinite integrals of functions of a single variable. Fundamental Theorem of Calculus. Techniques of integration. Applications of the definite integral to area, volume, arc length and surface of revolution. Improper integrals. Sequences and series: convergence tests, integral, comparison, ratio, and root tests. Alternating series. Absolute and conditional convergence. Power series. Taylor and Maclaurin series, Parametric function. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1402",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BC228",
+        "instructor": "Mohammed Albaraddouni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BC228",
+            "instructor": "Mohammed Albaraddouni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course is a continuation of Math 101. Topics covered include definite and indefinite integrals of functions of a single variable. Fundamental Theorem of Calculus. Techniques of integration. Applications of the definite integral to area, volume, arc length and surface of revolution. Improper integrals. Sequences and series: convergence tests, integral, comparison, ratio, and root tests. Alternating series. Absolute and conditional convergence. Power series. Taylor and Maclaurin series, Parametric function. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1486",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC131",
+        "instructor": "Lakhdar Ragoub",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BC131",
+            "instructor": "Lakhdar Ragoub",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 4,
+        "enrollmentTotal": 26,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course is a continuation of Math 101. Topics covered include definite and indefinite integrals of functions of a single variable. Fundamental Theorem of Calculus. Techniques of integration. Applications of the definite integral to area, volume, arc length and surface of revolution. Improper integrals. Sequences and series: convergence tests, integral, comparison, ratio, and root tests. Alternating series. Absolute and conditional convergence. Power series. Taylor and Maclaurin series, Parametric function. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1488",
+        "section": "L05-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "16:40",
+        "room": "BE206",
+        "instructor": "Ahmed Saeed M Al Fares",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 3:00PM - 4:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "16:40",
+            "room": "BE206",
+            "instructor": "Ahmed Saeed M Al Fares",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 3:00PM - 4:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 9,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course is a continuation of Math 101. Topics covered include definite and indefinite integrals of functions of a single variable. Fundamental Theorem of Calculus. Techniques of integration. Applications of the definite integral to area, volume, arc length and surface of revolution. Improper integrals. Sequences and series: convergence tests, integral, comparison, ratio, and root tests. Alternating series. Absolute and conditional convergence. Power series. Taylor and Maclaurin series, Parametric function. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be developed in tutorials (1 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 000",
+    "courseName": "Prealgebra",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1472",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BB108",
+        "instructor": "Yahya Taha Hassan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BB108",
+            "instructor": "Yahya Taha Hassan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 10:50AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB108",
+            "instructor": "Yahya Taha Hassan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1474",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BB105",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BB105",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:00AM - 10:50AM"
+          },
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BB115",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 1,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1477",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB112",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB112",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BB108",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 10:00AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1479",
+        "section": "L05-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "15:00",
+        "endTime": "15:50",
+        "room": "BB211",
+        "instructor": "Mohamed Zainelabdin Mohamed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 3:00PM - 3:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "BB211",
+            "instructor": "Mohamed Zainelabdin Mohamed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 3:00PM - 3:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 11,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1481",
+        "section": "L06-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BB105",
+        "instructor": "Dr Faez Alqarni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BB105",
+            "instructor": "Dr Faez Alqarni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1473",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BB108",
+        "instructor": "Yahya Taha Hassan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BB108",
+            "instructor": "Yahya Taha Hassan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1475",
+        "section": "T03-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BC228",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BC228",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 1,
+        "enrollmentTotal": 29,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1478",
+        "section": "T04-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BB108",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BB108",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1480",
+        "section": "T05-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "14:50",
+        "room": "BB108",
+        "instructor": "Mohamed Zainelabdin Mohamed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 2:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "BB108",
+            "instructor": "Mohamed Zainelabdin Mohamed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 2:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 11,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1482",
+        "section": "T06-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC224",
+        "instructor": "Dr Faez Alqarni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 10:00AM - 10:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "BC224",
+            "instructor": "Dr Faez Alqarni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 10:00AM - 10:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course is designed to prepare students for college-level algebra by reinforcing core\nmathematical skills. The course covers real numbers and their properties, essential algebraic\nconcepts including expressions, equations, and formulas, and introductory geometry skills such as\nperimeter, area, and volume. Students will explore operations with polynomials, techniques for\nfactoring, and methods such as synthetic division. In addition, the course addresses rational\nexpressions, nth roots, and rational exponents. Emphasis is placed on developing problem-solving\nstrategies and mathematical reasoning to build the confidence and competence needed for more\nadvanced mathematics.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 001",
+    "courseName": "Preparatory Year Mathematics I (Science )",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1781",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB212",
+        "instructor": "Hatem Zahrani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB212",
+            "instructor": "Hatem Zahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BC224",
+            "instructor": "Hatem Zahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 36,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1782",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC230",
+        "instructor": "Hatem Zahrani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BC230",
+            "instructor": "Hatem Zahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1349",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BB211",
+        "instructor": "Dr Faez Alqarni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB211",
+            "instructor": "Dr Faez Alqarni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 33,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1353",
+        "section": "L05-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB115",
+        "instructor": "Mohamed Zainelabdin Mohamed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB115",
+            "instructor": "Mohamed Zainelabdin Mohamed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 38,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1766",
+        "section": "L06-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BB208",
+        "instructor": "Mohamed Zainelabdin Mohamed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BB208",
+            "instructor": "Mohamed Zainelabdin Mohamed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1355",
+        "section": "L07-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB115",
+        "instructor": "Abdulelah Mohammed Qadiri",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB115",
+            "instructor": "Abdulelah Mohammed Qadiri",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 12,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1357",
+        "section": "L08-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB112",
+        "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB112",
+            "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2156",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB212",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB212",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 36,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2157",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB115",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB115",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 32,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1350",
+        "section": "T03-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BB112",
+        "instructor": "Dr Faez Alqarni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BB112",
+            "instructor": "Dr Faez Alqarni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 33,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1354",
+        "section": "T05-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB112",
+        "instructor": "Mohamed Zainelabdin Mohamed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB112",
+            "instructor": "Mohamed Zainelabdin Mohamed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 38,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2158",
+        "section": "T06-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BB108",
+        "instructor": "Mohamed Zainelabdin Mohamed",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB108",
+            "instructor": "Mohamed Zainelabdin Mohamed",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1356",
+        "section": "T07-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC225",
+        "instructor": "Abdulelah Mohammed Qadiri",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BC225",
+            "instructor": "Abdulelah Mohammed Qadiri",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 12,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1358",
+        "section": "T08-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BC265",
+        "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BC265",
+            "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This is the first Preparatory Year Mathematics I, which shall be covered in fifteen weeks of the first semester. The topics in this part shall be on some preliminary introduction on Arithmetic operations, Fraction, Sets; Real Numbers system; Polynomials; Complex numbers.\nequation and inequalities; Function and operations on functions, transformations of functions.\nQuadratic functions. Rational and radical equations and their solutions and Polynomial function.\nThe course material will be presented in lectures (4 hrs./week). Problem solving techniques will be developed in tutorials (2 hr./ week).",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 002",
+    "courseName": "Preparatory Math for Science II",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1363",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB108",
+        "instructor": "Yahya Taha Hassan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB108",
+            "instructor": "Yahya Taha Hassan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB108",
+            "instructor": "Yahya Taha Hassan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 001: Preparatory Math for Science I (668092)",
+        "prerequisites": "MATH 001",
+        "description": "This is the continuation of the Preparatory Year Mathematics II course covered in fifteen\nweeks of the second semester. The topics in this course will include Composite and inverse\nfunction, exponential and Logarithm functions, trigonometric functions; trigonometric\nequations and identities; vector operations, Systems of linear equations and matrices,\ndeterminants and sets of systems of linear equations; analytic geometry in two dimensions\n(Parabolas, Ellipses and Hyperbolas).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1365",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB212",
+        "instructor": "Yahya Taha Hassan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB212",
+            "instructor": "Yahya Taha Hassan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 001: Preparatory Math for Science I (668092)",
+        "prerequisites": "MATH 001",
+        "description": "This is the continuation of the Preparatory Year Mathematics II course covered in fifteen\nweeks of the second semester. The topics in this course will include Composite and inverse\nfunction, exponential and Logarithm functions, trigonometric functions; trigonometric\nequations and identities; vector operations, Systems of linear equations and matrices,\ndeterminants and sets of systems of linear equations; analytic geometry in two dimensions\n(Parabolas, Ellipses and Hyperbolas).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1367",
+        "section": "L03-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BB208",
+        "instructor": "Hatem Zahrani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB208",
+            "instructor": "Hatem Zahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 001: Preparatory Math for Science I (668092)",
+        "prerequisites": "MATH 001",
+        "description": "This is the continuation of the Preparatory Year Mathematics II course covered in fifteen\nweeks of the second semester. The topics in this course will include Composite and inverse\nfunction, exponential and Logarithm functions, trigonometric functions; trigonometric\nequations and identities; vector operations, Systems of linear equations and matrices,\ndeterminants and sets of systems of linear equations; analytic geometry in two dimensions\n(Parabolas, Ellipses and Hyperbolas).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1364",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BB108",
+        "instructor": "Yahya Taha Hassan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BB108",
+            "instructor": "Yahya Taha Hassan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 001: Preparatory Math for Science I (668092)",
+        "prerequisites": "MATH 001",
+        "description": "This is the continuation of the Preparatory Year Mathematics II course covered in fifteen\nweeks of the second semester. The topics in this course will include Composite and inverse\nfunction, exponential and Logarithm functions, trigonometric functions; trigonometric\nequations and identities; vector operations, Systems of linear equations and matrices,\ndeterminants and sets of systems of linear equations; analytic geometry in two dimensions\n(Parabolas, Ellipses and Hyperbolas).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1366",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BC223",
+        "instructor": "Yahya Taha Hassan",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BC223",
+            "instructor": "Yahya Taha Hassan",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 30,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 001: Preparatory Math for Science I (668092)",
+        "prerequisites": "MATH 001",
+        "description": "This is the continuation of the Preparatory Year Mathematics II course covered in fifteen\nweeks of the second semester. The topics in this course will include Composite and inverse\nfunction, exponential and Logarithm functions, trigonometric functions; trigonometric\nequations and identities; vector operations, Systems of linear equations and matrices,\ndeterminants and sets of systems of linear equations; analytic geometry in two dimensions\n(Parabolas, Ellipses and Hyperbolas).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1368",
+        "section": "T03-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BB117",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BB117",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 001: Preparatory Math for Science I (668092)",
+        "prerequisites": "MATH 001",
+        "description": "This is the continuation of the Preparatory Year Mathematics II course covered in fifteen\nweeks of the second semester. The topics in this course will include Composite and inverse\nfunction, exponential and Logarithm functions, trigonometric functions; trigonometric\nequations and identities; vector operations, Systems of linear equations and matrices,\ndeterminants and sets of systems of linear equations; analytic geometry in two dimensions\n(Parabolas, Ellipses and Hyperbolas).",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 011",
+    "courseName": "Preparatory Math for Business I",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1371",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "14:00",
+        "endTime": "15:40",
+        "room": "BB112",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 2:00PM - 3:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BB112",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 21,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The topics in this course include algebra of the real numbers, operations with polynomials, rational exponents, radical expressions, linear equations and inequalities, quadratic equations in one variable, complex number, equations of lines and circles and graph of function.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1373",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "10:00",
+        "endTime": "11:40",
+        "room": "BB114",
+        "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 10:00AM - 11:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BB114",
+            "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 10:00AM - 11:40AM"
+          },
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "10:00",
+            "endTime": "11:40",
+            "room": "BC224",
+            "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 10:00AM - 11:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 22,
+        "enrollmentTotal": 8,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The topics in this course include algebra of the real numbers, operations with polynomials, rational exponents, radical expressions, linear equations and inequalities, quadratic equations in one variable, complex number, equations of lines and circles and graph of function.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1372",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB212",
+        "instructor": "Ammar Belal A Wali Belal A Wali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB212",
+            "instructor": "Ammar Belal A Wali Belal A Wali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 21,
+        "enrollmentTotal": 9,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The topics in this course include algebra of the real numbers, operations with polynomials, rational exponents, radical expressions, linear equations and inequalities, quadratic equations in one variable, complex number, equations of lines and circles and graph of function.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1374",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "13:50",
+        "room": "BB112",
+        "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 1:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "BB112",
+            "instructor": "Abdulmuhsen Mohammad-Saleh Sab",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 1:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 22,
+        "enrollmentTotal": 8,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "The topics in this course include algebra of the real numbers, operations with polynomials, rational exponents, radical expressions, linear equations and inequalities, quadratic equations in one variable, complex number, equations of lines and circles and graph of function.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 012",
+    "courseName": "Preparatory Math for Business II",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1375",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BB117",
+        "instructor": "Mr Babiker Ali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BB117",
+            "instructor": "Mr Babiker Ali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 1:00PM - 2:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 14,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 011: Prep. Math for Business I (668100)",
+        "prerequisites": "MATH 011",
+        "description": "This is the second part of the Preparatory Year Mathematics for Business. It will be\ncovered during the first fifteen weeks of the second semester. The topics in this part shall be functions; Cartesian coordinate system; Linear functions; Polynomial and Rational Functions; graphs; Composite and inverse functions, and exponential and Logarithm functions. Systems of linear equations of two variables, matrices, and operations on matrices.",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1376",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "17:00",
+        "endTime": "17:50",
+        "room": "ONLINE",
+        "instructor": "Mr Babiker Ali",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 5:00PM - 5:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "17:00",
+            "endTime": "17:50",
+            "room": "ONLINE",
+            "instructor": "Mr Babiker Ali",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 5:00PM - 5:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 14,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Certificate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 011: Prep. Math for Business I (668100)",
+        "prerequisites": "MATH 011",
+        "description": "This is the second part of the Preparatory Year Mathematics for Business. It will be\ncovered during the first fifteen weeks of the second semester. The topics in this part shall be functions; Cartesian coordinate system; Linear functions; Polynomial and Rational Functions; graphs; Composite and inverse functions, and exponential and Logarithm functions. Systems of linear equations of two variables, matrices, and operations on matrices.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 111",
+    "courseName": "Applied Calculus I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2683",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "GC118",
+        "instructor": "Mohammed Albaraddouni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "GC118",
+            "instructor": "Mohammed Albaraddouni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 9:15AM"
+          },
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "GC119",
+            "instructor": "Mohammed Albaraddouni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 22,
+        "availableSeats": 1,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 012: Preparatory Math for Business II  (668101)",
+        "prerequisites": "MATH 012",
+        "description": "This course covers linear equations and inequalities. System of Linear equations. Basic Material on matrices. Elementary introduction to linear programming Permutations and Combinations. Application in mathematics for business.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2684",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "08:50",
+        "room": "GC117",
+        "instructor": "Mohammed Albaraddouni",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 8:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "08:50",
+            "room": "GC117",
+            "instructor": "Mohammed Albaraddouni",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 8:50AM"
+          }
+        ],
+        "maxSeats": 22,
+        "availableSeats": 1,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 012: Preparatory Math for Business II  (668101)",
+        "prerequisites": "MATH 012",
+        "description": "This course covers linear equations and inequalities. System of Linear equations. Basic Material on matrices. Elementary introduction to linear programming Permutations and Combinations. Application in mathematics for business.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 201",
+    "courseName": "Differential Equation",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1787",
+        "section": "L04-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC131",
+        "instructor": "Ahmed Saeed M Al Fares",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC131",
+            "instructor": "Ahmed Saeed M Al Fares",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 34,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 102: Calculus II (100030)",
+        "prerequisites": "MATH 102",
+        "description": "This course covers the following topics: classification of differential equations, first order differential equations, higher order linear differential equations, linear systems of algebraic equations, first order linear systems of ordinary differential equations, Laplace transforms, and their application on initial value problems.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1788",
+        "section": "L05-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC225",
+        "instructor": "Lakhdar Ragoub",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC225",
+            "instructor": "Lakhdar Ragoub",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 39,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 102: Calculus II (100030)",
+        "prerequisites": "MATH 102",
+        "description": "This course covers the following topics: classification of differential equations, first order differential equations, higher order linear differential equations, linear systems of algebraic equations, first order linear systems of ordinary differential equations, Laplace transforms, and their application on initial value problems.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2174",
+        "section": "T04-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB108",
+        "instructor": "Ahmed Saeed M Al Fares",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB108",
+            "instructor": "Ahmed Saeed M Al Fares",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 34,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 102: Calculus II (100030)",
+        "prerequisites": "MATH 102",
+        "description": "This course covers the following topics: classification of differential equations, first order differential equations, higher order linear differential equations, linear systems of algebraic equations, first order linear systems of ordinary differential equations, Laplace transforms, and their application on initial value problems.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2175",
+        "section": "T05-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BB108",
+        "instructor": "Lakhdar Ragoub",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BB108",
+            "instructor": "Lakhdar Ragoub",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 39,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 102: Calculus II (100030)",
+        "prerequisites": "MATH 102",
+        "description": "This course covers the following topics: classification of differential equations, first order differential equations, higher order linear differential equations, linear systems of algebraic equations, first order linear systems of ordinary differential equations, Laplace transforms, and their application on initial value problems.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 204",
+    "courseName": "Linear Algebra",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1417",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BC229",
+        "instructor": "Ahmed Saeed M Al Fares",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BC229",
+            "instructor": "Ahmed Saeed M Al Fares",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 102: Calculus II (100030)",
+        "prerequisites": "MATH 102",
+        "description": "This course covers the following topics: system of linear equations, matrix algebra, vector spaces, dot and inner products, eigenvectors, orthogonality and least squares, symmetric matrices and quadratic forms, and linear transformations.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1418",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "16:00",
+        "endTime": "16:50",
+        "room": "BB107",
+        "instructor": "Ahmed Saeed M Al Fares",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 4:00PM - 4:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "16:00",
+            "endTime": "16:50",
+            "room": "BB107",
+            "instructor": "Ahmed Saeed M Al Fares",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 4:00PM - 4:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 2,
+        "enrollmentTotal": 28,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 102: Calculus II (100030)",
+        "prerequisites": "MATH 102",
+        "description": "This course covers the following topics: system of linear equations, matrix algebra, vector spaces, dot and inner products, eigenvectors, orthogonality and least squares, symmetric matrices and quadratic forms, and linear transformations.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 301",
+    "courseName": "Advanced Mathematics for Electrical Engineering",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1775",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "GC120",
+        "instructor": "Djamila Seba",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "GC120",
+            "instructor": "Djamila Seba",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 9:15AM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "GC118",
+            "instructor": "Djamila Seba",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 33,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 202: Calculus III (668060)\nMATH 204: Linear Algebra (668047)",
+        "prerequisites": "MATH 202: Calculus III (668060)\nMATH 204: Linear Algebra (668047)",
+        "description": "This course focuses on topics of major interest to electrical engineering students including Fourier series and transforms, introduction to partial differential equations and boundary value problems in rectangular, cylindrical, and spherical coordinates, introduction to complex variables. Numerical solution of non-linear equations, polynomial interpolation, numerical integration and differentiation, data fitting, numerical solution of linear and nonlinear algebraic systems, and numerical solution of initial and boundary value problems of ordinary differential equations",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2180",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "08:00",
+        "endTime": "08:50",
+        "room": "GC120",
+        "instructor": "Djamila Seba",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 8:00AM - 8:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "08:00",
+            "endTime": "08:50",
+            "room": "GC120",
+            "instructor": "Djamila Seba",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 8:00AM - 8:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 33,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 202: Calculus III (668060)\nMATH 204: Linear Algebra (668047)",
+        "prerequisites": "MATH 202: Calculus III (668060)\nMATH 204: Linear Algebra (668047)",
+        "description": "This course focuses on topics of major interest to electrical engineering students including Fourier series and transforms, introduction to partial differential equations and boundary value problems in rectangular, cylindrical, and spherical coordinates, introduction to complex variables. Numerical solution of non-linear equations, polynomial interpolation, numerical integration and differentiation, data fitting, numerical solution of linear and nonlinear algebraic systems, and numerical solution of initial and boundary value problems of ordinary differential equations",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "MATH",
+    "courseCode": "MATH 303",
+    "courseName": "Numerical Methods",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1419",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "09:25",
+        "endTime": "10:40",
+        "room": "BE300",
+        "instructor": "Ibrahim Alsubhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 9:25AM - 10:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "09:25",
+            "endTime": "10:40",
+            "room": "BE300",
+            "instructor": "Ibrahim Alsubhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 9:25AM - 10:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 41,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 201: Differential Equation (667843)",
+        "prerequisites": "MATH 201",
+        "description": "This course covers the following topics: Floating-point arithmetic and error analysis, solution of nonlinear equations, Polynomial interpolation, numerical differentiation and integration, data fitting, solution of non-linear algebraic systems, and initial and boundary value problems of ordinary differential equations",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1421",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BC223",
+        "instructor": "Ibrahim Alsubhi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 11:00AM - 11:50AM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "BC223",
+            "instructor": "Ibrahim Alsubhi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 11:00AM - 11:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 41,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "MATH 201: Differential Equation (667843)",
+        "prerequisites": "MATH 201",
+        "description": "This course covers the following topics: Floating-point arithmetic and error analysis, solution of nonlinear equations, Polynomial interpolation, numerical differentiation and integration, data fitting, solution of non-linear algebraic systems, and initial and boundary value problems of ordinary differential equations",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "department": "MIS",
+    "courseCode": "MIS 201",
+    "courseName": "Management Information Systems",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1927",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Monday",
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "room": "BE215",
+        "instructor": "Afroz Ghulam Hasnain",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "MoWe 8:00AM - 9:15AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday",
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:15",
+            "room": "BE215",
+            "instructor": "Afroz Ghulam Hasnain",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "MoWe 8:00AM - 9:15AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 39,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "CS 115 Introduction to Computing for Business (667838)",
+        "prerequisites": "CS 115 Introduction to Computing for Business (667838)",
+        "description": "This course introduces students to Management Information Systems (MIS) concepts, tools, and\n\ntechniques used in various functions of a business enterprise. The course examines how organizations\n\nimplement and maintain information systems to take advantage of recent technological advances in\n\ninformation technology. Finally, it covers important concepts in managerial information systems\n\nsuch as electronic commerce, enterprise information systems, and information security and ethics.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

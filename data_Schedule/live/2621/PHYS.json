@@ -1,0 +1,691 @@
+[
+  {
+    "department": "PHYS",
+    "courseCode": "PHYS 101",
+    "courseName": "General Physics I",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "1425",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "13:00",
+        "endTime": "14:40",
+        "room": "BC229",
+        "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 1:00PM - 2:40PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "13:00",
+            "endTime": "14:40",
+            "room": "BC229",
+            "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 1:00PM - 2:40PM"
+          },
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "14:00",
+            "endTime": "15:40",
+            "room": "BC228",
+            "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 2:00PM - 3:40PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 40,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Co-Requisite:\nMATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "The topics covered include introductory concepts of units and dimensions, vectors,\nkinematics of motion in one, two, and three dimensions, Newton laws, conservation of energy and linear momentum; rotational kinematics; rigid body dynamics; conservation of angular momentum; gravitation; simple harmonic motion; the static and dynamics of fluids. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be shown in tutorials (1 hr./ week). The understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "1428",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB115",
+        "instructor": "Mr Mohammed abdullah Abubaker",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB115",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "15:30",
+            "endTime": "17:10",
+            "room": "BB108",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 3:30PM - 5:10PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 47,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Co-Requisite:\nMATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "The topics covered include introductory concepts of units and dimensions, vectors,\nkinematics of motion in one, two, and three dimensions, Newton laws, conservation of energy and linear momentum; rotational kinematics; rigid body dynamics; conservation of angular momentum; gravitation; simple harmonic motion; the static and dynamics of fluids. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be shown in tutorials (1 hr./ week). The understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1427",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "BC137",
+        "instructor": "Awwad Nasser M Alotaibbi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "BC137",
+            "instructor": "Awwad Nasser M Alotaibbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 6,
+        "enrollmentTotal": 19,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Co-Requisite:\nMATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "The topics covered include introductory concepts of units and dimensions, vectors,\nkinematics of motion in one, two, and three dimensions, Newton laws, conservation of energy and linear momentum; rotational kinematics; rigid body dynamics; conservation of angular momentum; gravitation; simple harmonic motion; the static and dynamics of fluids. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be shown in tutorials (1 hr./ week). The understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1430",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "TBA",
+        "instructor": "Mr Mohammed abdullah Abubaker",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "TBA",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 0,
+        "enrollmentTotal": 25,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Co-Requisite:\nMATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "The topics covered include introductory concepts of units and dimensions, vectors,\nkinematics of motion in one, two, and three dimensions, Newton laws, conservation of energy and linear momentum; rotational kinematics; rigid body dynamics; conservation of angular momentum; gravitation; simple harmonic motion; the static and dynamics of fluids. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be shown in tutorials (1 hr./ week). The understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1433",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Wednesday"
+        ],
+        "startTime": "15:45",
+        "endTime": "18:15",
+        "room": "BC138",
+        "instructor": "Awwad Nasser M Alotaibbi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "We 3:45PM - 6:15PM",
+        "meetings": [
+          {
+            "days": [
+              "Wednesday"
+            ],
+            "startTime": "15:45",
+            "endTime": "18:15",
+            "room": "BC138",
+            "instructor": "Awwad Nasser M Alotaibbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "We 3:45PM - 6:15PM"
+          }
+        ],
+        "maxSeats": 25,
+        "availableSeats": 3,
+        "enrollmentTotal": 22,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Co-Requisite:\nMATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "The topics covered include introductory concepts of units and dimensions, vectors,\nkinematics of motion in one, two, and three dimensions, Newton laws, conservation of energy and linear momentum; rotational kinematics; rigid body dynamics; conservation of angular momentum; gravitation; simple harmonic motion; the static and dynamics of fluids. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be shown in tutorials (1 hr./ week). The understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1476",
+        "section": "LB04-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC138",
+        "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC138",
+            "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 2,
+        "enrollmentTotal": 18,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Co-Requisite:\nMATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "The topics covered include introductory concepts of units and dimensions, vectors,\nkinematics of motion in one, two, and three dimensions, Newton laws, conservation of energy and linear momentum; rotational kinematics; rigid body dynamics; conservation of angular momentum; gravitation; simple harmonic motion; the static and dynamics of fluids. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be shown in tutorials (1 hr./ week). The understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1426",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 40,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Co-Requisite:\nMATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "The topics covered include introductory concepts of units and dimensions, vectors,\nkinematics of motion in one, two, and three dimensions, Newton laws, conservation of energy and linear momentum; rotational kinematics; rigid body dynamics; conservation of angular momentum; gravitation; simple harmonic motion; the static and dynamics of fluids. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be shown in tutorials (1 hr./ week). The understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1429",
+        "section": "T02-TUT",
+        "type": "Tutorial",
+        "status": "closed",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "Mr Mohammed abdullah Abubaker",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 40,
+        "availableSeats": 0,
+        "enrollmentTotal": 47,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "Co-Requisite:\nMATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "The topics covered include introductory concepts of units and dimensions, vectors,\nkinematics of motion in one, two, and three dimensions, Newton laws, conservation of energy and linear momentum; rotational kinematics; rigid body dynamics; conservation of angular momentum; gravitation; simple harmonic motion; the static and dynamics of fluids. The course material will be presented in lectures (3 hrs./week). Problem solving techniques will be shown in tutorials (1 hr./ week). The understanding of concepts will further be strengthened by laboratory work (3 hrs/ week).",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "PHYS",
+    "courseCode": "PHYS 102",
+    "courseName": "General Physics II",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "2402",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BB108",
+        "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BB108",
+            "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BC263",
+            "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 9:40AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 7,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 101: General Physics I (100036)",
+        "prerequisites": "PHYS 101",
+        "description": "This course is a continuation of PHYS 101. Topics covered include the concepts of\nCoulomb’s law, the electric field, Gauss’ law; electric potential and energy, capacitors, and dielectrics; D.C. circuits, the magnetic field, Ampere’s and Faraday’s laws. Students will learn the concepts and applications underlying the working of household appliances, electric motors, power generation, monitoring screens, printers, etc. The course material will be presented in lectures (3 hrs./week). Problem-solving techniques will be developed in tutorials (1 hr./ week). The understanding of physical concepts will further be strengthened by a set of standard experiments carried out through the laboratory work (3 hrs./ week)",
+        "notes": "Textbooks to be determined",
+        "units": 4
+      },
+      {
+        "crn": "2406",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Sunday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC137",
+        "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Su 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC137",
+            "instructor": "Dr MAHIR MOHMOUD MOHMOUD",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 8,
+        "enrollmentTotal": 12,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 101: General Physics I (100036)",
+        "prerequisites": "PHYS 101",
+        "description": "This course is a continuation of PHYS 101. Topics covered include the concepts of\nCoulomb’s law, the electric field, Gauss’ law; electric potential and energy, capacitors, and dielectrics; D.C. circuits, the magnetic field, Ampere’s and Faraday’s laws. Students will learn the concepts and applications underlying the working of household appliances, electric motors, power generation, monitoring screens, printers, etc. The course material will be presented in lectures (3 hrs./week). Problem-solving techniques will be developed in tutorials (1 hr./ week). The understanding of physical concepts will further be strengthened by a set of standard experiments carried out through the laboratory work (3 hrs./ week)",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2407",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Monday"
+        ],
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "room": "TBA",
+        "instructor": "Mr Mohammed abdullah Abubaker",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Mo 2:00PM - 4:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Monday"
+            ],
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "room": "TBA",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Mo 2:00PM - 4:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 10,
+        "enrollmentTotal": 10,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 101: General Physics I (100036)",
+        "prerequisites": "PHYS 101",
+        "description": "This course is a continuation of PHYS 101. Topics covered include the concepts of\nCoulomb’s law, the electric field, Gauss’ law; electric potential and energy, capacitors, and dielectrics; D.C. circuits, the magnetic field, Ampere’s and Faraday’s laws. Students will learn the concepts and applications underlying the working of household appliances, electric motors, power generation, monitoring screens, printers, etc. The course material will be presented in lectures (3 hrs./week). Problem-solving techniques will be developed in tutorials (1 hr./ week). The understanding of physical concepts will further be strengthened by a set of standard experiments carried out through the laboratory work (3 hrs./ week)",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "2404",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": [],
+        "startTime": "TBA",
+        "endTime": "TBA",
+        "room": "TBA",
+        "instructor": "To be Announced",
+        "dates": "TBA",
+        "rawSchedule": "TBA",
+        "meetings": [
+          {
+            "days": [],
+            "startTime": "TBA",
+            "endTime": "TBA",
+            "room": "TBA",
+            "instructor": "To be Announced",
+            "dates": "TBA",
+            "rawSchedule": "TBA"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 7,
+        "enrollmentTotal": 23,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required, Tutorial Required",
+        "enrollmentRequirements": "PHYS 101: General Physics I (100036)",
+        "prerequisites": "PHYS 101",
+        "description": "This course is a continuation of PHYS 101. Topics covered include the concepts of\nCoulomb’s law, the electric field, Gauss’ law; electric potential and energy, capacitors, and dielectrics; D.C. circuits, the magnetic field, Ampere’s and Faraday’s laws. Students will learn the concepts and applications underlying the working of household appliances, electric motors, power generation, monitoring screens, printers, etc. The course material will be presented in lectures (3 hrs./week). Problem-solving techniques will be developed in tutorials (1 hr./ week). The understanding of physical concepts will further be strengthened by a set of standard experiments carried out through the laboratory work (3 hrs./ week)",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "PHYS",
+    "courseCode": "PHYS 111",
+    "courseName": "Principles of Physics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1437",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday"
+        ],
+        "startTime": "08:00",
+        "endTime": "09:40",
+        "room": "BC263",
+        "instructor": "Awwad Nasser M Alotaibbi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Tu 8:00AM - 9:40AM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday"
+            ],
+            "startTime": "08:00",
+            "endTime": "09:40",
+            "room": "BC263",
+            "instructor": "Awwad Nasser M Alotaibbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Tu 8:00AM - 9:40AM"
+          },
+          {
+            "days": [
+              "Sunday"
+            ],
+            "startTime": "09:00",
+            "endTime": "09:50",
+            "room": "BC263",
+            "instructor": "Awwad Nasser M Alotaibbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Su 9:00AM - 9:50AM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 37,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course provides an introduction to classical physics with a focus on topics relevant to students in Artificial Intelligence and other majors in computer science college. Emphasis is placed on the physical laws governing motion, forces, energy, electricity and magnetism, wave phenomena, and geometrical optics. We focus on developing a rigorous conceptual and analytical understanding of physical systems, with illustrative applications to technologies such as robotic motion, sensor networks, and imaging systems. The course is designed to equip students with the physical intuition and problem-solving skills. A working knowledge of algebra and basic calculus is required.  The course is a 3-credit hours, 2 lectures, 1 tutorial,  and 3 hours lab work.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1440",
+        "section": "LB02-LAB",
+        "type": "Lab",
+        "status": "closed",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "08:00",
+        "endTime": "10:30",
+        "room": "BC137",
+        "instructor": "Mr Mohammed abdullah Abubaker",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 8:00AM - 10:30AM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "08:00",
+            "endTime": "10:30",
+            "room": "BC137",
+            "instructor": "Mr Mohammed abdullah Abubaker",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 8:00AM - 10:30AM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 0,
+        "enrollmentTotal": 21,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course provides an introduction to classical physics with a focus on topics relevant to students in Artificial Intelligence and other majors in computer science college. Emphasis is placed on the physical laws governing motion, forces, energy, electricity and magnetism, wave phenomena, and geometrical optics. We focus on developing a rigorous conceptual and analytical understanding of physical systems, with illustrative applications to technologies such as robotic motion, sensor networks, and imaging systems. The course is designed to equip students with the physical intuition and problem-solving skills. A working knowledge of algebra and basic calculus is required.  The course is a 3-credit hours, 2 lectures, 1 tutorial,  and 3 hours lab work.",
+        "notes": "Textbooks to be determined"
+      },
+      {
+        "crn": "1485",
+        "section": "LB03-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": [
+          "Thursday"
+        ],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "BC137",
+        "instructor": "Awwad Nasser M Alotaibbi",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "Th 1:00PM - 3:30PM",
+        "meetings": [
+          {
+            "days": [
+              "Thursday"
+            ],
+            "startTime": "13:00",
+            "endTime": "15:30",
+            "room": "BC137",
+            "instructor": "Awwad Nasser M Alotaibbi",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "Th 1:00PM - 3:30PM"
+          }
+        ],
+        "maxSeats": 20,
+        "availableSeats": 4,
+        "enrollmentTotal": 16,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lab Required, Lecture Required",
+        "enrollmentRequirements": "Co-requisite: MATH 101: Calculus I (100029)",
+        "prerequisites": "MATH 101",
+        "description": "This course provides an introduction to classical physics with a focus on topics relevant to students in Artificial Intelligence and other majors in computer science college. Emphasis is placed on the physical laws governing motion, forces, energy, electricity and magnetism, wave phenomena, and geometrical optics. We focus on developing a rigorous conceptual and analytical understanding of physical systems, with illustrative applications to technologies such as robotic motion, sensor networks, and imaging systems. The course is designed to equip students with the physical intuition and problem-solving skills. A working knowledge of algebra and basic calculus is required.  The course is a 3-credit hours, 2 lectures, 1 tutorial,  and 3 hours lab work.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]

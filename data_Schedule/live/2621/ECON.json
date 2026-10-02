@@ -1,0 +1,55 @@
+[
+  {
+    "department": "ECON",
+    "courseCode": "ECON 101",
+    "courseName": "Introduction to Microeconomics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "2032",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "startTime": "10:50",
+        "endTime": "12:05",
+        "room": "BC229",
+        "instructor": "Javeria Tariq Malik",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuTh 10:50AM - 12:05PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday"
+            ],
+            "startTime": "10:50",
+            "endTime": "12:05",
+            "room": "BC229",
+            "instructor": "Javeria Tariq Malik",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuTh 10:50AM - 12:05PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 31,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course will provide students with foundation concepts of basic\nmicroeconomics and an introduction analysis of economic agents’ behaviors,\nparticularly (individuals and companies). The course begins with a description of\nscarcity and continues to introduce the basic concepts and theories that are used\nas the foundation of microeconomics. This includes discussions of the theory of\nconsumer, the theory of producer, market operations, and the market structure.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      }
+    ]
+  }
+]

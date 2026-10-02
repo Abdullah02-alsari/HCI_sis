@@ -1,0 +1,310 @@
+[
+  {
+    "department": "GHAL",
+    "courseCode": "GHAL 103",
+    "courseName": "Foreign Language (French language 1)",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "2110",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "18:00",
+        "endTime": "18:50",
+        "room": "ONLINE",
+        "instructor": "Amaal Abdullah Aljohani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 6:00PM - 6:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "18:00",
+            "endTime": "18:50",
+            "room": "ONLINE",
+            "instructor": "Amaal Abdullah Aljohani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 6:00PM - 6:50PM"
+          }
+        ],
+        "maxSeats": 35,
+        "availableSeats": 0,
+        "enrollmentTotal": 37,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "This course for beginners allows students to acquire the basics to begin communicating and expressing themselves in French. It aims to develop, in a structured and progressive way, the four language skills of listening, speaking, reading and writing to satisfy social and professional exchanges in various contexts. Students also build knowledge of French grammar and vocabulary, which directly enhances their ability to perform tasks in the four language skills",
+        "notes": "Textbooks to be determined",
+        "units": 2
+      }
+    ]
+  },
+  {
+    "department": "GHAL",
+    "courseCode": "GHAL 203",
+    "courseName": "FOREIGN LANGUAGE (FRENCH LANGUAGE 2)",
+    "credits": 1,
+    "sections": [
+      {
+        "crn": "2111",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Sunday"
+        ],
+        "startTime": "17:00",
+        "endTime": "17:50",
+        "room": "ONLINE",
+        "instructor": "Amaal Abdullah Aljohani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuSu 5:00PM - 5:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Sunday"
+            ],
+            "startTime": "17:00",
+            "endTime": "17:50",
+            "room": "ONLINE",
+            "instructor": "Amaal Abdullah Aljohani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuSu 5:00PM - 5:50PM"
+          }
+        ],
+        "maxSeats": 30,
+        "availableSeats": 0,
+        "enrollmentTotal": 35,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "GHAL 103 Foreign Language (French language 1) (668393)",
+        "prerequisites": "GHAL 103 Foreign Language (French language 1) (668393)",
+        "description": "GHAL 203 builds on the language skills students have learned in GHAL 103. GHAL 203 enables\n\nlеаrпеrs to develop a higher level of listening and reading comprehension, apply more speciaIized\n\nvocabulary and grammatical functions, and write more extensively on situations in the hotel,\n\ncatering and tourism fields. Students also demonstrate greater competence in verbal and non-\n\nverbal communication skills while becoming familiar with French culture.",
+        "notes": "Textbooks to be determined",
+        "units": 1
+      }
+    ]
+  },
+  {
+    "department": "GHAL",
+    "courseCode": "GHAL 222",
+    "courseName": "History of KSA from Foundation to Vision",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1458",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "20:00",
+        "endTime": "20:50",
+        "room": "ONLINE",
+        "instructor": "Saleh Alsolami",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 8:00PM - 8:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "20:00",
+            "endTime": "20:50",
+            "room": "ONLINE",
+            "instructor": "Saleh Alsolami",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 8:00PM - 8:50PM"
+          }
+        ],
+        "maxSeats": 100,
+        "availableSeats": 14,
+        "enrollmentTotal": 86,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يتناول هذا المقرر الأصول التاريخية للمملكة العربية السعودية، والأسس والقواعد التي قامت عليها، وكذا المراحل الثلاثة التي مرّت بها، والجهود التي بُذلت لتحقيق وحدتها، وثمار تلك الوحدة في عصرنا الحاضر باستقراء تاريخي يستعرض التحولات الوطنية ومشاريعها من التأسيس وحتى الرؤية 2030.",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "2112",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "closed",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "19:00",
+        "endTime": "19:50",
+        "room": "ONLINE",
+        "instructor": "Saleh Alsolami",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 7:00PM - 7:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "19:00",
+            "endTime": "19:50",
+            "room": "ONLINE",
+            "instructor": "Saleh Alsolami",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 7:00PM - 7:50PM"
+          }
+        ],
+        "maxSeats": 90,
+        "availableSeats": 0,
+        "enrollmentTotal": 94,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Mixed Classes",
+        "campusCode": "MIXED",
+        "location": "Girls Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يتناول هذا المقرر الأصول التاريخية للمملكة العربية السعودية، والأسس والقواعد التي قامت عليها، وكذا المراحل الثلاثة التي مرّت بها، والجهود التي بُذلت لتحقيق وحدتها، وثمار تلك الوحدة في عصرنا الحاضر باستقراء تاريخي يستعرض التحولات الوطنية ومشاريعها من التأسيس وحتى الرؤية 2030.",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  },
+  {
+    "department": "GHAL",
+    "courseCode": "GHAL 241",
+    "courseName": "Arabic Communication Skills",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "1452",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "19:00",
+        "endTime": "19:50",
+        "room": "ONLINE",
+        "instructor": "Ahmed Yahya A Alzahrani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 7:00PM - 7:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "19:00",
+            "endTime": "19:50",
+            "room": "ONLINE",
+            "instructor": "Ahmed Yahya A Alzahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 7:00PM - 7:50PM"
+          }
+        ],
+        "maxSeats": 100,
+        "availableSeats": 56,
+        "enrollmentTotal": 44,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يعرف مقرر مهارات التواصل أبرز المفاهيم والنظريات الإنسانية في مجال التواصل مع الذات والأخرين,وتعزيز ممارستها الحياتية من خلال أساليب معاصرة وجدية تعتمد على التدريب والتقويم المتنوع والفعال,الذي يلائم احتيجات الطلاب وحداثة العصر,ومتطلبات سوق العمل؛وعليه صمم المقرر ليكون حقيبة تدريبية للطالب يراعي اختيار الأدوات التي تزيد من فهم الطالب واستيعابه باستخدام الصور التوضيحية المناسبة ووضع التمارين والتطبيقات الإثرائية من المادة .",
+        "notes": "Textbooks to be determined",
+        "units": 3
+      },
+      {
+        "crn": "1453",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Sunday"
+        ],
+        "startTime": "18:00",
+        "endTime": "18:50",
+        "room": "ONLINE",
+        "instructor": "Ahmed Yahya A Alzahrani",
+        "dates": "2026/08/30 - 2026/12/17",
+        "rawSchedule": "TuThSu 6:00PM - 6:50PM",
+        "meetings": [
+          {
+            "days": [
+              "Tuesday",
+              "Thursday",
+              "Sunday"
+            ],
+            "startTime": "18:00",
+            "endTime": "18:50",
+            "room": "ONLINE",
+            "instructor": "Ahmed Yahya A Alzahrani",
+            "dates": "2026/08/30 - 2026/12/17",
+            "rawSchedule": "TuThSu 6:00PM - 6:50PM"
+          }
+        ],
+        "maxSeats": 100,
+        "availableSeats": 83,
+        "enrollmentTotal": 17,
+        "waitlistCapacity": 0,
+        "waitlistTotal": 0,
+        "campus": "Madinah Munawara Campus -Boys",
+        "campusCode": "MMB01",
+        "location": "Boys Campus",
+        "academicCareer": "Undergraduate",
+        "classComponents": "Lecture Required",
+        "enrollmentRequirements": "",
+        "prerequisites": "",
+        "description": "يعرف مقرر مهارات التواصل أبرز المفاهيم والنظريات الإنسانية في مجال التواصل مع الذات والأخرين,وتعزيز ممارستها الحياتية من خلال أساليب معاصرة وجدية تعتمد على التدريب والتقويم المتنوع والفعال,الذي يلائم احتيجات الطلاب وحداثة العصر,ومتطلبات سوق العمل؛وعليه صمم المقرر ليكون حقيبة تدريبية للطالب يراعي اختيار الأدوات التي تزيد من فهم الطالب واستيعابه باستخدام الصور التوضيحية المناسبة ووضع التمارين والتطبيقات الإثرائية من المادة .",
+        "notes": "Textbooks to be determined"
+      }
+    ]
+  }
+]
