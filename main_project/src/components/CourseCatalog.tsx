@@ -1,13 +1,13 @@
 import type { DepartmentOption } from '../data/departments';
-import { CORE_GEN_ED_CODES, GENERAL_EDUCATION_SUBJECTS, KNOWN_DEPARTMENT_NAMES, ENGINEERING_SUBJECTS, ENGINEERING_CODES, COMPUTING_SUBJECTS, COMPUTING_CODES, SCIENCE_PREP_SUBJECTS, SCIENCE_PREP_CODES, BASE_DEPARTMENT_OPTIONS } from '../data/departments';
-import React, { useState, useMemo } from 'react';
+import { CATALOG_GROUPS, KNOWN_DEPARTMENT_NAMES } from '../data/departments';
+import React, { useState, useMemo, useEffect } from 'react';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import { checkCoupledSectionConflict, getPairedSection } from '../utils/conflictDetector';
 import { StudyPlanView } from './StudyPlanView';
 import { studyPlans } from '../data/studyPlansData';
 import type { Transcript } from '../types/transcript';
 import { getCourseEligibility, sectionAvailability } from '../utils/eligibility';
-import { resolveStudyPlanIdentities } from '../utils/studyPlan';
+import { getPlanPeriods, getRequirementCodes, normalizeCourseCode, resolveStudyPlanIdentities } from '../utils/studyPlan';
 import {
   Search,
   X,
@@ -24,11 +24,10 @@ import {
   Filter,
   ArrowUpDown,
   Link2,
-  GraduationCap,
-  Wrench,
 } from 'lucide-react';
 
 interface CourseCatalogProps {
+  onModeChange?: (mode: 'catalog' | 'plan') => void;
   courses: Course[];
   enrolledSections: EnrolledSection[];
   onSelectSection: (section: CourseSection, course: Course) => void;
@@ -69,6 +68,7 @@ const isSectionInTimeSlot = (sec: CourseSection, filter: TimeFilterOption): bool
 
 export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   courses,
+  onModeChange,
   enrolledSections,
   onSelectSection,
   onDropSection,
@@ -76,11 +76,12 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   onLeaveSection,
   hoveredSectionCrn,
   pairedHoveredSectionCrn,
-  activeDept,
+  activeDept: requestedDept,
   onSelectDept,
   transcript, planId, onSelectPlan, planRoute, onSelectRoute,
 }) => {
   const [catalogMode, setCatalogMode] = useState<'catalog' | 'plan'>('plan');
+  useEffect(() => { onModeChange?.(catalogMode); }, [catalogMode, onModeChange]);
   const plan = resolveStudyPlanIdentities(studyPlans, courses).find(item => item.id === planId);
   const [compatibleOnly, setCompatibleOnly] = useState(false);
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
@@ -88,6 +89,10 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   const [creditSort, setCreditSort] = useState<CreditSortOption>('DEFAULT');
   const [timeFilter, setTimeFilter] = useState<TimeFilterOption>('ALL');
   const [expandedCourses, setExpandedCourses] = useState<Record<string, boolean>>({});
+  const activeDept = CATALOG_GROUPS.some(group => group.codes.includes(requestedDept))
+    && (courses.some(course => course.department === requestedDept)
+      || (requestedDept === 'IHM' && studyPlans.some(item => item.majorCode === 'IHM')))
+    ? requestedDept : '';
 
   const filteredAndSortedCourses = useMemo(() => {
     const selectedDept = activeDept;
@@ -95,9 +100,9 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     // 1. فلترة حسب القسم
     if (!selectedDept || selectedDept === '') return [];
 
-    let result = courses.filter(
-      (course) => course.department.toUpperCase() === selectedDept.toUpperCase()
-    );
+    const program = ['BSA', 'IHM'].includes(selectedDept) ? studyPlans.find(item => item.majorCode === selectedDept) : undefined;
+    const programCodes = new Set(program ? getPlanPeriods(program).flatMap(period => period.requirements).flatMap(getRequirementCodes).map(normalizeCourseCode) : []);
+    let result = courses.filter(course => program ? programCodes.has(course.courseCode) : course.department.toUpperCase() === selectedDept.toUpperCase());
     if (focusedCourse) result = result.filter(course => course.courseCode === focusedCourse);
 
     // 2. فلترة البحث النصي (اختياري)
@@ -133,77 +138,17 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
 
   const filteredCourses = filteredAndSortedCourses;
 
-  // Dynamic department options: includes baseline departments plus any additional departments loaded
-  const departmentOptions = useMemo<DepartmentOption[]>(() => {
-    const courseDepts = new Set<string>();
-    courses.forEach(c => {
-      if (c.department) courseDepts.add(String(c.department).toUpperCase());
-    });
-
-    const options: DepartmentOption[] = [...BASE_DEPARTMENT_OPTIONS];
-    const addedCodes = new Set<string>(BASE_DEPARTMENT_OPTIONS.map(d => d.code.toUpperCase()));
-
-    courseDepts.forEach(code => {
-      if (!addedCodes.has(code)) {
-        const name = KNOWN_DEPARTMENT_NAMES[code] || `${code} Department`;
-        options.push({
-          code,
-          name,
-          label: `${code} - ${name}`,
-        });
-        addedCodes.add(code);
-      }
-    });
-
-    return options;
+  const catalogGroups = useMemo(() => {
+    const codes = new Set(courses.map(course => course.department.toUpperCase()));
+    // IHM is a program spanning HOSP/HMGT and university requirements.
+    if (studyPlans.some(item => item.majorCode === 'IHM')) codes.add('IHM');
+    return CATALOG_GROUPS.map(group => ({ ...group, options: group.codes.filter(code => codes.has(code)).map(code => ({
+      code, name: KNOWN_DEPARTMENT_NAMES[code] ?? code, label: `${code} - ${KNOWN_DEPARTMENT_NAMES[code] ?? code}`,
+    })) })).filter(group => group.options.length > 0);
   }, [courses]);
-
-  const isEngineeringDept = useMemo(() => {
-    return ENGINEERING_CODES.has(activeDept.toUpperCase());
-  }, [activeDept]);
-
-  const isComputingDept = useMemo(() => {
-    return COMPUTING_CODES.has(activeDept.toUpperCase());
-  }, [activeDept]);
-
-  const isSciencePrepDept = useMemo(() => {
-    return SCIENCE_PREP_CODES.has(activeDept.toUpperCase());
-  }, [activeDept]);
-
-  const isGenEdDept = useMemo(() => {
-    return CORE_GEN_ED_CODES.has(activeDept.toUpperCase());
-  }, [activeDept]);
-
-  const engineeringOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(d => ENGINEERING_CODES.has(d.code.toUpperCase()));
-  }, [departmentOptions]);
-
-  const computingOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(d => COMPUTING_CODES.has(d.code.toUpperCase()));
-  }, [departmentOptions]);
-
-  const sciencePrepOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(d => SCIENCE_PREP_CODES.has(d.code.toUpperCase()));
-  }, [departmentOptions]);
-
-  const genEdOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(d => CORE_GEN_ED_CODES.has(d.code.toUpperCase()));
-  }, [departmentOptions]);
-
-  const otherOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(
-      d =>
-        !ENGINEERING_CODES.has(d.code.toUpperCase()) &&
-        !COMPUTING_CODES.has(d.code.toUpperCase()) &&
-        !SCIENCE_PREP_CODES.has(d.code.toUpperCase()) &&
-        !CORE_GEN_ED_CODES.has(d.code.toUpperCase())
-    );
-  }, [departmentOptions]);
-
-  // Selected department details
-  const selectedDeptInfo = useMemo(() => {
-    return departmentOptions.find(d => d.code.toUpperCase() === activeDept.toUpperCase());
-  }, [activeDept, departmentOptions]);
+  const departmentOptions: DepartmentOption[] = catalogGroups.flatMap(group => group.options);
+  const selectedDeptInfo = departmentOptions.find(item => item.code === activeDept);
+  const selectedGroup = catalogGroups.find(group => group.options.some(item => item.code === activeDept));
 
   // Toggle accordion card expansion
   const toggleCourse = (courseCode: string) => {
@@ -259,42 +204,8 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             <h2 className="text-base font-bold text-slate-900 m-0">Course Catalog</h2>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap justify-end">
-            {isEngineeringDept ? (
-              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded border bg-amber-50 text-amber-800 border-amber-300 flex items-center gap-1 shadow-2xs">
-                <Wrench className="w-3 h-3 text-amber-600" />
-                College of Engineering
-              </span>
-            ) : isComputingDept ? (
-              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded border bg-blue-50 text-blue-800 border-blue-300 flex items-center gap-1 shadow-2xs">
-                Computing & IT
-              </span>
-            ) : isSciencePrepDept ? (
-              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded border bg-teal-50 text-teal-800 border-teal-300 flex items-center gap-1 shadow-2xs">
-                Sciences & Prep
-              </span>
-            ) : isGenEdDept ? (
-              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded border bg-indigo-50 text-indigo-700 border-indigo-200 flex items-center gap-1 shadow-2xs">
-                <GraduationCap className="w-3.5 h-3.5 text-indigo-600" />
-                Core Gen-Ed
-              </span>
-            ) : null}
-            <span
-              className={`text-xs font-semibold px-2 py-0.5 rounded border transition-colors ${
-                activeDept
-                  ? isEngineeringDept
-                    ? 'bg-amber-100 text-amber-900 border-amber-400'
-                    : isComputingDept
-                    ? 'bg-blue-100 text-blue-900 border-blue-400'
-                    : isGenEdDept
-                    ? 'bg-indigo-100 text-indigo-800 border-indigo-300'
-                    : isSciencePrepDept
-                    ? 'bg-teal-100 text-teal-800 border-teal-300'
-                    : 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                  : 'bg-slate-200 text-slate-600 border-slate-300'
-              }`}
-            >
-              {activeDept ? `${filteredCourses.length} Courses` : 'Department Required'}
-            </span>
+            {selectedGroup && <span className="text-[10.5px] font-semibold px-2 py-0.5 rounded border bg-slate-100 text-slate-700 border-slate-200">{selectedGroup.label}</span>}
+            <span className="text-xs font-semibold px-2 py-0.5 rounded border bg-emerald-50 text-emerald-900 border-emerald-200">{activeDept ? `${filteredCourses.length} Courses` : 'Select a subject'}</span>
           </div>
         </div>
 
@@ -314,164 +225,28 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
               onChange={(e) => {
                 onSelectDept(e.target.value);
                 setFocusedCourse(null);
-                setSearchQuery(''); // reset search on department change
+                setSearchQuery('');
+                setTimeFilter('ALL');
               }}
               className="w-full appearance-none bg-white border-2 border-slate-300 hover:border-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 rounded-md py-2 px-3 pr-9 text-xs font-bold text-slate-800 shadow-2xs transition-all cursor-pointer"
             >
               <option value="">Select a Department or College...</option>
-              <optgroup label="⚙️ College of Engineering (EE, ME, CE, ARE, GE)">
-                {engineeringOptions.map((dept) => (
-                  <option key={dept.code} value={dept.code}>
-                    {dept.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="💻 College of Computing & IT (SE, CS, AI, FC, IS)">
-                {computingOptions.map((dept) => (
-                  <option key={dept.code} value={dept.code}>
-                    {dept.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="🔬 Sciences & Preparatory Studies (MATH, PHYS, STAT, CHEM, PCOM)">
-                {sciencePrepOptions.map((dept) => (
-                  <option key={dept.code} value={dept.code}>
-                    {dept.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="📚 Core University General Education (HAL, SOC, GED, ISLM)">
-                {genEdOptions.map((dept) => (
-                  <option key={dept.code} value={dept.code}>
-                    {dept.label}
-                  </option>
-                ))}
-              </optgroup>
-              {otherOptions.length > 0 && (
-                <optgroup label="🏛️ Other University Departments">
-                  {otherOptions.map((dept) => (
-                    <option key={dept.code} value={dept.code}>
-                      {dept.label}
-                    </option>
-                  ))}
-                </optgroup>
-              )}
+              {catalogGroups.map(group => <optgroup key={group.id} label={group.label}>
+                {group.options.map(dept => <option key={dept.code} value={dept.code}>{dept.label}</option>)}
+              </optgroup>)}
             </select>
             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-500">
               <ChevronDown className="w-4 h-4" />
             </div>
           </div>
 
-          {/* Quick Jump for Institutional Colleges and Groups */}
-          <div className="space-y-1.5 pt-1.5">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                <Wrench className="w-3 h-3 text-amber-600" />
-                Engineering:
-              </span>
-              <div className="flex items-center gap-1 flex-wrap">
-                {ENGINEERING_SUBJECTS.map((e) => (
-                  <button
-                    key={e.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectDept(e.code);
-                      setFocusedCourse(null);
-                      setSearchQuery('');
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
-                      activeDept.toUpperCase() === e.code
-                        ? 'bg-amber-700 text-white border-amber-800 shadow-2xs'
-                        : 'bg-white text-amber-800 border-amber-200 hover:bg-amber-50 hover:border-amber-300'
-                    }`}
-                    title={e.name}
-                  >
-                    {e.code}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                Computing:
-              </span>
-              <div className="flex items-center gap-1 flex-wrap">
-                {COMPUTING_SUBJECTS.map((c) => (
-                  <button
-                    key={c.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectDept(c.code);
-                      setFocusedCourse(null);
-                      setSearchQuery('');
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
-                      activeDept.toUpperCase() === c.code
-                        ? 'bg-blue-700 text-white border-blue-800 shadow-2xs'
-                        : 'bg-white text-blue-800 border-blue-200 hover:bg-blue-50 hover:border-blue-300'
-                    }`}
-                    title={c.name}
-                  >
-                    {c.code}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                Sciences & Prep:
-              </span>
-              <div className="flex items-center gap-1 flex-wrap">
-                {SCIENCE_PREP_SUBJECTS.map((s) => (
-                  <button
-                    key={s.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectDept(s.code);
-                      setFocusedCourse(null);
-                      setSearchQuery('');
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
-                      activeDept.toUpperCase() === s.code
-                        ? 'bg-teal-700 text-white border-teal-800 shadow-2xs'
-                        : 'bg-white text-teal-800 border-teal-200 hover:bg-teal-50 hover:border-teal-300'
-                    }`}
-                    title={s.name}
-                  >
-                    {s.code}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                Core Gen-Ed:
-              </span>
-              <div className="flex items-center gap-1 flex-wrap">
-                {GENERAL_EDUCATION_SUBJECTS.map((g) => (
-                  <button
-                    key={g.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectDept(g.code);
-                      setFocusedCourse(null);
-                      setSearchQuery('');
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
-                      activeDept.toUpperCase() === g.code
-                        ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
-                        : 'bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50 hover:border-indigo-300'
-                    }`}
-                    title={g.name}
-                  >
-                    {g.code}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <div className="space-y-2 pt-2" aria-label="Department shortcuts">
+            {catalogGroups.map(group => <div key={group.id} className="flex items-center gap-2 flex-wrap">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{group.label}:</span>
+              {group.options.map(subject => <button key={subject.code} type="button" title={subject.name}
+                onClick={() => { onSelectDept(subject.code); setFocusedCourse(null); setSearchQuery(''); setTimeFilter('ALL'); }}
+                className={`px-2 py-1 rounded text-[10px] font-semibold border ${activeDept === subject.code ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}`}>{subject.code}</button>)}
+            </div>)}
           </div>
         </div>
 
@@ -581,7 +356,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
           <div className="flex items-center justify-between mt-2.5 pt-2 text-[11px] text-slate-500 border-t border-slate-200/80">
             <div className="flex items-center gap-2 truncate">
               <span className="truncate font-semibold text-slate-700">
-                {selectedDeptInfo?.name}
+                {selectedDeptInfo?.name ?? KNOWN_DEPARTMENT_NAMES[activeDept] ?? activeDept}
               </span>
               {(creditSort !== 'DEFAULT' || timeFilter !== 'ALL') && (
                 <button
@@ -641,8 +416,8 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             <p className="text-xs font-semibold text-slate-600">No matching courses found</p>
             <p className="text-[11px] text-slate-400 mt-1 max-w-[280px] mx-auto">
               {searchQuery
-                ? `No courses matched "${searchQuery}" in ${selectedDeptInfo?.name}.`
-                : `No courses in ${selectedDeptInfo?.name} match the active filters.`}
+                ? `No courses matched "${searchQuery}" in ${selectedDeptInfo?.name ?? KNOWN_DEPARTMENT_NAMES[activeDept] ?? activeDept}.`
+                : `No courses in ${selectedDeptInfo?.name ?? KNOWN_DEPARTMENT_NAMES[activeDept] ?? activeDept} match the active filters.`}
             </p>
             {(searchQuery || timeFilter !== 'ALL' || creditSort !== 'DEFAULT') && (
               <button
@@ -696,7 +471,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                       <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">
                         {course.credits} Cr
                       </span>
-                      {CORE_GEN_ED_CODES.has(String(course.department).toUpperCase()) && (
+                      {CATALOG_GROUPS.find(group => group.id === 'general')!.codes.includes(String(course.department).toUpperCase()) && (
                         <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
                           Gen-Ed Req
                         </span>

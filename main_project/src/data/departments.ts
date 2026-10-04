@@ -15,11 +15,10 @@ export const GENERAL_EDUCATION_SUBJECTS: DepartmentOption[] = [
 
 export const KNOWN_DEPARTMENT_NAMES: Record<string, string> = {
   ACCT: 'Accounting',
-  ARE: 'Architectural Engineering',
-  AE: 'Architectural Engineering (study plan)',
+  AE: 'Architectural Engineering',
   INTD: 'Interior Design Engineering',
   ENGL: 'English',
-  ENGG: 'Engineering',
+  ENGG: 'General Engineering',
   GEO: 'Geology',
   GIAS: 'Islamic and Arabic Studies',
   GHAL: 'Humanities, Arts and Languages',
@@ -42,7 +41,7 @@ export const KNOWN_DEPARTMENT_NAMES: Record<string, string> = {
   SOC: 'General Education - Social Sc',
   GE: 'General Engineering',
   GEOL: 'Geology',
-  HMGT: 'HMGT',
+  HMGT: 'Hospitality Management',
   HOSP: 'Hospitality Management',
   HAL: 'Humanities Arts and Languages',
   IDES: 'Interior Design',
@@ -51,23 +50,33 @@ export const KNOWN_DEPARTMENT_NAMES: Record<string, string> = {
   MGT: 'Management',
   MKT: 'Marketing',
   MATH: 'Mathematics',
-  ME: 'Mechanical Engineering',
+  ME: 'Mechanical courses (shared requirements)',
   PHYS: 'Physics',
   PCOM: 'Preparatory Computer Skills',
   SE: 'Software Engineering',
   STAT: 'Statistics',
-  IS: 'Information Systems',
+  PCS: 'Preparatory Computer Skills',
+  GSOS: 'Social Sciences',
+  GDMC: 'General Education - Diversity',
 };
+
+/** All catalog subjects have an explicit group; degree plans stay in majorPrograms.ts. */
+export const CATALOG_GROUPS = [
+  { id: 'engineering', label: 'Engineering', codes: ['EE', 'CE', 'AE', 'INTD', 'ENGG', 'ME', 'GE'] },
+  { id: 'computing', label: 'Computing & IT', codes: ['SE', 'CS', 'AI', 'FC'] },
+  { id: 'business', label: 'Business & Management', codes: ['BSA', 'ACCT', 'MGT', 'MIS', 'FIN', 'MKT', 'ECON', 'ENT', 'BUS', 'ENTR'] },
+  { id: 'hospitality', label: 'Hospitality', codes: ['IHM', 'HOSP', 'HMGT'] },
+  { id: 'science', label: 'Sciences & Preparatory Studies', codes: ['MATH', 'PHYS', 'STAT', 'CHEM', 'GEO', 'PHSC', 'PCS', 'PCOM', 'GEOL'] },
+  { id: 'general', label: 'Languages & General Education', codes: ['ENGL', 'GIAS', 'GHAL', 'GSOS', 'GDMC', 'HAL', 'SOC', 'GED', 'ISLM', 'ENG'] },
+];
 
 export const ENGINEERING_SUBJECTS: DepartmentOption[] = [
   { code: 'EE', name: 'Electrical Engineering', label: 'EE - Electrical Engineering' },
-  { code: 'ME', name: 'Mechanical Engineering', label: 'ME - Mechanical Engineering' },
   { code: 'CE', name: 'Civil Engineering', label: 'CE - Civil Engineering' },
-  { code: 'ARE', name: 'Architectural Engineering', label: 'ARE - Architectural Engineering' },
   { code: 'GE', name: 'General Engineering', label: 'GE - General Engineering' },
-  { code: 'AE', name: 'Architectural Engineering (study plan)', label: 'AE - Architectural Engineering (study plan)' },
+  { code: 'AE', name: 'Architectural Engineering', label: 'AE - Architectural Engineering' },
   { code: 'INTD', name: 'Interior Design Engineering', label: 'INTD - Interior Design Engineering' },
-  { code: 'ENGG', name: 'Engineering', label: 'ENGG - Engineering' },
+  { code: 'ENGG', name: 'General Engineering', label: 'ENGG - General Engineering' },
 ];
 
 export const ENGINEERING_CODES = new Set(ENGINEERING_SUBJECTS.map(subject => subject.code));
@@ -77,10 +86,9 @@ export const COMPUTING_SUBJECTS: DepartmentOption[] = [
   { code: 'CS', name: 'Computer Science', label: 'CS - Computer Science' },
   { code: 'AI', name: 'Artificial Intelligence', label: 'AI - Artificial Intelligence' },
   { code: 'FC', name: 'Forensic Computing & Cyber Se', label: 'FC - Forensic Computing & Cyber Se' },
-  { code: 'IS', name: 'Information Systems', label: 'IS - Information Systems' },
 ];
 
-export const COMPUTING_CODES = new Set(['SE', 'CS', 'AI', 'FC', 'IS']);
+export const COMPUTING_CODES = new Set(['SE', 'CS', 'AI', 'FC']);
 
 export const SCIENCE_PREP_SUBJECTS: DepartmentOption[] = [
   { code: 'MATH', name: 'Mathematics', label: 'MATH - Mathematics' },

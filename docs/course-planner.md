@@ -4,14 +4,14 @@ The `raed` project now includes local transcript upload, course eligibility, liv
 
 ## Student flow
 
-1. Enter a local student ID and select a major. University credentials are not requested by the planner.
-2. Upload a PDF with selectable text, CSV, TSV, or text transcript. Files are parsed locally; raw files are not sent to a server or stored. Scanned PDFs need a text export or CSV conversion.
-3. Review the extracted course codes, credit values, and results. Unknown grades remain unknown; numerical scores are not assumed to be passing. Standard letter grades A through D, P/S/CR initially map to passed, subject to the student's review. Failed, withdrawn, incomplete, and in-progress attempts do not satisfy prerequisites.
-4. Confirm the extracted results. The browser stores the reviewed entries per student ID. Remove them through the transcript panel.
-5. Browse the selected study plan. Green means successfully completed; red means requirements are missing, a rule needs review, or no usable section is loaded. White means eligible for planning. Status text explains the reason independently of color.
-6. Open a course's sections. Compatible sections appear first; an optional filter shows only eligible sections that fit. All closed/full sections remain accessible when the filter is off. Hover or keyboard-focus a section to preview it in the weekly calendar.
-7. Select the lecture and any required lab/tutorial. Math section coupling remains explicit. Academic credits count once per course. Confirmation checks required components and eligibility; calendar exports use actual meeting dates and Riyadh times.
+1. Enter a local student ID and select a major on the sign-in page. University credentials are not requested.
+2. Upload once on the sign-in page: PDF with selectable text, CSV, TSV, or text. Files are parsed locally; raw files are not sent to a server or stored. Scanned PDFs need a text export or CSV conversion.
+3. Successful parsing immediately processes results, with no confirmation screen. Open the planner to see the updated plan. There is no upload control inside the portal; sign out to replace or correct your transcript. Unknown grades remain unknown; numeric scores are not assumed to be passing. Standard letter grades A through D and P/S/CR map to passed. Failed, withdrawn, incomplete, and in-progress attempts do not satisfy prerequisites. An optional expandable results table lets students correct grades/credits immediately. Invalid uploads preserve the previous transcript.
+4. Browse the advisor semester layout: paired semesters with code, title, credits, Pre-req, Co-req and semester totals. Green means passed; red means locked, unavailable, or needing academic clarification; white means eligible. Status text explains the reason.
+5. Open course sections. Compatible sections appear first; an optional filter shows only eligible sections that fit. All closed/full sections remain accessible with the filter off. Hover or keyboard-focus previews the weekly calendar.
+6. Select lecture and required lab/tutorial. Academic credits count once per course. Schedule saving checks components and eligibility; exports use source dates and Riyadh times.
 
+See [curriculum import findings](curriculum-imports.md) for Architecture, Hospitality, Accounting, Management, and the import schema.
 This is a planning tool, not a university registration endpoint. Confirmation saves locally and never enrolls, drops, or modifies classes in SIS. Seat availability is a dated snapshot and can change.
 
 ## Prerequisite behavior
@@ -54,8 +54,14 @@ The October 2, 2026 snapshot covers 31 searched subjects, 220 courses, and 532 a
 
 Component credits were checked again where SIS listed a zero-credit component first. Genuine zero-credit activities such as HOSP 110 remain zero. Course credit totals use the published academic units, not the first tutorial's zero units.
 
-Run `npm test`, `npm run test:e2e`, `npm run build`, and `npm run lint` in `main_project`. Tests cover transcript parsing and review, actual PDF worker extraction, prerequisite logic, unavailable sections, required components, schedule conflicts across all meeting patterns, profile isolation, source curriculum preservation, mobile width, and local saving failures.
+Run `npm test`, `npm run test:e2e`, `npm run build`, and `npm run lint` in `main_project`. Tests cover transcript parsing and automatic application, actual PDF worker extraction, prerequisite logic, unavailable sections, required components, schedule conflicts across all meeting patterns, profile isolation, source curriculum preservation, mobile width, and local saving failures.
 
 Final validation on October 2, 2026: all 21 unit tests and all 10 browser tests passed; the production build and lint passed. Desktop and mobile layouts were visually reviewed. The build reports a bundle-size advisory; PDF parsing is loaded on demand. These checks verify the implemented behavior and collected snapshot, not future seat availability or every possible transcript format.
 
+October 4 refactor validation: 22 unit tests and 11 browser tests passed, including the single-upload workflow, automatic PDF/CSV processing, immediate corrections, preserved results after invalid uploads, degree/subject separation, architecture links, and pending business plans. Build and lint passed. The final compact controls were additionally checked with three relevant browser tests and another build/lint run. Desktop and mobile previews were reviewed; no page-width overflow was detected at 390 pixels.
+
 No transcript from an actual student was supplied in this task. Parsing is verified with text/PDF fixtures; students must review their own university export before applying its results. Eligibility does not replace institutional decisions about cohort rules, approved electives, transfer credits, holds, or permissions.
+
+Catalog follow-up: the dropdown and shortcuts now use the same explicit Engineering, Computing & IT, Business & Management, Hospitality, Sciences & Preparatory Studies, and Languages & General Education groups. Every loaded subject appears once in both controls. Empty legacy prefixes such as PCOM are not shown when the current data uses PCS. BSA and IHM program filters list exact study-plan course codes across their contributing subjects. Existing saved transcripts can be reused by the same student ID at sign-in; removing one deletes its saved entries. No transcript upload appears after sign-in.
+
+The sign-in/catalog follow-up passed all 22 unit tests and all 12 browser tests. Final transcript persistence and catalog selection changes passed additional focused browser checks; the production build and lint passed without lint warnings. Desktop and mobile previews were checked with a synthetic transcript.

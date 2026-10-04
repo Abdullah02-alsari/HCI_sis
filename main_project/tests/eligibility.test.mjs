@@ -43,7 +43,7 @@ test('explicit prerequisite AND/OR and parentheses honor alternatives, missing c
   assert.equal(evaluateRule('Credit Hours >= 98',passed,98).state,'eligible');
   for(const rule of ['**','Senior Status','College Approval','EE 231, EE ... (unreadable)','(CS 112','CS 112,']) assert.notEqual(evaluateRule(rule,passed).state,'eligible');
 });
-test('eligibility fails closed without reviewed transcript, respects prerequisites, completion, absent offerings and unknown rules',()=>{
+test('eligibility fails closed without processed transcript, respects prerequisites, completion, absent offerings and unknown rules',()=>{
   assert.equal(getCourseEligibility(course,null).state,'review');assert.equal(getCourseEligibility(course,transcript).state,'eligible');
   assert.equal(getCourseEligibility({...course,prerequisites:'AI 361'},transcript).state,'blocked');
   assert.equal(getCourseEligibility({...course,courseCode:'CS 112',sections:[]},transcript).state,'completed');
@@ -51,6 +51,13 @@ test('eligibility fails closed without reviewed transcript, respects prerequisit
   assert.equal(getCourseEligibility({...course,prerequisites:undefined},transcript).state,'review');
   assert.equal(getCourseEligibility({...course,corequisites:'PHYS 102'},transcript).state,'blocked');
   assert.equal(getCourseEligibility({...course,corequisites:'PHYS 102'},transcript,undefined,'standard',[{...section,courseCode:'PHYS 102'}]).state,'eligible');
+});
+test('published corequisites cannot erase an unmet official study-plan corequisite',()=>{
+  const requirement={id:'test',code:'AI 305',title:'Machine learning',credits:4,kind:'course',prerequisites:'MATH 204',corequisites:'PHYS 102'};
+  const plan={periods:[{requirements:[requirement]}]};
+  const offered={...course,corequisites:''};
+  assert.equal(getCourseEligibility(offered,transcript,plan).state,'blocked');
+  assert.equal(getCourseEligibility(offered,transcript,plan,'standard',[{...section,courseCode:'PHYS 102'}]).state,'eligible');
 });
 test('full, closed, waitlisted and missing-time classes stay unselectable; zero seats never defaults to availability',()=>{
   assert.equal(sectionAvailability(section).state,'eligible');

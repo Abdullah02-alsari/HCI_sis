@@ -4,7 +4,6 @@ export type DepartmentCode =
   | 'SE'
   | 'FC'
   | 'CS'
-  | 'IS'
   | 'EE'
   | 'ME'
   | 'CE'

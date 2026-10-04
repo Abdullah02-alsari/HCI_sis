@@ -15,7 +15,6 @@ import { SisCalendarView } from './components/SisCalendarView';
 import { RegistrationConfirmModal } from './components/RegistrationConfirmModal';
 import { LoginModal } from './components/LoginModal';
 import { LoginPage } from './components/LoginPage';
-import { TranscriptPanel } from './components/TranscriptPanel';
 import type { Transcript } from './types/transcript';
 import { studyPlans, getDefaultPlanId } from './data/studyPlansData';
 import { getCourseEligibility, sectionAvailability, missingComponents } from './utils/eligibility';
@@ -25,10 +24,6 @@ import {
   AlertCircle,
   CheckCircle,
   CheckCircle2,
-  RotateCcw,
-  ShieldCheck,
-  Award,
-  LogIn,
   LogOut,
   Users,
 } from 'lucide-react';
@@ -51,7 +46,7 @@ export function App() {
   const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
   const transcript = currentUser ? transcripts[currentUser.id] ?? null : null;
   const selectedPlan = resolveStudyPlanIdentities(studyPlans, getAllCourses()).find(plan => plan.id === planId);
-  const [showTranscript, setShowTranscript] = useState(false);
+  const [browsingMode, setBrowsingMode] = useState<'plan' | 'catalog'>('plan');
   const updateTranscript = (value: Transcript | null, id = currentUser?.id) => {
     if (!id) return;
     const updated = { ...transcripts };
@@ -64,54 +59,6 @@ export function App() {
   // All courses loaded from centralized data layer for catalog
   const courses = useMemo(() => {
     return getAllCourses();
-  }, []);
-
-  // Initial demo schedule to showcase visual parity immediately
-  const initialEnrolled: EnrolledSection[] = useMemo(() => {
-    const all = getAllCourses();
-    const enrolled: EnrolledSection[] = [];
-
-    // Add AI 305 (Lecture + Lab)
-    const ai305 = all.find(c => c.courseCode === 'AI 305');
-    if (ai305) {
-      const lec = ai305.sections.find(s => s.section.startsWith('L01'));
-      if (lec) {
-        enrolled.push({
-          ...lec,
-          courseCode: ai305.courseCode,
-          courseName: ai305.courseName,
-          credits: ai305.credits,
-          department: ai305.department,
-        });
-      }
-      const lab = ai305.sections.find(s => s.section.startsWith('LB01'));
-      if (lab) {
-        enrolled.push({
-          ...lab,
-          courseCode: ai305.courseCode,
-          courseName: ai305.courseName,
-          credits: ai305.credits,
-          department: ai305.department,
-        });
-      }
-    }
-
-    // Add SE 311 (Lecture)
-    const se311 = all.find(c => c.courseCode === 'SE 311');
-    if (se311) {
-      const lec = se311.sections[0];
-      if (lec) {
-        enrolled.push({
-          ...lec,
-          courseCode: se311.courseCode,
-          courseName: se311.courseName,
-          credits: se311.credits,
-          department: se311.department,
-        });
-      }
-    }
-
-    return enrolled;
   }, []);
 
   const [enrolledSections, setEnrolledSections] = useState<EnrolledSection[]>([]);
@@ -319,16 +266,6 @@ export function App() {
     }
   };
 
-  // Reset to initial demo schedule
-  const handleResetDemo = () => {
-    setEnrolledSections(initialEnrolled);
-    if (currentUser) {
-      scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', initialEnrolled.map(s => s.crn))
-        .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
-    }
-    showToast('Reset to demo schedule', 'info');
-  };
-
   // Handle successful schedule confirmation submission
   const handleConfirmSuccess = () => {
     showToast(
@@ -342,7 +279,7 @@ export function App() {
 
   // If unauthenticated, render the authentic UPM SIS Login Page
   if (!currentUser) {
-    return <LoginPage onLogin={handleLoginSuccess} />;
+    return <LoginPage onLogin={handleLoginSuccess} savedTranscripts={transcripts} onRemoveTranscript={id => updateTranscript(null, id)} />;
   }
 
   return (
@@ -350,152 +287,9 @@ export function App() {
       {/* Institutional SIS Header */}
       <header className="bg-slate-900 text-white border-b border-slate-800 shadow-sm sticky top-0 z-30">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
-          {/* Logo & Portal Title */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center shadow-inner">
-              <GraduationCap className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold tracking-tight text-white m-0">
-                  UPM Course Planner
-                </h1>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-500/30">
-                  COURSE PLANNER
-                </span>
-              </div>
-              <p className="text-xs text-slate-400 m-0">
-                Academic Year 2026-2027 • Fall Semester
-              </p>
-            </div>
-          </div>
-
-          {/* Authenticated Student Profile & SSO Actions */}
-          {currentUser ? (
-            <div className="hidden md:flex items-center gap-3.5 bg-slate-800/80 border border-slate-700/80 rounded-lg px-3 py-1.5 shadow-xs">
-              {/* Avatar with initials */}
-              <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 border border-emerald-400 shadow-xs">
-                {currentUser.name
-                  .split(' ')
-                  .map(n => n[0])
-                  .slice(0, 2)
-                  .join('')}
-              </div>
-
-              {/* Name and ID */}
-              <div className="text-xs">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-slate-100">{currentUser.name}</span>
-                  <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-mono px-1 rounded border border-emerald-500/30">
-                    {currentUser.id}
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-400 truncate max-w-[190px]">
-                  {currentUser.program}
-                </div>
-              </div>
-
-              <div className="h-6 w-px bg-slate-700 hidden lg:block" />
-
-              {/* Standing (Desktop) */}
-              <div className="hidden lg:block text-xs">
-                <span className="text-slate-500 block text-[9px] uppercase font-semibold">Standing</span>
-                <span className="font-medium text-emerald-400 flex items-center gap-1 text-[11px]">
-                  <ShieldCheck className="w-3 h-3" /> {currentUser.standing}
-                </span>
-              </div>
-
-              {/* Switch / Logout buttons */}
-              <div className="flex items-center gap-1 border-l border-slate-700 pl-2">
-                <button
-                  type="button"
-                  onClick={() => setIsLoginModalOpen(true)}
-                  className="text-[11px] text-slate-300 hover:text-white hover:bg-slate-700/70 px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer"
-                  title="Switch Student Account (Demo Profiles)"
-                >
-                  <Users className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="hidden xl:inline">Switch</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="text-[11px] text-red-300 hover:text-red-100 hover:bg-red-950/40 px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer"
-                  title="Sign Out"
-                >
-                  <LogOut className="w-3.5 h-3.5 text-red-400" />
-                  <span className="hidden xl:inline">Sign Out</span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsLoginModalOpen(true)}
-                className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg border border-emerald-400 shadow-sm transition-all cursor-pointer"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>Sign In to SIS Portal</span>
-              </button>
-            </div>
-          )}
-
-          {/* Live Credit Hour Meter (HCI Intelligence Requirement) */}
-          <div className="flex items-center gap-4 bg-slate-800/90 border border-slate-700/80 rounded-lg px-4 py-2 shadow-inner">
-            <div className="flex flex-col min-w-[160px]">
-              <div className="flex items-center justify-between text-xs font-bold mb-1">
-                <span className="text-slate-300 flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5 text-emerald-400" />
-                  Credits Meter
-                </span>
-                <span
-                  className={`font-mono text-xs px-1.5 py-0.2 rounded ${
-                    totalCredits >= MAX_CREDITS
-                      ? 'bg-purple-900/60 text-purple-300 border border-purple-600'
-                      : totalCredits > 12
-                      ? 'bg-amber-900/60 text-amber-300 border border-amber-600'
-                      : 'bg-emerald-900/60 text-emerald-300 border border-emerald-600'
-                  }`}
-                >
-                  {totalCredits} / {MAX_CREDITS} Max
-                </span>
-              </div>
-
-              {/* Progress bar */}
-              <div className="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
-                <div
-                  className={`h-full transition-all duration-300 ${
-                    totalCredits >= MAX_CREDITS
-                      ? 'bg-purple-500'
-                      : totalCredits > 12
-                      ? 'bg-amber-500'
-                      : 'bg-emerald-500'
-                  }`}
-                  style={{ width: `${creditPercent}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Quick action buttons */}
-            <div className="flex items-center gap-1.5 border-l border-slate-700 pl-3">
-              <button
-                type="button"
-                onClick={handleResetDemo}
-                className="text-[11px] text-slate-300 hover:text-white bg-slate-700/60 hover:bg-slate-700 px-2 py-1 rounded transition-colors flex items-center gap-1"
-                title="Reset to demo schedule"
-              >
-                <RotateCcw className="w-3 h-3" /> Demo
-              </button>
-              <button
-                type="button"
-                onClick={handleClearAll}
-                className="text-[11px] text-red-300 hover:text-red-100 bg-red-950/40 hover:bg-red-900/60 border border-red-800/40 px-2 py-1 rounded transition-colors"
-                title="Clear all enrolled courses"
-              >
-                Clear
-              </button>
-            </div>
-          </div>
+          <div className="flex items-center gap-3"><GraduationCap className="size-7 text-emerald-400"/><div><h1 className="font-semibold">UPM Course Planner</h1><p className="text-xs text-slate-400">Fall 2026–2027</p></div></div>
+          <div className="flex flex-wrap items-center gap-3 text-xs"><span>{currentUser.name}</span><button type="button" onClick={() => setIsLoginModalOpen(true)} className="flex items-center gap-1 text-slate-300 hover:text-white"><Users className="size-3.5"/>Switch</button><button type="button" onClick={handleLogout} className="flex items-center gap-1 text-slate-300 hover:text-white"><LogOut className="size-3.5"/>Sign Out</button></div>
+          <div className="flex items-center gap-3 text-xs"><span className="font-mono">{totalCredits} / {MAX_CREDITS} Max</span><div className="w-20 h-1.5 rounded bg-slate-700"><div className="h-full rounded bg-emerald-400" style={{width: `${Math.min(100, creditPercent)}%`}}/></div><button type="button" onClick={handleClearAll} className="text-slate-300 hover:text-white">Clear</button></div>
 
           {/* Save the planned schedule beside the credit tracker. */}
           <div className="flex items-center">
@@ -533,16 +327,15 @@ export function App() {
       </header>
       <div className="max-w-[1720px] w-full mx-auto px-4 pt-3 space-y-3">
         <p className="text-[11px] text-slate-500">{offeringSnapshot?.complete ? `${offeringSnapshot.termLabel} · SIS snapshot ${new Date(offeringSnapshot.collectedAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Riyadh' })} · ${offeringSnapshot.scope}. Seat counts may change.` : 'Existing offering dataset · live SIS collection not yet complete'}</p>
-        <div className="flex flex-wrap gap-3 items-center text-xs"><span className="font-semibold">Plan → compare sections → build your week</span><span className="text-emerald-800">● Passed</span><span className="text-red-700">● Unavailable / requirements missing</span><span className="border rounded px-2 py-1 bg-white">Eligible</span><button type="button" onClick={() => setShowTranscript(!showTranscript)} className="ml-auto underline font-semibold">{transcript?.confirmed ? 'Review transcript' : 'Upload transcript'}</button></div>
-        <button type="button" onClick={handleLogout} className="md:hidden text-xs underline text-slate-600">Close planning profile</button>
-        {(showTranscript || !transcript?.confirmed) && <TranscriptPanel key={currentUser.id} transcript={transcript} onChange={updateTranscript} />}
+        <div className="flex flex-wrap gap-3 items-center text-xs"><span className="text-emerald-800">● Passed</span><span className="text-red-700">● Unavailable / requirements missing</span><span className="border rounded px-2 py-1 bg-white">Eligible</span></div>
+        {!transcript?.confirmed && <p className="text-xs text-slate-600">Browsing without a transcript. Sign out and upload on the sign-in page to check your eligibility.</p>}
         {scheduleIssues.length > 0 && <details className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs"><summary className="cursor-pointer font-semibold">Schedule needs attention ({new Set(scheduleIssues).size})</summary><ul className="mt-2 space-y-1">{[...new Set(scheduleIssues)].map(issue => <li key={issue}>{issue}</li>)}</ul></details>}
       </div>
 
       {/* Floating Notification Toast */}
       {toastMessage && (
         <div
-          className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 text-xs font-semibold animate-bounce transition-all ${
+          className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 text-xs font-semibold transition-all ${
             toastMessage.type === 'error'
               ? 'bg-red-700 text-white border border-red-800'
               : toastMessage.type === 'info'
@@ -562,9 +355,10 @@ export function App() {
       {/* Split View Layout: Course Catalog (Left) + SIS Calendar View (Right) */}
       <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden">
         {/* Left Column: Course Catalog Drawer */}
-        <section className="w-full lg:w-[420px] xl:w-[460px] h-[600px] lg:h-[calc(100vh-100px)] shrink-0">
+        <section className={`w-full ${browsingMode === 'plan' ? 'lg:w-[62%]' : 'lg:w-[420px] xl:w-[460px]'} h-[700px] lg:h-[calc(100vh-150px)] shrink-0`}>
           <CourseCatalog
             key={currentUser.id}
+            onModeChange={setBrowsingMode}
             studentDepartment={currentUser.department}
             transcript={transcript}
             planId={planId}

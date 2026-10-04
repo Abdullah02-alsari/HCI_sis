@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { BookOpen, Search } from 'lucide-react';
 import type { Course, EnrolledSection } from '../types/course';
 import { studyPlans } from '../data/studyPlansData';
+import { majorPrograms } from '../data/majorPrograms';
 import { getPlanPeriods, getRequiredCredits, getRequirementCodes, normalizeCourseCode, resolveStudyPlanIdentities } from '../utils/studyPlan';
 import type { Transcript } from '../types/transcript';
 import { getCourseEligibility, sectionAvailability } from '../utils/eligibility';
@@ -24,7 +25,7 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
   const resolvedPlans = useMemo(() => resolveStudyPlanIdentities(studyPlans, courses), [courses]);
   const plan = resolvedPlans.find(item => item.id === planId) ?? resolvedPlans[0];
   const majorPlans = studyPlans.filter(item => item.majorCode === plan.majorCode);
-  const majors = studyPlans.filter((item, index, all) => all.findIndex(p => p.majorCode === item.majorCode) === index);
+  const majors = majorPrograms;
   const periods = getPlanPeriods(plan, route);
   const listedCredits = getRequiredCredits(periods);
   const courseMap = useMemo(() => new Map(courses.map(course => [normalizeCourseCode(course.courseCode), course])), [courses]);
@@ -42,22 +43,28 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
     setReadyOnly(false);
   };
 
+  if (planId.startsWith('pending:')) {
+    const program = majors.find(item => item.code === planId.slice(8));
+    return <div className="p-4 space-y-4"><h2 className="font-bold text-base">Major study plans</h2><label htmlFor="plan-major" className="text-xs font-semibold">Major</label><select id="plan-major" value={program?.code ?? ''} onChange={event => selectPlan(studyPlans.find(item => item.majorCode === event.target.value)?.id ?? `pending:${event.target.value}`)} className="w-full border rounded-lg p-2 text-sm">{majors.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select><p className="text-sm">{program?.name} official study plan is awaiting import.</p><p className="text-xs text-slate-600">Semester courses are available in the course catalog. Supply the approved plan with semester placement, credits, prerequisites, and co-requisites to show its curriculum here.</p></div>;
+  }
+
   if (!planId) return <div className="p-4 space-y-3">
     <h2 className="font-bold text-base">Major study plans</h2>
     <label htmlFor="plan-major" className="block text-xs font-semibold">Select a major to see an uploaded study plan.</label>
-    <select id="plan-major" value="" onChange={event => selectPlan(studyPlans.find(item => item.majorCode === event.target.value && item.id === 'ai-v2')?.id ?? studyPlans.find(item => item.majorCode === event.target.value)!.id)} className="w-full border border-slate-300 rounded-md bg-white px-2 py-2 text-xs">
+    <select id="plan-major" value="" onChange={event => selectPlan(studyPlans.find(item => item.majorCode === event.target.value && item.id === 'ai-v2')?.id ?? (studyPlans.find(item => item.majorCode === event.target.value)?.id ?? `pending:${event.target.value}`))} className="w-full border border-slate-300 rounded-md bg-white px-2 py-2 text-xs">
       <option value="" disabled>Select a major...</option>
-      {majors.map(item => <option key={item.majorCode} value={item.majorCode}>{item.majorName}</option>)}
+      {majors.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
     </select>
   </div>;
 
   return <div className="flex flex-col min-h-0 flex-1">
     <div className="p-4 border-b border-slate-200 bg-slate-50 space-y-3">
       <h2 className="font-bold text-base flex items-center gap-2"><BookOpen className="w-5 h-5 text-emerald-700" />Major study plans</h2>
-      <label className="block text-xs font-semibold" htmlFor="plan-major">Major</label>
-      <select id="plan-major" value={plan.majorCode} onChange={event => selectPlan(studyPlans.find(item => item.majorCode === event.target.value && item.id === 'ai-v2')?.id ?? studyPlans.find(item => item.majorCode === event.target.value)!.id)} className="w-full border border-slate-300 rounded-md bg-white px-2 py-2 text-xs">
-        {majors.map(item => <option key={item.majorCode} value={item.majorCode}>{item.majorName}</option>)}
-      </select>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">
+      <div className="col-span-2 sm:col-span-1"><label className="block text-xs font-semibold mb-1" htmlFor="plan-major">Major</label>
+      <select id="plan-major" value={plan.majorCode} onChange={event => selectPlan(studyPlans.find(item => item.majorCode === event.target.value && item.id === 'ai-v2')?.id ?? (studyPlans.find(item => item.majorCode === event.target.value)?.id ?? `pending:${event.target.value}`))} className="w-full border border-slate-300 rounded-md bg-white px-2 py-2 text-xs">
+        {majors.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
+      </select></div>
       {majorPlans.length > 1 ? <div>
         <label htmlFor="plan-version" className="block text-xs font-semibold mb-1">Plan version</label>
         <select id="plan-version" value={plan.id} onChange={event => selectPlan(event.target.value)} className="w-full border border-slate-300 rounded-md bg-white px-2 py-2 text-xs">
@@ -70,6 +77,7 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
           <option value="standard">Standard electives</option><option value="coop">Co-op replaces three electives</option>
         </select>
       </div>}
+      </div>
       <div className="text-xs flex flex-wrap gap-x-3 gap-y-1 text-emerald-900">
         <span className="font-semibold">Listed required credits: {listedCredits}</span>
         <span>{plan.statedCredits === null ? 'Program total not stated in source' : `Source program total: ${plan.statedCredits}`}</span>
@@ -94,11 +102,13 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
         {plan.milestones && <ul className="list-disc pl-4 mt-2 space-y-2">{plan.milestones.map(item => <li key={item}>{item}</li>)}</ul>}
       </details>
       {shown.length === 0 && <p className="text-sm text-slate-500 p-4 text-center">No study-plan requirements match this search and level.</p>}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start" aria-label="Advisor semester layout">
       {shown.map(period => <section key={period.id} className="rounded-lg border border-slate-200 bg-white overflow-hidden">
         <div className="px-3 py-2 bg-slate-100 flex justify-between items-center gap-2">
           <h3 className="font-semibold text-xs">{period.label}</h3>
           <span className="text-[11px] text-slate-600 shrink-0">{getRequiredCredits(periods.filter(item => item.id === period.id))} required Cr</span>
         </div>
+        <div aria-hidden="true" className="grid grid-cols-[54px_minmax(0,1fr)_30px_65px_65px] gap-1 px-2 py-2 bg-slate-50 border-t border-slate-200 text-[10px] font-semibold"><span>Code</span><span>Course title</span><span>Cr</span><span>Pre-req</span><span>Co-req</span></div>
         {period.requirements.map(requirement => {
           const codes = getRequirementCodes(requirement);
           const offered = codes.map(code => courseMap.get(normalizeCourseCode(code))).filter((course): course is Course => !!course && course.sections.length > 0);
@@ -110,27 +120,27 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
           const completed = status?.state === 'completed';
           const ready = status?.state === 'eligible' && !allClosed;
           if (readyOnly && !ready) return null;
-          return <div key={requirement.id} data-course-state={completed ? 'completed' : ready ? 'eligible' : 'blocked'} className={`p-3 border-t border-slate-100 space-y-1.5 text-xs ${completed ? 'bg-emerald-50' : ready ? 'bg-white' : 'bg-red-50'}`}>
-            <div className="flex flex-wrap gap-1.5 items-center">
-              <span className="font-mono font-semibold text-slate-700">{requirement.alternatives?.join(' / ') ?? requirement.code ?? 'Elective slot'}</span>
-              <span className="ml-auto text-slate-500">{requirement.credits} Cr</span>
+          return <div key={requirement.id} data-course-state={completed ? 'completed' : ready ? 'eligible' : 'blocked'} className={`p-3 border-t border-slate-100 text-xs ${completed ? 'bg-emerald-100' : ready ? 'bg-white' : 'bg-red-100'}`}>
+            <div className="grid grid-cols-[54px_minmax(0,1fr)_30px_65px_65px] gap-1 items-start">
+              <span className="font-mono font-semibold break-words">{requirement.alternatives?.join(' / ') ?? requirement.code ?? 'Elective'}</span>
+              <div className="space-y-1"><p className="font-semibold leading-relaxed">{requirement.title}</p><p className={`text-[10px] ${completed ? 'text-emerald-900' : ready ? 'text-slate-600' : 'text-red-800'}`}>{completed ? 'Passed · course completed' : status && status.state !== 'eligible' ? status.reason : allClosed ? 'No available timed sections' : status?.reason ?? 'Advisor approval needed'}</p>
+                {registered && <p className="font-semibold text-[10px]">In current schedule</p>}
+                {offered.map(course => <button key={course.courseCode} type="button" onClick={() => onBrowseCourse(course.courseCode)} className="block text-left underline font-semibold text-[10px] py-1">View {course.courseCode} sections</button>)}
+                {!offered.length && codes.length > 0 && <p className="text-[10px] text-slate-600">No sections in the current offering data.</p>}
+                {requirement.kind === 'choice' && <p className="text-[10px]">Choose one.</p>}
+                {requirement.kind === 'elective' && <p className="text-[10px]">Approved elective required.</p>}
+                {requirement.counted === false && <p className="text-[10px]">Excluded from base required credits.</p>}
+                {requirement.blockedCodes?.length ? <p className="text-[10px] text-amber-900">{requirement.matchingNote ?? 'Course identity requires confirmation.'}</p> : null}
+              </div>
+              <span>{requirement.credits}</span>
+              <span className="break-words text-[10px]" aria-label={`Pre-req for ${requirement.code ?? requirement.id}`}>{requirement.prerequisites || 'None'}</span>
+              <span className="break-words text-[10px]" aria-label={`Co-req for ${requirement.code ?? requirement.id}`}>{requirement.corequisites || 'None'}</span>
             </div>
-            <p className="font-semibold text-slate-800 leading-relaxed">{requirement.title}</p>
-            <p className={`text-[11px] font-medium ${completed ? 'text-emerald-800' : ready ? 'text-slate-600' : 'text-red-700'}`}>{completed ? 'Passed · course completed' : allClosed ? 'No available timed sections' : status?.reason ?? (requirement.blockedCodes?.length ? 'Course identity requires confirmation' : 'Select an approved elective with your advisor')}</p>
-            {requirement.kind === 'choice' && <p className="text-[11px] text-indigo-700">Choose one of the listed courses.</p>}
-            {requirement.kind === 'elective' && <p className="text-[11px] text-indigo-700">Elective requirement; select an approved course.</p>}
-            {requirement.kind === 'elective-option' && <p className="text-[11px] text-indigo-700">Elective option; excluded from required-credit total.</p>}
-            {requirement.counted === false && requirement.kind !== 'elective-option' && <p className="text-[11px] text-slate-500">Outside the base required-credit total.</p>}
-            {requirement.prerequisites && <p className="text-[11px] text-slate-600">Prerequisite: {requirement.prerequisites}</p>}
-            {requirement.corequisites && <p className="text-[11px] text-slate-600">Co-requisite: {requirement.corequisites}</p>}
-            {requirement.blockedCodes?.length ? <p className="text-[11px] text-amber-800">{requirement.matchingNote ?? `${requirement.blockedCodes.join(', ')} needs course-code confirmation; see plan notes.`}</p> : null}
-            {registered && <p className="text-[11px] text-emerald-700 font-semibold">In current schedule</p>}
-            {offered.length > 0 ? <div className="flex flex-wrap gap-2 pt-1">
-              {offered.map(course => <button key={course.courseCode} type="button" onClick={() => onBrowseCourse(course.courseCode)} className="text-[11px] font-semibold text-emerald-800 border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded">View {course.courseCode} sections</button>)}
-            </div> : codes.length > 0 ? <p className="text-[11px] text-slate-500">No sections in the current offering data.</p> : null}
           </div>;
         })}
+        <div className="border-t border-slate-300 px-3 py-2 flex justify-between font-semibold text-xs"><span>Semester total</span><span>{getRequiredCredits([period])} Cr</span></div>
       </section>)}
+      </div>
     </div>
   </div>;
 }

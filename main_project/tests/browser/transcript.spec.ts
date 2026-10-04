@@ -10,62 +10,80 @@ function textPdf() {
   return Buffer.from(pdf);
 }
 
-test('PDF text extraction uses a browser worker and requires review before eligibility', async ({page})=>{
+async function signInPage(page: import('@playwright/test').Page, id = '999888777') {
+  await page.goto('/'); await page.evaluate(() => localStorage.clear()); await page.reload();
+  await expect(page.getByLabel('Upload transcript', {exact:true})).toHaveCount(1);
+  await page.getByLabel('Student ID', {exact:true}).fill(id);
+}
+async function openPlanner(page: import('@playwright/test').Page) {
+  await page.getByRole('button', {name:'Build my schedule'}).click();
+  await expect(page.getByRole('heading', {name:'Major study plans',exact:true})).toBeVisible();
+  await expect(page.getByLabel('Upload transcript',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Your transcript',exact:true})).toHaveCount(0);
+}
+
+test('the only PDF upload is on sign-in and results apply without confirmation', async ({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('/');await page.evaluate(()=>localStorage.clear());await page.reload();
+  await signInPage(page);
+  await page.getByRole('button',{name:'Build my schedule'}).click();
+  await expect(page.getByRole('alert')).toContainText('Upload your transcript');
   await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'transcript.pdf',mimeType:'application/pdf',buffer:textPdf()});
+  await expect(page.getByText('Applied transcript.pdf · 2 course attempts',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Confirm transcript results'})).toHaveCount(0);
+  await page.getByText('View or correct extracted results',{exact:true}).click();
   await expect(page.getByLabel('Result for MATH 204 attempt 1')).toHaveValue('passed');
   await expect(page.getByLabel('Result for AI 305 attempt 2')).toHaveValue('failed');
-  await expect(page.getByRole('button',{name:'Confirm transcript results'})).toBeVisible();
-  expect(errors).toEqual([]);
-});
-
-test('startup requires reviewed transcript; passes and failed attempts lead to different course states', async ({ page }) => {
-  const errors: string[]=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('/');await page.evaluate(()=>localStorage.clear());await page.reload();
-  await page.getByRole('button',{name:'Build my schedule'}).click();
-  await expect(page.getByRole('alert')).toContainText('student ID');
-  await page.getByLabel('Student ID',{exact:true}).fill('999888777');
-  await page.getByRole('button',{name:'Build my schedule'}).click();
-  await expect(page.getByRole('alert')).toContainText('Upload and confirm');
-  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'transcript.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
-  await expect(page.getByLabel('Result for AI 305 attempt 3')).toHaveValue('failed');
-  await expect(page.getByLabel('Result for AI 361 attempt 5')).toHaveValue('in-progress');
-  await page.getByRole('button',{name:'Confirm transcript results'}).click();
-  await page.getByRole('button',{name:'Build my schedule'}).click();
-  await expect(page.locator('#plan-major')).toHaveValue('AI');
-  await page.getByLabel('Search study plan').fill('MATH 204');
-  await expect(page.locator('[data-course-state="completed"]')).toHaveCount(1);
-  await expect(page.getByText('Passed · course completed',{exact:true})).toBeVisible();
+  await openPlanner(page);
   await page.getByLabel('Search study plan').fill('AI 305');
   await expect(page.locator('[data-course-state="eligible"]')).toHaveCount(1);
-  await page.getByRole('button',{name:'View AI 305 sections'}).click();
-  await expect(page.getByRole('checkbox',{name:'Show only eligible sections that fit my schedule'})).toBeVisible();
-  await page.locator('div.rounded-md.border.text-xs').filter({hasText:'CRN: 1823'}).getByRole('button',{name:'Select Section',exact:true}).click();
-  await expect(page.getByText('4 / 18 Max',{exact:true})).toBeVisible();
-  await page.reload();await expect(page.getByText('4 / 18 Max',{exact:true})).toBeVisible();
-  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
 
-test('unconfirmed and failed prerequisites cannot enable course selection, and review changes invalidate eligibility', async ({ page }) => {
-  await page.goto('/');await page.evaluate(()=>localStorage.clear());await page.reload();
-  await page.getByLabel('Student ID',{exact:true}).fill('999888776');
-  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'failed.csv',mimeType:'text/csv',buffer:Buffer.from('MATH204,Linear Algebra,3,F')});
-  await page.getByRole('button',{name:'Confirm transcript results'}).click();
-  await page.getByRole('button',{name:'Build my schedule'}).click();
+test('sign-in transcript colors the advisor plan and preserves the selected schedule', async ({page})=>{
+  await signInPage(page);
+  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'transcript.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+  await expect(page.getByText('Applied transcript.csv · 5 course attempts',{exact:true})).toBeVisible();
+  await openPlanner(page);
+  await page.getByLabel('Search study plan').fill('MATH 204');
+  await expect(page.locator('[data-course-state="completed"]')).toHaveCount(1);
   await page.getByLabel('Search study plan').fill('AI 305');
-  await expect(page.getByText(/^(Study plan: )?Missing MATH 204$/)).toBeVisible();
-  await expect(page.locator('[data-course-state="blocked"]')).toHaveCount(1);
+  await expect(page.locator('[data-course-state="eligible"]')).toHaveCount(1);
+  await expect(page.getByLabel('Pre-req for AI 305',{exact:true})).toHaveText('MATH 204');
+  await expect(page.getByLabel('Co-req for AI 305',{exact:true})).toHaveText('None');
   await page.getByRole('button',{name:'View AI 305 sections'}).click();
-  const card=page.locator('div.rounded-md.border.text-xs').filter({hasText:'CRN: 1823'});
-  await expect(card.getByRole('button',{name:'Requirements not met'})).toBeDisabled();
-  await page.getByRole('button',{name:'Review transcript',exact:true}).click();
-  await page.getByRole('button',{name:'Review failed.csv'}).click();
+  await page.locator('div.rounded-md.border.text-xs').filter({hasText:'CRN: 1823'}).getByRole('button',{name:'Select Section',exact:true}).click();
+  await expect(page.getByText('4 / 18 Max',{exact:true})).toBeVisible();
+  await page.reload(); await expect(page.getByText('4 / 18 Max',{exact:true})).toBeVisible();
+  await expect(page.getByLabel('Upload transcript',{exact:true})).toHaveCount(0);
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('unknown and failed prerequisites lock courses; sign-in corrections apply and invalid uploads preserve results',async({page})=>{
+  await signInPage(page, '999888776');
+  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'failed.csv',mimeType:'text/csv',buffer:Buffer.from('MATH204,Linear Algebra,3,F')});
+  await page.getByText('View or correct extracted results',{exact:true}).click();
+  await page.getByLabel('Result for MATH 204 attempt 1').selectOption('unknown');
+  await openPlanner(page);
+  await page.getByLabel('Search study plan').fill('AI 305');
+  await expect(page.locator('[data-course-state="blocked"]')).toHaveCount(1);
+  await page.getByRole('button',{name:'Sign Out',exact:true}).click();
+  await page.getByLabel('Student ID',{exact:true}).fill('999888776');
+  await expect(page.getByText('Applied failed.csv · 1 course attempts',{exact:true})).toBeVisible();
+  await page.getByText('View or correct extracted results',{exact:true}).click();
   await page.getByLabel('Result for MATH 204 attempt 1').selectOption('passed');
-  await expect(card.getByRole('button',{name:'Requirements not met'})).toBeDisabled();
-  await page.getByRole('button',{name:'Confirm transcript results'}).click();
-  await expect(card.getByRole('button',{name:'Select Section',exact:true})).toBeEnabled();
+  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'bad.csv',mimeType:'text/csv',buffer:Buffer.from('No courses here')});
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByLabel('Result for MATH 204 attempt 1')).toHaveValue('passed');
+  await openPlanner(page);
+  await page.getByLabel('Search study plan').fill('AI 305');
+  await expect(page.locator('[data-course-state="eligible"]')).toHaveCount(1);
+  await page.getByRole('button',{name:'Sign Out',exact:true}).click();
+  await page.getByLabel('Student ID',{exact:true}).fill('999888776');
   await page.getByRole('button',{name:'Remove transcript'}).click();
-  await expect(card.getByRole('button',{name:'Requirements not met'})).toBeDisabled();
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('upm_transcripts') ?? '{}')['999888776'])).toBeUndefined();
+  await page.getByRole('button',{name:'Build my schedule'}).click();
+  await expect(page.getByRole('alert')).toContainText('Upload your transcript');
+  await page.getByLabel('Student ID',{exact:true}).fill('999888774');
+  await expect(page.getByRole('button',{name:'Remove transcript'})).toHaveCount(0);
 });

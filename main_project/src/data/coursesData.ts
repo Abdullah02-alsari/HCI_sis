@@ -106,7 +106,7 @@ for (const [path, rawData] of moduleEntries) {
 
   for (const raw of rawList) {
     const course = normalizeCourse(raw, fallbackDept);
-    if (!course.courseCode) continue;
+    if (!course.courseCode || course.department === 'IS') continue;
 
     const key = course.courseCode.toUpperCase();
     if (!courseMap.has(key)) {
@@ -133,7 +133,7 @@ export function getAllCourses(): Course[] {
 }
 
 /**
- * Returns courses filtered by department code (e.g. 'MATH', 'AI', 'SE', 'FC', 'CS', 'IS', 'EE', 'ME')
+ * Returns courses filtered by subject code (e.g. 'MATH', 'AI', 'SE', 'FC', 'CS', 'EE', 'ME')
  * or all courses if dept is 'All' (case-insensitive).
  */
 export function getCoursesByDept(dept: string): Course[] {
@@ -157,7 +157,7 @@ export function getCourseByCode(courseCode: string): Course | undefined {
  * Get distinct list of department codes dynamically loaded from dataset.
  */
 export function getAllDepartments(): string[] {
-  const preferredOrder = ['MATH', 'AI', 'CS', 'SE', 'FC', 'IS', 'EE', 'ME'];
+  const preferredOrder = ['MATH', 'AI', 'CS', 'SE', 'FC', 'EE', 'ME'];
   const deptsInCourses = new Set<string>();
 
   allCourses.forEach(c => {

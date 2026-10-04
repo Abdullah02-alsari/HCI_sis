@@ -46,7 +46,7 @@ export function evaluateRule(rule: string, codes: Set<string>, credits = 0): Eli
 }
 
 export function getCourseEligibility(course: Course, transcript: Transcript | null, plan?: StudyPlan, route: 'standard' | 'coop' = 'standard', schedule: EnrolledSection[] = [], requirement?: PlanRequirement): Eligibility {
-  if (!transcript?.confirmed) return { state: 'review', reason: 'Upload and confirm your transcript to check eligibility' };
+  if (!transcript?.confirmed) return { state: 'review', reason: 'Upload your transcript to check eligibility' };
   const passed = passedCourseCodes(transcript);
   const code = normalizeCourseCode(course.courseCode);
   const requirementMatches = requirement ? [requirement] : plan ? getPlanPeriods(plan, route).flatMap(period => period.requirements).filter(item => normalizeCourseCode(item.code ?? '') === code || item.alternatives?.some(value => normalizeCourseCode(value) === code)) : [];
@@ -65,6 +65,10 @@ export function getCourseEligibility(course: Course, transcript: Transcript | nu
   const concurrent = new Set([...passed, ...schedule.map(section => normalizeCourseCode(section.courseCode))]);
   const coreq = evaluateRule(course.corequisites ?? req?.corequisites ?? '', concurrent, completedCredits(transcript));
   if (coreq.state !== 'eligible') return { ...coreq, reason: `Co-requisite: ${coreq.reason}` };
+  if (req && course.corequisites !== undefined) {
+    const planCoreq = evaluateRule(req.corequisites, concurrent, completedCredits(transcript));
+    if (planCoreq.state !== 'eligible') return { ...planCoreq, reason: `Study plan co-requisite: ${planCoreq.reason}` };
+  }
   return { state: 'eligible', reason: 'Eligible to plan this course' };
 }
 
