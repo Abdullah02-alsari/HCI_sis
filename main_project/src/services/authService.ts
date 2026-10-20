@@ -2,12 +2,25 @@ import type { StudentUser, LoginCredentials } from '../types/auth';
 
 const AUTH_STORAGE_KEY = 'upm_auth_user';
 
+export const DEPT_PROGRAM_MAP: Record<string, string> = {
+  AI: 'B.S. in Artificial Intelligence',
+  SE: 'B.S. in Software Engineering',
+  CS: 'B.S. in Computer Science',
+  FC: 'B.S. in Cyber Security & Forensic Computing',
+  CE: 'B.S. in Civil Engineering',
+  EE: 'B.S. in Electrical Engineering',
+  AE: 'B.S. in Architectural Engineering',
+  BSA: 'B.S. in Business Analytics',
+  IHM: 'B.S. in International Hospitality Management',
+  INTD: 'B.S. in Interior Design Engineering',
+};
+
 export const DEMO_STUDENTS: StudentUser[] = [
   {
     id: '441019283',
     email: 's441019283@upm.edu.sa',
-    name: 'Abdulrahman Al-Ghamdi',
-    program: 'B.S. Artificial Intelligence & CS',
+    name: 'Sarah Al-Harbi',
+    program: 'B.S. in Artificial Intelligence',
     department: 'AI',
     standing: 'Good Standing',
     enrolledSemester: 'Fall 2026-2027',
@@ -16,7 +29,7 @@ export const DEMO_STUDENTS: StudentUser[] = [
     id: '442005511',
     email: 's442005511@upm.edu.sa',
     name: 'Sara Al-Otaibi',
-    program: 'B.S. Software Engineering',
+    program: 'B.S. in Software Engineering',
     department: 'SE',
     standing: 'Good Standing',
     enrolledSemester: 'Fall 2026-2027',
@@ -25,7 +38,7 @@ export const DEMO_STUDENTS: StudentUser[] = [
     id: '443007890',
     email: 's443007890@upm.edu.sa',
     name: 'Faisal Al-Harbi',
-    program: 'B.S. Computer Science',
+    program: 'B.S. in Computer Science',
     department: 'CS',
     standing: 'Good Standing',
     enrolledSemester: 'Fall 2026-2027',
@@ -34,12 +47,10 @@ export const DEMO_STUDENTS: StudentUser[] = [
 
 /**
  * Authentication Service Abstraction Layer.
- * Currently uses browser localStorage with asynchronous Promise signatures.
- * Can be swapped immediately with Supabase (supabase.auth) or AWS Cognito / Firebase.
  */
 export const authService = {
   /**
-   * Retrieves the currently authenticated student, or the default demo student on initial visit.
+   * Retrieves the currently authenticated student.
    */
   getCurrentUser(): StudentUser | null {
     try {
@@ -55,8 +66,7 @@ export const authService = {
   },
 
   /**
-   * Authenticates a student via ID or Email and optional password.
-   * Simulates network latency for realistic UX feedback.
+   * Authenticates a student via ID or Email, password, and optional department selection.
    */
   async login(credentials: LoginCredentials): Promise<StudentUser> {
     return new Promise((resolve, reject) => {
@@ -67,18 +77,25 @@ export const authService = {
           return;
         }
 
+        const chosenDept = (credentials.department || 'AI').toUpperCase();
+        const programTitle = DEPT_PROGRAM_MAP[chosenDept] || `B.S. in ${chosenDept}`;
+
         // Look for existing demo student
         const matched = DEMO_STUDENTS.find(
           s => s.id.toLowerCase() === query || s.email.toLowerCase() === query
         );
 
         if (matched) {
+          const updatedUser: StudentUser = credentials.department
+            ? { ...matched, department: chosenDept, program: programTitle }
+            : matched;
+
           try {
-            localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(matched));
+            localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(updatedUser));
           } catch (e) {
             console.error('Failed to write auth state to localStorage:', e);
           }
-          resolve(matched);
+          resolve(updatedUser);
           return;
         }
 
@@ -98,8 +115,8 @@ export const authService = {
           id: cleanId,
           email: cleanEmail,
           name: `Student ${cleanId}`,
-          program: 'B.S. Artificial Intelligence & CS',
-          department: 'AI',
+          program: programTitle,
+          department: chosenDept,
           standing: 'Good Standing',
           enrolledSemester: 'Fall 2026-2027',
         };
@@ -111,7 +128,7 @@ export const authService = {
         }
 
         resolve(newUser);
-      }, 500);
+      }, 400);
     });
   },
 
@@ -127,13 +144,10 @@ export const authService = {
           console.error('Failed to clear auth state from localStorage:', e);
         }
         resolve();
-      }, 250);
+      }, 200);
     });
   },
 
-  /**
-   * Returns predefined demo students for 1-click quick-fill.
-   */
   getDemoStudents(): StudentUser[] {
     return DEMO_STUDENTS;
   },

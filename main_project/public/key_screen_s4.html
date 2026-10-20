@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen S4: Digital Department Chair Override Petition — AdaptiveSIS</title>
+  <style>
+    /* Low-Fidelity Academic Styling: Greyscale, clean borders, strict contrast */
+    :root {
+      --bg: #F4F4F6;
+      --card-bg: #FFFFFF;
+      --border-dark: #333333;
+      --border-light: #CCCCCC;
+      --text-main: #111111;
+      --text-muted: #595959; /* Tested 7.0:1 on #FFFFFF */
+      --focus-ring: #000000;
+      --badge-bg: #EAEAEA;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .modal-container {
+      background: var(--card-bg);
+      border: 2px solid var(--border-dark);
+      border-radius: 8px;
+      max-width: 680px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-bar {
+      border-bottom: 2px solid var(--border-dark);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .screen-tag {
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid var(--border-dark);
+      padding: 4px 8px;
+      background: var(--badge-bg);
+      border-radius: 4px;
+    }
+
+    p.lead-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* Course Alert Summary Box */
+    .alert-box {
+      border: 2px solid var(--border-dark);
+      background: #F9F9F9;
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+
+    .alert-box h2 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-item .label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .detail-item .value {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Academic Standing Callout */
+    .standing-box {
+      border: 1px solid var(--border-dark);
+      padding: 12px 16px;
+      background: #EEEEEE;
+      border-radius: 4px;
+      font-size: 13px;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    select, textarea, input[type="text"] {
+      width: 100%;
+      border: 2px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    select:focus, textarea:focus, input[type="text"]:focus, button:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.4;
+      font-family: inherit;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+      border: 1px dashed var(--border-dark);
+      padding: 12px;
+      border-radius: 4px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #000000;
+      margin-top: 2px;
+    }
+
+    .checkbox-group label {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    /* Action Buttons */
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      border-top: 2px solid var(--border-dark);
+      padding-top: 20px;
+    }
+
+    .btn {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .btn-primary {
+      background: #111111;
+      color: #FFFFFF;
+      border: 2px solid #111111;
+    }
+
+    .btn-primary:hover {
+      background: #333333;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #111111;
+      border: 2px solid #333333;
+    }
+
+    .btn-secondary:hover {
+      background: #EEEEEE;
+    }
+
+    /* RTL Arabic Toggle Section */
+    .lang-switcher {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .lang-btn {
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid var(--border-dark);
+      padding: 6px 12px;
+      background: #FFFFFF;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* Arabic RTL container overrides */
+    [dir="rtl"] {
+      text-align: right;
+      direction: rtl;
+    }
+
+    [dir="rtl"] .header-bar {
+      flex-direction: row-reverse;
+    }
+
+    [dir="rtl"] .action-row {
+      flex-direction: row-reverse;
+    }
+
+    [dir="rtl"] .alert-box h2 {
+      flex-direction: row-reverse;
+    }
+
+    [dir="rtl"] .checkbox-group {
+      flex-direction: row-reverse;
+    }
+  </style>
+</head>
+<body>
+
+  <main role="main">
+    <div class="lang-switcher">
+      <button class="lang-btn" id="toggle-lang" aria-label="Switch between English and Arabic RTL">عربي (RTL Mirror)</button>
+    </div>
+
+    <!-- Screen S4: Low-Fidelity Key Screen Modal -->
+    <section class="modal-container" role="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc" id="s4-container">
+      
+      <!-- Modal Header -->
+      <header class="header-bar">
+        <div>
+          <h1 id="dialog-title">Digital Department Chair Override Petition</h1>
+          <p id="dialog-desc" class="lead-desc">Formal Academic Capacity Override Request — College of Computing & Information Technology</p>
+        </div>
+        <div class="screen-tag" aria-label="Screen identification code">SCREEN S4 ★</div>
+      </header>
+
+      <!-- Section Capped Context Box (Replaces Frame 3 Dump) -->
+      <article class="alert-box" aria-labelledby="affected-course-heading">
+        <h2 id="affected-course-heading">
+          <span aria-hidden="true">[✕]</span>
+          Target Section at Maximum Capacity (30/30 Seats Filled)
+        </h2>
+        <div class="course-details-grid">
+          <div class="detail-item">
+            <span class="label">Course Code & Title</span>
+            <span class="value">AI 418: Human-Computer Interaction</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Section CRN & Instructor</span>
+            <span class="value">CRN 10842 — Dr. Othman Soufan</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Lecture & Lab Timing</span>
+            <span class="value">Sun/Tue 10:00 - 11:15 AM (Lab: Thu 10:00)</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Room Location</span>
+            <span class="value">Building B · Room 204</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Academic Standing Context (Replaces Registrar Paper Form Verification) -->
+      <section class="standing-box" aria-labelledby="standing-heading">
+        <strong id="standing-heading">Automated Degree Audit Standing:</strong>
+        <p>Student: <strong>Sarah Al-Harbi (4310982)</strong> · Senior (Year 4, Artificial Intelligence Track). Completed: 114 / 134 Credits. Degree Requirement Status: <strong>Mandatory Graduation Prerequisite (AI 418)</strong> for Spring 2027 Capstone. No alternate open section exists without introducing a core course conflict.</p>
+      </section>
+
+      <!-- The Asynchronous Petition Form -->
+      <form id="override-form" action="#" method="post" onsubmit="event.preventDefault(); alert('Override Petition Submitted Successfully to Chair!');">
+        
+        <!-- Form Field 1: Justification Category -->
+        <div class="form-group">
+          <label for="petition-reason">Primary Academic Justification Category <span aria-hidden="true">*</span></label>
+          <span id="reason-hint" class="field-hint">Select the verified institutional justification that matches your degree audit status.</span>
+          <select id="petition-reason" name="petition-reason" required aria-describedby="reason-hint">
+            <option value="graduating-senior" selected>Graduating Senior — Course Required for On-Time Graduation (Within 2 Semesters)</option>
+            <option value="prereq-chain">Strict Prerequisite Chaining — Postponement Delays Senior Capstone Project</option>
+            <option value="core-conflict">Sole Available Core Section — Alternative Sections Direct Clash with Mandatory Course</option>
+          </select>
+        </div>
+
+        <!-- Form Field 2: Justification Statement (Intelligent Layer 2 Auto-Draft) -->
+        <div class="form-group">
+          <label for="petition-statement">Academic Statement to Department Chair <span aria-hidden="true">*</span></label>
+          <span id="statement-hint" class="field-hint">Pre-drafted by AdaptiveSIS degree audit validator based on your transcript. You may edit or append specific details.</span>
+          <textarea id="petition-statement" name="petition-statement" required aria-describedby="statement-hint">I am a Year 4 AI Senior (Sarah Al-Harbi, ID 4310982) scheduled to graduate in Spring 2027. AI 418 (CRN 10842) is a mandatory core course required prior to enrolling in Capstone AI 499 next semester. All parallel sections either clash with my enrolled CS 221 core lecture or are capped at full capacity. I respectfully request chair approval for a 1-seat capacity override to prevent a 1-year graduation delay.</textarea>
+        </div>
+
+        <!-- Form Field 3: Student Certification -->
+        <div class="checkbox-group">
+          <input type="checkbox" id="student-certify" name="student-certify" required>
+          <label for="student-certify">
+            I certify that the information provided is verified against my degree audit. I understand this digital request holds Sarah Al-Harbi's staged cart intact for 24 hours while Department Chair review is underway.
+          </label>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-row">
+          <button type="button" class="btn btn-secondary" id="btn-cancel" aria-label="Cancel petition and return to planner with staged cart intact">
+            Return to Planner (Cart Intact)
+          </button>
+          <button type="submit" class="btn btn-primary" id="btn-submit" aria-label="Submit capacity override petition directly to department chair">
+            Submit Override Petition
+          </button>
+        </div>
+
+      </form>
+
+    </section>
+  </main>
+
+  <script>
+    // Language toggle script to mirror Screen S4 into Screen S4-AR
+    const toggleBtn = document.getElementById('toggle-lang');
+    const container = document.getElementById('s4-container');
+    let isAr = false;
+
+    toggleBtn.addEventListener('click', () => {
+      isAr = !isAr;
+      if (isAr) {
+        document.documentElement.setAttribute('lang', 'ar');
+        document.documentElement.setAttribute('dir', 'rtl');
+        toggleBtn.textContent = 'English (LTR)';
+        
+        // Update content to Arabic RTL mirroring
+        document.getElementById('dialog-title').textContent = 'طلب استثناء طاقة استيعابية لرئيس القسم';
+        document.getElementById('dialog-desc').textContent = 'الطلب الأكاديمي الرقمي لزيادة مقعد دراسي — كلية علوم الحاسب والمعلومات';
+        document.querySelector('.screen-tag').textContent = 'الشاشة S4 ★';
+        document.getElementById('affected-course-heading').innerHTML = '<span aria-hidden="true">[✕]</span> الشعبة المطلوبة مكتملة الطاقة الاستيعابية (30 من أصل 30 مقعداً)';
+        
+        document.querySelector('#s4-container strong#standing-heading').textContent = 'حالة التدقيق الأكاديمي الآلي:';
+        document.querySelector('#s4-container .standing-box p').innerHTML = 'الطالبة: <strong>سارة الحربي (4310982)</strong> · السنة الرابعة، مسار الذكاء الاصطناعي. الساعات المنجزة: 114 من أصل 134 ساعة. تصنيف المادة: <strong>متطلب تخرج إجباري (AI 418)</strong> لمشروع التخرج في ربيع 2027. لا توجد أي شعبة مفتوحة أخرى بدون إحداث تعارض زمني مع المواد الإجبارية.';
+        
+        document.querySelector('label[for="petition-reason"]').innerHTML = 'المبرر الأكاديمي المعتمد <span aria-hidden="true">*</span>';
+        document.getElementById('reason-hint').textContent = 'اختر التصنيف المعتمد نظاماً المتوافق مع خطتك الدراسية وسجلك الأكاديمي.';
+        
+        const select = document.getElementById('petition-reason');
+        select.options[0].text = 'خريج متوقع — المادة متطلب إجباري للتخرج خلال الفصلين القادمين';
+        select.options[1].text = 'سلسلة متطلبات سابقة حرجة — تأجيل المادة يعطل التسجيل في مشروع التخرج';
+        select.options[2].text = 'الشعبة الوحيدة المتاحة — باقي الشعب البديلة تتعارض مباشرة مع مواد إجبارية مسجلة';
+        
+        document.querySelector('label[for="petition-statement"]').innerHTML = 'البيان الأكاديمي الموجه لرئيس القسم <span aria-hidden="true">*</span>';
+        document.getElementById('statement-hint').textContent = 'تم صياغته آلياً بواسطة المدقق الذكي في نظام AdaptiveSIS بناءً على سجلك الأكاديمي. يمكنك التعديل والإضافة.';
+        document.getElementById('petition-statement').value = 'أنا الطالبة سارة الحربي (الرقم الجامعي 4310982)، طالبة بالسنة الرابعة مسار الذكاء الاصطناعي، وموعد تخرجي المتوقع ربيع 2027. مادة الذكاء الاصطناعي (AI 418) برقم شعبة 10842 هي متطلب إجباري للتسجيل في مشروع التخرج (AI 499) الفصل القادم. جميع الشعب الأخرى تتعارض مع محاضراتي الإجبارية أو ممتلئة. أرجو التكرم بالموافقة على استثناء زيادة مقعد لتفادي تأخير التخرج لسنة كاملة.';
+        
+        document.querySelector('label[for="student-certify"]').textContent = 'أقر بأن البيانات المذكورة أعلاه مطابقة لخطتي الدراسية وسجلي الأكاديمي. وأعلم أن هذا الطلب الرقمي يحفظ موادي في السلة لمدة 24 ساعة أثناء مراجعة رئيس القسم.';
+        
+        document.getElementById('btn-cancel').textContent = 'العودة لمخطط الجدول (مع حفظ السلة)';
+        document.getElementById('btn-cancel').setAttribute('aria-label', 'إلغاء الطلب والعودة إلى مخطط الجدول مع حفظ المواد في السلة');
+        
+        document.getElementById('btn-submit').textContent = 'إرسال طلب الاستثناء لرئيس القسم';
+        document.getElementById('btn-submit').setAttribute('aria-label', 'إرسال طلب استثناء الطاقة الاستيعابية مباشرة إلى رئيس القسم');
+      } else {
+        location.reload();
+      }
+    });
+  </script>
+</body>
+</html>

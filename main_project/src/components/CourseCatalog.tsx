@@ -23,6 +23,7 @@ import {
   Link2,
   GraduationCap,
   Wrench,
+  FileText,
 } from 'lucide-react';
 
 import type { StudentTranscript } from '../types/transcript';
@@ -41,6 +42,7 @@ interface CourseCatalogProps {
   studentDepartment?: string;
   transcript?: StudentTranscript | null;
   onOpenFullPlan?: () => void;
+  onOpenOverridePetition?: (courseCode: string, courseTitle: string, crn: string) => void;
 }
 
 export type CreditSortOption = 'DEFAULT' | 'LOW_TO_HIGH' | 'HIGH_TO_LOW';
@@ -76,6 +78,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   studentDepartment = 'AI',
   transcript = null,
   onOpenFullPlan,
+  onOpenOverridePetition,
 }) => {
   const [catalogMode, setCatalogMode] = useState<'catalog' | 'plan'>('plan');
   const [planId, setPlanId] = useState(() => getDefaultPlanId(studentDepartment));
@@ -921,6 +924,17 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                     ? `Select Section (+ ${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})`
                                     : 'Select Section'}
                                 </span>
+                              </button>
+                            )}
+                            {isClosed && onOpenOverridePetition && (
+                              <button
+                                type="button"
+                                onClick={() => onOpenOverridePetition(course.courseCode, course.courseName, section.crn)}
+                                className="w-full flex items-center justify-center gap-1.5 py-1 px-2.5 rounded text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition-colors cursor-pointer mt-1.5 shadow-2xs"
+                                title="Submit Department Chair Capacity Override Petition"
+                              >
+                                <FileText className="w-3.5 h-3.5 text-amber-700" />
+                                <span>طلب استثناء سعة (Chair Override)</span>
                               </button>
                             )}
                           </div>

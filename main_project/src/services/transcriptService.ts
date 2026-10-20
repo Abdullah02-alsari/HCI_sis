@@ -242,6 +242,69 @@ function createSyntheticTranscript(studentId: string, department: string = 'AI',
 
 export const transcriptService = {
   /**
+   * Saves or updates a transcript in localStorage.
+   */
+  saveTranscript(transcript: StudentTranscript): void {
+    const key = `${TRANSCRIPT_STORAGE_PREFIX}${transcript.studentId}`;
+    try {
+      localStorage.setItem(key, JSON.stringify(transcript));
+    } catch (e) {
+      console.warn('Failed saving transcript to storage', e);
+    }
+  },
+
+  /**
+   * Directly sets the student's completed courses list, calculating earned credits.
+   */
+  setCompletedCourses(
+    studentId: string,
+    department: string,
+    studentName: string,
+    completedCourses: { code: string; title: string; credits: number; periodLabel?: string }[]
+  ): StudentTranscript {
+    const base = this.getStudentTranscript(studentId, department, studentName);
+    const termMap = new Map<string, TranscriptCourse[]>();
+    let totalCredits = 0;
+
+    for (const c of completedCourses) {
+      const termName = c.periodLabel || 'Completed Prior Terms';
+      if (!termMap.has(termName)) {
+        termMap.set(termName, []);
+      }
+      termMap.get(termName)!.push({
+        courseCode: c.code,
+        courseTitle: c.title,
+        credits: c.credits,
+        grade: 'A',
+        points: 4.0,
+        term: termName,
+        status: 'Passed',
+      });
+      totalCredits += c.credits;
+    }
+
+    const newTerms = Array.from(termMap.entries()).map(([termName, courses], idx) => ({
+      termId: `term-${idx + 1}`,
+      termName,
+      academicYear: `Year ${Math.floor(idx / 2) + 1}`,
+      level: idx + 1,
+      termGpa: 3.85,
+      termCreditsEarned: courses.reduce((sum, item) => sum + item.credits, 0),
+      courses,
+    }));
+
+    const updated: StudentTranscript = {
+      ...base,
+      department: department.toUpperCase(),
+      totalCreditsEarned: totalCredits,
+      terms: newTerms,
+    };
+
+    this.saveTranscript(updated);
+    return updated;
+  },
+
+  /**
    * Retrieves the academic transcript for a given student ID.
    * Checks localStorage first, then DEMO_TRANSCRIPTS, or creates a realistic synthetic transcript.
    */

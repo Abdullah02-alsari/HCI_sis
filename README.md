@@ -4,6 +4,36 @@ An interactive, human-centered Student Information System (SIS) course registrat
 
 ---
 
+## 📁 Project Directory Structure
+
+```text
+c:\Users\3bood\Desktop\HCI_project\
+├── AI418_M1_AdaptiveSIS.docx     # 📄 Official Milestone 1 Academic Resubmission Dossier
+├── docs/                         # 📚 Academic reports, feedback, briefs & diagrams
+│   ├── AI418_M1_AdaptiveSIS.docx # 📄 Final submission Word document
+│   ├── M1_Resubmission_*.md      # 📝 Master academic markdown report
+│   ├── AI418_M2_Assignment_*.pdf # 📋 Milestone 2 assignment brief
+│   ├── G01_*_M1_Feedback.docx    # 🔍 Dr. Soufan's detailed evaluative feedback
+│   ├── stakeholder_onion_diagram # 🖼️ High-res socio-technical onion model
+│   └── study-plans.md            # 📖 Curriculum mapping documentation
+├── coures it slef/               # 🎓 Official Course Materials (AI 418)
+│   ├── 01_Syllabus/              # 📜 Course syllabus (Fall 2026, ABET SO1/SO3)
+│   ├── 02_Textbook/              # 📘 Main HCI reference textbook
+│   ├── 03_Lectures/              # 📊 Lecture slide decks categorized by week (W1–W5)
+│   ├── 04_Labs/                  # 🔬 Lab workbooks (Labs 2, 3, 4 with raw fieldwork)
+│   ├── 05_Full_Chat_Archive/     # 💬 Complete semester Gemini chat archive (276 pages)
+│   └── 06_Milestone_Archives/    # 🗄️ Historical milestone submissions
+├── evdens/                       # 📸 Raw empirical evidence screenshots (P1–P5)
+├── transcripts/                  # 🎓 Mock student transcripts (PDF, CSV, TXT)
+├── main_project/                 # 💻 Active React + TypeScript + Tailwind web prototype
+├── data_Schedule/                # 🗃️ Raw course offerings JSON datasets by department
+├── HCI_sis v2/                   # 📦 Raed's original prototype & archive
+├── repos/                        # 🔍 Open-source reference repositories
+└── scripts/                      # ⚙️ Conversion & data scraping automation pipelines
+```
+
+---
+
 ## 🌟 Key Features
 
 - **Major study plans**: All nine majors from the uploaded university plans, with both AI worksheet versions, semester requirements, credits, prerequisites, co-requisites, elective slots, and co-op routes. Plan courses link to existing offered sections. Courses without current sections remain visible without fabricated registration data. See [curriculum sources and integration notes](docs/study-plans.md).

@@ -12,6 +12,7 @@ export interface StudentUser {
 export interface LoginCredentials {
   emailOrId: string;
   password?: string;
+  department?: string;
 }
 
 /**

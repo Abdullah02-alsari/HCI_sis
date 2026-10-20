@@ -17,6 +17,9 @@ import { LoginModal } from './components/LoginModal';
 import { LoginPage } from './components/LoginPage';
 import { FullStudyPlanView } from './components/FullStudyPlanView';
 import { TranscriptModal } from './components/TranscriptModal';
+import { CompletedCoursesModal } from './components/CompletedCoursesModal';
+import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
+import { OverridePetitionModal } from './components/OverridePetitionModal';
 import { transcriptService } from './services/transcriptService';
 import { getDefaultPlanId } from './data/studyPlansData';
 import type { StudentTranscript } from './types/transcript';
@@ -26,6 +29,8 @@ import {
   CheckCircle,
   CheckCircle2,
   RotateCcw,
+  CheckSquare,
+  Sparkles,
   ShieldCheck,
   Award,
   LogIn,
@@ -50,6 +55,19 @@ export function App() {
   // Application view mode: 'schedule' (timetable + catalog) or 'plan' (full degree study plan)
   const [activeTab, setActiveTab] = useState<'schedule' | 'plan'>('schedule');
   const [isTranscriptModalOpen, setIsTranscriptModalOpen] = useState(false);
+  const [isCompletedCoursesModalOpen, setIsCompletedCoursesModalOpen] = useState(false);
+  const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState(false);
+  const [overridePetitionData, setOverridePetitionData] = useState<{
+    isOpen: boolean;
+    courseCode: string;
+    courseTitle: string;
+    crn: string;
+  }>({
+    isOpen: false,
+    courseCode: 'AI 418',
+    courseTitle: 'Human-Computer Interaction',
+    crn: '10842',
+  });
   const [planId, setPlanId] = useState<string>(() => getDefaultPlanId(currentUser?.department || 'AI'));
   const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
   const [studentTranscript, setStudentTranscript] = useState<StudentTranscript | null>(() => {
@@ -148,14 +166,22 @@ export function App() {
     };
   }, [currentUser, courses]);
 
-  const handleLoginSuccess = (user: StudentUser) => {
+  const handleLoginSuccess = (user: StudentUser, openCoursesModal: boolean = true) => {
     setCurrentUser(user);
     const trans = transcriptService.getStudentTranscript(user.id, user.department, user.name);
     setStudentTranscript(trans);
     setPlanId(getDefaultPlanId(user.department));
     setEnrolledSections([]);
     setPreview(null);
-    showToast(`Signed in as ${user.name} (${user.id}) · Academic Transcript Loaded`, 'success');
+    showToast(`Signed in as ${user.name} (${user.id}) · Academic Plan: ${user.department}`, 'success');
+    if (openCoursesModal) {
+      setIsCompletedCoursesModalOpen(true);
+    }
+  };
+
+  const handleSaveCompletedCourses = (updatedTranscript: StudentTranscript) => {
+    setStudentTranscript(updatedTranscript);
+    showToast(`Academic record updated! (${updatedTranscript.totalCreditsEarned} Cr passed)`, 'success');
   };
 
   const handleLogout = async () => {
@@ -574,21 +600,51 @@ export function App() {
             </button>
           </div>
 
-          {/* Quick Transcript Trigger Action */}
-          <button
-            type="button"
-            onClick={() => setIsTranscriptModalOpen(true)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 hover:bg-amber-500/25 transition-colors cursor-pointer"
-            title="View Official Academic Transcript"
-          >
-            <GraduationCap className="w-4 h-4 text-amber-400" />
-            <span className="hidden sm:inline">Academic Transcript</span>
-            {studentTranscript && (
-              <span className="font-mono text-[10px] bg-amber-400/25 text-amber-200 px-1 rounded">
-                GPA {studentTranscript.cumulativeGpa.toFixed(2)}
-              </span>
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            {/* Passed Courses Selector Modal Trigger */}
+            <button
+              type="button"
+              onClick={() => setIsCompletedCoursesModalOpen(true)}
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:bg-emerald-500/25 transition-colors cursor-pointer"
+              title="Select passed courses to update prerequisites and degree progress"
+            >
+              <CheckSquare className="w-4 h-4 text-emerald-400" />
+              <span className="hidden sm:inline">المواد المجتازة (Passed)</span>
+              {studentTranscript && (
+                <span className="font-mono text-[10px] bg-emerald-500/30 text-emerald-200 px-1.5 py-0.2 rounded font-bold">
+                  {studentTranscript.totalCreditsEarned} Cr
+                </span>
+              )}
+            </button>
+
+            {/* Lightweight In-Browser AI Academic Advisor Trigger */}
+            <button
+              type="button"
+              onClick={() => setIsAiAdvisorOpen(true)}
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/30 transition-colors cursor-pointer shadow-xs"
+              title="Open Smart Academic Advisor (المرشد الأكاديمي الذكي)"
+            >
+              <Sparkles className="w-4 h-4 text-cyan-300 animate-pulse" />
+              <span className="hidden md:inline">المرشد الذكي (AI Advisor)</span>
+              <span className="md:hidden">AI Advisor</span>
+            </button>
+
+            {/* Quick Transcript Trigger Action */}
+            <button
+              type="button"
+              onClick={() => setIsTranscriptModalOpen(true)}
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 hover:bg-amber-500/25 transition-colors cursor-pointer"
+              title="View Official Academic Transcript"
+            >
+              <GraduationCap className="w-4 h-4 text-amber-400" />
+              <span className="hidden sm:inline">Academic Transcript</span>
+              {studentTranscript && (
+                <span className="font-mono text-[10px] bg-amber-400/25 text-amber-200 px-1 rounded">
+                  GPA {studentTranscript.cumulativeGpa.toFixed(2)}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -632,6 +688,7 @@ export function App() {
               onSelectDept={setActiveDept}
               transcript={studentTranscript}
               onOpenFullPlan={() => setActiveTab('plan')}
+              onOpenOverridePetition={(code, title, crn) => setOverridePetitionData({ isOpen: true, courseCode: code, courseTitle: title, crn })}
             />
           </section>
 
@@ -680,6 +737,101 @@ export function App() {
         onLoginSuccess={handleLoginSuccess}
         currentUser={currentUser}
       />
+
+      {/* Completed Courses Study Plan Modal (المواد المجتازة) */}
+      {currentUser && (
+        <CompletedCoursesModal
+          key={`${currentUser.id}-${isCompletedCoursesModalOpen}`}
+          isOpen={isCompletedCoursesModalOpen}
+          onClose={() => setIsCompletedCoursesModalOpen(false)}
+          studentId={currentUser.id}
+          studentName={currentUser.name}
+          department={currentUser.department}
+          onSave={handleSaveCompletedCourses}
+        />
+      )}
+
+      {/* Lightweight AI Academic Advisor Drawer (المرشد الأكاديمي الذكي) */}
+      {currentUser && (
+        <AiAdvisorDrawer
+          isOpen={isAiAdvisorOpen}
+          onClose={() => setIsAiAdvisorOpen(false)}
+          transcript={studentTranscript}
+          department={currentUser.department}
+          onOpenOverrideModal={() => {
+            setIsAiAdvisorOpen(false);
+            setOverridePetitionData({
+              isOpen: true,
+              courseCode: 'AI 418',
+              courseTitle: 'Human-Computer Interaction',
+              crn: '10842',
+            });
+          }}
+        />
+      )}
+
+      {/* Department Chair Override Petition Modal (Screen S4) */}
+      {currentUser && (
+        <OverridePetitionModal
+          isOpen={overridePetitionData.isOpen}
+          onClose={() => setOverridePetitionData(prev => ({ ...prev, isOpen: false }))}
+          studentId={currentUser.id}
+          studentName={currentUser.name}
+          department={currentUser.department}
+          courseCode={overridePetitionData.courseCode}
+          courseTitle={overridePetitionData.courseTitle}
+          crn={overridePetitionData.crn}
+          onSubmitSuccess={(msg) => showToast(msg, 'success')}
+        />
+      )}
+
+      {/* Completed Courses Study Plan Modal (المواد المجتازة) */}
+      {currentUser && (
+        <CompletedCoursesModal
+          key={`${currentUser.id}-${isCompletedCoursesModalOpen}`}
+          isOpen={isCompletedCoursesModalOpen}
+          onClose={() => setIsCompletedCoursesModalOpen(false)}
+          studentId={currentUser.id}
+          studentName={currentUser.name}
+          department={currentUser.department}
+          onSave={handleSaveCompletedCourses}
+        />
+      )}
+
+      {/* Lightweight AI Academic Advisor Drawer (المرشد الأكاديمي الذكي) */}
+      {currentUser && (
+        <AiAdvisorDrawer
+          isOpen={isAiAdvisorOpen}
+          onClose={() => setIsAiAdvisorOpen(false)}
+          transcript={studentTranscript}
+          department={currentUser.department}
+          onOpenOverrideModal={() => {
+            setIsAiAdvisorOpen(false);
+            setOverridePetitionData({
+              isOpen: true,
+              courseCode: 'AI 418',
+              courseTitle: 'Human-Computer Interaction',
+              crn: '10842',
+            });
+          }}
+        />
+      )}
+
+      {/* Department Chair Override Petition Modal (Screen S4) */}
+      {currentUser && (
+        <OverridePetitionModal
+          isOpen={overridePetitionData.isOpen}
+          onClose={() => setOverridePetitionData(prev => ({ ...prev, isOpen: false }))}
+          studentId={currentUser.id}
+          studentName={currentUser.name}
+          department={currentUser.department}
+          courseCode={overridePetitionData.courseCode}
+          courseTitle={overridePetitionData.courseTitle}
+          crn={overridePetitionData.crn}
+          onSubmitSuccess={(msg) => showToast(msg, 'success')}
+        />
+      )}
+
 
       {/* Official Student Academic Transcript Modal */}
       <TranscriptModal

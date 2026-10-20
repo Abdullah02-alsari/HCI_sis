@@ -13,6 +13,7 @@ import {
   UserCheck,
   ShieldCheck,
   Sparkles,
+  ChevronDown,
 } from 'lucide-react';
 
 interface LoginModalProps {
@@ -29,6 +30,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   currentUser,
 }) => {
   const [emailOrId, setEmailOrId] = useState(currentUser?.email || '');
+  const [department, setDepartment] = useState(currentUser?.department || 'AI');
   const [password, setPassword] = useState('••••••••');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -47,7 +49,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     setErrorMessage(null);
 
     try {
-      const user = await authService.login({ emailOrId, password });
+      const user = await authService.login({ emailOrId, password, department });
       setIsLoading(false);
       onLoginSuccess(user);
       onClose();
@@ -63,12 +65,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
   const handleSelectDemo = async (demo: StudentUser) => {
     setEmailOrId(demo.email);
+    setDepartment(demo.department);
     setPassword('demopass123');
     setIsLoading(true);
     setErrorMessage(null);
 
     try {
-      const user = await authService.login({ emailOrId: demo.email, password: 'demopass123' });
+      const user = await authService.login({ emailOrId: demo.email, password: 'demopass123', department: demo.department });
       setIsLoading(false);
       onLoginSuccess(user);
       onClose();
@@ -152,6 +155,38 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               <span className="text-[10px] text-slate-500 block">
                 Enter your university student ID or official university email.
               </span>
+            </div>
+
+            {/* Academic Major / التخصص الأكاديمي */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 tracking-wide">
+                Academic Major / التخصص الأكاديمي
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <GraduationCap className="w-4 h-4 text-emerald-600" />
+                </div>
+                <select
+                  value={department}
+                  onChange={(e) => setDepartment(e.target.value)}
+                  disabled={isLoading}
+                  className="w-full pl-9 pr-8 py-2 text-xs rounded-lg border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-hidden transition-all bg-slate-50 focus:bg-white text-slate-800 cursor-pointer font-medium appearance-none"
+                >
+                  <option value="AI">B.S. in Artificial Intelligence (الذكاء الاصطناعي)</option>
+                  <option value="SE">B.S. in Software Engineering (هندسة البرمجيات)</option>
+                  <option value="FC">B.S. in Cyber Security & Forensic Computing (الأمن السيبراني)</option>
+                  <option value="CS">B.S. in Computer Science (علوم الحاسب)</option>
+                  <option value="CE">B.S. in Civil Engineering (الهندسة المدنية)</option>
+                  <option value="EE">B.S. in Electrical Engineering (الهندسة الكهربائية)</option>
+                  <option value="AE">B.S. in Architectural Engineering (الهندسة المعمارية)</option>
+                  <option value="BSA">B.S. in Business Analytics (تحليل الأعمال)</option>
+                  <option value="IHM">B.S. in International Hospitality Management (إدارة الضيافة)</option>
+                  <option value="INTD">B.S. in Interior Design Engineering (التصميم الداخلي)</option>
+                </select>
+                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                  <ChevronDown className="w-4 h-4" />
+                </div>
+              </div>
             </div>
 
             {/* Password input */}
