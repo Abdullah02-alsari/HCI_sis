@@ -57,6 +57,7 @@ export function App() {
   const [isTranscriptModalOpen, setIsTranscriptModalOpen] = useState(false);
   const [isCompletedCoursesModalOpen, setIsCompletedCoursesModalOpen] = useState(false);
   const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState(false);
+  const [mobileScheduleTab, setMobileScheduleTab] = useState<'catalog' | 'schedule'>('catalog');
   const [overridePetitionData, setOverridePetitionData] = useState<{
     isOpen: boolean;
     courseCode: string;
@@ -670,9 +671,45 @@ export function App() {
 
       {/* View Switch: Schedule & Timetable vs Full Degree Study Plan */}
       {activeTab === 'schedule' ? (
-        <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden">
-          {/* Left Column: Course Catalog Drawer */}
-          <section className="w-full lg:w-[420px] xl:w-[460px] h-[600px] lg:h-[calc(100vh-140px)] shrink-0">
+        <>
+          {/* Mobile Tab Switcher (Visible only on screens < lg) */}
+          <div className="lg:hidden bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setMobileScheduleTab('catalog')}
+              className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                mobileScheduleTab === 'catalog'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>دليل المقررات (Catalog)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileScheduleTab('schedule')}
+              className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                mobileScheduleTab === 'schedule'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+              }`}
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>الجدول الدراسي (Schedule)</span>
+              {enrolledSections.length > 0 && (
+                <span className="text-[10px] bg-emerald-500/30 text-emerald-200 px-1.5 py-0.2 rounded-full font-mono font-bold">
+                  {enrolledSections.length}
+                </span>
+              )}
+            </button>
+          </div>
+
+          <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden">
+            {/* Left Column: Course Catalog Drawer */}
+            <section className={`w-full lg:w-[420px] xl:w-[460px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 ${
+              mobileScheduleTab === 'catalog' ? 'block' : 'hidden lg:block'
+            }`}>
             <CourseCatalog
               key={currentUser.id}
               studentDepartment={currentUser.department}
@@ -693,7 +730,9 @@ export function App() {
           </section>
 
           {/* Right Column: SIS Weekly Calendar & List View */}
-          <section className="flex-1 min-w-0 h-[700px] lg:h-[calc(100vh-140px)]">
+          <section className={`flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] ${
+            mobileScheduleTab === 'schedule' ? 'block' : 'hidden lg:block'
+          }`}>
             <SisCalendarView
               enrolledSections={enrolledSections}
               preview={preview}
@@ -703,6 +742,7 @@ export function App() {
             />
           </section>
         </main>
+        </>
       ) : (
         <main className="flex-1 w-full h-[calc(100vh-140px)] flex flex-col overflow-hidden">
           <FullStudyPlanView
