@@ -5,7 +5,6 @@ const AUTH_STORAGE_KEY = 'upm_auth_user';
 export const DEPT_PROGRAM_MAP: Record<string, string> = {
   AI: 'B.S. in Artificial Intelligence',
   SE: 'B.S. in Software Engineering',
-  CS: 'B.S. in Computer Science',
   FC: 'B.S. in Cyber Security & Forensic Computing',
   CE: 'B.S. in Civil Engineering',
   EE: 'B.S. in Electrical Engineering',
@@ -38,8 +37,8 @@ export const DEMO_STUDENTS: StudentUser[] = [
     id: '443007890',
     email: 's443007890@upm.edu.sa',
     name: 'Faisal Al-Harbi',
-    program: 'B.S. in Computer Science',
-    department: 'CS',
+    program: 'B.S. in Cyber Security & Forensic Computing',
+    department: 'FC',
     standing: 'Good Standing',
     enrolledSemester: 'Fall 2026-2027',
   },

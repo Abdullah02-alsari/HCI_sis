@@ -175,7 +175,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   <option value="AI">B.S. in Artificial Intelligence (الذكاء الاصطناعي)</option>
                   <option value="SE">B.S. in Software Engineering (هندسة البرمجيات)</option>
                   <option value="FC">B.S. in Cyber Security & Forensic Computing (الأمن السيبراني)</option>
-                  <option value="CS">B.S. in Computer Science (علوم الحاسب)</option>
                   <option value="CE">B.S. in Civil Engineering (الهندسة المدنية)</option>
                   <option value="EE">B.S. in Electrical Engineering (الهندسة الكهربائية)</option>
                   <option value="AE">B.S. in Architectural Engineering (الهندسة المعمارية)</option>
