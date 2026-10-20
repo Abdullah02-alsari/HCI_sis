@@ -767,6 +767,10 @@ export function App() {
               crn: '10842',
             });
           }}
+          onBrowseCourse={(code) => {
+            setActiveTab('schedule');
+            setActiveDept(code.split(' ')[0]);
+          }}
         />
       )}
 
@@ -813,6 +817,10 @@ export function App() {
               courseTitle: 'Human-Computer Interaction',
               crn: '10842',
             });
+          }}
+          onBrowseCourse={(code) => {
+            setActiveTab('schedule');
+            setActiveDept(code.split(' ')[0]);
           }}
         />
       )}

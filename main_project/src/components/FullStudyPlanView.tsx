@@ -5,6 +5,7 @@ import type { PlanPeriod, PlanRequirement } from '../types/studyPlan';
 import { studyPlans } from '../data/studyPlansData';
 import { getPlanPeriods, getRequiredCredits, getRequirementCodes, normalizeCourseCode } from '../utils/studyPlan';
 import { transcriptService } from '../services/transcriptService';
+import { determineOfferingFrequency } from '../utils/courseOffering';
 import {
   AlertCircle,
   BookOpen,
@@ -620,9 +621,29 @@ export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
                           <div>
                             {/* Card Top: Code & Status Badge */}
                             <div className="flex items-start justify-between gap-1.5 mb-2">
-                              <span className="font-mono font-bold text-xs tracking-tight">
-                                {req.alternatives?.join(' / ') ?? req.code ?? 'Elective Slot'}
-                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-mono font-bold text-xs tracking-tight">
+                                  {req.alternatives?.join(' / ') ?? req.code ?? 'Elective Slot'}
+                                </span>
+                                {req.code && (
+                                  <span
+                                    className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
+                                      determineOfferingFrequency(req.code, period.level) === 'BOTH_TERMS'
+                                        ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                                        : 'bg-amber-100 text-amber-900 border border-amber-300'
+                                    }`}
+                                    title={
+                                      determineOfferingFrequency(req.code, period.level) === 'BOTH_TERMS'
+                                        ? 'متاح في الترمين (خريف وربيع)'
+                                        : 'يُطرح في ترم واحد فقط في العام الدراسي'
+                                    }
+                                  >
+                                    {determineOfferingFrequency(req.code, period.level) === 'BOTH_TERMS'
+                                      ? 'ترمين'
+                                      : 'ترم واحد'}
+                                  </span>
+                                )}
+                              </div>
                               {badge}
                             </div>
 

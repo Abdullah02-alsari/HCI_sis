@@ -5,6 +5,7 @@ import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import { checkCoupledSectionConflict, getPairedSection } from '../utils/conflictDetector';
 import { StudyPlanView } from './StudyPlanView';
 import { getDefaultPlanId } from '../data/studyPlansData';
+import { determineOfferingFrequency } from '../utils/courseOffering';
 import {
   Search,
   X,
@@ -709,6 +710,33 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                       <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">
                         {course.credits} Cr
                       </span>
+                      {(() => {
+                        const freq = determineOfferingFrequency(course.courseCode);
+                        return (
+                          <span
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                              freq === 'FALL_ONLY'
+                                ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                                : freq === 'SPRING_ONLY'
+                                ? 'bg-purple-100 text-purple-900 border border-purple-300'
+                                : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            }`}
+                            title={
+                              freq === 'FALL_ONLY'
+                                ? 'يطرح في فصل الخريف فقط (ترم واحد سنوياً)'
+                                : freq === 'SPRING_ONLY'
+                                ? 'يطرح في فصل الربيع فقط (ترم واحد سنوياً)'
+                                : 'متاح في فصلي الخريف والربيع (ترمين)'
+                            }
+                          >
+                            {freq === 'FALL_ONLY'
+                              ? 'ترم واحد (خريف)'
+                              : freq === 'SPRING_ONLY'
+                              ? 'ترم واحد (ربيع)'
+                              : 'ترمين'}
+                          </span>
+                        );
+                      })()}
                       {CORE_GEN_ED_CODES.has(String(course.department).toUpperCase()) && (
                         <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
                           Gen-Ed Req
