@@ -1,1 +1,0 @@
-- [UI/UX-only scope](ui-ux-scope.md) — Use UPM’s official brand; preserve all existing application functionality during design work.

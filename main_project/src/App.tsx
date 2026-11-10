@@ -1,5 +1,4 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { PreferencesControls } from './preferences/PreferencesControls';
 import type { Course, CourseSection, EnrolledSection, ConflictResult, CalendarPreviewState } from './types/course';
 import type { StudentUser } from './types/auth';
 import { getAllCourses } from './data/coursesData';
@@ -37,7 +36,6 @@ import {
   Users,
   BookOpen,
   Calendar,
-  ChevronRight,
 } from 'lucide-react';
 
 const MAX_CREDITS = 18;
@@ -54,7 +52,6 @@ export function App() {
 
   // Application view mode: 'schedule' (timetable + catalog) or 'plan' (full degree study plan)
   const [activeTab, setActiveTab] = useState<'schedule' | 'plan'>('schedule');
-  const [catalogCollapsed, setCatalogCollapsed] = useState(false);
   const [isTranscriptModalOpen, setIsTranscriptModalOpen] = useState(false);
     const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState(false);
   const [mobileScheduleTab, setMobileScheduleTab] = useState<'catalog' | 'schedule'>('catalog');
@@ -352,18 +349,23 @@ export function App() {
   }
 
   return (
-    <div className="sis-app flex flex-col min-h-[100dvh] bg-slate-100 text-slate-900 font-sans">
+    <div className="flex flex-col min-h-screen bg-slate-100 text-slate-900 font-sans">
       {/* Institutional SIS Header */}
       <header className="bg-slate-900 text-white border-b border-slate-800 shadow-sm sticky top-0 z-30">
-        <div className="sis-header-inner max-w-[1720px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
           {/* Logo & Portal Title */}
-          <div className="sis-brand flex items-center gap-3">
-            <img src="/brand/logo-crest.png" alt="University of Prince Mugrin" />
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center shadow-inner">
+              <GraduationCap className="w-5 h-5 text-white" />
+            </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-extrabold tracking-tight text-white m-0">
                   Smart SIS Portal
                 </h1>
+                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-500/30">
+                  REGISTRATION LIVE
+                </span>
               </div>
               <p className="text-xs text-slate-400 m-0">
                 Academic Year 2026-2027 • Fall Semester
@@ -373,7 +375,7 @@ export function App() {
 
           {/* Authenticated Student Profile & SSO Actions */}
           {currentUser ? (
-            <div className="sis-profile hidden md:flex items-center gap-3.5 bg-slate-800/80 border border-slate-700/80 rounded-lg px-3 py-1.5 shadow-xs">
+            <div className="hidden md:flex items-center gap-3.5 bg-slate-800/80 border border-slate-700/80 rounded-lg px-3 py-1.5 shadow-xs">
               {/* Avatar with initials */}
               <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 border border-emerald-400 shadow-xs">
                 {currentUser.name
@@ -411,7 +413,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setIsTranscriptModalOpen(true)}
-                className="text-[11px] text-amber-300 hover:text-amber-100 px-2 py-1 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] text-amber-300 hover:text-amber-100 hover:bg-amber-950/40 px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer border border-amber-500/30"
                   title="View Official Academic Transcript"
                 >
                   <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
@@ -455,9 +457,8 @@ export function App() {
             </div>
           )}
 
-          <div className="sis-header-tools">
-          {/* Live Credit Hour Meter */}
-          <div className="credit-panel flex items-center gap-4 bg-slate-800/90 border border-slate-700/80 rounded-lg px-4 py-2 shadow-inner">
+          {/* Live Credit Hour Meter (HCI Intelligence Requirement) */}
+          <div className="flex items-center gap-4 bg-slate-800/90 border border-slate-700/80 rounded-lg px-4 py-2 shadow-inner">
             <div className="flex flex-col min-w-[160px]">
               <div className="flex items-center justify-between text-xs font-bold mb-1">
                 <span className="text-slate-300 flex items-center gap-1.5">
@@ -513,8 +514,8 @@ export function App() {
             </div>
           </div>
 
-          {/* Confirm Registration */}
-          <div className="registration-confirm-action flex items-center">
+          {/* Prominent Confirm Registration Button beside Live Credit Tracker */}
+          <div className="flex items-center">
             <button
               type="button"
               onClick={() => setIsConfirmModalOpen(true)}
@@ -548,7 +549,6 @@ export function App() {
               )}
             </button>
           </div>
-          </div>
         </div>
       </header>
 
@@ -560,8 +560,8 @@ export function App() {
               type="button"
               onClick={() => setActiveTab('schedule')}
               className={`px-3.5 sm:px-5 py-2.5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
-                  activeTab === 'schedule'
-                   ? 'tab-active border-emerald-400 text-white bg-slate-800/80 shadow-inner'
+                activeTab === 'schedule'
+                  ? 'border-emerald-400 text-white bg-slate-800/80 shadow-inner'
                   : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
               }`}
             >
@@ -578,8 +578,8 @@ export function App() {
               type="button"
               onClick={() => setActiveTab('plan')}
               className={`px-3.5 sm:px-5 py-2.5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
-                  activeTab === 'plan'
-                   ? 'tab-active border-emerald-400 text-white bg-slate-800/80 shadow-inner'
+                activeTab === 'plan'
+                  ? 'border-emerald-400 text-white bg-slate-800/80 shadow-inner'
                   : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
               }`}
             >
@@ -593,10 +593,9 @@ export function App() {
             </button>
           </div>
 
-              <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
 
 
-            <PreferencesControls />
             {/* Lightweight In-Browser AI Academic Advisor Trigger */}
             <button
               type="button"
@@ -684,14 +683,11 @@ export function App() {
             </button>
           </div>
 
-          <main className="sis-workspace flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden min-h-0">
+          <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden min-h-0">
             {/* Left Column: Course Catalog Drawer */}
-            <section className={`catalog-column w-full lg:w-[460px] xl:w-[500px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 flex flex-col min-h-0 ${
-              catalogCollapsed ? 'is-collapsed' : ''
-            } ${
+            <section className={`w-full lg:w-[460px] xl:w-[500px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 flex flex-col min-h-0 ${
               mobileScheduleTab === 'catalog' ? 'block' : 'hidden lg:block'
             }`}>
-            <div className="catalog-content" aria-hidden={catalogCollapsed}>
             <CourseCatalog
               key={currentUser.id}
               studentDepartment={currentUser.department}
@@ -707,26 +703,12 @@ export function App() {
               onSelectDept={setActiveDept}
               transcript={studentTranscript}
               onOpenFullPlan={() => setActiveTab('plan')}
-              onCollapseSidebar={() => setCatalogCollapsed(true)}
               onOpenOverridePetition={(code, title, crn) => setOverridePetitionData({ isOpen: true, courseCode: code, courseTitle: title, crn })}
             />
-            </div>
-            {catalogCollapsed && (
-              <button
-                type="button"
-                className="catalog-collapsed-rail"
-                onClick={() => setCatalogCollapsed(false)}
-                aria-label="Expand course catalog"
-                title="Expand course catalog"
-              >
-                <ChevronRight aria-hidden="true" />
-                <BookOpen aria-hidden="true" />
-              </button>
-            )}
           </section>
 
           {/* Right Column: SIS Weekly Calendar & List View */}
-          <section className={`schedule-column flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] flex flex-col min-h-0 ${
+          <section className={`flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] flex flex-col min-h-0 ${
             mobileScheduleTab === 'schedule' ? 'block' : 'hidden lg:block'
           }`}>
             <SisCalendarView

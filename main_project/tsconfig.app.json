@@ -15,8 +15,6 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-    "jsxImportSource": "@portal-i18n",
-    "paths": { "@portal-i18n/*": ["./src/i18n/*"] },
 
     /* Linting */
     "noUnusedLocals": true,

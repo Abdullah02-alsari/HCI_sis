@@ -1,5 +1,4 @@
 import type { DepartmentOption } from '../data/departments';
-import { usePreferences } from '../preferences/usePreferences';
 import {
   KNOWN_DEPARTMENT_NAMES,
   ENGINEERING_CODES,
@@ -19,7 +18,6 @@ import {
   Search,
   X,
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
   BookOpen,
   Clock,
@@ -52,7 +50,6 @@ interface CourseCatalogProps {
   studentDepartment?: string;
   transcript?: StudentTranscript | null;
   onOpenFullPlan?: () => void;
-  onCollapseSidebar?: () => void;
   onOpenOverridePetition?: (courseCode: string, courseTitle: string, crn: string) => void;
 }
 
@@ -163,11 +160,9 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   studentDepartment = 'AI',
   transcript = null,
   onOpenFullPlan,
-  onCollapseSidebar,
   onOpenOverridePetition,
 }) => {
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
-  const { t, language } = usePreferences();
   const [searchQuery, setSearchQuery] = useState('');
   const [creditSort, setCreditSort] = useState<CreditSortOption>('DEFAULT');
   const [timeFilter, setTimeFilter] = useState<TimeFilterOption>('ALL');
@@ -249,7 +244,6 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
         (c) =>
           c.courseCode.toLowerCase().includes(q) ||
           c.courseName.toLowerCase().includes(q) ||
-          t(c.courseName).toLowerCase().includes(q) ||
           c.sections.some((s) => s.instructor.toLowerCase().includes(q) || s.crn.includes(q))
       );
     }
@@ -299,7 +293,6 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     courses,
     effectiveDept,
     searchQuery,
-    t,
     timeFilter,
     creditSort,
     focusedCourse,
@@ -343,41 +336,27 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     !hideLocked;
 
   return (
-    <div className="course-catalog flex flex-col h-full bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden min-h-0">
+    <div className="flex flex-col h-full bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden min-h-0">
       
       {/* Top Banner: Course Catalog Title & Quick Jump to Full Plan */}
-      <div className="catalog-heading flex items-center justify-between px-3.5 py-2.5 bg-slate-900 text-white shrink-0 border-b border-slate-800">
+      <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 text-white shrink-0 border-b border-slate-800">
         <div className="flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-emerald-400" />
           <h2 className="text-xs sm:text-sm font-bold tracking-tight text-white m-0">
             دليل المقررات للتسجيل (Course Catalog)
           </h2>
         </div>
-        <div className="catalog-heading-actions">
-          {onOpenFullPlan && (
-            <button
-              type="button"
-              onClick={onOpenFullPlan}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:bg-white/10 px-2 py-1 rounded transition-colors cursor-pointer"
-              title="الانتقال إلى خطة التخصص الدراسية الكاملة"
-            >
-              <span>خطة التخصص الكاملة</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </button>
-          )}
-          {onCollapseSidebar && (
-            <button
-              type="button"
-              onClick={onCollapseSidebar}
-              className="catalog-sidebar-toggle"
-              aria-label={language === 'ar' ? 'طي الشريط الجانبي للمقررات' : 'Collapse course catalog'}
-              aria-expanded="true"
-              title={language === 'ar' ? 'طي الشريط الجانبي للمقررات' : 'Collapse course catalog'}
-            >
-              <ChevronLeft aria-hidden="true" />
-            </button>
-          )}
-        </div>
+        {onOpenFullPlan && (
+          <button
+            type="button"
+            onClick={onOpenFullPlan}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:bg-white/10 px-2 py-1 rounded transition-colors cursor-pointer"
+            title="الانتقال إلى خطة التخصص الدراسية الكاملة"
+          >
+            <span>خطة التخصص الكاملة</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
 
       {focusedCourse && (
@@ -398,7 +377,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       {/* ========================================================================= */}
       {/* COMPACT & SMART HEADER: ONLY STUDENT-RELEVANT DEPARTMENTS + FILTERS        */}
       {/* ========================================================================= */}
-      <div className="catalog-controls bg-slate-50 border-b border-slate-200 p-3 sm:p-3.5 shrink-0 space-y-2.5">
+      <div className="bg-slate-50 border-b border-slate-200 p-3 sm:p-3.5 shrink-0 space-y-2.5">
         
         {/* Curated Degree-Relevant Departments Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
@@ -634,7 +613,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       {/* ========================================================================= */}
       {/* MAIN COURSE LIST: MAXIMUM VERTICAL SPACE, SPACIOUS & HIGH-CONTRAST CARDS  */}
       {/* ========================================================================= */}
-      <div className="catalog-list flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3 bg-slate-50/60">
+      <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3 bg-slate-50/60">
         {/* Notice when courses are hidden because they were passed */}
         {completedInDeptCount > 0 && hidePassed && filteredAndSortedCourses.length > 0 && (
           <div className="p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs flex items-center justify-between gap-2 shadow-2xs">
@@ -718,7 +697,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             return (
               <div
                 key={course.courseCode}
-                className={`course-card bg-white rounded-xl border transition-all shadow-xs ${
+                className={`bg-white rounded-xl border transition-all shadow-xs ${
                   isPartiallyEnrolled
                     ? 'border-emerald-400 ring-2 ring-emerald-200/70 bg-emerald-50/10'
                     : isExpanded
@@ -730,7 +709,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleCourse(course.courseCode)}
-                  className="course-card-toggle w-full text-left p-3.5 sm:p-4 flex items-start justify-between gap-3 hover:bg-slate-50/80 transition-colors rounded-xl cursor-pointer"
+                  className="w-full text-left p-3.5 sm:p-4 flex items-start justify-between gap-3 hover:bg-slate-50/80 transition-colors rounded-xl cursor-pointer"
                 >
                   <div className="flex-1 min-w-0">
                     {/* Top Badges Row */}
@@ -814,7 +793,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
 
                 {/* Expanded Sections Container */}
                 {isExpanded && (
-                  <div className="course-card-expanded border-t border-slate-200 bg-slate-50/70 p-3 sm:p-4 space-y-3">
+                  <div className="border-t border-slate-200 bg-slate-50/70 p-3 sm:p-4 space-y-3">
                     {course.sections.length === 0 ? (
                       <p className="text-xs text-slate-500 p-3 bg-white rounded-lg border border-slate-200 text-center">
                         هذا المقرر مدرج في الخطة الدراسية، ولكن لا توجد شعب مطروحة له في هذا الفصل.

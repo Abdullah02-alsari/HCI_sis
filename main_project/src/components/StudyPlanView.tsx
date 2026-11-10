@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { usePreferences } from '../preferences/usePreferences';
 import { AlertCircle, BookOpen, CheckCircle2, ExternalLink, Search } from 'lucide-react';
 import type { Course, EnrolledSection } from '../types/course';
 import type { StudentTranscript } from '../types/transcript';
@@ -31,7 +30,6 @@ export function StudyPlanView({
   onOpenFullPlan,
 }: StudyPlanViewProps) {
   const [level, setLevel] = useState('all');
-  const { t } = usePreferences();
   const [query, setQuery] = useState('');
   const plan = studyPlans.find((item) => item.id === planId) ?? studyPlans[0];
   const majorPlans = studyPlans.filter((item) => item.majorCode === plan.majorCode);
@@ -50,7 +48,7 @@ export function StudyPlanView({
     .map((period) => ({
       ...period,
       requirements: period.requirements.filter((requirement) =>
-        [requirement.title, t(requirement.title), requirement.code ?? '', ...(requirement.alternatives ?? [])]
+        [requirement.title, requirement.code ?? '', ...(requirement.alternatives ?? [])]
           .join(' ')
           .toLowerCase()
           .includes(query.trim().toLowerCase())

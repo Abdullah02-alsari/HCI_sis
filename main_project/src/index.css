@@ -1,39 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @layer base {
   :root {
-    --upm-teal: #00a69c;
-    --upm-navy: #03587f;
-    --upm-deep: #063b5e;
-    --upm-gold: #c2992d;
-    --upm-ink: #074a77;
-    --upm-paper: #f2f7f6;
-    --font-sans: 'Poppins', sans-serif;
-    --font-heading: 'Tajawal', sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 
-  * { box-sizing: border-box; }
-
   body {
-    background: var(--upm-paper);
-    color: var(--upm-ink);
+    @apply bg-slate-100 text-slate-900 antialiased min-h-screen;
     font-family: var(--font-sans);
     margin: 0;
     padding: 0;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
   }
 
-  #root { min-height: 100vh; width: 100%; display: flex; flex-direction: column; }
-  button, input, select { font: inherit; }
-  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-    outline: 3px solid rgba(0, 166, 156, .42);
-    outline-offset: 2px;
+  #root {
+    @apply min-h-screen w-full flex flex-col;
   }
 }
 
-@media (prefers-reduced-motion:reduce) {
- *, *::before, *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
-}

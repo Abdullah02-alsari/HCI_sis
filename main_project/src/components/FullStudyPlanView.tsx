@@ -23,8 +23,6 @@ import {
   X
 } from 'lucide-react';
 
-import { usePreferences } from '../preferences/usePreferences';
-
 interface FullStudyPlanViewProps {
   planId: string;
   onSelectPlan: (id: string) => void;
@@ -51,7 +49,6 @@ export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
   onOpenTranscript,
 }) => {
   const [selectedLevel, setSelectedLevel] = useState<string>('all');
-  const { t } = usePreferences();
   const [statusFilter, setStatusFilter] = useState<'all' | 'completed' | 'available' | 'not-offered' | 'enrolled'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCourseRequirement, setActiveCourseRequirement] = useState<{
@@ -141,7 +138,6 @@ export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
             const query = searchQuery.trim().toLowerCase();
             const textToSearch = [
               req.title,
-              t(req.title),
               req.code ?? '',
               ...(req.alternatives ?? []),
               req.prerequisites ?? '',
@@ -157,7 +153,7 @@ export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
         return { ...period, requirements: filteredReqs };
       })
       .filter((period) => period.requirements.length > 0);
-  }, [periods, selectedLevel, statusFilter, searchQuery, transcript, courseMap, enrolledSections, t]);
+  }, [periods, selectedLevel, statusFilter, searchQuery, transcript, courseMap, enrolledSections]);
 
   // Details for currently selected active course requirement (Drawer modal)
   const activeCourseData = useMemo(() => {
@@ -215,7 +211,7 @@ export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
           </div>
 
           {/* Quick Selectors & Transcript Trigger */}
-          <div className="study-plan-controls flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
             {/* Major Dropdown */}
             <div className="flex-1 sm:flex-initial">
               <label htmlFor="full-plan-major" className="sr-only">Major</label>
