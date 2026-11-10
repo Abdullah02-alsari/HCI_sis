@@ -211,7 +211,7 @@ export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
           </div>
 
           {/* Quick Selectors & Transcript Trigger */}
-          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+          <div className="study-plan-controls flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
             {/* Major Dropdown */}
             <div className="flex-1 sm:flex-initial">
               <label htmlFor="full-plan-major" className="sr-only">Major</label>

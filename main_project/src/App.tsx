@@ -349,21 +349,19 @@ export function App() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-100 text-slate-900 font-sans">
+    <div className="sis-app flex flex-col min-h-[100dvh] bg-slate-100 text-slate-900 font-sans">
       {/* Institutional SIS Header */}
       <header className="bg-slate-900 text-white border-b border-slate-800 shadow-sm sticky top-0 z-30">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
           {/* Logo & Portal Title */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center shadow-inner">
-              <GraduationCap className="w-5 h-5 text-white" />
-            </div>
+          <div className="sis-brand flex items-center gap-3">
+            <img src="/brand/logo-color.png" alt="University of Prince Mugrin" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-extrabold tracking-tight text-white m-0">
                   Smart SIS Portal
                 </h1>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-500/30">
+                <span className="workspace-chip text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-500/30">
                   REGISTRATION LIVE
                 </span>
               </div>
@@ -458,7 +456,7 @@ export function App() {
           )}
 
           {/* Live Credit Hour Meter (HCI Intelligence Requirement) */}
-          <div className="flex items-center gap-4 bg-slate-800/90 border border-slate-700/80 rounded-lg px-4 py-2 shadow-inner">
+          <div className="credit-panel flex items-center gap-4 bg-slate-800/90 border border-slate-700/80 rounded-lg px-4 py-2 shadow-inner">
             <div className="flex flex-col min-w-[160px]">
               <div className="flex items-center justify-between text-xs font-bold mb-1">
                 <span className="text-slate-300 flex items-center gap-1.5">
@@ -560,8 +558,8 @@ export function App() {
               type="button"
               onClick={() => setActiveTab('schedule')}
               className={`px-3.5 sm:px-5 py-2.5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
-                activeTab === 'schedule'
-                  ? 'border-emerald-400 text-white bg-slate-800/80 shadow-inner'
+                  activeTab === 'schedule'
+                   ? 'tab-active border-emerald-400 text-white bg-slate-800/80 shadow-inner'
                   : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
               }`}
             >
@@ -578,8 +576,8 @@ export function App() {
               type="button"
               onClick={() => setActiveTab('plan')}
               className={`px-3.5 sm:px-5 py-2.5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
-                activeTab === 'plan'
-                  ? 'border-emerald-400 text-white bg-slate-800/80 shadow-inner'
+                  activeTab === 'plan'
+                   ? 'tab-active border-emerald-400 text-white bg-slate-800/80 shadow-inner'
                   : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
               }`}
             >
