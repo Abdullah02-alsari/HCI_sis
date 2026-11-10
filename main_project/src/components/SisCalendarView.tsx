@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { EnrolledSection, CourseSection, Course, ConflictResult, CalendarPreviewState } from '../types/course';
 import { timeToMinutes } from '../utils/conflictDetector';
 import {
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 
 interface SisCalendarViewProps {
+  language: 'ar' | 'en';
   enrolledSections: EnrolledSection[];
   preview: CalendarPreviewState | null;
   onDropSection: (crn: string) => void;
@@ -25,13 +26,22 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'] as const;
 type DayName = typeof DAYS[number];
 
 export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
+  language,
   enrolledSections,
   preview,
   onDropSection,
   viewMode,
   onViewModeChange,
 }) => {
+  const t = (ar: string, en: string) => language === 'ar' ? ar : en;
   const [showEveningHours, setShowEveningHours] = useState(false);
+  const [showDisplayOptions, setShowDisplayOptions] = useState(false);
+  const [viewportHeight, setViewportHeight] = useState(() => window.innerHeight);
+  useEffect(() => {
+    const resize = () => setViewportHeight(window.innerHeight);
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
   // Mobile Schedule View State
   const [mobileScheduleMode, setMobileScheduleMode] = useState<'cards' | 'grid' | 'list'>('cards');
   const [mobileDay, setMobileDay] = useState<DayName | 'All'>('All');
@@ -55,6 +65,11 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
   const activeDays = useMemo(() => {
     return DAYS.filter(day => visibleDays[day]);
   }, [visibleDays]);
+
+  const dayLabel = (day: DayName) => {
+    if (language === 'en') return day;
+    return day === 'Sunday' ? 'الأحد' : day === 'Monday' ? 'الإثنين' : day === 'Tuesday' ? 'الثلاثاء' : day === 'Wednesday' ? 'الأربعاء' : 'الخميس';
+  };
 
   const toggleDay = (day: DayName) => {
     setVisibleDays(prev => ({
@@ -89,13 +104,13 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
   const hourHeight = useMemo(() => {
     if (isDetailedMode) return 98;
     if (isIntermediateMode) return 78;
-    return 56;
-  }, [isDetailedMode, isIntermediateMode]);
+    return Math.round(Math.max(25, Math.min(56, (viewportHeight - 190) / 10)));
+  }, [isDetailedMode, isIntermediateMode, viewportHeight]);
 
   const totalGridHeight = totalHours * hourHeight;
   const TOP_PADDING = 20; // px top breathing room so 08:00 row is never cut off
   const BOTTOM_PADDING = 20; // px bottom margin
-  const timeColWidth = showAmPm ? '82px' : '72px';
+  const timeColWidth = showAmPm ? '48px' : '34px';
 
   // Generate hour labels: 08:00, 09:00, ... up to endHour
   const hourSlots = useMemo(() => {
@@ -134,16 +149,16 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+    <div className="sis-calendar flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
       {/* Mobile-Only Intuitive View Switcher & Day Tabs (Hidden on Desktop) */}
       <div className="md:hidden bg-slate-900 text-white p-3 border-b border-slate-800 space-y-2.5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
             <CalendarIcon className="w-4 h-4 text-emerald-400" />
-            جدول المحاضرات (Mobile Schedule)
+            {t('جدول المحاضرات', 'Class schedule')}
           </span>
           <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full font-bold">
-            {enrolledSections.length} شعب مسجلة
+            {enrolledSections.length} {t('شعب مسجلة', 'sections enrolled')}
           </span>
         </div>
 
@@ -158,7 +173,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <span>📱 بطاقات يومية</span>
+            <span>{t('بطاقات يومية', 'Day cards')}</span>
           </button>
           <button
             type="button"
@@ -169,7 +184,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <span>📅 الشبكة</span>
+            <span>{t('الشبكة', 'Grid')}</span>
           </button>
           <button
             type="button"
@@ -180,7 +195,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <span>📑 قائمة</span>
+            <span>{t('قائمة', 'List')}</span>
           </button>
         </div>
 
@@ -196,10 +211,10 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              جميع الأيام
+              {t('جميع الأيام', 'All days')}
             </button>
             {DAYS.map((day) => {
-              const dayAr = day === 'Sunday' ? 'الأحد' : day === 'Monday' ? 'الإثنين' : day === 'Tuesday' ? 'الثلاثاء' : day === 'Wednesday' ? 'الأربعاء' : 'الخميس';
+              const dayAr = dayLabel(day);
               const dayCount = enrolledSections.filter(s => s.days.includes(day)).length;
               return (
                 <button
@@ -226,18 +241,21 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
       </div>
 
       {/* Header with Visual Parity: "My Class Schedule" & Radio buttons */}
-      <div className="hidden md:flex bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex-wrap items-center justify-between gap-3">
+      <div className="sis-calendar-header hidden md:flex bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <CalendarIcon className="w-5 h-5 text-slate-700" />
           <h2 className="text-base font-bold text-slate-900 tracking-tight m-0">
-            My Class Schedule
+            {t('جدولي الدراسي', 'My class schedule')}
           </h2>
           <span className="text-xs bg-slate-200 text-slate-700 font-medium px-2 py-0.5 rounded">
-            Fall Semester 2026-2027
+            {t('الفصل الدراسي الأول 2026–2027', 'Fall semester 2026–2027')}
           </span>
         </div>
 
         <div className="flex items-center gap-5 text-sm">
+          <button type="button" onClick={() => setShowDisplayOptions(value => !value)} aria-expanded={showDisplayOptions} className="sis-display-toggle flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-1 text-xs">
+            <SlidersHorizontal className="h-3 w-3" />{t('خيارات العرض', 'Display options')}
+          </button>
           {/* Radio Buttons for View Switcher */}
           <div className="flex items-center gap-4 bg-white border border-slate-300 rounded px-3 py-1 shadow-2xs">
             <label className="flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-slate-700 hover:text-slate-900">
@@ -250,7 +268,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                 className="w-3.5 h-3.5 text-emerald-600 focus:ring-emerald-500 border-slate-300"
               />
               <ListIcon className="w-3.5 h-3.5" />
-              List View
+              {t('قائمة', 'List view')}
             </label>
 
             <label className="flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-slate-700 hover:text-slate-900">
@@ -263,24 +281,24 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                 className="w-3.5 h-3.5 text-emerald-600 focus:ring-emerald-500 border-slate-300"
               />
               <CalendarIcon className="w-3.5 h-3.5" />
-              Weekly Calendar View
+              {t('الجدول الأسبوعي', 'Weekly calendar')}
             </label>
           </div>
 
-          {viewMode === 'calendar' && (
+          {viewMode === 'calendar' && showDisplayOptions && (
             <button
               type="button"
               onClick={() => setShowEveningHours(prev => !prev)}
               className="text-xs text-slate-600 hover:text-slate-900 flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded transition-colors"
-              title="Toggle extended evening grid (18:00 - 21:00)"
+              title={t('توسيع ساعات المساء (18:00–21:00)', 'Toggle evening hours (18:00–21:00)')}
             >
               {endHour > 18 ? (
                 <>
-                  <ChevronUp className="w-3 h-3" /> Hide Evening (18:00-21:00)
+                  <ChevronUp className="w-3 h-3" /> {t('إخفاء الفترة المسائية (18:00–21:00)', 'Hide evening (18:00–21:00)')}
                 </>
               ) : (
                 <>
-                  <ChevronDown className="w-3 h-3" /> Show Evening (18:00-21:00)
+                  <ChevronDown className="w-3 h-3" /> {t('عرض الفترة المسائية (18:00–21:00)', 'Show evening (18:00–21:00)')}
                 </>
               )}
             </button>
@@ -288,15 +306,24 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
         </div>
       </div>
 
+      <div className="sis-selected-courses">
+        <span>{t('المقررات المسجلة:', 'Enrolled courses:')}</span>
+        {[...new Set(enrolledSections.map(section => section.courseCode))].map(code => {
+          const section = enrolledSections.find(item => item.courseCode === code && item.type === 'Lecture')
+            ?? enrolledSections.find(item => item.courseCode === code)!;
+          return <button key={code} type="button" onClick={() => onDropSection(section.crn)} title={`${t('حذف', 'Drop')} ${code}`}><span dir="ltr">{code}</span><span aria-hidden="true">×</span></button>;
+        })}
+      </div>
+
       {/* Classic SIS Display Preferences & Day Filters Bar */}
-      {viewMode === 'calendar' && (
+      {viewMode === 'calendar' && showDisplayOptions && (
         <div className="hidden md:block bg-slate-50 border-b border-slate-200 px-5 py-2.5 text-slate-700 select-none">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs max-w-3xl">
             {/* Column 1 (Display options) */}
             <div className="space-y-1">
               <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
                 <SlidersHorizontal className="w-3 h-3 text-slate-400" />
-                Display Options
+                {t('خيارات العرض', 'Display options')}
               </span>
               <label className="flex items-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 font-medium">
                 <input
@@ -305,7 +332,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                   onChange={(e) => setShowAmPm(e.target.checked)}
                   className="w-3.5 h-3.5 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
                 />
-                <span>Show AM/PM</span>
+                <span>{t('عرض ص/م', 'Show AM/PM')}</span>
               </label>
               <label className="flex items-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 font-medium">
                 <input
@@ -314,7 +341,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                   onChange={(e) => setShowClassTitle(e.target.checked)}
                   className="w-3.5 h-3.5 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
                 />
-                <span>Show Class Title</span>
+                <span>{t('عرض اسم المقرر', 'Show course title')}</span>
               </label>
               <label className="flex items-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 font-medium">
                 <input
@@ -323,14 +350,14 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                   onChange={(e) => setShowInstructors(e.target.checked)}
                   className="w-3.5 h-3.5 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
                 />
-                <span>Show Instructors</span>
+                <span>{t('عرض أسماء المدرسين', 'Show instructors')}</span>
               </label>
             </div>
 
             {/* Column 2 (Days: Sunday, Monday, Tuesday) */}
             <div className="space-y-1">
               <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                Days (Sun - Tue)
+                {t('الأيام (الأحد – الثلاثاء)', 'Days (Sun–Tue)')}
               </span>
               {(['Sunday', 'Monday', 'Tuesday'] as const).map(day => (
                 <label
@@ -343,7 +370,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                     onChange={() => toggleDay(day)}
                     className="w-3.5 h-3.5 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
                   />
-                  <span>{day}</span>
+                  <span>{dayLabel(day)}</span>
                 </label>
               ))}
             </div>
@@ -351,7 +378,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
             {/* Column 3 (Days: Wednesday, Thursday) */}
             <div className="space-y-1">
               <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                Days (Wed - Thu)
+                {t('الأيام (الأربعاء – الخميس)', 'Days (Wed–Thu)')}
               </span>
               {(['Wednesday', 'Thursday'] as const).map(day => (
                 <label
@@ -364,7 +391,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                     onChange={() => toggleDay(day)}
                     className="w-3.5 h-3.5 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
                   />
-                  <span>{day}</span>
+                  <span>{dayLabel(day)}</span>
                 </label>
               ))}
 
@@ -384,7 +411,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                   }}
                   className="text-[10px] text-emerald-700 hover:text-emerald-900 underline font-medium cursor-pointer"
                 >
-                  Select All Days
+                  {t('تحديد جميع الأيام', 'Select all days')}
                 </button>
               </div>
             </div>
@@ -397,9 +424,9 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
         {enrolledSections.length === 0 ? (
           <div className="text-center py-12 px-4 bg-white rounded-xl border border-dashed border-slate-300">
             <CalendarIcon className="w-10 h-10 mx-auto text-slate-400 mb-2" />
-            <p className="font-bold text-slate-800 text-sm">لم تقم بإضافة مواد للجدول بعد</p>
+            <p className="font-bold text-slate-800 text-sm">{t('لم تقم بإضافة مواد للجدول بعد', 'No courses have been added yet')}</p>
             <p className="text-xs text-slate-500 mt-1">
-              اختر المواد والشعب من قائمة (المواد المتاحة) في الأعلى لإضافتها لجدولك.
+              {t('اختر المواد والشعب من قائمة المواد المتاحة لإضافتها لجدولك.', 'Choose courses and sections from the catalog above to build your schedule.')}
             </p>
           </div>
         ) : (
@@ -408,13 +435,13 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
             let renderedAny = false;
 
             const content = daysToRender.map((d) => {
-              const dayAr = d === 'Sunday' ? 'الأحد' : d === 'Monday' ? 'الإثنين' : d === 'Tuesday' ? 'الثلاثاء' : d === 'Wednesday' ? 'الأربعاء' : 'الخميس';
+              const dayAr = dayLabel(d);
               const daySections = enrolledSections.filter(s => s.days.includes(d));
               if (daySections.length === 0) {
                 if (mobileDay !== 'All') {
                   return (
                     <div key={d} className="text-center py-10 bg-white rounded-xl border border-slate-200 text-slate-500 text-xs">
-                      🌴 لا توجد محاضرات مسجلة يوم {dayAr}
+                      {t(`لا توجد محاضرات مسجلة يوم ${dayAr}`, `No classes scheduled on ${dayAr}`)}
                     </div>
                   );
                 }
@@ -426,10 +453,10 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                 <div key={d} className="space-y-2">
                   <div className="flex items-center justify-between px-1">
                     <span className="text-xs font-bold text-slate-800 bg-slate-200/80 px-2.5 py-0.5 rounded-md">
-                      📅 {dayAr} ({d})
+                      {dayAr}
                     </span>
                     <span className="text-[11px] text-slate-500 font-semibold font-mono">
-                      {daySections.length} محاضرات
+                      {daySections.length} {t('محاضرات', 'classes')}
                     </span>
                   </div>
 
@@ -463,7 +490,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                             type="button"
                             onClick={() => onDropSection(sec.crn)}
                             className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer shrink-0"
-                            title="Drop Section"
+                            title={t('حذف الشعبة', 'Drop section')}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -476,13 +503,13 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                           </div>
                           <div className="flex items-center gap-1.5 text-slate-600">
                             <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                            <span className="font-semibold text-slate-800 truncate">{sec.room || 'TBA'}</span>
+                            <span className="font-semibold text-slate-800 truncate">{sec.room || t('غير محدد', 'TBA')}</span>
                           </div>
                         </div>
 
                         {sec.instructor && (
                           <div className="text-[10px] text-slate-500 truncate pt-1">
-                            👨‍🏫 {sec.instructor} · <span className="font-mono">CRN: {sec.crn}</span>
+                            {sec.instructor} · <span className="font-mono">{t('رقم الشعبة:', 'CRN:')} {sec.crn}</span>
                           </div>
                         )}
                       </div>
@@ -495,7 +522,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
             if (!renderedAny && mobileDay === 'All') {
               return (
                 <div className="text-center py-12 px-4 bg-white rounded-xl border border-dashed border-slate-300">
-                  <p className="font-bold text-slate-800 text-sm">لم تسجل أي شعب بعد</p>
+                  <p className="font-bold text-slate-800 text-sm">{t('لم تسجل أي شعب بعد', 'No sections enrolled yet')}</p>
                 </div>
               );
             }
@@ -512,9 +539,9 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
           {enrolledSections.length === 0 ? (
             <div className="text-center py-16 text-slate-500 bg-slate-50 border border-dashed border-slate-200 rounded-lg">
               <CalendarIcon className="w-10 h-10 mx-auto text-slate-400 mb-2" />
-              <p className="font-semibold text-slate-700">No registered courses yet</p>
+              <p className="font-semibold text-slate-700">{t('لا توجد مقررات مسجلة بعد', 'No registered courses yet')}</p>
               <p className="text-xs text-slate-500 mt-1">
-                Select courses from the left catalog to build your weekly schedule.
+                {t('اختر مقررات من الدليل لإعداد جدولك الأسبوعي.', 'Select courses from the catalog to build your weekly schedule.')}
               </p>
             </div>
           ) : (
@@ -522,17 +549,17 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-100 border-b border-slate-300 text-slate-700 font-bold uppercase tracking-wider text-[11px]">
-                    <th className="py-2.5 px-3">CRN</th>
-                    <th className="py-2.5 px-3">Course Code</th>
-                    <th className="py-2.5 px-3">Course Title</th>
-                    <th className="py-2.5 px-3">Sec</th>
-                    <th className="py-2.5 px-3">Type</th>
-                    <th className="py-2.5 px-3">Credits</th>
-                    <th className="py-2.5 px-3">Days</th>
-                    <th className="py-2.5 px-3">Time</th>
-                    <th className="py-2.5 px-3">Room</th>
-                    <th className="py-2.5 px-3">Instructor</th>
-                    <th className="py-2.5 px-3 text-center">Action</th>
+                    <th className="py-2.5 px-3">{t('رقم الشعبة', 'CRN')}</th>
+                    <th className="py-2.5 px-3">{t('رمز المقرر', 'Course code')}</th>
+                    <th className="py-2.5 px-3">{t('اسم المقرر', 'Course title')}</th>
+                    <th className="py-2.5 px-3">{t('الشعبة', 'Section')}</th>
+                    <th className="py-2.5 px-3">{t('النوع', 'Type')}</th>
+                    <th className="py-2.5 px-3">{t('الساعات', 'Credits')}</th>
+                    <th className="py-2.5 px-3">{t('الأيام', 'Days')}</th>
+                    <th className="py-2.5 px-3">{t('الوقت', 'Time')}</th>
+                    <th className="py-2.5 px-3">{t('القاعة', 'Room')}</th>
+                    <th className="py-2.5 px-3">{t('المدرس', 'Instructor')}</th>
+                    <th className="py-2.5 px-3 text-center">{t('الإجراء', 'Action')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
@@ -555,7 +582,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                       </td>
                       <td className="py-2.5 px-3 font-semibold text-slate-800">{sec.credits}</td>
                       <td className="py-2.5 px-3 font-medium text-slate-700">
-                        {sec.days.join(', ') || 'TBA'}
+                        {sec.days.map(day => dayLabel(day as DayName)).join('، ') || t('غير محدد', 'TBA')}
                       </td>
                       <td className="py-2.5 px-3 font-mono text-slate-700 whitespace-nowrap">
                         {sec.startTime !== 'TBA' ? `${sec.startTime} - ${sec.endTime}` : 'TBA'}
@@ -569,10 +596,10 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                           type="button"
                           onClick={() => onDropSection(sec.crn)}
                           className="inline-flex items-center gap-1 text-red-600 hover:text-red-800 font-semibold text-xs p-1 rounded hover:bg-red-50 transition-colors cursor-pointer"
-                          title="Drop course section"
+                          title={t('حذف الشعبة', 'Drop course section')}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                          <span>Drop</span>
+                          <span>{t('حذف', 'Drop')}</span>
                         </button>
                       </td>
                     </tr>
@@ -584,7 +611,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
         </div>
       ) : (
         /* SIS Weekly Calendar Grid View */
-        <div className="flex-1 overflow-x-auto overflow-y-auto bg-slate-50 w-full"><div className="flex flex-col min-w-[760px]">
+        <div className="flex-1 overflow-x-auto overflow-y-auto bg-slate-50 w-full"><div className="sis-week-grid flex flex-col min-w-[760px]">
           {/* Header Row: Time + Active Days */}
           <div
             className="grid bg-slate-200 border-b border-slate-300 sticky top-0 z-20 shadow-2xs"
@@ -593,11 +620,11 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
             }}
           >
             <div className="py-2.5 px-1 text-center font-bold text-[11px] text-slate-800 tracking-wide uppercase border-r border-slate-300 bg-slate-300/90 font-mono">
-              Time
+              {t('الوقت', 'Time')}
             </div>
             {activeDays.length === 0 ? (
               <div className="py-2.5 px-2 text-center text-xs text-slate-500 italic">
-                No days selected
+                {t('لم يتم تحديد أيام', 'No days selected')}
               </div>
             ) : (
               activeDays.map(colName => (
@@ -605,7 +632,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                   key={colName}
                   className="py-2.5 px-1 text-center font-bold text-[11px] text-slate-700 tracking-wide uppercase border-r border-slate-300 last:border-r-0"
                 >
-                  {colName}
+                  {dayLabel(colName)}
                 </div>
               ))
             )}
@@ -760,15 +787,16 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                       return (
                         <div
                           key={`${sec.crn}-${dayName}`}
-                          className={`absolute left-0.5 right-0.5 rounded shadow-xs z-10 transition-all duration-200 ease-in-out group overflow-hidden cursor-default ${
+                          dir="ltr"
+                          className={`sis-enrolled-block absolute left-0.5 right-0.5 rounded shadow-xs z-10 transition-all duration-200 ease-in-out group overflow-hidden cursor-default ${
                             isConflictedWithPreview
                               ? 'ring-2 ring-red-500 animate-pulse'
                               : 'hover:ring-1 hover:ring-emerald-600'
                           }`}
                           style={{
                             ...style,
-                            backgroundColor: '#a3c995',
-                            border: '1px solid #7da36f',
+                            backgroundColor: sec.courseCode.startsWith('AI') ? '#fce7c6' : sec.courseCode.startsWith('CS') ? '#dce7fa' : '#d9eeea',
+                            border: `1px solid ${sec.courseCode.startsWith('AI') ? '#e4c9a3' : sec.courseCode.startsWith('CS') ? '#b4c5e5' : '#aacfc8'}`,
                           }}
                           title={blockTooltip}
                         >
@@ -844,7 +872,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                                     : 'text-[9.5px] leading-tight mt-0.5'
                                 }`}
                               >
-                                <div className={`font-medium ${isShortBlock ? 'text-[8px]' : 'text-[9.5px]'}`}>Instructors:</div>
+                                <div className={`font-medium ${isShortBlock ? 'text-[8px]' : 'text-[9.5px]'}`}>{t('المدرسون:', 'Instructors:')}</div>
                                 <div>{sec.instructor}</div>
                               </div>
                             )}
@@ -860,7 +888,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                             className={`opacity-0 group-hover:opacity-100 absolute text-slate-800 hover:text-red-700 bg-white/85 hover:bg-white border border-slate-300 rounded transition-opacity cursor-pointer z-30 shadow-2xs ${
                               isShortBlock ? 'top-0.5 right-0.5 p-0.5' : 'top-1 right-1 p-0.5'
                             }`}
-                            title="Drop Section"
+                            title={t('حذف الشعبة', 'Drop section')}
                           >
                             <Trash2 className={isShortBlock ? 'w-2 h-2' : 'w-2.5 h-2.5'} />
                           </button>
@@ -890,14 +918,14 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
 
                       // Detailed preview tooltip
                       const previewTooltip = [
-                        `${hasConflict ? '⚠️ CONFLICT: ' : pItem.isPaired ? 'PAIRED PREVIEW: ' : 'PREVIEW: '}${pItem.course.courseCode} - ${pItem.section.section} (${pItem.section.type})`,
+                        `${hasConflict ? 'CONFLICT: ' : pItem.isPaired ? 'PAIRED PREVIEW: ' : 'PREVIEW: '}${pItem.course.courseCode} - ${pItem.section.section} (${pItem.section.type})`,
                         pItem.isPaired ? '(Co-requisite Paired Section)' : '',
                         `Title: ${pItem.course.courseName}`,
                         `CRN: ${pItem.section.crn} • Credits: ${pItem.course.credits}`,
                         `Schedule: ${pItem.section.days.join(', ')} • ${pItem.section.startTime} - ${pItem.section.endTime}`,
                         `Room: ${pItem.section.room}`,
                         `Instructor: ${pItem.section.instructor}`,
-                        hasConflict ? `\n🚨 Clash: ${pItem.conflict.conflictReason ?? pItem.conflict.conflictingCourse}` : '',
+                        hasConflict ? `\nClash: ${pItem.conflict.conflictReason ?? pItem.conflict.conflictingCourse}` : '',
                       ].filter(Boolean).join('\n');
 
                       return (
@@ -991,7 +1019,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                                     : 'text-[9.5px] leading-tight mt-0.5'
                                 }`}
                               >
-                                <div className={`font-medium ${isShortBlock ? 'text-[8px]' : 'text-[9.5px]'}`}>Instructors:</div>
+                                <div className={`font-medium ${isShortBlock ? 'text-[8px]' : 'text-[9.5px]'}`}>{t('المدرسون:', 'Instructors:')}</div>
                                 <div>{pItem.section.instructor}</div>
                               </div>
                             )}
@@ -1004,7 +1032,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
                                 }`}
                               >
                                 <AlertTriangle className="w-2 h-2 shrink-0 text-[#ea4335]" />
-                                <span>Clash: {pItem.conflict.conflictingCourse ?? 'Section'}</span>
+                                <span>{t('تعارض:', 'Conflict:')} {pItem.conflict.conflictingCourse ?? t('شعبة', 'Section')}</span>
                               </div>
                             )}
                           </div>
@@ -1022,15 +1050,15 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
             <div className="flex items-center gap-4 flex-wrap">
               <div className="flex items-center gap-1.5">
                 <span className="w-3.5 h-3.5 rounded border border-[#7da36f] bg-[#a3c995] inline-block" />
-                <span>Enrolled Class</span>
+                <span>{t('شعبة مسجلة', 'Enrolled class')}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3.5 h-3.5 rounded border-2 border-dashed border-blue-500 bg-blue-100/70 inline-block" />
-                <span>Ghost Hover Preview</span>
+                <span>{t('معاينة الشعبة', 'Section preview')}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3.5 h-3.5 rounded border-2 border-dashed border-[#ea4335] bg-[#fce8e6] inline-block" />
-                <span>Time Conflict Warning</span>
+                <span>{t('تعارض في الوقت', 'Time conflict')}</span>
               </div>
             </div>
 
@@ -1041,7 +1069,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
               </span>
               <span className="flex items-center gap-1">
                 <MapPin className="w-3 h-3" />
-                <span>University Campus</span>
+                <span>{t('الحرم الجامعي', 'University campus')}</span>
               </span>
             </div>
           </div>

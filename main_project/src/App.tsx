@@ -29,13 +29,13 @@ import {
   CheckCircle2,
   RotateCcw,
   Sparkles,
-  ShieldCheck,
-  Award,
-  LogIn,
-  LogOut,
   Users,
   BookOpen,
   Calendar,
+  Languages,
+  FileText,
+  CircleHelp,
+  ChevronRight,
 } from 'lucide-react';
 
 const MAX_CREDITS = 18;
@@ -47,6 +47,9 @@ export function App() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [activeDept, setActiveDept] = useState<string>(() => authService.getCurrentUser()?.department || 'AI');
   const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
+  const [language, setLanguage] = useState<'ar' | 'en'>('ar');
+  const [darkTheme, setDarkTheme] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
 
@@ -345,287 +348,63 @@ export function App() {
 
   // If unauthenticated, render the authentic UPM SIS Login Page
   if (!currentUser) {
-    return <LoginPage onLogin={handleLoginSuccess} />;
+    return <LoginPage onLogin={handleLoginSuccess} language={language} onLanguageChange={setLanguage} />;
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-100 text-slate-900 font-sans">
-      {/* Institutional SIS Header */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 shadow-sm sticky top-0 z-30">
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
-          {/* Logo & Portal Title */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center shadow-inner">
-              <GraduationCap className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold tracking-tight text-white m-0">
-                  Smart SIS Portal
-                </h1>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-500/30">
-                  REGISTRATION LIVE
-                </span>
-              </div>
-              <p className="text-xs text-slate-400 m-0">
-                Academic Year 2026-2027 • Fall Semester
-              </p>
+    <div className={`portal-shell flex flex-col min-h-screen font-sans ${darkTheme ? 'portal-dark' : ''}`} dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
+      <header className="portal-header">
+        <div className="portal-header-inner flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <img className="portal-logo" src="/branding/upm-mark.png" alt="University of Prince Mugrin" />
+            <div className="leading-tight">
+              <strong className="block text-[12px]">{language === 'ar' ? 'بوابة الطالب' : 'Student Portal'}</strong>
+              <span className="block text-[9px] text-cyan-100">{language === 'ar' ? 'جامعة الأمير مقرن بن عبد العزيز' : 'University of Prince Mugrin'} · 2026–2027</span>
             </div>
           </div>
-
-          {/* Authenticated Student Profile & SSO Actions */}
-          {currentUser ? (
-            <div className="hidden md:flex items-center gap-3.5 bg-slate-800/80 border border-slate-700/80 rounded-lg px-3 py-1.5 shadow-xs">
-              {/* Avatar with initials */}
-              <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 border border-emerald-400 shadow-xs">
-                {currentUser.name
-                  .split(' ')
-                  .map(n => n[0])
-                  .slice(0, 2)
-                  .join('')}
-              </div>
-
-              {/* Name and ID */}
-              <div className="text-xs">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-slate-100">{currentUser.name}</span>
-                  <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-mono px-1 rounded border border-emerald-500/30">
-                    {currentUser.id}
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-400 truncate max-w-[190px]">
-                  {currentUser.program}
-                </div>
-              </div>
-
-              <div className="h-6 w-px bg-slate-700 hidden lg:block" />
-
-              {/* Standing (Desktop) */}
-              <div className="hidden lg:block text-xs">
-                <span className="text-slate-500 block text-[9px] uppercase font-semibold">Standing</span>
-                <span className="font-medium text-emerald-400 flex items-center gap-1 text-[11px]">
-                  <ShieldCheck className="w-3 h-3" /> {currentUser.standing}
-                </span>
-              </div>
-
-              {/* Switch / Transcript / Logout buttons */}
-              <div className="flex items-center gap-1.5 border-l border-slate-700 pl-2">
-                <button
-                  type="button"
-                  onClick={() => setIsTranscriptModalOpen(true)}
-                  className="text-[11px] text-amber-300 hover:text-amber-100 hover:bg-amber-950/40 px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer border border-amber-500/30"
-                  title="View Official Academic Transcript"
-                >
-                  <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="hidden xl:inline">Transcript</span>
-                  {studentTranscript && (
-                    <span className="font-mono text-[9px] bg-amber-400/25 text-amber-200 px-1 rounded font-bold">
-                      {studentTranscript.cumulativeGpa.toFixed(2)}
-                    </span>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsLoginModalOpen(true)}
-                  className="text-[11px] text-slate-300 hover:text-white hover:bg-slate-700/70 px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer"
-                  title="Switch Student Account (Demo Profiles)"
-                >
-                  <Users className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="hidden xl:inline">Switch</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="text-[11px] text-red-300 hover:text-red-100 hover:bg-red-950/40 px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer"
-                  title="Sign Out"
-                >
-                  <LogOut className="w-3.5 h-3.5 text-red-400" />
-                  <span className="hidden xl:inline">Sign Out</span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsLoginModalOpen(true)}
-                className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg border border-emerald-400 shadow-sm transition-all cursor-pointer"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>Sign In to SIS Portal</span>
-              </button>
-            </div>
-          )}
-
-          {/* Live Credit Hour Meter (HCI Intelligence Requirement) */}
-          <div className="flex items-center gap-4 bg-slate-800/90 border border-slate-700/80 rounded-lg px-4 py-2 shadow-inner">
-            <div className="flex flex-col min-w-[160px]">
-              <div className="flex items-center justify-between text-xs font-bold mb-1">
-                <span className="text-slate-300 flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5 text-emerald-400" />
-                  Credits Meter
-                </span>
-                <span
-                  className={`font-mono text-xs px-1.5 py-0.2 rounded ${
-                    totalCredits >= MAX_CREDITS
-                      ? 'bg-purple-900/60 text-purple-300 border border-purple-600'
-                      : totalCredits > 12
-                      ? 'bg-amber-900/60 text-amber-300 border border-amber-600'
-                      : 'bg-emerald-900/60 text-emerald-300 border border-emerald-600'
-                  }`}
-                >
-                  {totalCredits} / {MAX_CREDITS} Max
-                </span>
-              </div>
-
-              {/* Progress bar */}
-              <div className="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
-                <div
-                  className={`h-full transition-all duration-300 ${
-                    totalCredits >= MAX_CREDITS
-                      ? 'bg-purple-500'
-                      : totalCredits > 12
-                      ? 'bg-amber-500'
-                      : 'bg-emerald-500'
-                  }`}
-                  style={{ width: `${creditPercent}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Quick action buttons */}
-            <div className="flex items-center gap-1.5 border-l border-slate-700 pl-3">
-              <button
-                type="button"
-                onClick={handleResetDemo}
-                className="text-[11px] text-slate-300 hover:text-white bg-slate-700/60 hover:bg-slate-700 px-2 py-1 rounded transition-colors flex items-center gap-1"
-                title="Reset to demo schedule"
-              >
-                <RotateCcw className="w-3 h-3" /> Demo
-              </button>
-              <button
-                type="button"
-                onClick={handleClearAll}
-                className="text-[11px] text-red-300 hover:text-red-100 bg-red-950/40 hover:bg-red-900/60 border border-red-800/40 px-2 py-1 rounded transition-colors"
-                title="Clear all enrolled courses"
-              >
-                Clear
-              </button>
-            </div>
-          </div>
-
-          {/* Prominent Confirm Registration Button beside Live Credit Tracker */}
-          <div className="flex items-center">
-            <button
-              type="button"
-              onClick={() => setIsConfirmModalOpen(true)}
-              disabled={enrolledSections.length === 0}
-              className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs sm:text-sm tracking-tight transition-all duration-200 cursor-pointer shadow-sm ${
-                enrolledSections.length === 0
-                  ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed opacity-60'
-                  : totalCredits < 12
-                  ? 'bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 hover:shadow-emerald-900/40 hover:shadow-md active:scale-98'
-                  : 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400 hover:shadow-emerald-900/50 hover:shadow-lg active:scale-98'
-              }`}
-              title={
-                enrolledSections.length === 0
-                  ? 'Add at least one course to enable registration confirmation'
-                  : totalCredits < 12
-                  ? 'Warning: Total credits are under the 12-credit full-time minimum load'
-                  : 'Review and confirm your schedule registration'
-              }
-            >
-              <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
-              <span>Confirm Registration</span>
-              {totalCredits > 0 && totalCredits < 12 && (
-                <span className="text-[10px] bg-amber-400/25 text-amber-200 border border-amber-400/40 px-1.5 py-0.5 rounded font-mono">
-                  {totalCredits} Cr
-                </span>
-              )}
-              {totalCredits >= 12 && (
-                <span className="text-[10px] bg-emerald-950/40 text-emerald-200 border border-emerald-400/30 px-1.5 py-0.5 rounded font-mono">
-                  {totalCredits} Cr
-                </span>
-              )}
-            </button>
+          <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1 text-[9px] text-white/75"><span>{currentUser.name}</span><span className="bg-[#00a69c] text-white px-1.5 py-0.5 rounded">{currentUser.id}</span></div>
+            <button type="button" className="portal-dark-toggle" onClick={() => setDarkTheme(v => !v)} title={language === 'ar' ? 'تغيير المظهر' : 'Toggle appearance'}>{language === 'ar' ? 'المظهر' : 'Theme'}</button>
+            <button type="button" onClick={() => setLanguage(v => v === 'ar' ? 'en' : 'ar')} className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[9px] text-white hover:bg-white/20" aria-label="Change language"><Languages className="h-3 w-3" />{language === 'ar' ? 'English' : 'العربية'}</button>
+            <button type="button" onClick={() => setIsLoginModalOpen(true)} className="rounded bg-white/10 px-2 py-1 text-[9px] text-white hover:bg-white/20" title={language === 'ar' ? 'تبديل الحساب' : 'Switch account'} aria-label={language === 'ar' ? 'تبديل الحساب' : 'Switch account'}><Users className="inline h-3 w-3" /></button>
           </div>
         </div>
       </header>
-
-      {/* Top Application Mode Navigation Bar */}
-      <nav aria-label="Portal Navigation" className="bg-slate-900 border-b border-slate-800 px-4 sm:px-6 shrink-0 shadow-inner">
-        <div className="max-w-[1720px] mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-1 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab('schedule')}
-              className={`px-3.5 sm:px-5 py-2.5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
-                activeTab === 'schedule'
-                  ? 'border-emerald-400 text-white bg-slate-800/80 shadow-inner'
-                  : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
-              }`}
-            >
-              <Calendar className="w-4 h-4 text-emerald-400" />
-              <span>Weekly Schedule & Timetable</span>
-              {enrolledSections.length > 0 && (
-                <span className="text-[10px] bg-emerald-500/25 text-emerald-300 px-1.5 py-0.2 rounded font-mono">
-                  {enrolledSections.length}
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('plan')}
-              className={`px-3.5 sm:px-5 py-2.5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
-                activeTab === 'plan'
-                  ? 'border-emerald-400 text-white bg-slate-800/80 shadow-inner'
-                  : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
-              }`}
-            >
-              <BookOpen className="w-4 h-4 text-emerald-400" />
-              <span>Degree Study Plan (Full Matrix)</span>
-              {studentTranscript && (
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded font-mono hidden sm:inline">
-                  {studentTranscript.totalCreditsEarned} Cr Passed
-                </span>
-              )}
-            </button>
+      <div className="portal-main">
+        <aside className={`portal-sidebar ${sidebarCollapsed ? 'portal-sidebar-collapsed' : ''}`} aria-label={language === 'ar' ? 'القائمة الرئيسية' : 'Main menu'}>
+          <button type="button" onClick={() => setSidebarCollapsed(value => !value)} aria-expanded={!sidebarCollapsed} className="portal-side-link"><ChevronRight className="h-4 w-4" />{language === 'ar' ? (sidebarCollapsed ? 'توسيع القائمة' : 'طي القائمة') : (sidebarCollapsed ? 'Expand menu' : 'Collapse menu')}</button>
+          <button type="button" onClick={() => setActiveTab('schedule')} className={`portal-side-link ${activeTab === 'schedule' ? 'active' : ''}`}><Calendar className="h-4 w-4" />{language === 'ar' ? 'التسجيل' : 'Registration'}</button>
+          <button type="button" onClick={() => setActiveTab('plan')} className={`portal-side-link ${activeTab === 'plan' ? 'active' : ''}`}><BookOpen className="h-4 w-4" />{language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
+          <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="portal-side-link"><FileText className="h-4 w-4" />{language === 'ar' ? 'السجل الأكاديمي' : 'Transcript'}</button>
+          <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="portal-side-link"><CircleHelp className="h-4 w-4" />{language === 'ar' ? 'المساعدة' : 'Help'}</button>
+          <div className="portal-sidebar-stats">
+            <div className="flex justify-between"><span>{language === 'ar' ? 'السجل التراكمي' : 'Cumulative GPA'}</span><b>{studentTranscript?.cumulativeGpa.toFixed(2) ?? '—'}</b></div>
+            <div className="mt-1 flex justify-between"><span>{language === 'ar' ? 'الساعات المكتسبة' : 'Credits earned'}</span><b>{studentTranscript?.totalCreditsEarned ?? 0}</b></div>
+            <button type="button" onClick={handleLogout} className="mt-2 w-full rounded bg-[#dff3ee] py-1 text-[10px] font-bold text-[#08766f]">{language === 'ar' ? 'تسجيل خروج' : 'Sign out'}</button>
           </div>
-
-          <div className="flex items-center gap-2">
-
-
-            {/* Lightweight In-Browser AI Academic Advisor Trigger */}
-            <button
-              type="button"
-              onClick={() => setIsAiAdvisorOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/30 transition-colors cursor-pointer shadow-xs"
-              title="Open Smart Academic Advisor (المرشد الأكاديمي الذكي)"
-            >
-              <Sparkles className="w-4 h-4 text-cyan-300 animate-pulse" />
-              <span className="hidden md:inline">المرشد الذكي (AI Advisor)</span>
-              <span className="md:hidden">AI Advisor</span>
-            </button>
-
-            {/* Quick Transcript Trigger Action */}
-            <button
-              type="button"
-              onClick={() => setIsTranscriptModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 hover:bg-amber-500/25 transition-colors cursor-pointer"
-              title="View Official Academic Transcript"
-            >
-              <GraduationCap className="w-4 h-4 text-amber-400" />
-              <span className="hidden sm:inline">Academic Transcript</span>
-              {studentTranscript && (
-                <span className="font-mono text-[10px] bg-amber-400/25 text-amber-200 px-1 rounded">
-                  GPA {studentTranscript.cumulativeGpa.toFixed(2)}
-                </span>
-              )}
-            </button>
+        </aside>
+        <div className="portal-workspace">
+          <div className="portal-summary">
+            <div className="flex items-center gap-2 text-[10px]"><strong className="text-sm text-[#063b5e]">{totalCredits}</strong><span>{language === 'ar' ? `من ${MAX_CREDITS} ساعة معتمدة` : `of ${MAX_CREDITS} credits`}</span><div className="hidden sm:block h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-[#00a69c]" style={{ width: `${creditPercent}%` }} /></div></div>
+            <div className="flex items-center gap-1.5">
+              <button type="button" onClick={handleResetDemo} className="rounded border border-slate-200 px-2 py-1 text-[9px] text-slate-600"><RotateCcw className="inline h-3 w-3" /> {language === 'ar' ? 'إعادة' : 'Reset'}</button>
+              <button type="button" onClick={handleClearAll} className="rounded border border-slate-200 px-2 py-1 text-[9px] text-slate-600">{language === 'ar' ? 'مسح الكل' : 'Clear all'}</button>
+              <button type="button" onClick={() => setIsConfirmModalOpen(true)} disabled={!enrolledSections.length} className="rounded bg-[#00a69c] px-2.5 py-1 text-[9px] font-bold text-white disabled:opacity-50"><CheckCircle2 className="inline h-3 w-3" /> {language === 'ar' ? 'تأكيد التسجيل' : 'Confirm registration'}</button>
+            </div>
           </div>
-        </div>
-      </nav>
+          <nav aria-label={language === 'ar' ? 'التنقل في البوابة' : 'Portal navigation'} className="portal-nav shrink-0">
+            <div className="mx-auto flex items-center justify-between px-3 py-1">
+              <div className="flex gap-1">
+                <button type="button" onClick={() => setActiveTab('schedule')} className={`px-3 py-1 text-[10px] font-bold ${activeTab === 'schedule' ? 'bg-[#e0f2ef] text-[#03587f]' : 'text-slate-500'}`}><Calendar className="inline h-3 w-3" /> {language === 'ar' ? 'الجدول الدراسي' : 'Weekly schedule'}</button>
+                <button type="button" onClick={() => setActiveTab('plan')} className={`px-3 py-1 text-[10px] font-bold ${activeTab === 'plan' ? 'bg-[#e0f2ef] text-[#03587f]' : 'text-slate-500'}`}><BookOpen className="inline h-3 w-3" /> {language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
+              </div>
+              <div className="flex gap-1">
+                <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><Sparkles className="inline h-3 w-3" /> {language === 'ar' ? 'المرشد الأكاديمي' : 'Academic advisor'}</button>
+                <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><GraduationCap className="inline h-3 w-3" /> {language === 'ar' ? 'السجل' : 'Transcript'}</button>
+              </div>
+            </div>
+          </nav>
+          <div className="portal-view">
 
       {/* Floating Notification Toast */}
       {toastMessage && (
@@ -662,7 +441,7 @@ export function App() {
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>دليل المقررات (Catalog)</span>
+              <span>{language === 'ar' ? 'دليل المقررات' : 'Course catalog'}</span>
             </button>
             <button
               type="button"
@@ -674,7 +453,7 @@ export function App() {
               }`}
             >
               <Calendar className="w-3.5 h-3.5" />
-              <span>الجدول الدراسي (Schedule)</span>
+              <span>{language === 'ar' ? 'الجدول الدراسي' : 'Schedule'}</span>
               {enrolledSections.length > 0 && (
                 <span className="text-[10px] bg-emerald-500/30 text-emerald-200 px-1.5 py-0.2 rounded-full font-mono font-bold">
                   {enrolledSections.length}
@@ -683,13 +462,14 @@ export function App() {
             </button>
           </div>
 
-          <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden min-h-0">
+          <main className="portal-content flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden min-h-0">
             {/* Left Column: Course Catalog Drawer */}
-            <section className={`w-full lg:w-[460px] xl:w-[500px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 flex flex-col min-h-0 ${
+            <section className={`portal-catalog-column w-full lg:w-[460px] xl:w-[500px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 flex flex-col min-h-0 ${
               mobileScheduleTab === 'catalog' ? 'block' : 'hidden lg:block'
             }`}>
             <CourseCatalog
               key={currentUser.id}
+              language={language}
               studentDepartment={currentUser.department}
               courses={courses}
               enrolledSections={enrolledSections}
@@ -708,10 +488,11 @@ export function App() {
           </section>
 
           {/* Right Column: SIS Weekly Calendar & List View */}
-          <section className={`flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] flex flex-col min-h-0 ${
+          <section className={`portal-calendar-column flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] flex flex-col min-h-0 ${
             mobileScheduleTab === 'schedule' ? 'block' : 'hidden lg:block'
           }`}>
             <SisCalendarView
+              language={language}
               enrolledSections={enrolledSections}
               preview={preview}
               onDropSection={handleDropSection}
@@ -737,6 +518,9 @@ export function App() {
           />
         </main>
       )}
+          </div>
+        </div>
+      </div>
 
       {/* Schedule Verification & Registration Confirmation Modal */}
       <RegistrationConfirmModal

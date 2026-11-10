@@ -37,6 +37,7 @@ import {
 import type { StudentTranscript } from '../types/transcript';
 
 interface CourseCatalogProps {
+  language: 'ar' | 'en';
   courses: Course[];
   enrolledSections: EnrolledSection[];
   onSelectSection: (section: CourseSection, course: Course) => void;
@@ -72,67 +73,67 @@ const getCuratedDepartments = (studentDept: string): CuratedDept[] => {
 
   if (dept === 'AI') {
     return [
-      { code: 'AI', name: 'Artificial Intelligence', label: '🎯 AI (تخصصي)', isPrimary: true },
-      { code: 'CS', name: 'Computer Science', label: '💻 CS (حاسب)' },
-      { code: 'SE', name: 'Software Engineering', label: '⚙️ SE (برمجيات)' },
-      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
-      { code: 'STAT', name: 'Statistics', label: '📊 STAT (إحصاء)' },
-      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
-      { code: 'HAL', name: 'Humanities & Languages', label: '🌍 HAL (متطلبات)' },
+      { code: 'AI', name: 'Artificial Intelligence', label: 'AI (تخصصي)', isPrimary: true },
+      { code: 'CS', name: 'Computer Science', label: 'CS (حاسب)' },
+      { code: 'SE', name: 'Software Engineering', label: 'SE (برمجيات)' },
+      { code: 'MATH', name: 'Mathematics', label: 'MATH (رياضيات)' },
+      { code: 'STAT', name: 'Statistics', label: 'STAT (إحصاء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: 'ISLM (إسلامية)' },
+      { code: 'HAL', name: 'Humanities & Languages', label: 'HAL (متطلبات)' },
     ];
   }
 
   if (dept === 'CS') {
     return [
-      { code: 'CS', name: 'Computer Science', label: '🎯 CS (تخصصي)', isPrimary: true },
-      { code: 'AI', name: 'Artificial Intelligence', label: '🤖 AI (ذكاء اصطناعي)' },
-      { code: 'SE', name: 'Software Engineering', label: '⚙️ SE (برمجيات)' },
-      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
-      { code: 'STAT', name: 'Statistics', label: '📊 STAT (إحصاء)' },
-      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
-      { code: 'HAL', name: 'Humanities & Languages', label: '🌍 HAL (متطلبات)' },
+      { code: 'CS', name: 'Computer Science', label: 'CS (تخصصي)', isPrimary: true },
+      { code: 'AI', name: 'Artificial Intelligence', label: 'AI (ذكاء اصطناعي)' },
+      { code: 'SE', name: 'Software Engineering', label: 'SE (برمجيات)' },
+      { code: 'MATH', name: 'Mathematics', label: 'MATH (رياضيات)' },
+      { code: 'STAT', name: 'Statistics', label: 'STAT (إحصاء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: 'ISLM (إسلامية)' },
+      { code: 'HAL', name: 'Humanities & Languages', label: 'HAL (متطلبات)' },
     ];
   }
 
   if (dept === 'SE') {
     return [
-      { code: 'SE', name: 'Software Engineering', label: '🎯 SE (تخصصي)', isPrimary: true },
-      { code: 'CS', name: 'Computer Science', label: '💻 CS (حاسب)' },
-      { code: 'AI', name: 'Artificial Intelligence', label: '🤖 AI (ذكاء اصطناعي)' },
-      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
-      { code: 'STAT', name: 'Statistics', label: '📊 STAT (إحصاء)' },
-      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
-      { code: 'HAL', name: 'Humanities & Languages', label: '🌍 HAL (متطلبات)' },
+      { code: 'SE', name: 'Software Engineering', label: 'SE (تخصصي)', isPrimary: true },
+      { code: 'CS', name: 'Computer Science', label: 'CS (حاسب)' },
+      { code: 'AI', name: 'Artificial Intelligence', label: 'AI (ذكاء اصطناعي)' },
+      { code: 'MATH', name: 'Mathematics', label: 'MATH (رياضيات)' },
+      { code: 'STAT', name: 'Statistics', label: 'STAT (إحصاء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: 'ISLM (إسلامية)' },
+      { code: 'HAL', name: 'Humanities & Languages', label: 'HAL (متطلبات)' },
     ];
   }
 
   if (COMPUTING_CODES.has(dept)) {
     return [
-      { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `🎯 ${dept} (تخصصي)`, isPrimary: true },
-      { code: 'CS', name: 'Computer Science', label: '💻 CS (حاسب)' },
-      { code: 'AI', name: 'Artificial Intelligence', label: '🤖 AI (ذكاء اصطناعي)' },
-      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
-      { code: 'STAT', name: 'Statistics', label: '📊 STAT (إحصاء)' },
-      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
+      { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `${dept} (تخصصي)`, isPrimary: true },
+      { code: 'CS', name: 'Computer Science', label: 'CS (حاسب)' },
+      { code: 'AI', name: 'Artificial Intelligence', label: 'AI (ذكاء اصطناعي)' },
+      { code: 'MATH', name: 'Mathematics', label: 'MATH (رياضيات)' },
+      { code: 'STAT', name: 'Statistics', label: 'STAT (إحصاء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: 'ISLM (إسلامية)' },
     ];
   }
 
   if (ENGINEERING_CODES.has(dept)) {
     return [
-      { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `🎯 ${dept} (تخصصي)`, isPrimary: true },
-      { code: 'GE', name: 'General Engineering', label: '⚙️ GE (هندسة)' },
-      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
-      { code: 'PHYS', name: 'Physics', label: '⚡ PHYS (فيزياء)' },
-      { code: 'CHEM', name: 'Chemistry', label: '🧪 CHEM (كيمياء)' },
-      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
+      { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `${dept} (تخصصي)`, isPrimary: true },
+      { code: 'GE', name: 'General Engineering', label: 'GE (هندسة)' },
+      { code: 'MATH', name: 'Mathematics', label: 'MATH (رياضيات)' },
+      { code: 'PHYS', name: 'Physics', label: 'PHYS (فيزياء)' },
+      { code: 'CHEM', name: 'Chemistry', label: 'CHEM (كيمياء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: 'ISLM (إسلامية)' },
     ];
   }
 
   return [
-    { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `🎯 ${dept} (تخصصي)`, isPrimary: true },
-    { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
-    { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
-    { code: 'HAL', name: 'Humanities & Languages', label: '🌍 HAL (متطلبات)' },
+    { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `${dept} (تخصصي)`, isPrimary: true },
+    { code: 'MATH', name: 'Mathematics', label: 'MATH (رياضيات)' },
+    { code: 'ISLM', name: 'Islamic Studies', label: 'ISLM (إسلامية)' },
+    { code: 'HAL', name: 'Humanities & Languages', label: 'HAL (متطلبات)' },
   ];
 };
 
@@ -147,6 +148,7 @@ const isSectionInTimeSlot = (sec: CourseSection, filter: TimeFilterOption): bool
 };
 
 export const CourseCatalog: React.FC<CourseCatalogProps> = ({
+  language,
   courses,
   enrolledSections,
   onSelectSection,
@@ -162,6 +164,12 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   onOpenFullPlan,
   onOpenOverridePetition,
 }) => {
+  const t = (ar: string, en: string) => language === 'ar' ? ar : en;
+  const formatDays = (days: string[]) => days
+    .map(day => language === 'ar'
+      ? ({ Sunday: 'الأحد', Monday: 'الإثنين', Tuesday: 'الثلاثاء', Wednesday: 'الأربعاء', Thursday: 'الخميس' }[day] || day)
+      : day)
+    .join(language === 'ar' ? '، ' : ', ');
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [creditSort, setCreditSort] = useState<CreditSortOption>('DEFAULT');
@@ -309,6 +317,17 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       name: KNOWN_DEPARTMENT_NAMES[code] || `${code} Department`,
     };
   }, [effectiveDept]);
+  const selectedDepartmentName = language === 'ar'
+    ? ({
+        AI: 'الذكاء الاصطناعي',
+        CS: 'علوم الحاسب',
+        SE: 'هندسة البرمجيات',
+        MATH: 'الرياضيات',
+        STAT: 'الإحصاء',
+        ISLM: 'الدراسات الإسلامية',
+        HAL: 'العلوم الإنسانية واللغات',
+      }[selectedDeptInfo.code] || selectedDeptInfo.name)
+    : selectedDeptInfo.name;
 
   const toggleCourse = (courseCode: string) => {
     setExpandedCourses(prev => ({
@@ -336,24 +355,24 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     !hideLocked;
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden min-h-0">
+    <div className="sis-catalog flex flex-col h-full bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden min-h-0">
       
       {/* Top Banner: Course Catalog Title & Quick Jump to Full Plan */}
-      <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 text-white shrink-0 border-b border-slate-800">
+      <div className="sis-catalog-header flex items-center justify-between px-3.5 py-2.5 bg-slate-900 text-white shrink-0 border-b border-slate-800">
         <div className="flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-emerald-400" />
           <h2 className="text-xs sm:text-sm font-bold tracking-tight text-white m-0">
-            دليل المقررات للتسجيل (Course Catalog)
+            {t('دليل المقررات', 'Course catalog')}
           </h2>
         </div>
         {onOpenFullPlan && (
-          <button
+                  <button
             type="button"
             onClick={onOpenFullPlan}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:bg-white/10 px-2 py-1 rounded transition-colors cursor-pointer"
             title="الانتقال إلى خطة التخصص الدراسية الكاملة"
           >
-            <span>خطة التخصص الكاملة</span>
+            <span>{t('خطة التخصص الكاملة', 'Full study plan')}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </button>
         )}
@@ -362,14 +381,14 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       {focusedCourse && (
         <div className="p-2.5 text-xs bg-emerald-50 flex justify-between items-center gap-2 border-b border-emerald-200 shrink-0">
           <span className="font-bold text-emerald-900">
-            تصفح شعب المادة المحددة: <strong className="text-emerald-950 font-mono">{focusedCourse}</strong>
+            {t('تصفح شعب المادة المحددة:', 'Browsing sections for:')} <strong className="text-emerald-950 font-mono">{focusedCourse}</strong>
           </span>
           <button
             type="button"
             onClick={() => setFocusedCourse(null)}
             className="text-xs font-bold underline text-emerald-700 hover:text-emerald-900 cursor-pointer"
           >
-            عرض كافة مواد القسم
+            {t('عرض كافة مواد القسم', 'Show all department courses')}
           </button>
         </div>
       )}
@@ -377,10 +396,10 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       {/* ========================================================================= */}
       {/* COMPACT & SMART HEADER: ONLY STUDENT-RELEVANT DEPARTMENTS + FILTERS        */}
       {/* ========================================================================= */}
-      <div className="bg-slate-50 border-b border-slate-200 p-3 sm:p-3.5 shrink-0 space-y-2.5">
+      <div className="sis-catalog-filters bg-slate-50 border-b border-slate-200 p-3 sm:p-3.5 shrink-0 space-y-2.5">
         
         {/* Curated Degree-Relevant Departments Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="sis-departments flex flex-wrap items-center gap-1.5">
           {curatedDepts.map((d) => {
             const isActive = effectiveDept.toUpperCase() === d.code.toUpperCase();
             return (
@@ -399,7 +418,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                 }`}
                 title={d.name}
               >
-                {d.label}
+                {d.code}
               </button>
             );
           })}
@@ -407,12 +426,12 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
           {/* Active indicator pill if browsing a non-curated external department */}
           {isBrowsingOtherDept && (
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-700 text-white border border-amber-800 shadow-xs shrink-0">
-              <span>🏛️ {selectedDeptInfo.code}</span>
+              <span>{selectedDeptInfo.code}</span>
               <button
                 type="button"
                 onClick={() => onSelectDept(studentDepartment || 'AI')}
                 className="hover:text-amber-200 p-0.5"
-                title="العودة لمواد تخصصك"
+                title={t('العودة لمواد تخصصك', 'Return to your major')}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -430,39 +449,40 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                   setSearchQuery('');
                 }
               }}
-              className="appearance-none bg-white border border-slate-300 hover:border-slate-400 text-slate-700 rounded-lg py-1.5 pl-2.5 pr-7 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
-              title="تصفح باقي أقسام وكليات الجامعة"
+              className={`appearance-none bg-white border border-slate-300 hover:border-slate-400 text-slate-700 rounded-lg py-1.5 ${language === 'ar' ? 'pr-2.5 pl-7' : 'pl-2.5 pr-7'} text-xs font-semibold shadow-2xs transition-all cursor-pointer`}
+              title={t('تصفح باقي أقسام وكليات الجامعة', 'Browse other university departments')}
             >
-              <option value="">🏛️ أقسام أخرى ▼</option>
+              <option value="">{t('أقسام أخرى ▼', 'Other departments ▼')}</option>
               {otherDepartments.map((dept) => (
                 <option key={dept.code} value={dept.code}>
-                  {dept.label}
+                  {language === 'ar' ? dept.label : `${dept.code} — ${dept.name}`}
                 </option>
               ))}
             </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-slate-400">
+            <div className={`pointer-events-none absolute inset-y-0 ${language === 'ar' ? 'left-0 pl-2' : 'right-0 pr-2'} flex items-center text-slate-400`}>
               <ChevronDown className="w-3.5 h-3.5" />
             </div>
           </div>
         </div>
 
         {/* Compact Search Bar & Controls Row */}
-        <div className="flex flex-col sm:flex-row items-center gap-2">
+        <div className="sis-catalog-search flex flex-col items-center gap-2">
           {/* Search Input */}
           <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className={`w-4 h-4 text-slate-400 absolute ${language === 'ar' ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 pointer-events-none`} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`ابحث في مقررات ${selectedDeptInfo.code} (e.g. 418, AI, دكتور)...`}
-              className="w-full pl-9 pr-8 py-2 text-xs font-medium rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white text-slate-900 shadow-2xs"
+              placeholder={t(`ابحث في مقررات ${selectedDeptInfo.code} (رمز المقرر أو اسم المدرس)...`, `Search ${selectedDeptInfo.code} courses (code or instructor)...`)}
+              aria-label={t('البحث في المقررات', 'Search courses')}
+              className={`w-full ${language === 'ar' ? 'pr-9 pl-8' : 'pl-9 pr-8'} py-2 text-xs font-medium rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white text-slate-900 shadow-2xs`}
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                className={`absolute ${language === 'ar' ? 'left-2.5' : 'right-2.5'} top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5`}
                 title="مسح البحث"
               >
                 <X className="w-3.5 h-3.5" />
@@ -477,19 +497,19 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
               <select
                 value={timeFilter}
                 onChange={(e) => setTimeFilter(e.target.value as TimeFilterOption)}
-                className={`w-full sm:w-auto appearance-none rounded-lg border py-1.5 pl-2.5 pr-6 text-xs font-semibold shadow-2xs cursor-pointer transition-colors ${
+                className={`w-full sm:w-auto appearance-none rounded-lg border py-1.5 ${language === 'ar' ? 'pr-2.5 pl-6' : 'pl-2.5 pr-6'} text-xs font-semibold shadow-2xs cursor-pointer transition-colors ${
                   timeFilter !== 'ALL'
                     ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold'
                     : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400'
                 }`}
-                title="فلترة حسب وقت المحاضرة"
+                title={t('فلترة حسب وقت المحاضرة', 'Filter by class time')}
               >
-                <option value="ALL">⏱️ كافة الأوقات</option>
-                <option value="MORNING">صباحاً (08-12)</option>
-                <option value="AFTERNOON">بعد الظهر (12-17)</option>
-                <option value="EVENING">مساءً (&gt;17)</option>
+                <option value="ALL">{t('كافة الأوقات', 'All times')}</option>
+                <option value="MORNING">{t('صباحاً (08–12)', 'Morning (08–12)')}</option>
+                <option value="AFTERNOON">{t('بعد الظهر (12–17)', 'Afternoon (12–17)')}</option>
+                <option value="EVENING">{t('مساءً (بعد 17)', 'Evening (after 17)')}</option>
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-1.5 text-slate-400">
+              <div className={`pointer-events-none absolute inset-y-0 ${language === 'ar' ? 'left-0 pl-1.5' : 'right-0 pr-1.5'} flex items-center text-slate-400`}>
                 <ChevronDown className="w-3 h-3" />
               </div>
             </div>
@@ -499,18 +519,18 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
               <select
                 value={creditSort}
                 onChange={(e) => setCreditSort(e.target.value as CreditSortOption)}
-                className={`w-full sm:w-auto appearance-none rounded-lg border py-1.5 pl-2.5 pr-6 text-xs font-semibold shadow-2xs cursor-pointer transition-colors ${
+                className={`w-full sm:w-auto appearance-none rounded-lg border py-1.5 ${language === 'ar' ? 'pr-2.5 pl-6' : 'pl-2.5 pr-6'} text-xs font-semibold shadow-2xs cursor-pointer transition-colors ${
                   creditSort !== 'DEFAULT'
                     ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold'
                     : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400'
                 }`}
-                title="ترتيب المقررات حسب الساعات"
+                title={t('ترتيب المقررات حسب الساعات', 'Sort courses by credits')}
               >
-                <option value="DEFAULT">🔢 الترتيب الافتراضي</option>
-                <option value="LOW_TO_HIGH">الساعات: الأقل للأعلى</option>
-                <option value="HIGH_TO_LOW">الساعات: الأعلى للأقل</option>
+                <option value="DEFAULT">{t('الترتيب الافتراضي', 'Default order')}</option>
+                <option value="LOW_TO_HIGH">{t('الساعات: الأقل للأعلى', 'Credits: low to high')}</option>
+                <option value="HIGH_TO_LOW">{t('الساعات: الأعلى للأقل', 'Credits: high to low')}</option>
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-1.5 text-slate-400">
+              <div className={`pointer-events-none absolute inset-y-0 ${language === 'ar' ? 'left-0 pl-1.5' : 'right-0 pr-1.5'} flex items-center text-slate-400`}>
                 <ChevronDown className="w-3 h-3" />
               </div>
             </div>
@@ -521,72 +541,75 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                 type="button"
                 onClick={expandAll}
                 className="px-2 py-1 text-[11px] font-bold text-slate-600 hover:text-emerald-700 hover:bg-slate-200/60 rounded transition-colors cursor-pointer"
-                title="توسيع كافة المقررات"
+                title={t('توسيع كافة المقررات', 'Expand all courses')}
               >
-                توسيع
+                {t('توسيع', 'Expand')}
               </button>
               <button
                 type="button"
                 onClick={collapseAll}
                 className="px-2 py-1 text-[11px] font-bold text-slate-600 hover:text-emerald-700 hover:bg-slate-200/60 rounded transition-colors cursor-pointer"
-                title="طي كافة المقررات"
+                title={t('طي كافة المقررات', 'Collapse all')}
               >
-                طي
+                {t('طي', 'Collapse')}
               </button>
             </div>
           </div>
         </div>
 
         {/* Smart Status & Intelligence Toggles: Hide Completed + Eligible Only + Offered Only */}
-        <div className="flex items-center justify-between text-xs text-slate-500 pt-0.5 flex-wrap gap-2">
+        <div className="sis-catalog-options flex items-center justify-between text-xs text-slate-500 pt-0.5 flex-wrap gap-2">
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="font-bold text-slate-700 ml-1">
-              {selectedDeptInfo.name} ({filteredAndSortedCourses.length} مادة)
+              {selectedDepartmentName} ({filteredAndSortedCourses.length} {t('مقرر', 'courses')})
             </span>
 
             {/* Toggle: Hide Completed Courses */}
             <button
               type="button"
               onClick={() => setHidePassed(prev => !prev)}
+              aria-pressed={hidePassed}
               className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all border cursor-pointer flex items-center gap-1 ${
                 hidePassed
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
               }`}
-              title="إخفاء المقررات التي اجتزتها سابقاً بنجاح"
+              title={t('إخفاء المقررات التي اجتزتها سابقاً بنجاح', 'Hide courses already completed')}
             >
               <CheckCircle2 className={`w-3 h-3 ${hidePassed ? 'text-emerald-600' : 'text-slate-400'}`} />
-              <span>إخفاء المجتازة</span>
+              <span>{t('إخفاء المجتازة', 'Hide completed')}</span>
             </button>
 
             {/* Toggle: Eligible Courses Only (Prerequisites Met) */}
             <button
               type="button"
               onClick={() => setHideLocked(prev => !prev)}
+              aria-pressed={hideLocked}
               className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all border cursor-pointer flex items-center gap-1 ${
                 hideLocked
                   ? 'bg-indigo-50 text-indigo-900 border-indigo-300 shadow-2xs'
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
               }`}
-              title="إخفاء المقررات المقفلة التي لم تجتز متطلباتها السابقة"
+              title={t('إخفاء المقررات المقفلة التي لم تجتز متطلباتها السابقة', 'Hide courses with unmet prerequisites')}
             >
               <Lock className={`w-3 h-3 ${hideLocked ? 'text-indigo-600' : 'text-slate-400'}`} />
-              <span>المؤهل لها فقط</span>
+              <span>{t('المؤهل لها فقط', 'Eligible only')}</span>
             </button>
 
             {/* Toggle: Show only courses with active sections */}
             <button
               type="button"
               onClick={() => setOnlyOffered(prev => !prev)}
+              aria-pressed={onlyOffered}
               className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all border cursor-pointer flex items-center gap-1 ${
                 onlyOffered
                   ? 'bg-teal-50 text-teal-800 border-teal-300 shadow-2xs'
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
               }`}
-              title="إظهار المقررات التي تحتوي على شُعب مطروحة للتسجيل فقط"
+              title={t('إظهار المقررات التي تحتوي على شُعب مطروحة للتسجيل فقط', 'Show only courses with offered sections')}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${onlyOffered ? 'bg-teal-600' : 'bg-slate-300'}`} />
-              <span>الشُعب المطروحة</span>
+              <span>{t('الشُعب المطروحة', 'Offered sections')}</span>
             </button>
           </div>
 
@@ -604,7 +627,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
               className="text-xs text-amber-700 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer flex items-center gap-1"
             >
               <RotateCcw className="w-3 h-3" />
-              إعادة الضبط
+              {t('إعادة الضبط', 'Reset filters')}
             </button>
           )}
         </div>
@@ -613,19 +636,19 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       {/* ========================================================================= */}
       {/* MAIN COURSE LIST: MAXIMUM VERTICAL SPACE, SPACIOUS & HIGH-CONTRAST CARDS  */}
       {/* ========================================================================= */}
-      <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3 bg-slate-50/60">
+      <div className="sis-catalog-list flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3 bg-slate-50/60">
         {/* Notice when courses are hidden because they were passed */}
         {completedInDeptCount > 0 && hidePassed && filteredAndSortedCourses.length > 0 && (
           <div className="p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs flex items-center justify-between gap-2 shadow-2xs">
             <span className="text-emerald-900 font-medium">
-              💡 تم إخفاء <strong>{completedInDeptCount}</strong> مقرر(ات) لاجتيازك إياها مسبقاً في هذا القسم.
+              {t('تم إخفاء', 'Hidden')} <strong>{completedInDeptCount}</strong> {t('مقرر(ات) لاجتيازك إياها مسبقاً في هذا القسم.', 'course(s) already completed in this department.')}
             </span>
             <button
               type="button"
               onClick={() => setHidePassed(false)}
               className="text-emerald-800 font-bold underline hover:text-emerald-950 shrink-0 cursor-pointer"
             >
-              إظهارها
+              {t('إظهارها', 'Show them')}
             </button>
           </div>
         )}
@@ -636,10 +659,10 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             {completedInDeptCount > 0 && hidePassed ? (
               <div className="space-y-2">
                 <p className="text-sm font-bold text-slate-800">
-                  🎉 لقد اجتزت مقررات هذا القسم مسبقاً!
+                  {t('لقد اجتزت مقررات هذا القسم مسبقاً!', 'You have already completed this department’s courses.')}
                 </p>
                 <p className="text-xs text-slate-500 max-w-[300px] mx-auto leading-relaxed">
-                  تم إخفاء <strong>{completedInDeptCount}</strong> مقرر(ات) مجتازة بنجاح في سجلك الأكاديمي.
+                  {t('تم إخفاء', 'Hidden')} <strong>{completedInDeptCount}</strong> {t('مقرر(ات) مجتازة بنجاح في سجلك الأكاديمي.', 'successfully completed course(s) in your academic record.')}
                 </p>
                 <button
                   type="button"
@@ -647,16 +670,16 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                   className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 transition-all cursor-pointer shadow-2xs"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
-                  <span>معاينة المقررات المجتازة</span>
+                  <span>{t('معاينة المقررات المجتازة', 'Show completed courses')}</span>
                 </button>
               </div>
             ) : (
               <div>
-                <p className="text-sm font-bold text-slate-700">لا توجد مواد مطابقة للبحث</p>
+                <p className="text-sm font-bold text-slate-700">{t('لا توجد مواد مطابقة للبحث', 'No matching courses')}</p>
                 <p className="text-xs text-slate-500 mt-1 max-w-[280px] mx-auto">
                   {searchQuery
-                    ? `لم يتم العثور على مقررات مطابقة لـ "${searchQuery}" في ${selectedDeptInfo.name}.`
-                    : `لا توجد مواد في ${selectedDeptInfo.name} تطابق الفلاتر المحددة.`}
+                    ? t(`لم يتم العثور على مقررات مطابقة لـ "${searchQuery}" في ${selectedDepartmentName}.`, `No courses matching "${searchQuery}" in ${selectedDepartmentName}.`)
+                    : t(`لا توجد مواد في ${selectedDepartmentName} تطابق الفلاتر المحددة.`, `No courses in ${selectedDepartmentName} match the selected filters.`)}
                 </p>
                 {hasActiveFilters && (
                   <button
@@ -668,7 +691,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     }}
                     className="mt-3 text-xs font-bold text-emerald-700 hover:text-emerald-800 underline underline-offset-2 cursor-pointer"
                   >
-                    مسح الفلاتر والبحث
+                    {t('مسح الفلاتر والبحث', 'Clear filters and search')}
                   </button>
                 )}
               </div>
@@ -709,7 +732,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleCourse(course.courseCode)}
-                  className="w-full text-left p-3.5 sm:p-4 flex items-start justify-between gap-3 hover:bg-slate-50/80 transition-colors rounded-xl cursor-pointer"
+                  className={`w-full ${language === 'ar' ? 'text-right' : 'text-left'} p-3.5 sm:p-4 flex items-start justify-between gap-3 hover:bg-slate-50/80 transition-colors rounded-xl cursor-pointer`}
                 >
                   <div className="flex-1 min-w-0">
                     {/* Top Badges Row */}
@@ -718,7 +741,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                         {course.courseCode}
                       </span>
                       <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">
-                        {course.credits} ساعات (Cr)
+                        {course.credits} {t('ساعات', 'credits')}
                       </span>
                       <span
                         className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${
@@ -730,48 +753,48 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                         }`}
                         title={
                           freq === 'FALL_ONLY'
-                            ? 'يطرح في فصل الخريف فقط (ترم واحد سنوياً)'
+                            ? t('يطرح في فصل الخريف فقط (ترم واحد سنوياً)', 'Offered in fall only')
                             : freq === 'SPRING_ONLY'
-                            ? 'يطرح في فصل الربيع فقط (ترم واحد سنوياً)'
-                            : 'متاح في فصلي الخريف والربيع (ترمين)'
+                            ? t('يطرح في فصل الربيع فقط (ترم واحد سنوياً)', 'Offered in spring only')
+                            : t('متاح في فصلي الخريف والربيع (ترمين)', 'Offered in fall and spring')
                         }
                       >
                         {freq === 'FALL_ONLY'
-                          ? 'ترم واحد (خريف)'
+                          ? t('ترم واحد (خريف)', 'Fall only')
                           : freq === 'SPRING_ONLY'
-                          ? 'ترم واحد (ربيع)'
-                          : 'متاح ترمين'}
+                          ? t('ترم واحد (ربيع)', 'Spring only')
+                          : t('متاح ترمين', 'Two terms')}
                       </span>
                       <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200">
                         {course.sections.length === 0
-                          ? 'لا توجد شعب حالية'
-                          : `${course.sections.length} ${course.sections.length === 1 ? 'شعبة' : 'شعب متاحة'}`}
+                          ? t('لا توجد شعب حالية', 'No sections')
+                          : `${course.sections.length} ${t('شعب متاحة', 'sections offered')}`}
                       </span>
 
                       {timeFilter !== 'ALL' && (
                         <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300">
-                          {matchingSlotSections.length} تطابق الوقت
+                          {matchingSlotSections.length} {t('تطابق الوقت', 'time match')}
                         </span>
                       )}
 
                       {isCompleted && (
                         <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                          مجتازة مسبقاً
+                          {t('مجتازة مسبقاً', 'Completed')}
                         </span>
                       )}
 
                       {!isEligible && (
                         <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-300 flex items-center gap-1" title={`المتطلب: ${prereqText}`}>
                           <Lock className="w-3.5 h-3.5 text-rose-600" />
-                          غير مؤهل (يتطلب: {prereqResult.missingCodes.join(', ')})
+                          {t('غير مؤهل (يتطلب:', 'Prerequisite unmet:')} {prereqResult.missingCodes.join(', ')}{language === 'ar' ? ')' : ''}
                         </span>
                       )}
 
                       {isPartiallyEnrolled && (
                         <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-600 text-white shadow-xs inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          مسجل في جدولك ({enrolledInCourse.length})
+                          {t('مسجل في جدولك', 'In your schedule')} ({enrolledInCourse.length})
                         </span>
                       )}
                     </div>
@@ -796,7 +819,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                   <div className="border-t border-slate-200 bg-slate-50/70 p-3 sm:p-4 space-y-3">
                     {course.sections.length === 0 ? (
                       <p className="text-xs text-slate-500 p-3 bg-white rounded-lg border border-slate-200 text-center">
-                        هذا المقرر مدرج في الخطة الدراسية، ولكن لا توجد شعب مطروحة له في هذا الفصل.
+                        {t('هذا المقرر مدرج في الخطة الدراسية، ولكن لا توجد شعب مطروحة له في هذا الفصل.', 'This course is in the study plan, but has no sections offered this term.')}
                       </p>
                     ) : (
                       course.sections.map((section) => {
@@ -869,7 +892,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                     : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                                 }`}
                               >
-                                {isClosed ? 'مغلقة (Closed)' : 'متاحة (Open)'}
+                                {isClosed ? t('مغلقة', 'Closed') : t('متاحة', 'Open')}
                               </span>
                             </div>
 
@@ -878,7 +901,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                               <div className="flex items-center gap-2">
                                 <Clock className="w-4 h-4 text-emerald-700 shrink-0" />
                                 <span className="font-bold text-slate-900 bg-emerald-50 px-2 py-1 rounded-md border border-emerald-200">
-                                  {section.days.length > 0 ? section.days.join(', ') : 'Schedule TBA'}
+                                  {section.days.length > 0 ? formatDays(section.days) : t('الجدول غير محدد', 'Schedule TBA')}
                                   {section.startTime !== 'TBA' && (
                                     <span className="font-mono ml-1 text-emerald-950">
                                       ({section.startTime} - {section.endTime})
@@ -890,20 +913,20 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                               <div className="flex items-center gap-2">
                                 <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
                                 <span className="font-medium text-slate-800 truncate">
-                                  القاعة: <strong>{section.room}</strong>
+                                  {t('القاعة:', 'Room:')} <strong>{section.room}</strong>
                                 </span>
                               </div>
 
                               <div className="flex items-center gap-2 sm:col-span-2">
                                 <User className="w-4 h-4 text-slate-400 shrink-0" />
                                 <span className="font-semibold text-slate-800">
-                                  أستاذ المقرر: <strong>{section.instructor}</strong>
+                                  {t('أستاذ المقرر:', 'Instructor:')} <strong>{section.instructor}</strong>
                                 </span>
                               </div>
 
                               {section.notes && (
                                 <div className="sm:col-span-2 text-[11px] text-slate-500 italic">
-                                  ملاحظة: {section.notes}
+                                  {t('ملاحظة:', 'Note:')} {section.notes}
                                 </div>
                               )}
                             </div>
@@ -914,7 +937,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                 <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                                 <div className="font-semibold leading-relaxed">
                                   {conflict.conflictReason ||
-                                    `يوجد تعارض في الوقت مع: ${conflict.conflictingCourse} (${conflict.conflictingSection})`}
+                                    t(`يوجد تعارض في الوقت مع: ${conflict.conflictingCourse} (${conflict.conflictingSection})`, `Time conflict with: ${conflict.conflictingCourse} (${conflict.conflictingSection})`)}
                                 </div>
                               </div>
                             )}
@@ -931,7 +954,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                   <span>
                                     {paired
                                       ? `حذف الشعبة والشعبة المرتبطة (${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})`
-                                      : 'حذف الشعبة من جدولك (Drop Section)'}
+                                      : t('حذف الشعبة من جدولك', 'Drop section from schedule')}
                                   </span>
                                 </button>
                               ) : (
@@ -954,25 +977,25 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                     hasConflict
                                       ? conflict.conflictReason || `تعارض زمني مع ${conflict.conflictingCourse}`
                                       : isClosed
-                                      ? 'الشعبة مغلقة'
+                                       ? t('الشعبة مغلقة', 'Section is closed')
                                       : paired
-                                      ? `إضافة الشعبة والشعبة المرتبطة ${paired.section} للجدول`
-                                      : 'إضافة الشعبة للجدول الدراسي'
+                                       ? t(`إضافة الشعبة والشعبة المرتبطة ${paired.section} للجدول`, `Add section and paired ${paired.section} to schedule`)
+                                       : t('إضافة الشعبة للجدول الدراسي', 'Add section to schedule')
                                   }
                                 >
                                   <Plus className="w-4 h-4 stroke-[2.5]" />
                                   <span>
                                     {isCompleted
-                                      ? 'تم اجتياز هذا المقرر مسبقاً (Completed)'
+                                      ? t('تم اجتياز هذا المقرر مسبقاً', 'Course already completed')
                                       : !isEligible
-                                      ? `مقفلة: يجب اجتياز (${prereqResult.missingCodes.join(', ')}) أولاً`
+                                      ? t(`مقفلة: يجب اجتياز (${prereqResult.missingCodes.join(', ')}) أولاً`, `Locked: complete (${prereqResult.missingCodes.join(', ')}) first`)
                                       : hasConflict
-                                      ? 'لا يمكن الإضافة (يوجد تعارض زمني)'
+                                      ? t('لا يمكن الإضافة (يوجد تعارض زمني)', 'Cannot add (time conflict)')
                                       : isClosed
-                                      ? 'الشعبة مغلقة'
+                                      ? t('الشعبة مغلقة', 'Section is closed')
                                       : paired
-                                      ? `إضافة الشعبة + المختبر المرتبط (${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})`
-                                      : 'إضافة الشعبة إلى الجدول (Add Section)'}
+                                      ? t(`إضافة الشعبة + المختبر المرتبط (${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})`, `Add section + paired lab (${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})`)
+                                      : t('إضافة الشعبة إلى الجدول', 'Add section to schedule')}
                                   </span>
                                 </button>
                               )}
@@ -988,10 +1011,10 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                     )
                                   }
                                   className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition-colors cursor-pointer shadow-2xs"
-                                  title="تقديم طلب استثناء سعة لرئيس القسم"
+                                  title={t('تقديم طلب استثناء سعة لرئيس القسم', 'Request a capacity override')}
                                 >
                                   <FileText className="w-3.5 h-3.5 text-amber-700" />
-                                  <span>تقديم طلب استثناء سعة (Capacity Override Petition)</span>
+                                   <span>{t('تقديم طلب استثناء سعة', 'Capacity override petition')}</span>
                                 </button>
                               )}
                             </div>

@@ -1,0 +1,1 @@
+- [UPM visual fidelity](upm-visual-fidelity.md) — screenshot-driven restyling must preserve registration/login behavior and use official transparent branding.
