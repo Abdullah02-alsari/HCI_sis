@@ -19,6 +19,7 @@ import {
   Search,
   X,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   BookOpen,
   Clock,
@@ -51,6 +52,7 @@ interface CourseCatalogProps {
   studentDepartment?: string;
   transcript?: StudentTranscript | null;
   onOpenFullPlan?: () => void;
+  onCollapseSidebar?: () => void;
   onOpenOverridePetition?: (courseCode: string, courseTitle: string, crn: string) => void;
 }
 
@@ -161,10 +163,11 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   studentDepartment = 'AI',
   transcript = null,
   onOpenFullPlan,
+  onCollapseSidebar,
   onOpenOverridePetition,
 }) => {
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
-  const { t } = usePreferences();
+  const { t, language } = usePreferences();
   const [searchQuery, setSearchQuery] = useState('');
   const [creditSort, setCreditSort] = useState<CreditSortOption>('DEFAULT');
   const [timeFilter, setTimeFilter] = useState<TimeFilterOption>('ALL');
@@ -350,17 +353,31 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             دليل المقررات للتسجيل (Course Catalog)
           </h2>
         </div>
-        {onOpenFullPlan && (
-          <button
-            type="button"
-            onClick={onOpenFullPlan}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:bg-white/10 px-2 py-1 rounded transition-colors cursor-pointer"
-            title="الانتقال إلى خطة التخصص الدراسية الكاملة"
-          >
-            <span>خطة التخصص الكاملة</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </button>
-        )}
+        <div className="catalog-heading-actions">
+          {onOpenFullPlan && (
+            <button
+              type="button"
+              onClick={onOpenFullPlan}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:bg-white/10 px-2 py-1 rounded transition-colors cursor-pointer"
+              title="الانتقال إلى خطة التخصص الدراسية الكاملة"
+            >
+              <span>خطة التخصص الكاملة</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </button>
+          )}
+          {onCollapseSidebar && (
+            <button
+              type="button"
+              onClick={onCollapseSidebar}
+              className="catalog-sidebar-toggle"
+              aria-label={language === 'ar' ? 'طي الشريط الجانبي للمقررات' : 'Collapse course catalog'}
+              aria-expanded="true"
+              title={language === 'ar' ? 'طي الشريط الجانبي للمقررات' : 'Collapse course catalog'}
+            >
+              <ChevronLeft aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
 
       {focusedCourse && (

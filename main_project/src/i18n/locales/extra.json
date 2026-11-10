@@ -18,5 +18,20 @@
     "source": "دليل المقررات (Catalog)",
     "en": "Course Catalog",
     "ar": "دليل المقررات"
+  },
+  {
+    "source": "Expand course catalog",
+    "en": "Expand course catalog",
+    "ar": "توسيع دليل المقررات"
+  },
+  {
+    "source": "Collapse course catalog",
+    "en": "Collapse course catalog",
+    "ar": "طي دليل المقررات"
+  },
+  {
+    "source": "Courses",
+    "en": "Courses",
+    "ar": "المقررات"
   }
 ]

@@ -37,6 +37,7 @@ import {
   Users,
   BookOpen,
   Calendar,
+  ChevronRight,
 } from 'lucide-react';
 
 const MAX_CREDITS = 18;
@@ -53,6 +54,7 @@ export function App() {
 
   // Application view mode: 'schedule' (timetable + catalog) or 'plan' (full degree study plan)
   const [activeTab, setActiveTab] = useState<'schedule' | 'plan'>('schedule');
+  const [catalogCollapsed, setCatalogCollapsed] = useState(false);
   const [isTranscriptModalOpen, setIsTranscriptModalOpen] = useState(false);
     const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState(false);
   const [mobileScheduleTab, setMobileScheduleTab] = useState<'catalog' | 'schedule'>('catalog');
@@ -362,9 +364,6 @@ export function App() {
                 <h1 className="text-base font-extrabold tracking-tight text-white m-0">
                   Smart SIS Portal
                 </h1>
-                <span className="workspace-chip text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-500/30">
-                  REGISTRATION LIVE
-                </span>
               </div>
               <p className="text-xs text-slate-400 m-0">
                 Academic Year 2026-2027 • Fall Semester
@@ -412,7 +411,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setIsTranscriptModalOpen(true)}
-                  className="text-[11px] text-amber-300 hover:text-amber-100 hover:bg-amber-950/40 px-2 py-1 rounded transition-colors flex items-center gap-1 cursor-pointer border border-amber-500/30"
+                className="text-[11px] text-amber-300 hover:text-amber-100 px-2 py-1 transition-colors flex items-center gap-1 cursor-pointer"
                   title="View Official Academic Transcript"
                 >
                   <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
@@ -456,7 +455,8 @@ export function App() {
             </div>
           )}
 
-          {/* Live Credit Hour Meter (HCI Intelligence Requirement) */}
+          <div className="sis-header-tools">
+          {/* Live Credit Hour Meter */}
           <div className="credit-panel flex items-center gap-4 bg-slate-800/90 border border-slate-700/80 rounded-lg px-4 py-2 shadow-inner">
             <div className="flex flex-col min-w-[160px]">
               <div className="flex items-center justify-between text-xs font-bold mb-1">
@@ -513,8 +513,8 @@ export function App() {
             </div>
           </div>
 
-          {/* Prominent Confirm Registration Button beside Live Credit Tracker */}
-          <div className="flex items-center">
+          {/* Confirm Registration */}
+          <div className="registration-confirm-action flex items-center">
             <button
               type="button"
               onClick={() => setIsConfirmModalOpen(true)}
@@ -547,6 +547,7 @@ export function App() {
                 </span>
               )}
             </button>
+          </div>
           </div>
         </div>
       </header>
@@ -686,8 +687,11 @@ export function App() {
           <main className="sis-workspace flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden min-h-0">
             {/* Left Column: Course Catalog Drawer */}
             <section className={`catalog-column w-full lg:w-[460px] xl:w-[500px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 flex flex-col min-h-0 ${
+              catalogCollapsed ? 'is-collapsed' : ''
+            } ${
               mobileScheduleTab === 'catalog' ? 'block' : 'hidden lg:block'
             }`}>
+            <div className="catalog-content" aria-hidden={catalogCollapsed}>
             <CourseCatalog
               key={currentUser.id}
               studentDepartment={currentUser.department}
@@ -703,8 +707,22 @@ export function App() {
               onSelectDept={setActiveDept}
               transcript={studentTranscript}
               onOpenFullPlan={() => setActiveTab('plan')}
+              onCollapseSidebar={() => setCatalogCollapsed(true)}
               onOpenOverridePetition={(code, title, crn) => setOverridePetitionData({ isOpen: true, courseCode: code, courseTitle: title, crn })}
             />
+            </div>
+            {catalogCollapsed && (
+              <button
+                type="button"
+                className="catalog-collapsed-rail"
+                onClick={() => setCatalogCollapsed(false)}
+                aria-label="Expand course catalog"
+                title="Expand course catalog"
+              >
+                <ChevronRight aria-hidden="true" />
+                <BookOpen aria-hidden="true" />
+              </button>
+            )}
           </section>
 
           {/* Right Column: SIS Weekly Calendar & List View */}

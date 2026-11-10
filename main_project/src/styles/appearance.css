@@ -1,19 +1,19 @@
 /* UPM Student SIS — quiet civic palette, clear surfaces, strong wayfinding. */
 :root {
-  --portal-page: #f2f7f6;
-  --portal-canvas: #f1f4f2;
-  --portal-surface: #fbfcfa;
+  --portal-page: #f4f8f7;
+  --portal-canvas: #f3f7f6;
+  --portal-surface: #ffffff;
   --portal-raised: #ffffff;
-  --portal-muted-surface: #e9efec;
-  --portal-selected: #dcece7;
-  --portal-ink: #173b47;
-  --portal-muted: #627981;
-  --portal-line: #d3dfdc;
-  --portal-strong-line: #a9bfbb;
-  --portal-brand: #16796f;
+  --portal-muted-surface: #eef4f2;
+  --portal-selected: #e0f2ef;
+  --portal-ink: #063b5e;
+  --portal-muted: #587282;
+  --portal-line: #d4e2df;
+  --portal-strong-line: #9abeb7;
+  --portal-brand: #00a69c;
   --portal-on-brand: #ffffff;
-  --portal-gold: #94742d;
-  --portal-focus: #16796f;
+  --portal-gold: #c2992d;
+  --portal-focus: #00a69c;
   --portal-shadow: 0 12px 30px rgb(24 57 63 / 9%);
 }
 
@@ -57,18 +57,29 @@ html[lang="ar"] .sis-app :is(.text-\[9px\],.text-\[10px\],.text-\[11px\]) { font
 .sis-app > nav { flex-shrink: 0; }
 .sis-app > header {
   position: relative;
-  background: var(--portal-surface) !important;
-  color: var(--portal-ink) !important;
-  border-color: var(--portal-line) !important;
-  box-shadow: 0 3px 16px rgb(23 59 71 / 5%) !important;
+  background: #063b5e !important;
+  color: #ffffff !important;
+  border-color: #00a69c !important;
+  border-bottom-width: 2px !important;
+  box-shadow: none !important;
 }
 .sis-app > header > div.sis-header-inner {
   display: grid;
-  grid-template-columns: minmax(230px, 1fr) auto auto auto;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, auto);
+  grid-template-areas: "brand profile" "tools tools";
   align-items: center;
-  gap: 14px 20px;
-  padding-block: 12px;
+  gap: 10px 22px;
+  padding-block: 10px;
 }
+.sis-app .sis-header-inner > .sis-brand { grid-area: brand; }
+.sis-app .sis-header-inner > .sis-profile { grid-area: profile; justify-self: end; max-width: min(100%, 680px); }
+.sis-app .sis-header-tools {
+  grid-area: tools; display:flex; justify-content:flex-end; align-items:center;
+  gap:14px; min-width:0;
+}
+.sis-app .sis-header-tools > .credit-panel { width:min(420px,100%); flex:0 1 420px; }
+.sis-app .registration-confirm-action { flex:0 0 auto; }
+.sis-app .sis-brand h1 { white-space:nowrap; }
 .sis-app > nav {
   background: #e8efec !important;
   border-color: var(--portal-line) !important;
@@ -87,13 +98,13 @@ html[lang="ar"] .sis-app :is(.text-\[9px\],.text-\[10px\],.text-\[11px\]) { font
 .sis-app .sis-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .sis-app .sis-brand img { width: 48px; height: 50px; object-fit: contain; }
 .sis-app .sis-brand h1 {
-  color: #173b47 !important;
-  font-family: "Source Sans 3", "Tajawal", sans-serif;
+  color: #ffffff !important;
+  font-family: "Poppins", "Tajawal", sans-serif;
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -.025em;
 }
-.sis-app .sis-brand p { color: #627981 !important; }
+.sis-app .sis-brand p { color: rgb(255 255 255 / 75%) !important; }
 .sis-app .workspace-chip {
   border-radius: 999px !important;
   background: #e6f1ed !important;
@@ -101,30 +112,45 @@ html[lang="ar"] .sis-app :is(.text-\[9px\],.text-\[10px\],.text-\[11px\]) { font
   border-color: #c9ddd6 !important;
 }
 .sis-app .sis-profile {
-  background: #f5f8f6 !important;
-  border-color: var(--portal-line) !important;
-  border-radius: 10px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
+  white-space: nowrap;
 }
-.sis-app .sis-profile :is(.text-slate-100,.text-slate-300) { color: var(--portal-ink) !important; }
-.sis-app .sis-profile :is(.text-slate-400,.text-slate-500) { color: var(--portal-muted) !important; }
+.sis-app .sis-profile :is(.text-slate-100,.text-slate-300) { color: rgb(255 255 255 / 92%) !important; }
+.sis-app .sis-profile :is(.text-slate-400,.text-slate-500) { color: rgb(255 255 255 / 68%) !important; }
+.sis-app .sis-profile .font-mono { background:transparent !important; border-color:rgb(255 255 255 / 30%) !important; color:#fff !important; }
+.sis-app .sis-profile button { flex-shrink: 0; white-space: nowrap; overflow-wrap: normal; background:transparent !important; border:0 !important; color:rgb(255 255 255 / 84%) !important; }
+.sis-app .sis-profile button[title^="View Official"] { display:none !important; }
 .sis-app .credit-panel {
-  background: #f4f7f4 !important;
-  border: 1px solid var(--portal-line) !important;
-  border-radius: 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
+  padding: 2px 0 !important;
 }
-.sis-app .credit-panel .bg-slate-700 { background: #d9e3df !important; }
+.sis-app .credit-panel :is(.text-slate-300,.text-slate-100) { color:rgb(255 255 255 / 82%) !important; }
+.sis-app .credit-panel span[class*="bg-emerald-900"],
+.sis-app .credit-panel span[class*="bg-amber-900"],
+.sis-app .credit-panel span[class*="bg-purple-900"] {
+  background:transparent !important; border:0 !important; color:#fff !important;
+  font-size:12px !important; padding:0 !important;
+}
+.sis-app .credit-panel .bg-slate-700 { background: rgb(255 255 255 / 24%) !important; }
+.sis-app .credit-panel .border-l { border-color:rgb(255 255 255 / 24%) !important; }
+.sis-app .credit-panel > div:last-child button { background:transparent !important; border:0 !important; border-radius:0 !important; }
+.sis-app .credit-panel > div:last-child button:last-child { color:#ffc8c4 !important; }
 .sis-app .tab-active {
-  background: var(--portal-surface) !important;
-  color: #173b47 !important;
-  border-color: #16796f !important;
+  background: transparent !important;
+  color: var(--portal-ink) !important;
+  border-color: #00a69c !important;
   box-shadow: none !important;
 }
-.sis-app nav .tab-active { color: #173b47 !important; }
+.sis-app nav .tab-active { color: #063b5e !important; }
 .sis-app > nav button { border-radius: 0; }
 .sis-app .bg-emerald-600,
-.sis-app .bg-emerald-700 { background-color: var(--portal-brand) !important; color: var(--portal-on-brand) !important; }
+.sis-app .bg-emerald-700 { background-color: var(--portal-brand) !important; color: var(--portal-on-brand) !important; border-radius:3px !important; }
 .sis-app :is(.bg-emerald-500\/20,.bg-emerald-500\/25,.bg-emerald-500\/30) { background-color: #e2efeb !important; }
 .sis-app :is(.border-emerald-500\/30,.border-emerald-400) { border-color: #a7cfc3 !important; }
 .sis-app .hover\:bg-slate-800\/40:hover,
@@ -147,6 +173,30 @@ html[lang="ar"] .sis-app :is(.text-\[9px\],.text-\[10px\],.text-\[11px\]) { font
   height: auto !important;
   min-height: 0;
 }
+.sis-app .catalog-column.is-collapsed {
+  flex: 0 0 54px !important; width:54px !important;
+  min-width:54px !important; max-width:54px;
+}
+.sis-app .catalog-content { width:100%; height:100%; min-height:0; }
+.sis-app .catalog-column.is-collapsed .catalog-content { display:none; }
+.sis-app .catalog-collapsed-rail {
+  width:100%; min-height:100%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:16px; padding:16px 6px;
+  border:1px solid var(--portal-line); border-radius:12px;
+  background:var(--portal-surface); color:var(--portal-ink); cursor:pointer;
+}
+.sis-app .catalog-collapsed-rail svg { width:20px; height:20px; }
+.sis-app .catalog-collapsed-rail span {
+  writing-mode:vertical-rl; transform:rotate(180deg);
+  font-size:12px; font-weight:600;
+}
+.sis-app .catalog-heading-actions { display:flex; align-items:center; gap:8px; }
+.sis-app .catalog-sidebar-toggle {
+  width:36px; height:36px; flex:0 0 36px;
+  display:grid; place-items:center; border:1px solid var(--portal-line);
+  border-radius:8px; background:var(--portal-surface); color:var(--portal-ink); cursor:pointer;
+}
+.sis-app .catalog-sidebar-toggle svg { width:18px; height:18px; }
 .sis-app .schedule-column {
   flex: 1 1 58%;
   min-width: 0;
@@ -179,6 +229,8 @@ html[lang="ar"] .sis-app :is(.text-\[9px\],.text-\[10px\],.text-\[11px\]) { font
 .sis-app .course-card > button { padding: 13px 14px !important; }
 .sis-app .course-card > button:hover { background: #f5f8f6 !important; }
 .sis-app .course-card-expanded { background: #f5f8f6 !important; }
+.sis-app .catalog-collapsed-rail:hover,
+.sis-app .catalog-sidebar-toggle:hover { border-color:var(--portal-brand); color:var(--portal-brand); }
 .sis-app .schedule-column > div { border-radius: 12px !important; }
 .sis-app .schedule-column > div > :first-child,
 .sis-app .schedule-column > div > :nth-child(2) {
@@ -280,7 +332,8 @@ html[dir="rtl"] .sis-app :is(.lucide-chevron-right,.lucide-chevron-left,.lucide-
 @media (max-width: 1100px) {
   .sis-app { height: auto; min-height: 100dvh; }
   .sis-app > header > div.sis-header-inner { grid-template-columns: minmax(0,1fr) auto; }
-  .sis-app > header .credit-panel { grid-column: 1; }
+  .sis-app .sis-header-tools { gap:10px; }
+  .sis-app .sis-header-tools > .credit-panel { flex-basis:360px; }
   .sis-app .sis-workspace { flex-basis: auto; min-height: 65dvh; overflow: visible; }
   .sis-app .catalog-column { width: 44% !important; min-width: 340px; height: 72dvh !important; }
   .sis-app .schedule-column { height: 72dvh !important; }
@@ -290,13 +343,29 @@ html[dir="rtl"] .sis-app :is(.lucide-chevron-right,.lucide-chevron-left,.lucide-
 }
 @media (max-width: 1023px) {
   .sis-app .catalog-column,.sis-app .schedule-column { width:100% !important; min-width:0; }
+  .sis-app .catalog-column.is-collapsed {
+    flex:0 0 52px !important; width:100% !important;
+    max-width:none; min-width:0; height:auto !important;
+  }
+  .sis-app .catalog-column.is-collapsed .catalog-collapsed-rail {
+    min-height:52px; flex-direction:row; gap:10px;
+  }
+  .sis-app .catalog-column.is-collapsed .catalog-collapsed-rail span {
+    writing-mode:horizontal-tb; transform:none;
+  }
 }
 @media (max-width: 767px) {
   .sis-app > header { position: relative; }
-  .sis-app > header > div.sis-header-inner { display:flex; flex-wrap:wrap; gap:10px; padding-block:12px; }
+  .sis-app > header > div.sis-header-inner {
+    grid-template-columns:minmax(0,1fr); grid-template-areas:"brand" "tools";
+    gap:10px; padding-block:12px;
+  }
   .sis-app .sis-brand { flex: 1 1 100%; }
   .sis-app .sis-profile { display:none; }
-  .sis-app .credit-panel { flex:1 1 100%; }
+  .sis-app .sis-header-tools { flex-wrap:wrap; justify-content:stretch; }
+  .sis-app .sis-header-tools > .credit-panel { width:100%; max-width:none; flex:1 1 100%; }
+  .sis-app .registration-confirm-action,
+  .sis-app .registration-confirm-action button { width:100%; }
   .sis-app > nav > div { align-items: flex-start; padding-block: 8px; }
   .sis-app > nav > div > div { max-width:100%; flex-wrap:wrap; }
   .sis-app > nav > div > div:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; flex:0 0 100%; }

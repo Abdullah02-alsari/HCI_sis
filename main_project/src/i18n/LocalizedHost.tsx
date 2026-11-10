@@ -35,5 +35,5 @@ export function LocalizedHost({ element, elementProps }: HostProps) {
   const { children: renderChildren, ...hostProps } = props;
   return renderChildren === undefined || (Array.isArray(renderChildren) && renderChildren.length === 0)
     ? createElement(element, hostProps)
-    : createElement(element, { ...hostProps, children: renderChildren as ReactNode });
+    : createElement(element, hostProps, renderChildren as ReactNode);
 }
