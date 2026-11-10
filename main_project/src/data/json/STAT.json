@@ -90,7 +90,7 @@
         "crn": "7211",
         "section": "L02-LEC",
         "type": "Lecture",
-        "status": "closed",
+        "status": "open",
         "days": ["Monday", "Wednesday"],
         "startTime": "10:50",
         "endTime": "12:05",

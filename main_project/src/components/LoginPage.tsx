@@ -12,7 +12,6 @@ import {
   AlertCircle,
   Sparkles,
   ShieldCheck,
-  GraduationCap,
 } from 'lucide-react';
 
 interface LoginPageProps {
@@ -21,8 +20,7 @@ interface LoginPageProps {
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   const [userId, setUserId] = useState('441019283');
-  const [department, setDepartment] = useState('AI');
-  const [password, setPassword] = useState('••••••••');
+  const [password, setPassword] = useState('');
   const [language, setLanguage] = useState<'English' | 'Arabic'>('English');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -39,7 +37,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
     setErrorMessage(null);
 
     try {
-      const user = await authService.login({ emailOrId: userId, password, department });
+      const user = await authService.login({ emailOrId: userId, password });
       setIsLoading(false);
       onLogin(user);
     } catch (err: unknown) {
@@ -54,7 +52,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
   const handleQuickAutofill = async (demo = DEMO_STUDENTS[0]) => {
     setUserId(demo.id);
-    setDepartment(demo.department);
     setPassword('demopass123');
     setIsLoading(true);
     setErrorMessage(null);
@@ -77,7 +74,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
       {/* LEFT HERO BANNER (Approx 75% width on desktop)                            */}
       {/* Deep ocean-blue gradient with curved geometry & futuristic tech visual   */}
       {/* ========================================================================= */}
-      <div className="w-full lg:w-[72%] xl:w-[75%] relative flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden bg-gradient-to-br from-[#0e3d59] via-[#092c42] to-[#072538] text-white select-none min-h-[480px] lg:min-h-screen">
+      <div className="hidden lg:flex lg:w-[70%] xl:w-[72%] relative flex-col justify-between p-8 lg:p-14 overflow-hidden bg-gradient-to-br from-[#0e3d59] via-[#092c42] to-[#072538] text-white select-none min-h-screen">
         {/* Soft curved geometric wave overlays */}
         <div className="absolute inset-0 pointer-events-none opacity-20">
           <svg className="w-full h-full object-cover" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
@@ -272,7 +269,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
       {/* RIGHT SIGN-IN FORM (Approx 25% width on desktop)                          */}
       {/* Clean white background, full height-aligned, official UPM emblem & links  */}
       {/* ========================================================================= */}
-      <div className="w-full lg:w-[28%] xl:w-[25%] min-h-screen bg-white flex flex-col justify-between p-6 sm:p-8 lg:p-10 shadow-2xl z-20 border-l border-slate-200">
+      <div className="w-full lg:w-[30%] xl:w-[28%] min-h-screen bg-white flex flex-col justify-between p-5 sm:p-8 lg:p-10 shadow-2xl z-20 border-l border-slate-200 overflow-y-auto">
         <div>
           {/* Top: Official UPM Seal/Emblem */}
           <div className="flex flex-col items-center text-center pt-2">
@@ -331,43 +328,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                   type="text"
                   value={userId}
                   onChange={(e) => setUserId(e.target.value)}
-                  placeholder="e.g. 4211780 or 441019283"
+                  placeholder="e.g. 441019283"
                   disabled={isLoading}
                   className="w-full pl-9 pr-3 py-2 text-xs rounded border border-slate-300 focus:border-[#16325c] focus:ring-1 focus:ring-[#16325c] outline-hidden transition-colors bg-white font-mono"
                   required
                 />
-              </div>
-            </div>
-
-            {/* Academic Major / التخصص الأكاديمي */}
-            <div className="space-y-1">
-              <label className="block text-xs font-bold text-slate-700 flex items-center justify-between">
-                <span>Academic Major / التخصص الأكاديمي</span>
-                <span className="text-[10px] text-emerald-700 font-semibold font-sans">Official Study Plan</span>
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <GraduationCap className="w-4 h-4 text-emerald-600" />
-                </div>
-                <select
-                  value={department}
-                  onChange={(e) => setDepartment(e.target.value)}
-                  disabled={isLoading}
-                  className="w-full pl-9 pr-8 py-2 text-xs rounded border border-slate-300 focus:border-[#16325c] focus:ring-1 focus:ring-[#16325c] outline-hidden appearance-none bg-white text-slate-800 cursor-pointer font-medium"
-                >
-                  <option value="AI">B.S. in Artificial Intelligence (الذكاء الاصطناعي)</option>
-                  <option value="SE">B.S. in Software Engineering (هندسة البرمجيات)</option>
-                  <option value="FC">B.S. in Cyber Security & Forensic Computing (الأمن السيبراني)</option>
-                  <option value="CE">B.S. in Civil Engineering (الهندسة المدنية)</option>
-                  <option value="EE">B.S. in Electrical Engineering (الهندسة الكهربائية)</option>
-                  <option value="AE">B.S. in Architectural Engineering (الهندسة المعمارية)</option>
-                  <option value="BSA">B.S. in Business Analytics (تحليل الأعمال)</option>
-                  <option value="IHM">B.S. in International Hospitality Management (إدارة الضيافة)</option>
-                  <option value="INTD">B.S. in Interior Design Engineering (التصميم الداخلي)</option>
-                </select>
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
-                  <ChevronDown className="w-4 h-4" />
-                </div>
               </div>
             </div>
 
@@ -433,7 +398,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               {isLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Signing In...</span>
+                  <span>جاري الاتصال بموقع الجامعة والمزامنة... (Connecting to UPM SIS...)</span>
                 </>
               ) : (
                 <span>Sign In</span>
@@ -441,9 +406,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             </button>
 
             {/* Informative Hint */}
-            <div className="text-[11px] text-slate-600 bg-emerald-50/70 border border-emerald-200 rounded p-2 text-center leading-relaxed">
-              ✨ <span className="font-bold text-emerald-800">تنبيه:</span> عند تسجيل الدخول، ستفتح لك نافذة تحديد المقررات المجتازة لتحديث سجلك الأكاديمي وفتح المقررات المتاحة.
-            </div>
+            
 
             {/* Quick Demo Autofill Button for 1-Click Testing */}
             <button
@@ -454,7 +417,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               title="Autofill and sign in with demo student account"
             >
               <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Quick Demo Sign In (441019283)</span>
+              <span>Quick Demo Sign In (AI Major)</span>
             </button>
           </form>
 

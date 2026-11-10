@@ -1,11 +1,19 @@
 import type { DepartmentOption } from '../data/departments';
-import { CORE_GEN_ED_CODES, GENERAL_EDUCATION_SUBJECTS, KNOWN_DEPARTMENT_NAMES, ENGINEERING_SUBJECTS, ENGINEERING_CODES, COMPUTING_SUBJECTS, COMPUTING_CODES, SCIENCE_PREP_SUBJECTS, SCIENCE_PREP_CODES, BASE_DEPARTMENT_OPTIONS } from '../data/departments';
-import React, { useState, useMemo } from 'react';
+import {
+  KNOWN_DEPARTMENT_NAMES,
+  ENGINEERING_CODES,
+  COMPUTING_CODES,
+  BASE_DEPARTMENT_OPTIONS,
+} from '../data/departments';
+import React, { useState, useMemo, useEffect } from 'react';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import { checkCoupledSectionConflict, getPairedSection } from '../utils/conflictDetector';
-import { StudyPlanView } from './StudyPlanView';
-import { getDefaultPlanId } from '../data/studyPlansData';
 import { determineOfferingFrequency } from '../utils/courseOffering';
+import {
+  checkCoursePrerequisites,
+  isCourseCompleted,
+  getCoursePrerequisites,
+} from '../utils/prerequisites';
 import {
   Search,
   X,
@@ -19,12 +27,11 @@ import {
   CheckCircle2,
   Plus,
   Trash2,
-  Filter,
-  ArrowUpDown,
   Link2,
-  GraduationCap,
-  Wrench,
   FileText,
+  RotateCcw,
+  ExternalLink,
+  Lock,
 } from 'lucide-react';
 
 import type { StudentTranscript } from '../types/transcript';
@@ -49,12 +56,86 @@ interface CourseCatalogProps {
 export type CreditSortOption = 'DEFAULT' | 'LOW_TO_HIGH' | 'HIGH_TO_LOW';
 export type TimeFilterOption = 'ALL' | 'MORNING' | 'AFTERNOON' | 'EVENING';
 
+interface CuratedDept {
+  code: string;
+  name: string;
+  label: string;
+  isPrimary?: boolean;
+}
+
 /**
- * Checks if a section falls into the designated time-of-day window:
- * - Morning: 08:00 - 12:00 (h >= 8 && h < 12)
- * - Afternoon: 12:00 - 17:00 (h >= 12 && h < 17)
- * - Evening: After 17:00 (h >= 17)
+ * Curates degree-relevant departments based on the student's primary major.
+ * Eliminates 25 irrelevant pills (e.g. ME/CE for AI students) while keeping essential degree courses.
  */
+const getCuratedDepartments = (studentDept: string): CuratedDept[] => {
+  const dept = (studentDept || 'AI').toUpperCase();
+
+  if (dept === 'AI') {
+    return [
+      { code: 'AI', name: 'Artificial Intelligence', label: '🎯 AI (تخصصي)', isPrimary: true },
+      { code: 'CS', name: 'Computer Science', label: '💻 CS (حاسب)' },
+      { code: 'SE', name: 'Software Engineering', label: '⚙️ SE (برمجيات)' },
+      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
+      { code: 'STAT', name: 'Statistics', label: '📊 STAT (إحصاء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
+      { code: 'HAL', name: 'Humanities & Languages', label: '🌍 HAL (متطلبات)' },
+    ];
+  }
+
+  if (dept === 'CS') {
+    return [
+      { code: 'CS', name: 'Computer Science', label: '🎯 CS (تخصصي)', isPrimary: true },
+      { code: 'AI', name: 'Artificial Intelligence', label: '🤖 AI (ذكاء اصطناعي)' },
+      { code: 'SE', name: 'Software Engineering', label: '⚙️ SE (برمجيات)' },
+      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
+      { code: 'STAT', name: 'Statistics', label: '📊 STAT (إحصاء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
+      { code: 'HAL', name: 'Humanities & Languages', label: '🌍 HAL (متطلبات)' },
+    ];
+  }
+
+  if (dept === 'SE') {
+    return [
+      { code: 'SE', name: 'Software Engineering', label: '🎯 SE (تخصصي)', isPrimary: true },
+      { code: 'CS', name: 'Computer Science', label: '💻 CS (حاسب)' },
+      { code: 'AI', name: 'Artificial Intelligence', label: '🤖 AI (ذكاء اصطناعي)' },
+      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
+      { code: 'STAT', name: 'Statistics', label: '📊 STAT (إحصاء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
+      { code: 'HAL', name: 'Humanities & Languages', label: '🌍 HAL (متطلبات)' },
+    ];
+  }
+
+  if (COMPUTING_CODES.has(dept)) {
+    return [
+      { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `🎯 ${dept} (تخصصي)`, isPrimary: true },
+      { code: 'CS', name: 'Computer Science', label: '💻 CS (حاسب)' },
+      { code: 'AI', name: 'Artificial Intelligence', label: '🤖 AI (ذكاء اصطناعي)' },
+      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
+      { code: 'STAT', name: 'Statistics', label: '📊 STAT (إحصاء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
+    ];
+  }
+
+  if (ENGINEERING_CODES.has(dept)) {
+    return [
+      { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `🎯 ${dept} (تخصصي)`, isPrimary: true },
+      { code: 'GE', name: 'General Engineering', label: '⚙️ GE (هندسة)' },
+      { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
+      { code: 'PHYS', name: 'Physics', label: '⚡ PHYS (فيزياء)' },
+      { code: 'CHEM', name: 'Chemistry', label: '🧪 CHEM (كيمياء)' },
+      { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
+    ];
+  }
+
+  return [
+    { code: dept, name: KNOWN_DEPARTMENT_NAMES[dept] || dept, label: `🎯 ${dept} (تخصصي)`, isPrimary: true },
+    { code: 'MATH', name: 'Mathematics', label: '📐 MATH (رياضيات)' },
+    { code: 'ISLM', name: 'Islamic Studies', label: '📖 ISLM (إسلامية)' },
+    { code: 'HAL', name: 'Humanities & Languages', label: '🌍 HAL (متطلبات)' },
+  ];
+};
+
 const isSectionInTimeSlot = (sec: CourseSection, filter: TimeFilterOption): boolean => {
   if (!filter || filter === 'ALL') return true;
   if (!sec.startTime || sec.startTime === 'TBA') return false;
@@ -81,67 +162,29 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   onOpenFullPlan,
   onOpenOverridePetition,
 }) => {
-  const [catalogMode, setCatalogMode] = useState<'catalog' | 'plan'>('plan');
-  const [planId, setPlanId] = useState(() => getDefaultPlanId(studentDepartment));
-  const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [creditSort, setCreditSort] = useState<CreditSortOption>('DEFAULT');
   const [timeFilter, setTimeFilter] = useState<TimeFilterOption>('ALL');
+  const [hidePassed, setHidePassed] = useState<boolean>(true);
+  const [hideLocked, setHideLocked] = useState<boolean>(true);
+  const [onlyOffered, setOnlyOffered] = useState<boolean>(true);
   const [expandedCourses, setExpandedCourses] = useState<Record<string, boolean>>({});
 
-  const filteredAndSortedCourses = useMemo(() => {
-    const selectedDept = activeDept;
-
-    // 1. فلترة حسب القسم
-    if (!selectedDept || selectedDept === '') return [];
-
-    let result = courses.filter(
-      (course) => course.department.toUpperCase() === selectedDept.toUpperCase()
-    );
-    if (focusedCourse) result = result.filter(course => course.courseCode === focusedCourse);
-
-    // 2. فلترة البحث النصي (اختياري)
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      result = result.filter(
-        (c) =>
-          c.courseCode.toLowerCase().includes(q) ||
-          c.courseName.toLowerCase().includes(q) ||
-          c.sections.some((s) => s.instructor.toLowerCase().includes(q) || s.crn.includes(q))
-      );
+  // Ensure activeDept defaults to the student's major on load
+  useEffect(() => {
+    if (!activeDept || activeDept === '') {
+      onSelectDept(studentDepartment || 'AI');
     }
+  }, [activeDept, studentDepartment, onSelectDept]);
 
-    // 3. فلترة الوقت (تعمل بشكل مستقل، إذا كانت All يتم تجاهلها)
-    if (timeFilter && timeFilter !== 'ALL') {
-      result = result.filter((course) =>
-        course.sections.some((sec) => {
-          if (!sec.startTime || sec.startTime === 'TBA') return false;
-          const [h] = sec.startTime.split(':').map(Number);
-          if (timeFilter === 'MORNING') return h >= 8 && h < 12;
-          if (timeFilter === 'AFTERNOON') return h >= 12 && h < 17;
-          if (timeFilter === 'EVENING') return h >= 17;
-          return true;
-        })
-      );
-    }
+  const effectiveDept = activeDept || studentDepartment || 'AI';
 
-    // 4. ترتيب الساعات (يعمل بشكل مستقل وبدون أي اعتماد على الوقت)
-    if (creditSort === 'LOW_TO_HIGH') {
-      result = [...result].sort((a, b) => a.credits - b.credits);
-    } else if (creditSort === 'HIGH_TO_LOW') {
-      result = [...result].sort((a, b) => b.credits - a.credits);
-    } else {
-      // الترتيب الافتراضي برمز المادة
-      result = [...result].sort((a, b) => a.courseCode.localeCompare(b.courseCode));
-    }
+  const curatedDepts = useMemo(() => {
+    return getCuratedDepartments(studentDepartment);
+  }, [studentDepartment]);
 
-    return result;
-  }, [courses, activeDept, searchQuery, timeFilter, creditSort, focusedCourse]);
-
-  const filteredCourses = filteredAndSortedCourses;
-
-  // Dynamic department options: includes baseline departments plus any additional departments loaded
+  // All university departments for the "Browse other departments" dropdown
   const departmentOptions = useMemo<DepartmentOption[]>(() => {
     const courseDepts = new Set<string>();
     courses.forEach(c => {
@@ -163,57 +206,110 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       }
     });
 
-    return options;
+    return options.sort((a, b) => a.code.localeCompare(b.code));
   }, [courses]);
 
-  const isEngineeringDept = useMemo(() => {
-    return ENGINEERING_CODES.has(activeDept.toUpperCase());
-  }, [activeDept]);
+  // Non-curated departments for external selection
+  const otherDepartments = useMemo(() => {
+    const curatedSet = new Set(curatedDepts.map(d => d.code.toUpperCase()));
+    return departmentOptions.filter(d => !curatedSet.has(d.code.toUpperCase()));
+  }, [departmentOptions, curatedDepts]);
 
-  const isComputingDept = useMemo(() => {
-    return COMPUTING_CODES.has(activeDept.toUpperCase());
-  }, [activeDept]);
+  const isBrowsingOtherDept = useMemo(() => {
+    return !curatedDepts.some(d => d.code.toUpperCase() === effectiveDept.toUpperCase());
+  }, [curatedDepts, effectiveDept]);
 
-  const isSciencePrepDept = useMemo(() => {
-    return SCIENCE_PREP_CODES.has(activeDept.toUpperCase());
-  }, [activeDept]);
-
-  const isGenEdDept = useMemo(() => {
-    return CORE_GEN_ED_CODES.has(activeDept.toUpperCase());
-  }, [activeDept]);
-
-  const engineeringOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(d => ENGINEERING_CODES.has(d.code.toUpperCase()));
-  }, [departmentOptions]);
-
-  const computingOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(d => COMPUTING_CODES.has(d.code.toUpperCase()));
-  }, [departmentOptions]);
-
-  const sciencePrepOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(d => SCIENCE_PREP_CODES.has(d.code.toUpperCase()));
-  }, [departmentOptions]);
-
-  const genEdOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(d => CORE_GEN_ED_CODES.has(d.code.toUpperCase()));
-  }, [departmentOptions]);
-
-  const otherOptions = useMemo<DepartmentOption[]>(() => {
-    return departmentOptions.filter(
-      d =>
-        !ENGINEERING_CODES.has(d.code.toUpperCase()) &&
-        !COMPUTING_CODES.has(d.code.toUpperCase()) &&
-        !SCIENCE_PREP_CODES.has(d.code.toUpperCase()) &&
-        !CORE_GEN_ED_CODES.has(d.code.toUpperCase())
+    // Count courses in current department that are already completed in transcript
+  const completedInDeptCount = useMemo(() => {
+    if (!transcript) return 0;
+    const deptCourses = courses.filter(
+      (c) => c.department.toUpperCase() === effectiveDept.toUpperCase()
     );
-  }, [departmentOptions]);
+    return deptCourses.filter((c) => isCourseCompleted(c.courseCode, transcript)).length;
+  }, [courses, effectiveDept, transcript]);
 
-  // Selected department details
+  const filteredAndSortedCourses = useMemo(() => {
+    const selectedDept = effectiveDept;
+    if (!selectedDept) return [];
+
+    let result = courses.filter(
+      (course) => course.department.toUpperCase() === selectedDept.toUpperCase()
+    );
+    if (focusedCourse) result = result.filter(course => course.courseCode === focusedCourse);
+
+    // Search filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(
+        (c) =>
+          c.courseCode.toLowerCase().includes(q) ||
+          c.courseName.toLowerCase().includes(q) ||
+          c.sections.some((s) => s.instructor.toLowerCase().includes(q) || s.crn.includes(q))
+      );
+    }
+
+    // Time filter
+    if (timeFilter && timeFilter !== 'ALL') {
+      result = result.filter((course) =>
+        course.sections.some((sec) => isSectionInTimeSlot(sec, timeFilter))
+      );
+    }
+
+    // 1. Hide courses already passed/completed in transcript
+    if (hidePassed && transcript) {
+      result = result.filter(c => !isCourseCompleted(c.courseCode, transcript));
+    }
+
+    // 2. Hide courses whose prerequisites are not yet completed
+    if (hideLocked && transcript) {
+      result = result.filter(c => {
+        const check = checkCoursePrerequisites(c.courseCode, transcript);
+        return check.isMet;
+      });
+    }
+
+    // 3. Filter only offered sections if toggled
+    if (onlyOffered) {
+      result = result.filter(c => c.sections.length > 0);
+    }
+
+    // Sort: Offered courses first, then by credit/code
+    result = [...result].sort((a, b) => {
+      const hasA = a.sections.length > 0 ? 1 : 0;
+      const hasB = b.sections.length > 0 ? 1 : 0;
+      if (hasA !== hasB) return hasB - hasA;
+
+      if (creditSort === 'LOW_TO_HIGH') {
+        return a.credits - b.credits;
+      } else if (creditSort === 'HIGH_TO_LOW') {
+        return b.credits - a.credits;
+      } else {
+        return a.courseCode.localeCompare(b.courseCode);
+      }
+    });
+
+    return result;
+  }, [
+    courses,
+    effectiveDept,
+    searchQuery,
+    timeFilter,
+    creditSort,
+    focusedCourse,
+    hidePassed,
+    hideLocked,
+    onlyOffered,
+    transcript,
+  ]);
+
   const selectedDeptInfo = useMemo(() => {
-    return departmentOptions.find(d => d.code.toUpperCase() === activeDept.toUpperCase());
-  }, [activeDept, departmentOptions]);
+    const code = effectiveDept.toUpperCase();
+    return {
+      code,
+      name: KNOWN_DEPARTMENT_NAMES[code] || `${code} Department`,
+    };
+  }, [effectiveDept]);
 
-  // Toggle accordion card expansion
   const toggleCourse = (courseCode: string) => {
     setExpandedCourses(prev => ({
       ...prev,
@@ -221,10 +317,9 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     }));
   };
 
-  // Expand all or collapse all
   const expandAll = () => {
     const allExp: Record<string, boolean> = {};
-    filteredCourses.forEach(c => (allExp[c.courseCode] = true));
+    filteredAndSortedCourses.forEach(c => (allExp[c.courseCode] = true));
     setExpandedCourses(allExp);
   };
 
@@ -232,743 +327,678 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     setExpandedCourses({});
   };
 
-  const modeTabs = <nav aria-label="Course browsing mode" className="flex gap-1 p-2 border-b border-slate-200 bg-white">
-    <button type="button" aria-pressed={catalogMode === 'plan'} onClick={() => setCatalogMode('plan')} className={`flex-1 rounded-md py-2 text-xs font-bold ${catalogMode === 'plan' ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Major study plans</button>
-    <button type="button" aria-pressed={catalogMode === 'catalog'} onClick={() => { setCatalogMode('catalog'); setFocusedCourse(null); }} className={`flex-1 rounded-md py-2 text-xs font-bold ${catalogMode === 'catalog' ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Course catalog</button>
-  </nav>;
-
-  if (catalogMode === 'plan') return <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
-    {modeTabs}
-    <StudyPlanView
-      planId={planId}
-      onSelectPlan={setPlanId}
-      route={planRoute}
-      onSelectRoute={setPlanRoute}
-      courses={courses}
-      enrolledSections={enrolledSections}
-      transcript={transcript}
-      onOpenFullPlan={onOpenFullPlan}
-      onBrowseCourse={code => {
-        onSelectDept(code.split(' ')[0]);
-        setFocusedCourse(code);
-        setSearchQuery('');
-        setTimeFilter('ALL');
-        setCreditSort('DEFAULT');
-        setExpandedCourses({ [code]: true });
-        setCatalogMode('catalog');
-      }}
-    />
-  </div>;
+  const hasActiveFilters =
+    searchQuery !== '' ||
+    timeFilter !== 'ALL' ||
+    creditSort !== 'DEFAULT' ||
+    !onlyOffered ||
+    !hidePassed ||
+    !hideLocked;
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
-      {modeTabs}
-      {focusedCourse && <div className="p-2 text-xs bg-emerald-50 flex justify-between items-center gap-2 border-b border-emerald-100">
-        <span>Sections for {focusedCourse}</span>
-        <button type="button" onClick={() => setFocusedCourse(null)} className="underline text-emerald-800">Show department</button>
-      </div>}
-      {/* Header: Title & Department Selector */}
-      <div className="bg-slate-50 border-b border-slate-200 p-4">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-emerald-700" />
-            <h2 className="text-base font-bold text-slate-900 m-0">Course Catalog</h2>
-          </div>
-          <div className="flex items-center gap-1.5 flex-wrap justify-end">
-            {isEngineeringDept ? (
-              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded border bg-amber-50 text-amber-800 border-amber-300 flex items-center gap-1 shadow-2xs">
-                <Wrench className="w-3 h-3 text-amber-600" />
-                College of Engineering
-              </span>
-            ) : isComputingDept ? (
-              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded border bg-blue-50 text-blue-800 border-blue-300 flex items-center gap-1 shadow-2xs">
-                Computing & IT
-              </span>
-            ) : isSciencePrepDept ? (
-              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded border bg-teal-50 text-teal-800 border-teal-300 flex items-center gap-1 shadow-2xs">
-                Sciences & Prep
-              </span>
-            ) : isGenEdDept ? (
-              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded border bg-indigo-50 text-indigo-700 border-indigo-200 flex items-center gap-1 shadow-2xs">
-                <GraduationCap className="w-3.5 h-3.5 text-indigo-600" />
-                Core Gen-Ed
-              </span>
-            ) : null}
-            <span
-              className={`text-xs font-semibold px-2 py-0.5 rounded border transition-colors ${
-                activeDept
-                  ? isEngineeringDept
-                    ? 'bg-amber-100 text-amber-900 border-amber-400'
-                    : isComputingDept
-                    ? 'bg-blue-100 text-blue-900 border-blue-400'
-                    : isGenEdDept
-                    ? 'bg-indigo-100 text-indigo-800 border-indigo-300'
-                    : isSciencePrepDept
-                    ? 'bg-teal-100 text-teal-800 border-teal-300'
-                    : 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                  : 'bg-slate-200 text-slate-600 border-slate-300'
-              }`}
-            >
-              {activeDept ? `${filteredCourses.length} Courses` : 'Department Required'}
-            </span>
-          </div>
+    <div className="flex flex-col h-full bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden min-h-0">
+      
+      {/* Top Banner: Course Catalog Title & Quick Jump to Full Plan */}
+      <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 text-white shrink-0 border-b border-slate-800">
+        <div className="flex items-center gap-2">
+          <BookOpen className="w-4 h-4 text-emerald-400" />
+          <h2 className="text-xs sm:text-sm font-bold tracking-tight text-white m-0">
+            دليل المقررات للتسجيل (Course Catalog)
+          </h2>
         </div>
-
-        {/* 1. Classic SIS Dropdown Menu for Department / Major Selection */}
-        <div className="space-y-1.5 mb-3">
-          <label
-            htmlFor="department-select"
-            className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5"
+        {onOpenFullPlan && (
+          <button
+            type="button"
+            onClick={onOpenFullPlan}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:bg-white/10 px-2 py-1 rounded transition-colors cursor-pointer"
+            title="الانتقال إلى خطة التخصص الدراسية الكاملة"
           >
-            <Filter className="w-3.5 h-3.5 text-emerald-700" />
-            Select Department / College
-          </label>
-          <div className="relative">
-            <select
-              id="department-select"
-              value={activeDept}
-              onChange={(e) => {
-                onSelectDept(e.target.value);
-                setFocusedCourse(null);
-                setSearchQuery(''); // reset search on department change
-              }}
-              className="w-full appearance-none bg-white border-2 border-slate-300 hover:border-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 rounded-md py-2 px-3 pr-9 text-xs font-bold text-slate-800 shadow-2xs transition-all cursor-pointer"
-            >
-              <option value="">Select a Department or College...</option>
-              <optgroup label="⚙️ College of Engineering (EE, ME, CE, ARE, GE)">
-                {engineeringOptions.map((dept) => (
-                  <option key={dept.code} value={dept.code}>
-                    {dept.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="💻 College of Computing & IT (SE, CS, AI, FC, IS)">
-                {computingOptions.map((dept) => (
-                  <option key={dept.code} value={dept.code}>
-                    {dept.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="🔬 Sciences & Preparatory Studies (MATH, PHYS, STAT, CHEM, PCOM)">
-                {sciencePrepOptions.map((dept) => (
-                  <option key={dept.code} value={dept.code}>
-                    {dept.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="📚 Core University General Education (HAL, SOC, GED, ISLM)">
-                {genEdOptions.map((dept) => (
-                  <option key={dept.code} value={dept.code}>
-                    {dept.label}
-                  </option>
-                ))}
-              </optgroup>
-              {otherOptions.length > 0 && (
-                <optgroup label="🏛️ Other University Departments">
-                  {otherOptions.map((dept) => (
-                    <option key={dept.code} value={dept.code}>
-                      {dept.label}
-                    </option>
-                  ))}
-                </optgroup>
-              )}
-            </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-500">
-              <ChevronDown className="w-4 h-4" />
-            </div>
-          </div>
-
-          {/* Quick Jump for Institutional Colleges and Groups */}
-          <div className="space-y-1.5 pt-1.5">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                <Wrench className="w-3 h-3 text-amber-600" />
-                Engineering:
-              </span>
-              <div className="flex items-center gap-1 flex-wrap">
-                {ENGINEERING_SUBJECTS.map((e) => (
-                  <button
-                    key={e.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectDept(e.code);
-                      setFocusedCourse(null);
-                      setSearchQuery('');
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
-                      activeDept.toUpperCase() === e.code
-                        ? 'bg-amber-700 text-white border-amber-800 shadow-2xs'
-                        : 'bg-white text-amber-800 border-amber-200 hover:bg-amber-50 hover:border-amber-300'
-                    }`}
-                    title={e.name}
-                  >
-                    {e.code}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                Computing:
-              </span>
-              <div className="flex items-center gap-1 flex-wrap">
-                {COMPUTING_SUBJECTS.map((c) => (
-                  <button
-                    key={c.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectDept(c.code);
-                      setFocusedCourse(null);
-                      setSearchQuery('');
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
-                      activeDept.toUpperCase() === c.code
-                        ? 'bg-blue-700 text-white border-blue-800 shadow-2xs'
-                        : 'bg-white text-blue-800 border-blue-200 hover:bg-blue-50 hover:border-blue-300'
-                    }`}
-                    title={c.name}
-                  >
-                    {c.code}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                Sciences & Prep:
-              </span>
-              <div className="flex items-center gap-1 flex-wrap">
-                {SCIENCE_PREP_SUBJECTS.map((s) => (
-                  <button
-                    key={s.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectDept(s.code);
-                      setFocusedCourse(null);
-                      setSearchQuery('');
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
-                      activeDept.toUpperCase() === s.code
-                        ? 'bg-teal-700 text-white border-teal-800 shadow-2xs'
-                        : 'bg-white text-teal-800 border-teal-200 hover:bg-teal-50 hover:border-teal-300'
-                    }`}
-                    title={s.name}
-                  >
-                    {s.code}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                Core Gen-Ed:
-              </span>
-              <div className="flex items-center gap-1 flex-wrap">
-                {GENERAL_EDUCATION_SUBJECTS.map((g) => (
-                  <button
-                    key={g.code}
-                    type="button"
-                    onClick={() => {
-                      onSelectDept(g.code);
-                      setFocusedCourse(null);
-                      setSearchQuery('');
-                    }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
-                      activeDept.toUpperCase() === g.code
-                        ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
-                        : 'bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50 hover:border-indigo-300'
-                    }`}
-                    title={g.name}
-                  >
-                    {g.code}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Search Bar - Active when department is selected */}
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            disabled={!activeDept}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={
-              activeDept
-                ? `Search in ${selectedDeptInfo?.code ?? activeDept} courses (e.g. code, title, CRN)...`
-                : 'Select a department above to search courses...'
-            }
-            className={`w-full pl-9 pr-8 py-2 text-xs rounded-md border transition-all placeholder:text-slate-400 ${
-              activeDept
-                ? 'bg-white border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900'
-                : 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
-            }`}
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
-              title="Clear search"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-
-        {/* Filter & Sort Controls - Active when department is selected */}
-        <div className="grid grid-cols-2 gap-2 mt-2.5">
-          {/* Credit Hours Sort */}
-          <div>
-            <label
-              htmlFor="credit-sort-select"
-              className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1 flex items-center gap-1"
-            >
-              <ArrowUpDown className="w-3 h-3 text-emerald-700" />
-              Sort Credits
-            </label>
-            <div className="relative">
-              <select
-                id="credit-sort-select"
-                disabled={!activeDept}
-                value={creditSort}
-                onChange={(e) => setCreditSort(e.target.value as CreditSortOption)}
-                className={`w-full appearance-none rounded-md border py-1.5 pl-2.5 pr-7 text-[11px] font-semibold shadow-2xs transition-all cursor-pointer ${
-                  !activeDept
-                    ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
-                    : creditSort !== 'DEFAULT'
-                    ? 'bg-emerald-50/70 border-emerald-400 text-emerald-950 font-bold'
-                    : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500'
-                }`}
-              >
-                <option value="DEFAULT">Default (Course Code)</option>
-                <option value="LOW_TO_HIGH">Credits: Low to High</option>
-                <option value="HIGH_TO_LOW">Credits: High to Low</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-slate-400">
-                <ChevronDown className="w-3.5 h-3.5" />
-              </div>
-            </div>
-          </div>
-
-          {/* Time Slot Filter */}
-          <div>
-            <label
-              htmlFor="time-slot-select"
-              className="block text-[10px] font-bold text-slate-600 uppercase tracking-wider mb-1 flex items-center gap-1"
-            >
-              <Clock className="w-3 h-3 text-emerald-700" />
-              Time Slot
-            </label>
-            <div className="relative">
-              <select
-                id="time-slot-select"
-                disabled={!activeDept}
-                value={timeFilter}
-                onChange={(e) => setTimeFilter(e.target.value as TimeFilterOption)}
-                className={`w-full appearance-none rounded-md border py-1.5 pl-2.5 pr-7 text-[11px] font-semibold shadow-2xs transition-all cursor-pointer ${
-                  !activeDept
-                    ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
-                    : timeFilter !== 'ALL'
-                    ? 'bg-emerald-50/70 border-emerald-400 text-emerald-950 font-bold ring-1 ring-emerald-300'
-                    : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500'
-                }`}
-              >
-                <option value="ALL">All Times</option>
-                <option value="MORNING">Morning (08:00 - 12:00)</option>
-                <option value="AFTERNOON">Afternoon (12:00 - 17:00)</option>
-                <option value="EVENING">Evening (After 17:00)</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-slate-400">
-                <ChevronDown className="w-3.5 h-3.5" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Controls when department is active */}
-        {activeDept && (
-          <div className="flex items-center justify-between mt-2.5 pt-2 text-[11px] text-slate-500 border-t border-slate-200/80">
-            <div className="flex items-center gap-2 truncate">
-              <span className="truncate font-semibold text-slate-700">
-                {selectedDeptInfo?.name}
-              </span>
-              {(creditSort !== 'DEFAULT' || timeFilter !== 'ALL') && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCreditSort('DEFAULT');
-                    setTimeFilter('ALL');
-                  }}
-                  className="text-[10px] text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded font-medium transition-colors cursor-pointer"
-                  title="Reset sort and time filters"
-                >
-                  Reset Filters
-                </button>
-              )}
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={expandAll}
-                className="hover:text-emerald-700 underline underline-offset-2 font-medium cursor-pointer"
-              >
-                Expand All
-              </button>
-              <span>•</span>
-              <button
-                type="button"
-                onClick={collapseAll}
-                className="hover:text-emerald-700 underline underline-offset-2 font-medium cursor-pointer"
-              >
-                Collapse All
-              </button>
-            </div>
-          </div>
+            <span>خطة التخصص الكاملة</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </button>
         )}
       </div>
 
-      {/* Main Catalog Body */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50/50">
-        {/* 2. Empty State behavior: When no department is chosen */}
-        {!activeDept ? (
-          <div className="flex flex-col items-center justify-center h-full py-16 px-6 text-center">
-            <div className="w-14 h-14 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 mb-3 shadow-2xs">
-              <BookOpen className="w-7 h-7 text-slate-400" />
-            </div>
-            <h3 className="text-sm font-bold text-slate-800 mb-1.5">
-              No Department Selected
-            </h3>
-            <p className="text-xs text-slate-500 max-w-[290px] leading-relaxed">
-              Please select a department from the dropdown above to view available courses.
-            </p>
-          </div>
-        ) : filteredCourses.length === 0 ? (
-          /* Search or filters found no results inside selected department */
-          <div className="text-center py-12 text-slate-400">
-            <BookOpen className="w-8 h-8 mx-auto text-slate-300 mb-2" />
-            <p className="text-xs font-semibold text-slate-600">No matching courses found</p>
-            <p className="text-[11px] text-slate-400 mt-1 max-w-[280px] mx-auto">
-              {searchQuery
-                ? `No courses matched "${searchQuery}" in ${selectedDeptInfo?.name}.`
-                : `No courses in ${selectedDeptInfo?.name} match the active filters.`}
-            </p>
-            {(searchQuery || timeFilter !== 'ALL' || creditSort !== 'DEFAULT') && (
+      {focusedCourse && (
+        <div className="p-2.5 text-xs bg-emerald-50 flex justify-between items-center gap-2 border-b border-emerald-200 shrink-0">
+          <span className="font-bold text-emerald-900">
+            تصفح شعب المادة المحددة: <strong className="text-emerald-950 font-mono">{focusedCourse}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => setFocusedCourse(null)}
+            className="text-xs font-bold underline text-emerald-700 hover:text-emerald-900 cursor-pointer"
+          >
+            عرض كافة مواد القسم
+          </button>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* COMPACT & SMART HEADER: ONLY STUDENT-RELEVANT DEPARTMENTS + FILTERS        */}
+      {/* ========================================================================= */}
+      <div className="bg-slate-50 border-b border-slate-200 p-3 sm:p-3.5 shrink-0 space-y-2.5">
+        
+        {/* Curated Degree-Relevant Departments Pills */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {curatedDepts.map((d) => {
+            const isActive = effectiveDept.toUpperCase() === d.code.toUpperCase();
+            return (
               <button
+                key={d.code}
                 type="button"
                 onClick={() => {
+                  onSelectDept(d.code);
+                  setFocusedCourse(null);
                   setSearchQuery('');
-                  setTimeFilter('ALL');
-                  setCreditSort('DEFAULT');
                 }}
-                className="mt-3 text-xs font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2 cursor-pointer"
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-all cursor-pointer border ${
+                  isActive
+                    ? 'bg-emerald-700 text-white border-emerald-800 shadow-xs ring-1 ring-emerald-600/30'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300'
+                }`}
+                title={d.name}
               >
-                Clear all filters & search
+                {d.label}
+              </button>
+            );
+          })}
+
+          {/* Active indicator pill if browsing a non-curated external department */}
+          {isBrowsingOtherDept && (
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-700 text-white border border-amber-800 shadow-xs shrink-0">
+              <span>🏛️ {selectedDeptInfo.code}</span>
+              <button
+                type="button"
+                onClick={() => onSelectDept(studentDepartment || 'AI')}
+                className="hover:text-amber-200 p-0.5"
+                title="العودة لمواد تخصصك"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
+          {/* Browse all university departments compact dropdown */}
+          <div className="relative shrink-0">
+            <select
+              value={isBrowsingOtherDept ? effectiveDept : ''}
+              onChange={(e) => {
+                if (e.target.value) {
+                  onSelectDept(e.target.value);
+                  setFocusedCourse(null);
+                  setSearchQuery('');
+                }
+              }}
+              className="appearance-none bg-white border border-slate-300 hover:border-slate-400 text-slate-700 rounded-lg py-1.5 pl-2.5 pr-7 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+              title="تصفح باقي أقسام وكليات الجامعة"
+            >
+              <option value="">🏛️ أقسام أخرى ▼</option>
+              {otherDepartments.map((dept) => (
+                <option key={dept.code} value={dept.code}>
+                  {dept.label}
+                </option>
+              ))}
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-slate-400">
+              <ChevronDown className="w-3.5 h-3.5" />
+            </div>
+          </div>
+        </div>
+
+        {/* Compact Search Bar & Controls Row */}
+        <div className="flex flex-col sm:flex-row items-center gap-2">
+          {/* Search Input */}
+          <div className="relative flex-1 w-full">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`ابحث في مقررات ${selectedDeptInfo.code} (e.g. 418, AI, دكتور)...`}
+              className="w-full pl-9 pr-8 py-2 text-xs font-medium rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white text-slate-900 shadow-2xs"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                title="مسح البحث"
+              >
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
+
+          {/* Time & Sort Filters + Expand/Collapse in a tight row */}
+          <div className="flex items-center gap-1.5 w-full sm:w-auto shrink-0 justify-between sm:justify-start">
+            {/* Time Slot Select */}
+            <div className="relative flex-1 sm:flex-none">
+              <select
+                value={timeFilter}
+                onChange={(e) => setTimeFilter(e.target.value as TimeFilterOption)}
+                className={`w-full sm:w-auto appearance-none rounded-lg border py-1.5 pl-2.5 pr-6 text-xs font-semibold shadow-2xs cursor-pointer transition-colors ${
+                  timeFilter !== 'ALL'
+                    ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold'
+                    : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400'
+                }`}
+                title="فلترة حسب وقت المحاضرة"
+              >
+                <option value="ALL">⏱️ كافة الأوقات</option>
+                <option value="MORNING">صباحاً (08-12)</option>
+                <option value="AFTERNOON">بعد الظهر (12-17)</option>
+                <option value="EVENING">مساءً (&gt;17)</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-1.5 text-slate-400">
+                <ChevronDown className="w-3 h-3" />
+              </div>
+            </div>
+
+            {/* Sort Credits Select */}
+            <div className="relative flex-1 sm:flex-none">
+              <select
+                value={creditSort}
+                onChange={(e) => setCreditSort(e.target.value as CreditSortOption)}
+                className={`w-full sm:w-auto appearance-none rounded-lg border py-1.5 pl-2.5 pr-6 text-xs font-semibold shadow-2xs cursor-pointer transition-colors ${
+                  creditSort !== 'DEFAULT'
+                    ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold'
+                    : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400'
+                }`}
+                title="ترتيب المقررات حسب الساعات"
+              >
+                <option value="DEFAULT">🔢 الترتيب الافتراضي</option>
+                <option value="LOW_TO_HIGH">الساعات: الأقل للأعلى</option>
+                <option value="HIGH_TO_LOW">الساعات: الأعلى للأقل</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-1.5 text-slate-400">
+                <ChevronDown className="w-3 h-3" />
+              </div>
+            </div>
+
+            {/* Expand / Collapse All */}
+            <div className="flex items-center gap-1 shrink-0 border-l border-slate-200 pl-1.5">
+              <button
+                type="button"
+                onClick={expandAll}
+                className="px-2 py-1 text-[11px] font-bold text-slate-600 hover:text-emerald-700 hover:bg-slate-200/60 rounded transition-colors cursor-pointer"
+                title="توسيع كافة المقررات"
+              >
+                توسيع
+              </button>
+              <button
+                type="button"
+                onClick={collapseAll}
+                className="px-2 py-1 text-[11px] font-bold text-slate-600 hover:text-emerald-700 hover:bg-slate-200/60 rounded transition-colors cursor-pointer"
+                title="طي كافة المقررات"
+              >
+                طي
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Smart Status & Intelligence Toggles: Hide Completed + Eligible Only + Offered Only */}
+        <div className="flex items-center justify-between text-xs text-slate-500 pt-0.5 flex-wrap gap-2">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="font-bold text-slate-700 ml-1">
+              {selectedDeptInfo.name} ({filteredAndSortedCourses.length} مادة)
+            </span>
+
+            {/* Toggle: Hide Completed Courses */}
+            <button
+              type="button"
+              onClick={() => setHidePassed(prev => !prev)}
+              className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all border cursor-pointer flex items-center gap-1 ${
+                hidePassed
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+              }`}
+              title="إخفاء المقررات التي اجتزتها سابقاً بنجاح"
+            >
+              <CheckCircle2 className={`w-3 h-3 ${hidePassed ? 'text-emerald-600' : 'text-slate-400'}`} />
+              <span>إخفاء المجتازة</span>
+            </button>
+
+            {/* Toggle: Eligible Courses Only (Prerequisites Met) */}
+            <button
+              type="button"
+              onClick={() => setHideLocked(prev => !prev)}
+              className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all border cursor-pointer flex items-center gap-1 ${
+                hideLocked
+                  ? 'bg-indigo-50 text-indigo-900 border-indigo-300 shadow-2xs'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+              }`}
+              title="إخفاء المقررات المقفلة التي لم تجتز متطلباتها السابقة"
+            >
+              <Lock className={`w-3 h-3 ${hideLocked ? 'text-indigo-600' : 'text-slate-400'}`} />
+              <span>المؤهل لها فقط</span>
+            </button>
+
+            {/* Toggle: Show only courses with active sections */}
+            <button
+              type="button"
+              onClick={() => setOnlyOffered(prev => !prev)}
+              className={`px-2 py-1 rounded-md text-[11px] font-bold transition-all border cursor-pointer flex items-center gap-1 ${
+                onlyOffered
+                  ? 'bg-teal-50 text-teal-800 border-teal-300 shadow-2xs'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+              }`}
+              title="إظهار المقررات التي تحتوي على شُعب مطروحة للتسجيل فقط"
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${onlyOffered ? 'bg-teal-600' : 'bg-slate-300'}`} />
+              <span>الشُعب المطروحة</span>
+            </button>
+          </div>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setTimeFilter('ALL');
+                setCreditSort('DEFAULT');
+                setOnlyOffered(true);
+                setHidePassed(true);
+                setHideLocked(true);
+              }}
+              className="text-xs text-amber-700 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-md font-bold transition-colors cursor-pointer flex items-center gap-1"
+            >
+              <RotateCcw className="w-3 h-3" />
+              إعادة الضبط
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* ========================================================================= */}
+      {/* MAIN COURSE LIST: MAXIMUM VERTICAL SPACE, SPACIOUS & HIGH-CONTRAST CARDS  */}
+      {/* ========================================================================= */}
+      <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3 bg-slate-50/60">
+        {/* Notice when courses are hidden because they were passed */}
+        {completedInDeptCount > 0 && hidePassed && filteredAndSortedCourses.length > 0 && (
+          <div className="p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs flex items-center justify-between gap-2 shadow-2xs">
+            <span className="text-emerald-900 font-medium">
+              💡 تم إخفاء <strong>{completedInDeptCount}</strong> مقرر(ات) لاجتيازك إياها مسبقاً في هذا القسم.
+            </span>
+            <button
+              type="button"
+              onClick={() => setHidePassed(false)}
+              className="text-emerald-800 font-bold underline hover:text-emerald-950 shrink-0 cursor-pointer"
+            >
+              إظهارها
+            </button>
+          </div>
+        )}
+
+        {filteredAndSortedCourses.length === 0 ? (
+          <div className="text-center py-16 text-slate-400">
+            <BookOpen className="w-10 h-10 mx-auto text-slate-300 mb-2" />
+            {completedInDeptCount > 0 && hidePassed ? (
+              <div className="space-y-2">
+                <p className="text-sm font-bold text-slate-800">
+                  🎉 لقد اجتزت مقررات هذا القسم مسبقاً!
+                </p>
+                <p className="text-xs text-slate-500 max-w-[300px] mx-auto leading-relaxed">
+                  تم إخفاء <strong>{completedInDeptCount}</strong> مقرر(ات) مجتازة بنجاح في سجلك الأكاديمي.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setHidePassed(false)}
+                  className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 transition-all cursor-pointer shadow-2xs"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>معاينة المقررات المجتازة</span>
+                </button>
+              </div>
+            ) : (
+              <div>
+                <p className="text-sm font-bold text-slate-700">لا توجد مواد مطابقة للبحث</p>
+                <p className="text-xs text-slate-500 mt-1 max-w-[280px] mx-auto">
+                  {searchQuery
+                    ? `لم يتم العثور على مقررات مطابقة لـ "${searchQuery}" في ${selectedDeptInfo.name}.`
+                    : `لا توجد مواد في ${selectedDeptInfo.name} تطابق الفلاتر المحددة.`}
+                </p>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setTimeFilter('ALL');
+                      setCreditSort('DEFAULT');
+                    }}
+                    className="mt-3 text-xs font-bold text-emerald-700 hover:text-emerald-800 underline underline-offset-2 cursor-pointer"
+                  >
+                    مسح الفلاتر والبحث
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
         ) : (
-          /* 3. Cascading Display: Courses of selected department */
-          filteredCourses.map((course) => {
+          filteredAndSortedCourses.map((course) => {
             const isExpanded = !!expandedCourses[course.courseCode];
 
-            // Check if any section of this course is already enrolled
+            // Prerequisite & completion checks
+            const isCompleted = isCourseCompleted(course.courseCode, transcript);
+            const prereqResult = checkCoursePrerequisites(course.courseCode, transcript);
+            const isEligible = prereqResult.isMet;
+            const prereqText = prereqResult.prereqString || getCoursePrerequisites(course.courseCode);
+
+            // Check enrolled sections for this course
             const enrolledInCourse = enrolledSections.filter(
-              sec => sec.courseCode === course.courseCode
+              (sec) => sec.courseCode === course.courseCode
             );
             const isPartiallyEnrolled = enrolledInCourse.length > 0;
-            const matchingSlotSections = course.sections.filter(s =>
+            const matchingSlotSections = course.sections.filter((s) =>
               isSectionInTimeSlot(s, timeFilter)
             );
+            const freq = determineOfferingFrequency(course.courseCode);
 
             return (
               <div
                 key={course.courseCode}
-                className={`bg-white rounded-lg border transition-all ${
+                className={`bg-white rounded-xl border transition-all shadow-xs ${
                   isPartiallyEnrolled
-                    ? 'border-emerald-300 ring-1 ring-emerald-200 shadow-2xs'
-                    : 'border-slate-200 hover:border-slate-300 shadow-2xs'
+                    ? 'border-emerald-400 ring-2 ring-emerald-200/70 bg-emerald-50/10'
+                    : isExpanded
+                    ? 'border-emerald-400 shadow-md ring-1 ring-emerald-300/40'
+                    : 'border-slate-200 hover:border-slate-300 hover:shadow-sm'
                 }`}
               >
-                {/* Accordion Card Header */}
+                {/* Accordion Card Header - Large, legible, comfortable */}
                 <button
                   type="button"
                   onClick={() => toggleCourse(course.courseCode)}
-                  className="w-full text-left px-3.5 py-3 flex items-start justify-between gap-2 hover:bg-slate-50/80 transition-colors rounded-lg cursor-pointer"
+                  className="w-full text-left p-3.5 sm:p-4 flex items-start justify-between gap-3 hover:bg-slate-50/80 transition-colors rounded-xl cursor-pointer"
                 >
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className="font-mono font-bold text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800">
+                    {/* Top Badges Row */}
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
+                      <span className="font-mono font-black text-sm px-2.5 py-1 rounded-lg bg-slate-900 text-white tracking-wide shadow-2xs">
                         {course.courseCode}
                       </span>
-                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">
-                        {course.credits} Cr
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        {course.credits} ساعات (Cr)
                       </span>
-                      {(() => {
-                        const freq = determineOfferingFrequency(course.courseCode);
-                        return (
-                          <span
-                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                              freq === 'FALL_ONLY'
-                                ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                                : freq === 'SPRING_ONLY'
-                                ? 'bg-purple-100 text-purple-900 border border-purple-300'
-                                : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            }`}
-                            title={
-                              freq === 'FALL_ONLY'
-                                ? 'يطرح في فصل الخريف فقط (ترم واحد سنوياً)'
-                                : freq === 'SPRING_ONLY'
-                                ? 'يطرح في فصل الربيع فقط (ترم واحد سنوياً)'
-                                : 'متاح في فصلي الخريف والربيع (ترمين)'
-                            }
-                          >
-                            {freq === 'FALL_ONLY'
-                              ? 'ترم واحد (خريف)'
-                              : freq === 'SPRING_ONLY'
-                              ? 'ترم واحد (ربيع)'
-                              : 'ترمين'}
-                          </span>
-                        );
-                      })()}
-                      {CORE_GEN_ED_CODES.has(String(course.department).toUpperCase()) && (
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
-                          Gen-Ed Req
-                        </span>
-                      )}
-                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                        {course.sections.length === 0 ? 'No current sections' : `${course.sections.length} ${course.sections.length === 1 ? 'Sec' : 'Secs'}`}
+                      <span
+                        className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${
+                          freq === 'FALL_ONLY'
+                            ? 'bg-amber-100 text-amber-900 border-amber-300'
+                            : freq === 'SPRING_ONLY'
+                            ? 'bg-purple-100 text-purple-900 border-purple-300'
+                            : 'bg-teal-50 text-teal-800 border-teal-200'
+                        }`}
+                        title={
+                          freq === 'FALL_ONLY'
+                            ? 'يطرح في فصل الخريف فقط (ترم واحد سنوياً)'
+                            : freq === 'SPRING_ONLY'
+                            ? 'يطرح في فصل الربيع فقط (ترم واحد سنوياً)'
+                            : 'متاح في فصلي الخريف والربيع (ترمين)'
+                        }
+                      >
+                        {freq === 'FALL_ONLY'
+                          ? 'ترم واحد (خريف)'
+                          : freq === 'SPRING_ONLY'
+                          ? 'ترم واحد (ربيع)'
+                          : 'متاح ترمين'}
                       </span>
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200">
+                        {course.sections.length === 0
+                          ? 'لا توجد شعب حالية'
+                          : `${course.sections.length} ${course.sections.length === 1 ? 'شعبة' : 'شعب متاحة'}`}
+                      </span>
+
                       {timeFilter !== 'ALL' && (
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-300 capitalize">
-                          {matchingSlotSections.length} {timeFilter.toLowerCase()}
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300">
+                          {matchingSlotSections.length} تطابق الوقت
                         </span>
                       )}
+
+                      {isCompleted && (
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          مجتازة مسبقاً
+                        </span>
+                      )}
+
+                      {!isEligible && (
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-300 flex items-center gap-1" title={`المتطلب: ${prereqText}`}>
+                          <Lock className="w-3.5 h-3.5 text-rose-600" />
+                          غير مؤهل (يتطلب: {prereqResult.missingCodes.join(', ')})
+                        </span>
+                      )}
+
                       {isPartiallyEnrolled && (
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                          Enrolled ({enrolledInCourse.length})
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-600 text-white shadow-xs inline-flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          مسجل في جدولك ({enrolledInCourse.length})
                         </span>
                       )}
                     </div>
-                    <h3 className="text-xs font-semibold text-slate-800 truncate m-0">
+
+                    {/* Course Title - Big and bold, not truncated! */}
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug m-0">
                       {course.courseName}
                     </h3>
                   </div>
 
                   <div className="text-slate-400 hover:text-slate-600 pt-1 shrink-0">
                     {isExpanded ? (
-                      <ChevronDown className="w-4 h-4 text-slate-500" />
+                      <ChevronDown className="w-5 h-5 text-emerald-700" />
                     ) : (
-                      <ChevronRight className="w-4 h-4" />
+                      <ChevronRight className="w-5 h-5" />
                     )}
                   </div>
                 </button>
 
-                {/* Expanded Sections */}
+                {/* Expanded Sections Container */}
                 {isExpanded && (
-                  <div className="border-t border-slate-150 bg-slate-50/70 p-2.5 space-y-2">
-                    {course.sections.length === 0 && <p className="text-xs text-slate-500 p-2">Study-plan course. No sections in the current offering data.</p>}
-                    {course.sections.map((section) => {
-                      const paired = getPairedSection(section, course);
-                      const isEnrolled = enrolledSections.some(s => s.crn === section.crn);
-                      const isHovered =
-                        hoveredSectionCrn === section.crn ||
-                        (Boolean(pairedHoveredSectionCrn) && pairedHoveredSectionCrn === section.crn);
-                      const isMatchSlot = isSectionInTimeSlot(section, timeFilter);
+                  <div className="border-t border-slate-200 bg-slate-50/70 p-3 sm:p-4 space-y-3">
+                    {course.sections.length === 0 ? (
+                      <p className="text-xs text-slate-500 p-3 bg-white rounded-lg border border-slate-200 text-center">
+                        هذا المقرر مدرج في الخطة الدراسية، ولكن لا توجد شعب مطروحة له في هذا الفصل.
+                      </p>
+                    ) : (
+                      course.sections.map((section) => {
+                        const paired = getPairedSection(section, course);
+                        const isEnrolled = enrolledSections.some((s) => s.crn === section.crn);
+                        const isHovered =
+                          hoveredSectionCrn === section.crn ||
+                          (Boolean(pairedHoveredSectionCrn) && pairedHoveredSectionCrn === section.crn);
+                        const isMatchSlot = isSectionInTimeSlot(section, timeFilter);
 
-                      // Conflict analysis (including coupled co-requisite)
-                      const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
-                      const hasConflict = conflict.hasConflict && !isEnrolled;
+                        // Conflict check
+                        const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
+                        const hasConflict = conflict.hasConflict && !isEnrolled;
+                        const isClosed = section.status.toLowerCase() === 'closed';
 
-                      // Status check
-                      const isClosed = section.status.toLowerCase() === 'closed';
-
-                      return (
-                        <div
-                          key={section.crn}
-                          onMouseEnter={() => onHoverSection(section, course)}
-                          onMouseLeave={onLeaveSection}
-                          className={`p-2.5 rounded-md border text-xs transition-all ${
-                            isEnrolled
-                              ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-200'
-                              : hasConflict && isHovered
-                              ? 'bg-red-50 border-[#ea4335] shadow-xs'
-                              : isHovered
-                              ? 'bg-blue-50/80 border-blue-400 shadow-xs'
-                              : timeFilter !== 'ALL' && isMatchSlot
-                              ? 'bg-emerald-50/30 border-emerald-300 shadow-2xs'
-                              : timeFilter !== 'ALL' && !isMatchSlot
-                              ? 'bg-white border-slate-200 opacity-60 hover:opacity-100'
-                              : 'bg-white border-slate-200 hover:border-slate-300'
-                          }`}
-                        >
-                          {/* Top row: Section code, Type, CRN, Status */}
-                          <div className="flex items-center justify-between gap-1.5 mb-1.5 flex-wrap">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-bold text-xs text-slate-900">
-                                {section.section}
-                              </span>
-                              <span
-                                className={`text-[10px] font-semibold px-1.5 py-0.2 rounded border ${
-                                  section.type.toLowerCase().includes('lab')
-                                    ? 'bg-amber-100 text-amber-900 border-amber-300'
-                                    : section.type.toLowerCase().includes('tut')
-                                    ? 'bg-purple-100 text-purple-900 border-purple-300'
-                                    : 'bg-blue-50 text-blue-800 border-blue-200'
-                                }`}
-                              >
-                                {section.type}
-                              </span>
-                              {paired && (
+                        return (
+                          <div
+                            key={section.crn}
+                            onMouseEnter={() => onHoverSection(section, course)}
+                            onMouseLeave={onLeaveSection}
+                            className={`p-3.5 sm:p-4 rounded-xl border-2 transition-all ${
+                              isEnrolled
+                                ? 'bg-emerald-50/90 border-emerald-400 ring-2 ring-emerald-200 shadow-sm'
+                                : hasConflict && isHovered
+                                ? 'bg-red-50 border-red-500 shadow-md'
+                                : isHovered
+                                ? 'bg-blue-50/90 border-blue-400 shadow-md ring-2 ring-blue-100'
+                                : timeFilter !== 'ALL' && isMatchSlot
+                                ? 'bg-emerald-50/40 border-emerald-300 shadow-xs'
+                                : timeFilter !== 'ALL' && !isMatchSlot
+                                ? 'bg-white border-slate-200 opacity-60 hover:opacity-100'
+                                : 'bg-white border-slate-200 hover:border-slate-300 shadow-xs'
+                            }`}
+                          >
+                            {/* Top row: Section Code, Type, CRN, Status */}
+                            <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="font-black text-sm text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-300">
+                                  {section.section}
+                                </span>
                                 <span
-                                  className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1"
-                                  title={`Coupled with ${paired.section} (${paired.type})`}
+                                  className={`text-xs font-bold px-2 py-0.5 rounded-md border ${
+                                    section.type.toLowerCase().includes('lab')
+                                      ? 'bg-amber-100 text-amber-900 border-amber-300'
+                                      : section.type.toLowerCase().includes('tut')
+                                      ? 'bg-purple-100 text-purple-900 border-purple-300'
+                                      : 'bg-blue-100 text-blue-900 border-blue-300'
+                                  }`}
                                 >
-                                  <Link2 className="w-2.5 h-2.5" />
-                                  Pairs with {paired.section.replace(/-(LEC|TUT|LAB)/i, '')}
+                                  {section.type}
                                 </span>
-                              )}
-                              {timeFilter !== 'ALL' && isMatchSlot && (
-                                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-0.5">
-                                  <Clock className="w-2.5 h-2.5" />
-                                  Matches Time
-                                </span>
-                              )}
-                              {timeFilter !== 'ALL' && !isMatchSlot && (
-                                <span className="text-[10px] font-normal px-1.5 py-0.2 rounded bg-slate-100 text-slate-500 border border-slate-200">
-                                  Other Time
-                                </span>
-                              )}
-                              <span className="font-mono text-[10px] text-slate-500">
-                                CRN: {section.crn}
-                              </span>
-                            </div>
-
-                            <span
-                              className={`text-[10px] font-bold px-1.5 py-0.5 rounded capitalize ${
-                                isClosed
-                                  ? 'bg-red-100 text-red-700 border border-red-200'
-                                  : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                              }`}
-                            >
-                              {section.status}
-                            </span>
-                          </div>
-
-                          {/* Details: Days & Time, Room, Instructor */}
-                          <div className="grid grid-cols-1 gap-1 text-[11px] text-slate-600 mb-2">
-                            <div className="flex items-center gap-1.5 text-slate-800 font-medium">
-                              <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span>
-                                {section.days.length > 0
-                                  ? section.days.join(', ')
-                                  : 'Schedule TBA'}
-                                {section.startTime !== 'TBA' && (
-                                  <span className="font-mono font-semibold ml-1 text-slate-900">
-                                    ({section.startTime} - {section.endTime})
+                                {paired && (
+                                  <span
+                                    className="text-xs font-semibold px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1"
+                                    title={`مرتبطة مع ${paired.section} (${paired.type})`}
+                                  >
+                                    <Link2 className="w-3 h-3" />
+                                    مرتبطة مع {paired.section.replace(/-(LEC|TUT|LAB)/i, '')}
                                   </span>
                                 )}
+                                <span className="font-mono text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                                  CRN: {section.crn}
+                                </span>
+                              </div>
+
+                              <span
+                                className={`text-xs font-bold px-2.5 py-0.5 rounded-md capitalize ${
+                                  isClosed
+                                    ? 'bg-red-100 text-red-700 border border-red-200'
+                                    : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                                }`}
+                              >
+                                {isClosed ? 'مغلقة (Closed)' : 'متاحة (Open)'}
                               </span>
                             </div>
 
-                            <div className="flex items-center gap-1.5">
-                              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span className="truncate">{section.room}</span>
+                            {/* Section Details: Days & Time, Room, Instructor */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 mb-3">
+                              <div className="flex items-center gap-2">
+                                <Clock className="w-4 h-4 text-emerald-700 shrink-0" />
+                                <span className="font-bold text-slate-900 bg-emerald-50 px-2 py-1 rounded-md border border-emerald-200">
+                                  {section.days.length > 0 ? section.days.join(', ') : 'Schedule TBA'}
+                                  {section.startTime !== 'TBA' && (
+                                    <span className="font-mono ml-1 text-emerald-950">
+                                      ({section.startTime} - {section.endTime})
+                                    </span>
+                                  )}
+                                </span>
+                              </div>
+
+                              <div className="flex items-center gap-2">
+                                <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
+                                <span className="font-medium text-slate-800 truncate">
+                                  القاعة: <strong>{section.room}</strong>
+                                </span>
+                              </div>
+
+                              <div className="flex items-center gap-2 sm:col-span-2">
+                                <User className="w-4 h-4 text-slate-400 shrink-0" />
+                                <span className="font-semibold text-slate-800">
+                                  أستاذ المقرر: <strong>{section.instructor}</strong>
+                                </span>
+                              </div>
+
+                              {section.notes && (
+                                <div className="sm:col-span-2 text-[11px] text-slate-500 italic">
+                                  ملاحظة: {section.notes}
+                                </div>
+                              )}
                             </div>
 
-                            <div className="flex items-center gap-1.5">
-                              <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span className="truncate text-slate-700" title={section.instructor}>
-                                {section.instructor}
-                              </span>
-                            </div>
-
-                            {section.notes && (
-                              <div className="text-[10px] text-slate-500 italic mt-0.5">
-                                Note: {section.notes}
+                            {/* Conflict Warning Banner */}
+                            {hasConflict && (
+                              <div className="mb-3 p-2.5 rounded-lg bg-red-50 border border-red-300 flex items-start gap-2 text-xs text-red-800">
+                                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                                <div className="font-semibold leading-relaxed">
+                                  {conflict.conflictReason ||
+                                    `يوجد تعارض في الوقت مع: ${conflict.conflictingCourse} (${conflict.conflictingSection})`}
+                                </div>
                               </div>
                             )}
-                          </div>
 
-                          {/* Dynamic Conflict Warning Banner (shows paired conflict if any) */}
-                          {hasConflict && (
-                            <div className="mb-2 p-1.5 rounded bg-[#fce8e6] border border-[#ea4335]/30 flex items-start gap-1.5 text-[11px] text-[#b3261e]">
-                              <AlertTriangle className="w-3.5 h-3.5 text-[#ea4335] shrink-0 mt-0.5" />
-                              <span className="font-medium leading-snug">
-                                {conflict.conflictReason || `Conflicts with ${conflict.conflictingCourse} - ${conflict.conflictingSection}`}
-                              </span>
+                            {/* Action Buttons: Add or Drop */}
+                            <div className="space-y-2 pt-1 border-t border-slate-100">
+                              {isEnrolled ? (
+                                <button
+                                  type="button"
+                                  onClick={() => onDropSection(section.crn)}
+                                  className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs sm:text-sm font-bold bg-red-50 text-red-700 hover:bg-red-100 border border-red-300 transition-all cursor-pointer shadow-2xs"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                  <span>
+                                    {paired
+                                      ? `حذف الشعبة والشعبة المرتبطة (${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})`
+                                      : 'حذف الشعبة من جدولك (Drop Section)'}
+                                  </span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  disabled={hasConflict || isClosed || isCompleted || !isEligible}
+                                  onClick={() => onSelectSection(section, course)}
+                                  className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm ${
+                                    isCompleted
+                                      ? 'bg-slate-100 text-slate-500 border border-slate-200 cursor-not-allowed'
+                                      : !isEligible
+                                      ? 'bg-rose-50 text-rose-700 border border-rose-200 cursor-not-allowed'
+                                      : hasConflict
+                                      ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                                      : isClosed
+                                      ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-700/20 active:scale-[0.99] cursor-pointer'
+                                  }`}
+                                  title={
+                                    hasConflict
+                                      ? conflict.conflictReason || `تعارض زمني مع ${conflict.conflictingCourse}`
+                                      : isClosed
+                                      ? 'الشعبة مغلقة'
+                                      : paired
+                                      ? `إضافة الشعبة والشعبة المرتبطة ${paired.section} للجدول`
+                                      : 'إضافة الشعبة للجدول الدراسي'
+                                  }
+                                >
+                                  <Plus className="w-4 h-4 stroke-[2.5]" />
+                                  <span>
+                                    {isCompleted
+                                      ? 'تم اجتياز هذا المقرر مسبقاً (Completed)'
+                                      : !isEligible
+                                      ? `مقفلة: يجب اجتياز (${prereqResult.missingCodes.join(', ')}) أولاً`
+                                      : hasConflict
+                                      ? 'لا يمكن الإضافة (يوجد تعارض زمني)'
+                                      : isClosed
+                                      ? 'الشعبة مغلقة'
+                                      : paired
+                                      ? `إضافة الشعبة + المختبر المرتبط (${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})`
+                                      : 'إضافة الشعبة إلى الجدول (Add Section)'}
+                                  </span>
+                                </button>
+                              )}
+
+                              {isClosed && onOpenOverridePetition && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onOpenOverridePetition(
+                                      course.courseCode,
+                                      course.courseName,
+                                      section.crn
+                                    )
+                                  }
+                                  className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition-colors cursor-pointer shadow-2xs"
+                                  title="تقديم طلب استثناء سعة لرئيس القسم"
+                                >
+                                  <FileText className="w-3.5 h-3.5 text-amber-700" />
+                                  <span>تقديم طلب استثناء سعة (Capacity Override Petition)</span>
+                                </button>
+                              )}
                             </div>
-                          )}
-
-                          {/* Actions: Select/Add or Drop Button */}
-                          <div className="flex items-center justify-end gap-2 pt-1 border-t border-slate-100">
-                            {isEnrolled ? (
-                              <button
-                                type="button"
-                                onClick={() => onDropSection(section.crn)}
-                                className="w-full flex items-center justify-center gap-1 py-1 px-2.5 rounded text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition-colors cursor-pointer"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                                <span>{paired ? `Drop Section (+ ${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})` : 'Drop Section'}</span>
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                disabled={hasConflict || isClosed}
-                                onClick={() => onSelectSection(section, course)}
-                                className={`w-full flex items-center justify-center gap-1 py-1 px-3 rounded text-xs font-bold transition-all ${
-                                  hasConflict
-                                    ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                                    : isClosed
-                                    ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                                    : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs hover:shadow active:scale-[0.99] cursor-pointer'
-                                }`}
-                                title={
-                                  hasConflict
-                                    ? conflict.conflictReason || `Cannot add: Conflicts with ${conflict.conflictingCourse} - ${conflict.conflictingSection}`
-                                    : isClosed
-                                    ? 'Section is closed'
-                                    : paired
-                                    ? `Add ${section.section} and paired ${paired.section} to schedule`
-                                    : 'Add section to your weekly schedule'
-                                }
-                              >
-                                <Plus className="w-3.5 h-3.5" />
-                                <span>
-                                  {hasConflict
-                                    ? conflict.conflictReason?.startsWith('Cannot add')
-                                      ? conflict.conflictReason
-                                      : `Conflicts with ${conflict.conflictingCourse} - ${conflict.conflictingSection}`
-                                    : isClosed
-                                    ? 'Closed'
-                                    : paired
-                                    ? `Select Section (+ ${paired.section.replace(/-(LEC|TUT|LAB)/i, '')})`
-                                    : 'Select Section'}
-                                </span>
-                              </button>
-                            )}
-                            {isClosed && onOpenOverridePetition && (
-                              <button
-                                type="button"
-                                onClick={() => onOpenOverridePetition(course.courseCode, course.courseName, section.crn)}
-                                className="w-full flex items-center justify-center gap-1.5 py-1 px-2.5 rounded text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition-colors cursor-pointer mt-1.5 shadow-2xs"
-                                title="Submit Department Chair Capacity Override Petition"
-                              >
-                                <FileText className="w-3.5 h-3.5 text-amber-700" />
-                                <span>طلب استثناء سعة (Chair Override)</span>
-                              </button>
-                            )}
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })
+                    )}
                   </div>
                 )}
               </div>

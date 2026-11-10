@@ -5,6 +5,610 @@ import { normalizeCourseCode } from '../utils/studyPlan';
 const TRANSCRIPT_STORAGE_PREFIX = 'upm_transcript_';
 
 export const DEMO_TRANSCRIPTS: Record<string, StudentTranscript> = {
+    // AI Major Senior Transcript Record
+  '441000001': {
+    studentId: '441000001',
+    studentName: 'Senior AI Student',
+    major: 'B.Sc.In Artificial intelligenc',
+    department: 'AI',
+    college: 'College of Computer and Cyber Sciences',
+    degree: 'B.Sc.In Artificial intelligenc (BSCAI)',
+    admitTerm: 'Fall 2021-2022',
+    academicStanding: 'Good Standing',
+    cumulativeGpa: 3.22,
+    totalCreditsEarned: 126,
+    terms: [
+      {
+            "termId": "term-1",
+            "termName": "Acad Year 2021 - 2022 Fall",
+            "academicYear": "Preparatory Year",
+            "level": 1,
+            "termGpa": 3.22,
+            "termCreditsEarned": 4,
+            "courses": [
+                  {
+                        "courseCode": "ENGL 000",
+                        "courseTitle": "English for Beginners",
+                        "credits": 4,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2021 - 2022 Fall",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-2",
+            "termName": "Acad Year 2021 - 2022 Spring",
+            "academicYear": "Preparatory Year",
+            "level": 2,
+            "termGpa": 3.22,
+            "termCreditsEarned": 12,
+            "courses": [
+                  {
+                        "courseCode": "ENGL 001",
+                        "courseTitle": "Preparatory English  I",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2021 - 2022 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "ENGL 002",
+                        "courseTitle": "Preparatory English II",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2021 - 2022 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "MATH 001",
+                        "courseTitle": "Preparatory Math for Science I",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2021 - 2022 Spring",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-3",
+            "termName": "Acad Year 2022 - 2023 Fall",
+            "academicYear": "Preparatory Year",
+            "level": 3,
+            "termGpa": 3.22,
+            "termCreditsEarned": 15,
+            "courses": [
+                  {
+                        "courseCode": "ENGL 003",
+                        "courseTitle": "Preparatory English III",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2022 - 2023 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "ENGL 004",
+                        "courseTitle": "Preparatory English IV",
+                        "credits": 4,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2022 - 2023 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "MATH 002",
+                        "courseTitle": "Preparatory Math for ScienceII",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2022 - 2023 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "PCS 001",
+                        "courseTitle": "Preparatory Computer Skills",
+                        "credits": 3,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2022 - 2023 Fall",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-4",
+            "termName": "Acad Year 2022 - 2023 Spring",
+            "academicYear": "Year 2",
+            "level": 4,
+            "termGpa": 3.22,
+            "termCreditsEarned": 15,
+            "courses": [
+                  {
+                        "courseCode": "CS 111",
+                        "courseTitle": "Introduction to Computing and",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2022 - 2023 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "ENGL 005",
+                        "courseTitle": "Preparatory English V",
+                        "credits": 4,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2022 - 2023 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "GSOS 214",
+                        "courseTitle": "Work and Society",
+                        "credits": 3,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2022 - 2023 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "MATH 101",
+                        "courseTitle": "Calculus I",
+                        "credits": 4,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2022 - 2023 Spring",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-5",
+            "termName": "Acad Year 2023 - 2024 Fall",
+            "academicYear": "Year 3",
+            "level": 5,
+            "termGpa": 3.22,
+            "termCreditsEarned": 14,
+            "courses": [
+                  {
+                        "courseCode": "CS 112",
+                        "courseTitle": "Object Oriented Programming",
+                        "credits": 4,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2023 - 2024 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "ENGL 101",
+                        "courseTitle": "First Year Composition",
+                        "credits": 3,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2023 - 2024 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "GIAS 102",
+                        "courseTitle": "Arabic Language Skills",
+                        "credits": 3,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2023 - 2024 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "MATH 102",
+                        "courseTitle": "Calculus II",
+                        "credits": 4,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2023 - 2024 Fall",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-6",
+            "termName": "Acad Year 2023 - 2024 Spring",
+            "academicYear": "Year 3",
+            "level": 6,
+            "termGpa": 3.22,
+            "termCreditsEarned": 15,
+            "courses": [
+                  {
+                        "courseCode": "AI 372",
+                        "courseTitle": "Ethics and Professionalism",
+                        "credits": 2,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2023 - 2024 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "CS 232",
+                        "courseTitle": "Computer Networks",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2023 - 2024 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "MATH 204",
+                        "courseTitle": "Linear Algebra",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2023 - 2024 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "SE 262",
+                        "courseTitle": "Software Engineering",
+                        "credits": 3,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2023 - 2024 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "STAT 232",
+                        "courseTitle": "Probability and Statistics",
+                        "credits": 3,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2023 - 2024 Spring",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-7",
+            "termName": "Acad Year 2024 - 2025 Fall",
+            "academicYear": "Year 4",
+            "level": 7,
+            "termGpa": 3.22,
+            "termCreditsEarned": 21,
+            "courses": [
+                  {
+                        "courseCode": "AI 305",
+                        "courseTitle": "Intro to Machine Learning",
+                        "credits": 4,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2024 - 2025 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 361",
+                        "courseTitle": "Image Processing",
+                        "credits": 4,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2024 - 2025 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 381",
+                        "courseTitle": "Artificial Intelligence I",
+                        "credits": 3,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2024 - 2025 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "CS 351",
+                        "courseTitle": "Fundamental of Database System",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2024 - 2025 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "GIAS 101",
+                        "courseTitle": "Islamic Culture",
+                        "credits": 3,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2024 - 2025 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "MATH 201",
+                        "courseTitle": "Differential Equation",
+                        "credits": 3,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2024 - 2025 Fall",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-8",
+            "termName": "Acad Year 2024 - 2025 Spring",
+            "academicYear": "Year 4",
+            "level": 8,
+            "termGpa": 3.22,
+            "termCreditsEarned": 21,
+            "courses": [
+                  {
+                        "courseCode": "AI 306",
+                        "courseTitle": "Data Mining",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2024 - 2025 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 382",
+                        "courseTitle": "Artificial Intelligence II",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2024 - 2025 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 385",
+                        "courseTitle": "Introduction to Computer Visio",
+                        "credits": 4,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2024 - 2025 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 407",
+                        "courseTitle": "Introduction to Robotics",
+                        "credits": 4,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2024 - 2025 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 417",
+                        "courseTitle": "Introduction Deep Learning",
+                        "credits": 4,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2024 - 2025 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "FC 112",
+                        "courseTitle": "Introduction to Cyber Security",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2024 - 2025 Spring",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-9",
+            "termName": "Acad Year 2024 - 2025 Summer",
+            "academicYear": "Year 4",
+            "level": 9,
+            "termGpa": 3.22,
+            "termCreditsEarned": 7,
+            "courses": [
+                  {
+                        "courseCode": "CS 201",
+                        "courseTitle": "Introduction to Discrete Syste",
+                        "credits": 3,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2024 - 2025 Summer",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "CS 211",
+                        "courseTitle": "Data Structures and Algorithms",
+                        "credits": 4,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2024 - 2025 Summer",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-10",
+            "termName": "Acad Year 2025 - 2026 Fall",
+            "academicYear": "Year 4",
+            "level": 10,
+            "termGpa": 3.22,
+            "termCreditsEarned": 20,
+            "courses": [
+                  {
+                        "courseCode": "AI 438",
+                        "courseTitle": "Selected topics in Data Scienc",
+                        "credits": 2,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2025 - 2026 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 491",
+                        "courseTitle": "Capstone project I",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 495",
+                        "courseTitle": "Advance Deep Learn for Visual",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "CS 485",
+                        "courseTitle": "Bioinformatics Algorithms",
+                        "credits": 3,
+                        "grade": "D+",
+                        "points": 3.0,
+                        "term": "Acad Year 2025 - 2026 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "GHAL 222",
+                        "courseTitle": "History of KSA from Foundation",
+                        "credits": 3,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "MATH 303",
+                        "courseTitle": "Numerical Methods",
+                        "credits": 3,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Fall",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "PHYS 111",
+                        "courseTitle": "Principles of Physics",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Fall",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-11",
+            "termName": "Acad Year 2025 - 2026 Spring",
+            "academicYear": "Year 4",
+            "level": 11,
+            "termGpa": 3.22,
+            "termCreditsEarned": 19,
+            "courses": [
+                  {
+                        "courseCode": "AI 312",
+                        "courseTitle": "Natural Language Processing",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 483",
+                        "courseTitle": "Agentic AI",
+                        "credits": 3,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "AI 492",
+                        "courseTitle": "Capstone project II",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "CS 221",
+                        "courseTitle": "Fundamentals of Operating Syst",
+                        "credits": 4,
+                        "grade": "C+",
+                        "points": 3.0,
+                        "term": "Acad Year 2025 - 2026 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "CS 317",
+                        "courseTitle": "Web Application Development",
+                        "credits": 3,
+                        "grade": "B+",
+                        "points": 3.5,
+                        "term": "Acad Year 2025 - 2026 Spring",
+                        "status": "Passed"
+                  },
+                  {
+                        "courseCode": "ENGL 102",
+                        "courseTitle": "Introduction to Report Writing",
+                        "credits": 3,
+                        "grade": "A",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Spring",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-12",
+            "termName": "Acad Year 2025 - 2026 Summer",
+            "academicYear": "Year 4",
+            "level": 12,
+            "termGpa": 3.22,
+            "termCreditsEarned": 1,
+            "courses": [
+                  {
+                        "courseCode": "AI 394",
+                        "courseTitle": "Summer Practical Training",
+                        "credits": 1,
+                        "grade": "A+",
+                        "points": 4.0,
+                        "term": "Acad Year 2025 - 2026 Summer",
+                        "status": "Passed"
+                  }
+            ]
+      },
+      {
+            "termId": "term-13",
+            "termName": "Acad Year 2026 - 2027 Fall",
+            "academicYear": "Year 4",
+            "level": 13,
+            "termGpa": 3.22,
+            "termCreditsEarned": 0,
+            "courses": [
+                  {
+                        "courseCode": "AI 418",
+                        "courseTitle": "Human Computer Interaction",
+                        "credits": 3,
+                        "grade": "IP",
+                        "points": 0.0,
+                        "term": "Acad Year 2026 - 2027 Fall",
+                        "status": "In Progress"
+                  },
+                  {
+                        "courseCode": "ENGL 201",
+                        "courseTitle": "Technical Writing",
+                        "credits": 3,
+                        "grade": "IP",
+                        "points": 0.0,
+                        "term": "Acad Year 2026 - 2027 Fall",
+                        "status": "In Progress"
+                  }
+            ]
+      }
+],
+  },
   // Abdulrahman Al-Ghamdi (AI Major, Senior / Level 5)
   '441019283': {
     studentId: '441019283',
@@ -313,7 +917,9 @@ export const transcriptService = {
     try {
       const stored = localStorage.getItem(key);
       if (stored) {
-        return JSON.parse(stored) as StudentTranscript;
+        const parsed = JSON.parse(stored) as StudentTranscript;
+
+        return parsed;
       }
     } catch (e) {
       console.warn('Failed reading transcript from storage', e);

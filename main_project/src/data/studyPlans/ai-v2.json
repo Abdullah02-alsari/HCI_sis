@@ -106,7 +106,7 @@
           "title": "Software Engineering",
           "credits": 3,
           "prerequisites": "",
-          "corequisites": "CS112",
+          "corequisites": "CS 112",
           "kind": "course",
           "id": "ai-v2:level-2:5"
         }
@@ -121,7 +121,7 @@
           "code": "MATH 201",
           "title": "Differential Equations",
           "credits": 3,
-          "prerequisites": "Math102",
+          "prerequisites": "MATH 102",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-3:1"
@@ -234,7 +234,7 @@
           "code": "MATH 303",
           "title": "Numerical Methods",
           "credits": 3,
-          "prerequisites": "Math201",
+          "prerequisites": "MATH 201",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-5:1"
@@ -243,7 +243,7 @@
           "code": "AI 418",
           "title": "Human Computer Interaction",
           "credits": 3,
-          "prerequisites": "AI381, SE262",
+          "prerequisites": "AI 381, SE 262",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-5:2"
@@ -286,7 +286,7 @@
           "code": "AI 385",
           "title": "Introduction to Computer Vision",
           "credits": 4,
-          "prerequisites": "AI361",
+          "prerequisites": "AI 361",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-6:1"
@@ -295,7 +295,7 @@
           "code": "AI 407",
           "title": "Introduction to Robotics",
           "credits": 4,
-          "prerequisites": "AI305",
+          "prerequisites": "AI 305",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-6:2"
@@ -304,7 +304,7 @@
           "code": "AI 417",
           "title": "Introduction Deep Learning",
           "credits": 4,
-          "prerequisites": "AI305",
+          "prerequisites": "AI 305",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-6:3"
@@ -322,7 +322,7 @@
           "code": "AI 306",
           "title": "Data Mining",
           "credits": 3,
-          "prerequisites": "AI305",
+          "prerequisites": "AI 305",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-6:5"
@@ -355,7 +355,7 @@
           "code": "AI 491",
           "title": "Capstone Project I",
           "credits": 3,
-          "prerequisites": "AI417",
+          "prerequisites": "AI 417",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-7:1"
@@ -391,7 +391,7 @@
           "code": "AI 438",
           "title": "Selected Topics in Data Science",
           "credits": 2,
-          "prerequisites": "AI306",
+          "prerequisites": "AI 306",
           "corequisites": "",
           "kind": "course",
           "id": "ai-v2:level-7:5"

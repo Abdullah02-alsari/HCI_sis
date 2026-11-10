@@ -56,7 +56,7 @@
         "crn": "6106",
         "section": "L02-LEC",
         "type": "Lecture",
-        "status": "closed",
+        "status": "open",
         "days": ["Monday", "Wednesday"],
         "startTime": "14:35",
         "endTime": "15:50",

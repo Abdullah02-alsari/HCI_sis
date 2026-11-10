@@ -7,12 +7,7 @@ const SCHEDULE_STORAGE_PREFIX = 'upm_schedule_';
  * Default initial schedules by student ID for demonstration:
  */
 const DEFAULT_STUDENT_SCHEDULES: Record<string, string[]> = {
-  // Abdulrahman Al-Ghamdi (AI Major): AI 305 (L01, LB01) + SE 311 (L01)
-  '441019283': ['1823', '2226', '2197'],
-  // Sara Al-Otaibi (SE Major): SE 311 (L01) + SE 323 (L01, LB01)
-  '442005511': ['2197', '2199', '2201'],
-  // Faisal Al-Harbi (CS Major): AI 305 (L01)
-  '443007890': ['1823'],
+  // Start of semester: students start with empty schedule (0 Cr)
 };
 
 /**

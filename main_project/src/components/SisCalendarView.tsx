@@ -32,6 +32,10 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
   onViewModeChange,
 }) => {
   const [showEveningHours, setShowEveningHours] = useState(false);
+  // Mobile Schedule View State
+  const [mobileScheduleMode, setMobileScheduleMode] = useState<'cards' | 'grid' | 'list'>('cards');
+  const [mobileDay, setMobileDay] = useState<DayName | 'All'>('All');
+
 
   // SIS Display Preferences
   const [showAmPm, setShowAmPm] = useState(false);
@@ -131,8 +135,98 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
 
   return (
     <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+      {/* Mobile-Only Intuitive View Switcher & Day Tabs (Hidden on Desktop) */}
+      <div className="md:hidden bg-slate-900 text-white p-3 border-b border-slate-800 space-y-2.5">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+            <CalendarIcon className="w-4 h-4 text-emerald-400" />
+            جدول المحاضرات (Mobile Schedule)
+          </span>
+          <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full font-bold">
+            {enrolledSections.length} شعب مسجلة
+          </span>
+        </div>
+
+        {/* View Mode Switcher on Mobile: Cards vs Grid vs List */}
+        <div className="flex items-center bg-slate-800/90 rounded-lg p-1 border border-slate-700/60 text-xs">
+          <button
+            type="button"
+            onClick={() => setMobileScheduleMode('cards')}
+            className={`flex-1 py-1.5 px-2 rounded-md font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
+              mobileScheduleMode === 'cards'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            <span>📱 بطاقات يومية</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileScheduleMode('grid')}
+            className={`flex-1 py-1.5 px-2 rounded-md font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
+              mobileScheduleMode === 'grid'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            <span>📅 الشبكة</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileScheduleMode('list')}
+            className={`flex-1 py-1.5 px-2 rounded-md font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
+              mobileScheduleMode === 'list'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            <span>📑 قائمة</span>
+          </button>
+        </div>
+
+        {/* Day Filter Pills for Cards Mode */}
+        {mobileScheduleMode === 'cards' && (
+          <div className="flex items-center gap-1 overflow-x-auto pb-1 pt-0.5 scrollbar-none text-[11px]">
+            <button
+              type="button"
+              onClick={() => setMobileDay('All')}
+              className={`px-2.5 py-1 rounded-full font-bold shrink-0 transition-colors cursor-pointer ${
+                mobileDay === 'All'
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              جميع الأيام
+            </button>
+            {DAYS.map((day) => {
+              const dayAr = day === 'Sunday' ? 'الأحد' : day === 'Monday' ? 'الإثنين' : day === 'Tuesday' ? 'الثلاثاء' : day === 'Wednesday' ? 'الأربعاء' : 'الخميس';
+              const dayCount = enrolledSections.filter(s => s.days.includes(day)).length;
+              return (
+                <button
+                  key={day}
+                  type="button"
+                  onClick={() => setMobileDay(day)}
+                  className={`px-2.5 py-1 rounded-full font-semibold shrink-0 transition-colors flex items-center gap-1 cursor-pointer ${
+                    mobileDay === day
+                      ? 'bg-emerald-500 text-white font-bold'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  }`}
+                >
+                  <span>{dayAr}</span>
+                  {dayCount > 0 && (
+                    <span className="w-4 h-4 rounded-full bg-white/20 text-[9px] flex items-center justify-center">
+                      {dayCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
       {/* Header with Visual Parity: "My Class Schedule" & Radio buttons */}
-      <div className="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div className="hidden md:flex bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <CalendarIcon className="w-5 h-5 text-slate-700" />
           <h2 className="text-base font-bold text-slate-900 tracking-tight m-0">
@@ -196,7 +290,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
 
       {/* Classic SIS Display Preferences & Day Filters Bar */}
       {viewMode === 'calendar' && (
-        <div className="bg-slate-50 border-b border-slate-200 px-5 py-2.5 text-slate-700 select-none">
+        <div className="hidden md:block bg-slate-50 border-b border-slate-200 px-5 py-2.5 text-slate-700 select-none">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs max-w-3xl">
             {/* Column 1 (Display options) */}
             <div className="space-y-1">
@@ -298,6 +392,119 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
         </div>
       )}
 
+            {/* MOBILE CARDS VIEW (Displayed on mobile when mobileScheduleMode === 'cards') */}
+      <div className={`${mobileScheduleMode === 'cards' ? 'block md:hidden' : 'hidden'} flex-1 p-3 overflow-y-auto bg-slate-100 space-y-3`}>
+        {enrolledSections.length === 0 ? (
+          <div className="text-center py-12 px-4 bg-white rounded-xl border border-dashed border-slate-300">
+            <CalendarIcon className="w-10 h-10 mx-auto text-slate-400 mb-2" />
+            <p className="font-bold text-slate-800 text-sm">لم تقم بإضافة مواد للجدول بعد</p>
+            <p className="text-xs text-slate-500 mt-1">
+              اختر المواد والشعب من قائمة (المواد المتاحة) في الأعلى لإضافتها لجدولك.
+            </p>
+          </div>
+        ) : (
+          (() => {
+            const daysToRender: DayName[] = mobileDay === 'All' ? [...DAYS] : [mobileDay];
+            let renderedAny = false;
+
+            const content = daysToRender.map((d) => {
+              const dayAr = d === 'Sunday' ? 'الأحد' : d === 'Monday' ? 'الإثنين' : d === 'Tuesday' ? 'الثلاثاء' : d === 'Wednesday' ? 'الأربعاء' : 'الخميس';
+              const daySections = enrolledSections.filter(s => s.days.includes(d));
+              if (daySections.length === 0) {
+                if (mobileDay !== 'All') {
+                  return (
+                    <div key={d} className="text-center py-10 bg-white rounded-xl border border-slate-200 text-slate-500 text-xs">
+                      🌴 لا توجد محاضرات مسجلة يوم {dayAr}
+                    </div>
+                  );
+                }
+                return null;
+              }
+
+              renderedAny = true;
+              return (
+                <div key={d} className="space-y-2">
+                  <div className="flex items-center justify-between px-1">
+                    <span className="text-xs font-bold text-slate-800 bg-slate-200/80 px-2.5 py-0.5 rounded-md">
+                      📅 {dayAr} ({d})
+                    </span>
+                    <span className="text-[11px] text-slate-500 font-semibold font-mono">
+                      {daySections.length} محاضرات
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    {daySections.map((sec) => (
+                      <div
+                        key={`${sec.crn}-${d}`}
+                        className="bg-white rounded-xl p-3.5 border-l-4 border-l-emerald-600 border border-slate-200 shadow-xs space-y-2 text-slate-800"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="font-mono font-extrabold text-sm text-slate-900">
+                                {sec.courseCode}
+                              </span>
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                {sec.type} · {sec.section}
+                              </span>
+                              {sec.credits > 0 && (
+                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">
+                                  {sec.credits} Cr
+                                </span>
+                              )}
+                            </div>
+                            <h4 className="text-xs font-bold text-slate-700 mt-1 leading-snug">
+                              {sec.courseName}
+                            </h4>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => onDropSection(sec.crn)}
+                            className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer shrink-0"
+                            title="Drop Section"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                          <div className="flex items-center gap-1.5 text-slate-600 font-mono font-medium">
+                            <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span>{sec.startTime} - {sec.endTime}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 text-slate-600">
+                            <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                            <span className="font-semibold text-slate-800 truncate">{sec.room || 'TBA'}</span>
+                          </div>
+                        </div>
+
+                        {sec.instructor && (
+                          <div className="text-[10px] text-slate-500 truncate pt-1">
+                            👨‍🏫 {sec.instructor} · <span className="font-mono">CRN: {sec.crn}</span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            });
+
+            if (!renderedAny && mobileDay === 'All') {
+              return (
+                <div className="text-center py-12 px-4 bg-white rounded-xl border border-dashed border-slate-300">
+                  <p className="font-bold text-slate-800 text-sm">لم تسجل أي شعب بعد</p>
+                </div>
+              );
+            }
+
+            return content;
+          })()
+        )}
+      </div>
+
       {/* Main Content Area: Calendar View or List View */}
       {viewMode === 'list' ? (
         /* SIS List View */
@@ -377,7 +584,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
         </div>
       ) : (
         /* SIS Weekly Calendar Grid View */
-        <div className="flex-1 flex flex-col overflow-auto bg-slate-50 min-w-[760px]">
+        <div className="flex-1 overflow-x-auto overflow-y-auto bg-slate-50 w-full"><div className="flex flex-col min-w-[760px]">
           {/* Header Row: Time + Active Days */}
           <div
             className="grid bg-slate-200 border-b border-slate-300 sticky top-0 z-20 shadow-2xs"
@@ -838,6 +1045,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
               </span>
             </div>
           </div>
+        </div>
         </div>
       )}
     </div>

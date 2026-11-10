@@ -28,11 +28,20 @@ export interface CurriculumAnalysisResult {
   estimatedCurrentLevel: number;
 }
 
-const GENERAL_ED_PREFIXES = new Set(['ISLM', 'ARAB', 'PCOM', 'SOC', 'GED', 'HAL', 'GE']);
+const GENERAL_ED_PREFIXES = new Set([
+  'ISLM', 'GIAS', 'ARAB', 'ENGL', 'PCOM', 'SOC', 'GED', 'HAL', 'GE'
+]);
+
+// Real UPM foundational courses offered every semester (خريف وربيع)
 const BOTH_TERMS_SPECIFIC_CODES = new Set([
-  'MATH 101', 'MATH 102', 'MATH 201', 'MATH 202',
-  'PHYS 101', 'PHYS 102', 'CHEM 101',
-  'CS 101', 'CS 102', 'STAT 201', 'SE 100', 'AI 101'
+  // Mathematics & Sciences
+  'MATH 101', 'MATH 102', 'MATH 201', 'MATH 204', 'MATH 303',
+  'STAT 232', 'PHYS 111', 'PHYS 112', 'CHEM 101',
+  // Common Core Computing & Programming
+  'CS 111', 'CS 112', 'CS 201', 'CS 211', 'CS 221', 'CS 232', 'CS 351',
+  'SE 262', 'AI 381', 'AI 305', 'AI 372',
+  // General English & Languages
+  'ENGL 101', 'ENGL 102', 'ENGL 201', 'GIAS 101', 'GIAS 102'
 ]);
 
 /**

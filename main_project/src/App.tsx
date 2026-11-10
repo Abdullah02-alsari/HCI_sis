@@ -17,7 +17,6 @@ import { LoginModal } from './components/LoginModal';
 import { LoginPage } from './components/LoginPage';
 import { FullStudyPlanView } from './components/FullStudyPlanView';
 import { TranscriptModal } from './components/TranscriptModal';
-import { CompletedCoursesModal } from './components/CompletedCoursesModal';
 import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
 import { OverridePetitionModal } from './components/OverridePetitionModal';
 import { transcriptService } from './services/transcriptService';
@@ -29,7 +28,6 @@ import {
   CheckCircle,
   CheckCircle2,
   RotateCcw,
-  CheckSquare,
   Sparkles,
   ShieldCheck,
   Award,
@@ -47,7 +45,7 @@ export function App() {
     return authService.getCurrentUser();
   });
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [activeDept, setActiveDept] = useState<string>('');
+  const [activeDept, setActiveDept] = useState<string>(() => authService.getCurrentUser()?.department || 'AI');
   const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
@@ -55,8 +53,7 @@ export function App() {
   // Application view mode: 'schedule' (timetable + catalog) or 'plan' (full degree study plan)
   const [activeTab, setActiveTab] = useState<'schedule' | 'plan'>('schedule');
   const [isTranscriptModalOpen, setIsTranscriptModalOpen] = useState(false);
-  const [isCompletedCoursesModalOpen, setIsCompletedCoursesModalOpen] = useState(false);
-  const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState(false);
+    const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState(false);
   const [mobileScheduleTab, setMobileScheduleTab] = useState<'catalog' | 'schedule'>('catalog');
   const [overridePetitionData, setOverridePetitionData] = useState<{
     isOpen: boolean;
@@ -167,22 +164,17 @@ export function App() {
     };
   }, [currentUser, courses]);
 
-  const handleLoginSuccess = (user: StudentUser, openCoursesModal: boolean = true) => {
+  const handleLoginSuccess = (user: StudentUser) => {
     setCurrentUser(user);
     const trans = transcriptService.getStudentTranscript(user.id, user.department, user.name);
     setStudentTranscript(trans);
+    setActiveDept(user.department || 'AI');
     setPlanId(getDefaultPlanId(user.department));
-    setEnrolledSections([]);
     setPreview(null);
-    showToast(`Signed in as ${user.name} (${user.id}) · Academic Plan: ${user.department}`, 'success');
-    if (openCoursesModal) {
-      setIsCompletedCoursesModalOpen(true);
-    }
-  };
+    showToast(`Signed in as ${user.name} (${user.id}) · ${user.program}`, 'success');
 
-  const handleSaveCompletedCourses = (updatedTranscript: StudentTranscript) => {
-    setStudentTranscript(updatedTranscript);
-    showToast(`Academic record updated! (${updatedTranscript.totalCreditsEarned} Cr passed)`, 'success');
+    // Beginning of semester registration: student starts with clean schedule (0 Cr)
+    setEnrolledSections([]);
   };
 
   const handleLogout = async () => {
@@ -602,21 +594,7 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Passed Courses Selector Modal Trigger */}
-            <button
-              type="button"
-              onClick={() => setIsCompletedCoursesModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:bg-emerald-500/25 transition-colors cursor-pointer"
-              title="Select passed courses to update prerequisites and degree progress"
-            >
-              <CheckSquare className="w-4 h-4 text-emerald-400" />
-              <span className="hidden sm:inline">المواد المجتازة (Passed)</span>
-              {studentTranscript && (
-                <span className="font-mono text-[10px] bg-emerald-500/30 text-emerald-200 px-1.5 py-0.2 rounded font-bold">
-                  {studentTranscript.totalCreditsEarned} Cr
-                </span>
-              )}
-            </button>
+
 
             {/* Lightweight In-Browser AI Academic Advisor Trigger */}
             <button
@@ -705,9 +683,9 @@ export function App() {
             </button>
           </div>
 
-          <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden">
+          <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden min-h-0">
             {/* Left Column: Course Catalog Drawer */}
-            <section className={`w-full lg:w-[420px] xl:w-[460px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 ${
+            <section className={`w-full lg:w-[460px] xl:w-[500px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 flex flex-col min-h-0 ${
               mobileScheduleTab === 'catalog' ? 'block' : 'hidden lg:block'
             }`}>
             <CourseCatalog
@@ -730,7 +708,7 @@ export function App() {
           </section>
 
           {/* Right Column: SIS Weekly Calendar & List View */}
-          <section className={`flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] ${
+          <section className={`flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] flex flex-col min-h-0 ${
             mobileScheduleTab === 'schedule' ? 'block' : 'hidden lg:block'
           }`}>
             <SisCalendarView
@@ -779,17 +757,7 @@ export function App() {
       />
 
       {/* Completed Courses Study Plan Modal (المواد المجتازة) */}
-      {currentUser && (
-        <CompletedCoursesModal
-          key={`${currentUser.id}-${isCompletedCoursesModalOpen}`}
-          isOpen={isCompletedCoursesModalOpen}
-          onClose={() => setIsCompletedCoursesModalOpen(false)}
-          studentId={currentUser.id}
-          studentName={currentUser.name}
-          department={currentUser.department}
-          onSave={handleSaveCompletedCourses}
-        />
-      )}
+      
 
       {/* Lightweight AI Academic Advisor Drawer (المرشد الأكاديمي الذكي) */}
       {currentUser && (
@@ -829,59 +797,9 @@ export function App() {
         />
       )}
 
-      {/* Completed Courses Study Plan Modal (المواد المجتازة) */}
-      {currentUser && (
-        <CompletedCoursesModal
-          key={`${currentUser.id}-${isCompletedCoursesModalOpen}`}
-          isOpen={isCompletedCoursesModalOpen}
-          onClose={() => setIsCompletedCoursesModalOpen(false)}
-          studentId={currentUser.id}
-          studentName={currentUser.name}
-          department={currentUser.department}
-          onSave={handleSaveCompletedCourses}
-        />
-      )}
+      {/* Completed Courses Study 
 
-      {/* Lightweight AI Academic Advisor Drawer (المرشد الأكاديمي الذكي) */}
-      {currentUser && (
-        <AiAdvisorDrawer
-          isOpen={isAiAdvisorOpen}
-          onClose={() => setIsAiAdvisorOpen(false)}
-          transcript={studentTranscript}
-          department={currentUser.department}
-          onOpenOverrideModal={() => {
-            setIsAiAdvisorOpen(false);
-            setOverridePetitionData({
-              isOpen: true,
-              courseCode: 'AI 418',
-              courseTitle: 'Human-Computer Interaction',
-              crn: '10842',
-            });
-          }}
-          onBrowseCourse={(code) => {
-            setActiveTab('schedule');
-            setActiveDept(code.split(' ')[0]);
-          }}
-        />
-      )}
-
-      {/* Department Chair Override Petition Modal (Screen S4) */}
-      {currentUser && (
-        <OverridePetitionModal
-          isOpen={overridePetitionData.isOpen}
-          onClose={() => setOverridePetitionData(prev => ({ ...prev, isOpen: false }))}
-          studentId={currentUser.id}
-          studentName={currentUser.name}
-          department={currentUser.department}
-          courseCode={overridePetitionData.courseCode}
-          courseTitle={overridePetitionData.courseTitle}
-          crn={overridePetitionData.crn}
-          onSubmitSuccess={(msg) => showToast(msg, 'success')}
-        />
-      )}
-
-
-      {/* Official Student Academic Transcript Modal */}
+{/* Official Student Academic Transcript Modal */}
       <TranscriptModal
         isOpen={isTranscriptModalOpen}
         onClose={() => setIsTranscriptModalOpen(false)}

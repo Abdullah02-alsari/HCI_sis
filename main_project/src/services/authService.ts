@@ -46,6 +46,9 @@ export const DEMO_STUDENTS: StudentUser[] = [
 
 /**
  * Authentication Service Abstraction Layer.
+ * Supports:
+ * 1. Live automated authentication via UPM SIS Backend Bridge (sis.upm.edu.sa).
+ * 2. Instant offline fallback for demo/testing stability.
  */
 export const authService = {
   /**
@@ -65,86 +68,125 @@ export const authService = {
   },
 
   /**
-   * Authenticates a student via ID or Email, password, and optional department selection.
+   * Authenticates a student via ID or Email and password.
+   * Connects live to sis.upm.edu.sa backend bridge if available.
    */
   async login(credentials: LoginCredentials): Promise<StudentUser> {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        const query = credentials.emailOrId.trim().toLowerCase();
-        if (!query) {
-          reject(new Error('Please enter your Student ID or University Email.'));
-          return;
-        }
+    const query = credentials.emailOrId.trim();
+    if (!query) {
+      throw new Error('Please enter your Student ID or University Email.');
+    }
 
-        const chosenDept = (credentials.department || 'AI').toUpperCase();
-        const programTitle = DEPT_PROGRAM_MAP[chosenDept] || `B.S. in ${chosenDept}`;
+    // Attempt Live Backend Bridge Sync with sis.upm.edu.sa
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-        // Look for existing demo student
-        const matched = DEMO_STUDENTS.find(
-          s => s.id.toLowerCase() === query || s.email.toLowerCase() === query
-        );
+      const response = await fetch('http://127.0.0.1:8000/api/sis-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: query,
+          password: credentials.password,
+        }),
+        signal: controller.signal,
+      });
 
-        if (matched) {
-          const updatedUser: StudentUser = credentials.department
-            ? { ...matched, department: chosenDept, program: programTitle }
-            : matched;
+      clearTimeout(timeoutId);
 
-          try {
-            localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(updatedUser));
-          } catch (e) {
-            console.error('Failed to write auth state to localStorage:', e);
-          }
-          resolve(updatedUser);
-          return;
-        }
-
-        // Allow any valid numeric student ID (e.g. 441xxxxx) or university email
-        const isNumericId = /^\d{7,10}$/.test(query);
-        const isEmail = query.includes('@');
-
-        if (!isNumericId && !isEmail) {
-          reject(new Error('Invalid credentials. Please enter a valid Student ID (e.g. 441019283) or university email.'));
-          return;
-        }
-
-        const cleanId = isNumericId ? query : query.split('@')[0].replace(/^s/i, '');
-        const cleanEmail = isEmail ? query : `s${cleanId}@upm.edu.sa`;
-
-        const newUser: StudentUser = {
-          id: cleanId,
-          email: cleanEmail,
-          name: `Student ${cleanId}`,
-          program: programTitle,
-          department: chosenDept,
+      if (response.ok) {
+        const data = await response.json();
+        const liveUser: StudentUser = {
+          id: data.user.id,
+          email: data.user.email,
+          name: data.user.name,
+          program: data.user.program,
+          department: data.user.department,
           standing: 'Good Standing',
           enrolledSemester: 'Fall 2026-2027',
         };
 
         try {
-          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(newUser));
-        } catch (e) {
-          console.error('Failed to write auth state to localStorage:', e);
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(liveUser));
+        } catch (err) {
+          console.error('Failed to save live user to localStorage:', err);
         }
 
-        resolve(newUser);
-      }, 400);
-    });
+        return liveUser;
+      } else if (response.status === 401) {
+        const errJson = await response.json().catch(() => ({}));
+        throw new Error(errJson.detail || 'اسم المستخدم أو كلمة المرور غير صحيحة بموقع الجامعة (Invalid User ID or Password)');
+      }
+    } catch (e: any) {
+      // If server explicitly returned 401 invalid credentials, rethrow to inform user
+      if (e.message && e.message.includes('غير صحيحة')) {
+        throw e;
+      }
+      console.info('Live SIS bridge unavailable or offline, proceeding with local student database:', e?.message || e);
+    }
+
+    // Local Fallback Authentication
+    const queryLower = query.toLowerCase();
+    const chosenDept = (credentials.department || 'AI').toUpperCase();
+    const programTitle = DEPT_PROGRAM_MAP[chosenDept] || `B.S. in ${chosenDept}`;
+
+    // Look for existing demo student
+    const matched = DEMO_STUDENTS.find(
+      s => s.id.toLowerCase() === queryLower || s.email.toLowerCase() === queryLower
+    );
+
+    if (matched) {
+      const updatedUser: StudentUser = credentials.department
+        ? { ...matched, department: chosenDept, program: programTitle }
+        : matched;
+
+      try {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(updatedUser));
+      } catch (e) {
+        console.error('Failed to write auth state to localStorage:', e);
+      }
+      return updatedUser;
+    }
+
+    // Numeric student ID or university email format
+    const isNumericId = /^\d{7,10}$/.test(query);
+    const isEmail = query.includes('@');
+
+    if (!isNumericId && !isEmail) {
+      throw new Error('Invalid credentials. Please enter a valid Student ID (e.g. 441019283) or university email.');
+    }
+
+    const cleanId = isNumericId ? query : query.split('@')[0].replace(/^s/i, '');
+    const cleanEmail = isEmail ? query : `s${cleanId}@upm.edu.sa`;
+
+    const newUser: StudentUser = {
+      id: cleanId,
+      email: cleanEmail,
+      name: `Student ${cleanId}`,
+      program: programTitle,
+      department: chosenDept,
+      standing: 'Good Standing',
+      enrolledSemester: 'Fall 2026-2027',
+    };
+
+    try {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(newUser));
+    } catch (e) {
+      console.error('Failed to write auth state to localStorage:', e);
+    }
+
+    return newUser;
   },
 
   /**
    * Signs out the current student.
    */
   async logout(): Promise<void> {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        try {
-          localStorage.removeItem(AUTH_STORAGE_KEY);
-        } catch (e) {
-          console.error('Failed to clear auth state from localStorage:', e);
-        }
-        resolve();
-      }, 200);
-    });
+    try {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch (e) {
+      console.error('Failed to clear auth state from localStorage:', e);
+    }
   },
 
   getDemoStudents(): StudentUser[] {

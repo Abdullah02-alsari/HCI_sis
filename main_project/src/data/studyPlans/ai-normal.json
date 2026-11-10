@@ -50,15 +50,15 @@
           "id": "ai-normal:level-1:4"
         },
         {
-          "code": null,
+          "code": "PHYS 111",
           "title": "Natural Science",
           "credits": 3,
           "prerequisites": "",
           "corequisites": "",
           "kind": "choice",
           "alternatives": [
-            "AI 316",
-            "PHYS 111"
+            "PHYS 111",
+            "CHEM 101"
           ],
           "id": "ai-normal:level-1:5"
         }
@@ -106,14 +106,13 @@
           "id": "ai-normal:level-2:4"
         },
         {
-          "code": null,
+          "code": "PHYS 112",
           "title": "Natural Science II",
           "credits": 3,
           "prerequisites": "",
           "corequisites": "",
           "kind": "choice",
           "alternatives": [
-            "AI 318",
             "PHYS 112"
           ],
           "id": "ai-normal:level-2:5"
@@ -129,7 +128,7 @@
           "code": "MATH 201",
           "title": "Differential Equations",
           "credits": 3,
-          "prerequisites": "Math102",
+          "prerequisites": "MATH 102",
           "corequisites": "",
           "kind": "course",
           "id": "ai-normal:level-3:1"
@@ -233,7 +232,7 @@
           "code": "MATH 303",
           "title": "Numerical Methods",
           "credits": 3,
-          "prerequisites": "Math102",
+          "prerequisites": "MATH 102",
           "corequisites": "",
           "kind": "course",
           "id": "ai-normal:level-5:1"
@@ -243,7 +242,7 @@
           "title": "Advanced Artificial Intelligence",
           "credits": 3,
           "prerequisites": "AI 381",
-          "corequisites": "AI382",
+          "corequisites": "AI 382",
           "kind": "course",
           "id": "ai-normal:level-5:2"
         },
@@ -282,45 +281,30 @@
       "level": 6,
       "requirements": [
         {
-          "code": null,
+          "code": "AI 385",
           "title": "Introduction to Computer Vision",
           "credits": 4,
           "prerequisites": "MATH 204",
           "corequisites": "",
-          "kind": "choice",
-          "alternatives": [
-            "AI 385",
-            "AI 386"
-          ],
+          "kind": "course",
           "id": "ai-normal:level-6:1"
         },
         {
-          "code": null,
+          "code": "AI 312",
           "title": "Natural Language Processing",
           "credits": 3,
-          "prerequisites": "AI305",
+          "prerequisites": "AI 305",
           "corequisites": "",
-          "kind": "choice",
-          "alternatives": [
-            "AI 312",
-            "AI 311"
-          ],
+          "kind": "course",
           "id": "ai-normal:level-6:2"
         },
         {
-          "code": null,
+          "code": "AI 417",
           "title": "Introduction Deep Learning",
           "credits": 4,
-          "prerequisites": "AI305",
+          "prerequisites": "AI 305",
           "corequisites": "",
-          "kind": "choice",
-          "alternatives": [
-            "AI 417",
-            "AI 418"
-          ],
-          "blockedCodes": [
-            "AI 418"
-          ],
+          "kind": "course",
           "id": "ai-normal:level-6:3"
         },
         {
@@ -336,7 +320,7 @@
           "code": "AI 306",
           "title": "Data Mining",
           "credits": 3,
-          "prerequisites": "AI305",
+          "prerequisites": "AI 305",
           "corequisites": "",
           "kind": "course",
           "id": "ai-normal:level-6:5"
@@ -430,7 +414,7 @@
           "code": "AI 438",
           "title": "Selected Topics in AI",
           "credits": 2,
-          "prerequisites": "AI382",
+          "prerequisites": "AI 382",
           "corequisites": "",
           "kind": "course",
           "blockedCodes": [

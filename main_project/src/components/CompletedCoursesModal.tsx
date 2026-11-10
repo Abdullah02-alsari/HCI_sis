@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import type { StudentTranscript } from '../types/transcript';
 import type { StudyPlan, PlanPeriod, PlanRequirement } from '../types/studyPlan';
 import { studyPlans } from '../data/studyPlansData';
@@ -48,7 +48,28 @@ export const CompletedCoursesModal: React.FC<CompletedCoursesModalProps> = ({
     const existingMap = transcriptService.getCompletedCoursesMap(current);
     return new Set(existingMap.keys());
   });
-  const [searchQuery, setSearchQuery] = useState('');
+
+  // Synchronize passed courses whenever modal opens
+  useEffect(() => {
+    if (isOpen) {
+      const current = transcriptService.getStudentTranscript(studentId, department, studentName);
+      const existingMap = transcriptService.getCompletedCoursesMap(current);
+      setSelectedCodes(new Set(existingMap.keys()));
+    }
+  }, [isOpen, studentId, department, studentName]);
+    // Close on Escape key press
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+const [searchQuery, setSearchQuery] = useState('');
 
   // Extract all valid courses from the study plan
   const allPlanCourses = useMemo(() => {
@@ -128,45 +149,62 @@ export const CompletedCoursesModal: React.FC<CompletedCoursesModalProps> = ({
   const handleClearAll = () => {
     setSelectedCodes(new Set());
   };
-
   // Handle Save
   const handleSaveAndApply = () => {
-    const completedItems: { code: string; title: string; credits: number; periodLabel?: string }[] = [];
+    try {
+      const completedItems: { code: string; title: string; credits: number; periodLabel?: string }[] = [];
 
-    for (const { req, period } of allPlanCourses) {
-      if (req.code && selectedCodes.has(normalizeCourseCode(req.code))) {
-        completedItems.push({
-          code: req.code,
-          title: req.title,
-          credits: req.credits,
-          periodLabel: period.label,
-        });
+      for (const { req, period } of allPlanCourses) {
+        if (req.code && selectedCodes.has(normalizeCourseCode(req.code))) {
+          completedItems.push({
+            code: req.code,
+            title: req.title,
+            credits: req.credits,
+            periodLabel: period.label,
+          });
+        }
       }
+
+      const updated = transcriptService.setCompletedCourses(
+        studentId,
+        department,
+        studentName,
+        completedItems
+      );
+
+      onSave(updated);
+    } catch (err) {
+      console.error('Failed to save completed courses:', err);
+    } finally {
+      onClose();
     }
-
-    const updated = transcriptService.setCompletedCourses(
-      studentId,
-      department,
-      studentName,
-      completedItems
-    );
-
-    onSave(updated);
-    onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden text-slate-800">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden text-slate-800 relative z-10" onClick={(e) => e.stopPropagation()}>
         
         {/* ========================================================================= */}
         {/* MODAL HEADER                                                              */}
         {/* ========================================================================= */}
         <div className="p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white relative flex-shrink-0">
           <button
-            onClick={onClose}
-            className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            title="Close"
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onClose();
+            }}
+            className="absolute top-4 right-4 z-20 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            title="Close / إغلاق"
+            aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
@@ -376,14 +414,22 @@ export const CompletedCoursesModal: React.FC<CompletedCoursesModalProps> = ({
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
-              onClick={onClose}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onClose();
+              }}
               className="flex-1 sm:flex-none px-4 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
             >
               إلغاء / تخطي
             </button>
             <button
               type="button"
-              onClick={handleSaveAndApply}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                handleSaveAndApply();
+              }}
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow transition-all cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />

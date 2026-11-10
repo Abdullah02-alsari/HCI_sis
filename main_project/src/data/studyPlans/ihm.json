@@ -220,7 +220,7 @@
           "code": "CS 217",
           "title": "Computer Application II",
           "credits": 2,
-          "prerequisites": "CS117",
+          "prerequisites": "CS 117",
           "corequisites": "",
           "kind": "course",
           "id": "ihm:level-3:8"
@@ -378,7 +378,7 @@
           "code": "HMGT 311",
           "title": "Luxury Brand Management in Hospitality",
           "credits": 2,
-          "prerequisites": "HMGT101",
+          "prerequisites": "HMGT 101",
           "corequisites": "",
           "kind": "course",
           "id": "ihm:level-5:3"
@@ -387,7 +387,7 @@
           "code": "HMGT 313",
           "title": "Service Operation Management",
           "credits": 2,
-          "prerequisites": "HMGT101",
+          "prerequisites": "HMGT 101",
           "corequisites": "",
           "kind": "course",
           "id": "ihm:level-5:4"
@@ -495,7 +495,7 @@
           "code": "FIN 312",
           "title": "Corporate Finance",
           "credits": 3,
-          "prerequisites": "ACCT203",
+          "prerequisites": "ACCT 203",
           "corequisites": "",
           "kind": "course",
           "id": "ihm:level-7:2"
@@ -587,7 +587,7 @@
           "code": "HMGT 422",
           "title": "Innovation management",
           "credits": 3,
-          "prerequisites": "HMGT101",
+          "prerequisites": "HMGT 101",
           "corequisites": "",
           "kind": "course",
           "id": "ihm:level-8:1"
@@ -596,7 +596,7 @@
           "code": "ENT 201",
           "title": "Introduction to Entrepreneurship",
           "credits": 3,
-          "prerequisites": "HMGT101",
+          "prerequisites": "HMGT 101",
           "corequisites": "",
           "kind": "course",
           "id": "ihm:level-8:2"
@@ -614,7 +614,7 @@
           "code": "HMGT 432",
           "title": "Cross Cultural Management",
           "credits": 3,
-          "prerequisites": "HMGT101",
+          "prerequisites": "HMGT 101",
           "corequisites": "",
           "kind": "course",
           "id": "ihm:level-8:4"

@@ -49,3 +49,64 @@ main_project/playwright-report/
 # Local archives and external drops
 HCI_sis v2/
 *.zip
+
+# Personal student submissions and private transcript archives
+*Abdullah*
+*Alserri*
+*alserri*
+*alsarri*
+*transcript*.csv
+*transcript*.pdf
+*transcript*.txt
+transcripts/
+scripts/abdullah_workbook.txt
+scripts/find_personal_info.py
+
+# Milestone documents, feedback, and scratch reports
+*.docx
+AI418_*
+docs/M1_*
+docs/M2_*
+docs/raw_user_transcripts.md
+docs/figma_screens/
+docs/figma_screens_original/
+docs/G01_*
+docs/Milestone_*
+docs/*.png
+docs/*.jpg
+docs/*.txt
+figma pages/
+coures it slef/
+evdens/
+key_screen_s4.html
+stakeholder_onion_diagram.jpg
+test_annotated_s1.png
+test_callout_s1.png
+*.jpeg
+scripts/*.txt
+scripts/annotate_all_screens.py
+scripts/audit_m2_compliance.py
+scripts/audit_mawsuea.py
+scripts/check_dashboard_tasks.py
+scripts/check_default_tasks.py
+scripts/check_initial_state.py
+scripts/check_landmarks.py
+scripts/check_milestone.py
+scripts/check_site.py
+scripts/convert_m1_to_docx.py
+scripts/convert_m2_to_docx_and_pdf.py
+scripts/dump_m2_pdf.py
+scripts/dump_table5_1.py
+scripts/extract_lab5.py
+scripts/fill_lab6_workbook.py
+scripts/find_add_task.py
+scripts/find_save_error.py
+scripts/find_task_modal.py
+scripts/generate_lab5_docx.py
+scripts/generate_task_flow_diagram.py
+scripts/inspect_m2_pdf.py
+scripts/inspect_other_team.py
+scripts/other_team_bundle.js
+scripts/sanitize_codebase.py
+scripts/update_login_page.py
+
