@@ -82,7 +82,7 @@ export const authService = {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-      const response = await fetch('http://127.0.0.1:8000/api/sis-login', {
+      const response = await fetch('/api/sis-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -94,7 +94,7 @@ export const authService = {
 
       clearTimeout(timeoutId);
 
-      if (response.ok) {
+      if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
         const data = await response.json();
         const liveUser: StudentUser = {
           id: data.user.id,
