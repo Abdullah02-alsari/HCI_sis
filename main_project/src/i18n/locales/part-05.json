@@ -1,0 +1,402 @@
+[
+  {
+    "source": "Economics",
+    "en": "Economics",
+    "ar": "الاقتصاد"
+  },
+  {
+    "source": "Elective Slot",
+    "en": "Elective Slot",
+    "ar": "خانة اختيارية"
+  },
+  {
+    "source": "Elective slot",
+    "en": "Elective slot",
+    "ar": "خانة اختيارية"
+  },
+  {
+    "source": "Electric Circuits I",
+    "en": "Electric Circuits I",
+    "ar": "الدوائر الكهربائية 1"
+  },
+  {
+    "source": "Electric Circuits I Lab",
+    "en": "Electric Circuits I Lab",
+    "ar": "مختبر الدوائر الكهربائية 1"
+  },
+  {
+    "source": "Electric Circuits I lab",
+    "en": "Electric Circuits I lab",
+    "ar": "مختبر الدوائر الكهربائية 1"
+  },
+  {
+    "source": "Electric Circuits II",
+    "en": "Electric Circuits II",
+    "ar": "الدوائر الكهربائية 2"
+  },
+  {
+    "source": "Electric Machines",
+    "en": "Electric Machines",
+    "ar": "الآلات الكهربائية"
+  },
+  {
+    "source": "Electric Machines Lab",
+    "en": "Electric Machines Lab",
+    "ar": "مختبر الآلات الكهربائية"
+  },
+  {
+    "source": "Electrical Engineering",
+    "en": "Electrical Engineering",
+    "ar": "الهندسة الكهربائية"
+  },
+  {
+    "source": "Electrical Systems & Illumination in Building",
+    "en": "Electrical Systems & Illumination in Building",
+    "ar": "الأنظمة الكهربائية والإضاءة في المباني"
+  },
+  {
+    "source": "Electronic Circuits I",
+    "en": "Electronic Circuits I",
+    "ar": "الدوائر الإلكترونية 1"
+  },
+  {
+    "source": "Electronic Circuits I Lab",
+    "en": "Electronic Circuits I Lab",
+    "ar": "مختبر الدوائر الإلكترونية 1"
+  },
+  {
+    "source": "Electronic Circuits II",
+    "en": "Electronic Circuits II",
+    "ar": "الدوائر الإلكترونية 2"
+  },
+  {
+    "source": "Electronic Circuits II Lab",
+    "en": "Electronic Circuits II Lab",
+    "ar": "مختبر الدوائر الإلكترونية 2"
+  },
+  {
+    "source": "Engineering",
+    "en": "Engineering",
+    "ar": "الهندسة"
+  },
+  {
+    "source": "Engineering Economy",
+    "en": "Engineering Economy",
+    "ar": "الاقتصاد الهندسي"
+  },
+  {
+    "source": "Engineering Management",
+    "en": "Engineering Management",
+    "ar": "الإدارة الهندسية"
+  },
+  {
+    "source": "Engineering Mechanics (Statics)",
+    "en": "Engineering Mechanics (Statics)",
+    "ar": "الميكانيكا الهندسية (ستاتيكا)"
+  },
+  {
+    "source": "English",
+    "en": "English",
+    "ar": "اللغة الإنجليزية"
+  },
+  {
+    "source": "Enrolled",
+    "en": "Enrolled",
+    "ar": "مسجل"
+  },
+  {
+    "source": "Enrolled Active",
+    "en": "Enrolled Active",
+    "ar": "مسجل نشط"
+  },
+  {
+    "source": "Enrolled Class",
+    "en": "Enrolled Class",
+    "ar": "فصل دراسي مسجل"
+  },
+  {
+    "source": "Enrolled Course Sections (",
+    "en": "Enrolled Course Sections (",
+    "ar": "شعب المقررات المسجلة ("
+  },
+  {
+    "source": "Enrolled Credits",
+    "en": "Enrolled Credits",
+    "ar": "الساعات المعتمدة المسجلة"
+  },
+  {
+    "source": "Enrolled section:",
+    "en": "Enrolled section:",
+    "ar": "الشعبة المسجلة:"
+  },
+  {
+    "source": "Enter",
+    "en": "Enter",
+    "ar": "دخول"
+  },
+  {
+    "source": "Enter password",
+    "en": "Enter password",
+    "ar": "أدخل كلمة المرور"
+  },
+  {
+    "source": "Enter your password",
+    "en": "Enter your password",
+    "ar": "أدخل كلمة المرور الخاصة بك"
+  },
+  {
+    "source": "Enter your university student ID or official university email.",
+    "en": "Enter your university student ID or official university email.",
+    "ar": "أدخل رقمك الجامعي أو بريدك الإلكتروني الجامعي الرسمي."
+  },
+  {
+    "source": "Enterprise Architecture and ERP",
+    "en": "Enterprise Architecture and ERP",
+    "ar": "هيكلة المؤسسات وأنظمة تخطيط موارد المؤسسات"
+  },
+  {
+    "source": "Entrepreneurship",
+    "en": "Entrepreneurship",
+    "ar": "ريادة الأعمال"
+  },
+  {
+    "source": "Entrepreneurship Principles",
+    "en": "Entrepreneurship Principles",
+    "ar": "مبادئ ريادة الأعمال"
+  },
+  {
+    "source": "Environmental Design Principles",
+    "en": "Environmental Design Principles",
+    "ar": "مبادئ التصميم البيئي"
+  },
+  {
+    "source": "Environmental Engineering",
+    "en": "Environmental Engineering",
+    "ar": "الهندسة البيئية"
+  },
+  {
+    "source": "Environmental Systems in Buildings",
+    "en": "Environmental Systems in Buildings",
+    "ar": "الأنظمة البيئية في المباني"
+  },
+  {
+    "source": "Escape",
+    "en": "Escape",
+    "ar": "خروج"
+  },
+  {
+    "source": "Ethical Hacking",
+    "en": "Ethical Hacking",
+    "ar": "القرصنة الأخلاقية"
+  },
+  {
+    "source": "Ethics and Law",
+    "en": "Ethics and Law",
+    "ar": "الأخلاق والقانون"
+  },
+  {
+    "source": "Ethics and Professionalism",
+    "en": "Ethics and Professionalism",
+    "ar": "الأخلاقيات والمهنية"
+  },
+  {
+    "source": "Ethics and Professionalism in Cyber Security",
+    "en": "Ethics and Professionalism in Cyber Security",
+    "ar": "الأخلاقيات والمهنية في الأمن السيبراني"
+  },
+  {
+    "source": "Ethics in Islamic Jurisprudence and Work Life",
+    "en": "Ethics in Islamic Jurisprudence and Work Life",
+    "ar": "الأخلاقيات في الفقه الإسلامي والحياة العملية"
+  },
+  {
+    "source": "Ethics in the Digital Age",
+    "en": "Ethics in the Digital Age",
+    "ar": "الأخلاقيات في العصر الرقمي"
+  },
+  {
+    "source": "Event Management",
+    "en": "Event Management",
+    "ar": "إدارة الفعاليات"
+  },
+  {
+    "source": "Event Management and Operations",
+    "en": "Event Management and Operations",
+    "ar": "إدارة وتشغيل الفعاليات"
+  },
+  {
+    "source": "Event management",
+    "en": "Event management",
+    "ar": "إدارة الفعاليات"
+  },
+  {
+    "source": "Explore a student account",
+    "en": "Explore a student account",
+    "ar": "استكشاف حساب طالب"
+  },
+  {
+    "source": "Export to Calendar (.ics)",
+    "en": "Export to Calendar (.ics)",
+    "ar": "تصدير إلى التقويم (.ics)"
+  },
+  {
+    "source": "FALL_ONLY",
+    "en": "FALL_ONLY",
+    "ar": "فصل الخريف فقط"
+  },
+  {
+    "source": "FC",
+    "en": "FC",
+    "ar": "FC"
+  },
+  {
+    "source": "FC - Forensic Computing & Cyber Se",
+    "en": "FC - Forensic Computing & Cyber Se",
+    "ar": "FC - الحوسبة الجنائية والأمن السيبراني"
+  },
+  {
+    "source": "Facebook",
+    "en": "Facebook",
+    "ar": "فيسبوك"
+  },
+  {
+    "source": "Facilities Management",
+    "en": "Facilities Management",
+    "ar": "إدارة المرافق"
+  },
+  {
+    "source": "Failed to clear auth state from localStorage:",
+    "en": "Failed to clear auth state from localStorage:",
+    "ar": "فشل مسح حالة المصادقة من التخزين المحلي:"
+  },
+  {
+    "source": "Failed to load schedule from localStorage:",
+    "en": "Failed to load schedule from localStorage:",
+    "ar": "فشل تحميل الجدول من التخزين المحلي:"
+  },
+  {
+    "source": "Failed to read auth state from localStorage:",
+    "en": "Failed to read auth state from localStorage:",
+    "ar": "فشل قراءة حالة المصادقة من التخزين المحلي:"
+  },
+  {
+    "source": "Failed to save completed courses:",
+    "en": "Failed to save completed courses:",
+    "ar": "فشل حفظ المقررات المكتملة:"
+  },
+  {
+    "source": "Failed to save live user to localStorage:",
+    "en": "Failed to save live user to localStorage:",
+    "ar": "فشل حفظ المستخدم الحالي في التخزين المحلي:"
+  },
+  {
+    "source": "Failed to sign in. Please verify your User ID and password.",
+    "en": "Failed to sign in. Please verify your User ID and password.",
+    "ar": "فشل تسجيل الدخول. يرجى التحقق من الرقم الجامعي وكلمة المرور."
+  },
+  {
+    "source": "Failed to sign in. Please verify your credentials.",
+    "en": "Failed to sign in. Please verify your credentials.",
+    "ar": "فشل تسجيل الدخول. يرجى التحقق من بيانات الاعتماد الخاصة بك."
+  },
+  {
+    "source": "Failed to write auth state to localStorage:",
+    "en": "Failed to write auth state to localStorage:",
+    "ar": "فشل كتابة حالة المصادقة إلى التخزين المحلي:"
+  },
+  {
+    "source": "Faisal Al-Harbi",
+    "en": "Faisal Al-Harbi",
+    "ar": "فيصل الحربي"
+  },
+  {
+    "source": "Fall",
+    "en": "Fall",
+    "ar": "الخريف"
+  },
+  {
+    "source": "Fall 2026-2027",
+    "en": "Fall 2026-2027",
+    "ar": "خريف 2026-2027"
+  },
+  {
+    "source": "Fall Semester",
+    "en": "Fall Semester",
+    "ar": "فصل الخريف"
+  },
+  {
+    "source": "Fall Semester 2026-2027",
+    "en": "Fall Semester 2026-2027",
+    "ar": "فصل الخريف 2026-2027"
+  },
+  {
+    "source": "Fall Semester 2026-2027 • Student:",
+    "en": "Fall Semester 2026-2027 • Student:",
+    "ar": "فصل الخريف 2026-2027 • الطالب:"
+  },
+  {
+    "source": "Field Experience / Internship",
+    "en": "Field Experience / Internship",
+    "ar": "الخبرة الميدانية / التدريب التعاوني"
+  },
+  {
+    "source": "Field Trip",
+    "en": "Field Trip",
+    "ar": "رحلة ميدانية"
+  },
+  {
+    "source": "Filter by academic level",
+    "en": "Filter by academic level",
+    "ar": "تصفية حسب المستوى الأكاديمي"
+  },
+  {
+    "source": "Filter study plan by level",
+    "en": "Filter study plan by level",
+    "ar": "تصفية الخطة الدراسية حسب المستوى"
+  },
+  {
+    "source": "Finance",
+    "en": "Finance",
+    "ar": "المالية"
+  },
+  {
+    "source": "Financial Accounting",
+    "en": "Financial Accounting",
+    "ar": "المحاسبة المالية"
+  },
+  {
+    "source": "Financial Accounting- Uniform system of accounts",
+    "en": "Financial Accounting- Uniform system of accounts",
+    "ar": "المحاسبة المالية - النظام الموحد للحسابات"
+  },
+  {
+    "source": "Financial Analysis",
+    "en": "Financial Analysis",
+    "ar": "التحليل المالي"
+  },
+  {
+    "source": "Financial Management",
+    "en": "Financial Management",
+    "ar": "الإدارة المالية"
+  },
+  {
+    "source": "Finishing Materials & Textiles",
+    "en": "Finishing Materials & Textiles",
+    "ar": "مواد التشطيب والمنسوجات"
+  },
+  {
+    "source": "First Year Composition",
+    "en": "First Year Composition",
+    "ar": "تكوين السنة الأولى"
+  },
+  {
+    "source": "Fluid Mechanics",
+    "en": "Fluid Mechanics",
+    "ar": "ميكانيكا الموائع"
+  },
+  {
+    "source": "Food & Beverage Management",
+    "en": "Food & Beverage Management",
+    "ar": "إدارة الأغذية والمشروبات"
+  }
+]

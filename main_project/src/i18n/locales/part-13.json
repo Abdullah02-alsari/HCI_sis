@@ -1,0 +1,402 @@
+[
+  {
+    "source": "completed",
+    "en": "completed",
+    "ar": "مكتمل"
+  },
+  {
+    "source": "content-type",
+    "en": "content-type",
+    "ar": "نوع المحتوى"
+  },
+  {
+    "source": "coop",
+    "en": "coop",
+    "ar": "تدريب تعاوني"
+  },
+  {
+    "source": "course",
+    "en": "course",
+    "ar": "مقرر"
+  },
+  {
+    "source": "course-drawer-title",
+    "en": "course-drawer-title",
+    "ar": "عنوان قائمة المقررات"
+  },
+  {
+    "source": "courses",
+    "en": "courses",
+    "ar": "مقررات"
+  },
+  {
+    "source": "credit hours, which is under the standard 12-credit full-time minimum load. You can proceed with registration, or add more courses from the catalog.",
+    "en": "credit hours, which is under the standard 12-credit full-time minimum load. You can proceed with registration, or add more courses from the catalog.",
+    "ar": "ساعات معتمدة، وهو أقل من الحد الأدنى للحمل الدراسي الكامل البالغ 12 ساعة معتمدة. يمكنك المتابعة في التسجيل، أو إضافة المزيد من المقررات من الكتالوج."
+  },
+  {
+    "source": "credits completed",
+    "en": "credits completed",
+    "ar": "الساعات المكتملة"
+  },
+  {
+    "source": "default",
+    "en": "default",
+    "ar": "افتراضي"
+  },
+  {
+    "source": "demopass123",
+    "en": "demopass123",
+    "ar": "demopass123"
+  },
+  {
+    "source": "dialog",
+    "en": "dialog",
+    "ar": "نافذة حوار"
+  },
+  {
+    "source": "download",
+    "en": "download",
+    "ar": "تحميل"
+  },
+  {
+    "source": "duplicate_section",
+    "en": "duplicate_section",
+    "ar": "شعبة مكررة"
+  },
+  {
+    "source": "e.g. 441019283",
+    "en": "e.g. 441019283",
+    "ar": "مثال: 441019283"
+  },
+  {
+    "source": "e.g. 441019283 or s441019283@upm.edu.sa",
+    "en": "e.g. 441019283 or s441019283@upm.edu.sa",
+    "ar": "مثال: 441019283 أو s441019283@upm.edu.sa"
+  },
+  {
+    "source": "elective",
+    "en": "elective",
+    "ar": "اختياري"
+  },
+  {
+    "source": "en-US",
+    "en": "en-US",
+    "ar": "en-US"
+  },
+  {
+    "source": "enrolled",
+    "en": "enrolled",
+    "ar": "مسجل"
+  },
+  {
+    "source": "error",
+    "en": "error",
+    "ar": "خطأ"
+  },
+  {
+    "source": "existing schedule",
+    "en": "existing schedule",
+    "ar": "الجدول الحالي"
+  },
+  {
+    "source": "for what’s",
+    "en": "for what’s",
+    "ar": "لما هو"
+  },
+  {
+    "source": "graduating-senior",
+    "en": "graduating-senior",
+    "ar": "خريج"
+  },
+  {
+    "source": "grid",
+    "en": "grid",
+    "ar": "شبكة"
+  },
+  {
+    "source": "in the current Fall 2026 course offerings catalog. It will become available in its respective scheduled academic term.",
+    "en": "in the current Fall 2026 course offerings catalog. It will become available in its respective scheduled academic term.",
+    "ar": "في كتالوج طرح المقررات الحالي لفصل خريف 2026. ستصبح متاحة في فصلها الدراسي المجدول."
+  },
+  {
+    "source": "info",
+    "en": "info",
+    "ar": "معلومات"
+  },
+  {
+    "source": "keydown",
+    "en": "keydown",
+    "ar": "ضغط مفتاح"
+  },
+  {
+    "source": "lecture",
+    "en": "lecture",
+    "ar": "محاضرة"
+  },
+  {
+    "source": "list",
+    "en": "list",
+    "ar": "قائمة"
+  },
+  {
+    "source": "medium",
+    "en": "medium",
+    "ar": "متوسط"
+  },
+  {
+    "source": "mustTake",
+    "en": "mustTake",
+    "ar": "إلزامي"
+  },
+  {
+    "source": "next.",
+    "en": "next.",
+    "ar": "التالي."
+  },
+  {
+    "source": "noopener noreferrer",
+    "en": "noopener noreferrer",
+    "ar": "noopener noreferrer"
+  },
+  {
+    "source": "not-offered",
+    "en": "not-offered",
+    "ar": "غير مطروح"
+  },
+  {
+    "source": "number",
+    "en": "number",
+    "ar": "رقم"
+  },
+  {
+    "source": "numeric",
+    "en": "numeric",
+    "ar": "رقمي"
+  },
+  {
+    "source": "object",
+    "en": "object",
+    "ar": "كائن"
+  },
+  {
+    "source": "offerings",
+    "en": "offerings",
+    "ar": "المطروحات"
+  },
+  {
+    "source": "open",
+    "en": "open",
+    "ar": "فتح"
+  },
+  {
+    "source": "override",
+    "en": "override",
+    "ar": "تجاوز"
+  },
+  {
+    "source": "plan",
+    "en": "plan",
+    "ar": "خطة"
+  },
+  {
+    "source": "required Cr",
+    "en": "required Cr",
+    "ar": "الساعات المعتمدة المطلوبة"
+  },
+  {
+    "source": "root",
+    "en": "root",
+    "ar": "الجذر"
+  },
+  {
+    "source": "s441019283@upm.edu.sa",
+    "en": "s441019283@upm.edu.sa",
+    "ar": "s441019283@upm.edu.sa"
+  },
+  {
+    "source": "s442005511@upm.edu.sa",
+    "en": "s442005511@upm.edu.sa",
+    "ar": "s442005511@upm.edu.sa"
+  },
+  {
+    "source": "s443007890@upm.edu.sa",
+    "en": "s443007890@upm.edu.sa",
+    "ar": "s443007890@upm.edu.sa"
+  },
+  {
+    "source": "schedule",
+    "en": "schedule",
+    "ar": "جدول"
+  },
+  {
+    "source": "sections",
+    "en": "sections",
+    "ar": "الشعب"
+  },
+  {
+    "source": "senior project",
+    "en": "senior project",
+    "ar": "مشروع التخرج"
+  },
+  {
+    "source": "short",
+    "en": "short",
+    "ar": "قصير"
+  },
+  {
+    "source": "standard",
+    "en": "standard",
+    "ar": "قياسي"
+  },
+  {
+    "source": "string",
+    "en": "string",
+    "ar": "سلسلة نصية"
+  },
+  {
+    "source": "student",
+    "en": "student",
+    "ar": "طالب"
+  },
+  {
+    "source": "success",
+    "en": "success",
+    "ar": "نجاح"
+  },
+  {
+    "source": "s{0}@upm.edu.sa",
+    "en": "s{0}@upm.edu.sa",
+    "ar": "s{0}@upm.edu.sa"
+  },
+  {
+    "source": "text/calendar;charset=utf-8",
+    "en": "text/calendar;charset=utf-8",
+    "ar": "text/calendar;charset=utf-8"
+  },
+  {
+    "source": "time",
+    "en": "time",
+    "ar": "وقت"
+  },
+  {
+    "source": "transcript-title",
+    "en": "transcript-title",
+    "ar": "عنوان السجل الأكاديمي"
+  },
+  {
+    "source": "true",
+    "en": "true",
+    "ar": "صحيح"
+  },
+  {
+    "source": "tut",
+    "en": "tut",
+    "ar": "دروس إضافية"
+  },
+  {
+    "source": "tutorial",
+    "en": "tutorial",
+    "ar": "دروس إضافية"
+  },
+  {
+    "source": "unavailable_section",
+    "en": "unavailable_section",
+    "ar": "شعبة غير متاحة"
+  },
+  {
+    "source": "upm_auth_user",
+    "en": "upm_auth_user",
+    "ar": "upm_auth_user"
+  },
+  {
+    "source": "upm_schedule_",
+    "en": "upm_schedule_",
+    "ar": "upm_schedule_"
+  },
+  {
+    "source": "user",
+    "en": "user",
+    "ar": "مستخدم"
+  },
+  {
+    "source": "welcome",
+    "en": "welcome",
+    "ar": "أهلاً بك"
+  },
+  {
+    "source": "with grade",
+    "en": "with grade",
+    "ar": "مع التقدير"
+  },
+  {
+    "source": "{0} Department",
+    "en": "{0} Department",
+    "ar": "قسم {0}"
+  },
+  {
+    "source": "{0} Required Credits",
+    "en": "{0} Required Credits",
+    "ar": "{0} ساعة معتمدة مطلوبة"
+  },
+  {
+    "source": "{0} Total Program Credits",
+    "en": "{0} Total Program Credits",
+    "ar": "{0} إجمالي ساعات البرنامج"
+  },
+  {
+    "source": "{0}. **{1}** ({2}) - {3} ساعات • {4}",
+    "en": "{0}. **{1}** ({2}) - {3} credits • {4}",
+    "ar": "{0}. **{1}** ({2}) - {3} ساعة معتمدة • {4}"
+  },
+  {
+    "source": "{0}:coop",
+    "en": "{0}:coop",
+    "ar": "{0}:تدريب تعاوني"
+  },
+  {
+    "source": "{0}px",
+    "en": "{0}px",
+    "ar": "{0}px"
+  },
+  {
+    "source": "{0}{1}{2}T{3}{4}00",
+    "en": "{0}{1}{2}T{3}{4}00",
+    "ar": "{0}{1}{2}T{3}{4}00"
+  },
+  {
+    "source": "© 2026 University of Prince Mugrin",
+    "en": "© 2026 University of Prince Mugrin",
+    "ar": "© 2026 جامعة الأمير مقرن"
+  },
+  {
+    "source": "· Level",
+    "en": "· Level",
+    "ar": "· المستوى"
+  },
+  {
+    "source": "· Sheet: {0}",
+    "en": "· Sheet: {0}",
+    "ar": "· ورقة: {0}"
+  },
+  {
+    "source": "· تخصص",
+    "en": "· Major",
+    "ar": "· تخصص"
+  },
+  {
+    "source": "أسباب الأولوية القصوى:",
+    "en": "Top priority reasons:",
+    "ar": "أسباب الأولوية القصوى:"
+  },
+  {
+    "source": "أستاذ المقرر:",
+    "en": "Course Instructor:",
+    "ar": "أستاذ المقرر:"
+  },
+  {
+    "source": "أقر بأن البيانات المذكورة أعلاه مطابقة لسجلي الأكاديمي. وأعلم أن هذا الطلب الرقمي",
+    "en": "I acknowledge that the data mentioned above matches my academic record. I am aware that this digital application",
+    "ar": "أقر بأن البيانات المذكورة أعلاه مطابقة لسجلي الأكاديمي. وأعلم أن هذا الطلب الرقمي"
+  }
+]

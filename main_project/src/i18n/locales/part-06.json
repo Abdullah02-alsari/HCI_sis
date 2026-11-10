@@ -1,0 +1,402 @@
+[
+  {
+    "source": "Food and Beverage Management (Cost Control, Banqueting and Catering)",
+    "en": "Food and Beverage Management (Cost Control, Banqueting and Catering)",
+    "ar": "إدارة الأغذية والمشروبات (مراقبة التكاليف، الولائم والمطاعم)"
+  },
+  {
+    "source": "Food and Beverage Services",
+    "en": "Food and Beverage Services",
+    "ar": "خدمات الأغذية والمشروبات"
+  },
+  {
+    "source": "For password resets, please contact the UPM IT Service Desk at helpdesk@upm.edu.sa.",
+    "en": "For password resets, please contact the UPM IT Service Desk at helpdesk@upm.edu.sa.",
+    "ar": "لإعادة تعيين كلمة المرور، يرجى التواصل مع مكتب المساعدة التقنية بجامعة الأمير مقرن على helpdesk@upm.edu.sa."
+  },
+  {
+    "source": "Foreign Language I (French)",
+    "en": "Foreign Language I (French)",
+    "ar": "لغة أجنبية ١ (فرنسية)"
+  },
+  {
+    "source": "Foreign Language II",
+    "en": "Foreign Language II",
+    "ar": "لغة أجنبية ٢"
+  },
+  {
+    "source": "Foreign Language III (French)",
+    "en": "Foreign Language III (French)",
+    "ar": "لغة أجنبية ٣ (فرنسية)"
+  },
+  {
+    "source": "Forensic Computing & Cyber Se",
+    "en": "Forensic Computing & Cyber Security",
+    "ar": "الحوسبة الجنائية والأمن السيبراني"
+  },
+  {
+    "source": "Forgot password?",
+    "en": "Forgot password?",
+    "ar": "هل نسيت كلمة المرور؟"
+  },
+  {
+    "source": "Foundation Design",
+    "en": "Foundation Design",
+    "ar": "تصميم الأساسات"
+  },
+  {
+    "source": "Free Elective",
+    "en": "Free Elective",
+    "ar": "مادة اختيارية حرة"
+  },
+  {
+    "source": "Full Screen Plan",
+    "en": "Full Screen Plan",
+    "ar": "عرض الخطة بملء الشاشة"
+  },
+  {
+    "source": "Full-Time Status",
+    "en": "Full-Time Status",
+    "ar": "حالة طالب منتظم"
+  },
+  {
+    "source": "Fundamental of Database Systems",
+    "en": "Fundamental of Database Systems",
+    "ar": "أساسيات نظم قواعد البيانات"
+  },
+  {
+    "source": "Fundamentals of Database Systems",
+    "en": "Fundamentals of Database Systems",
+    "ar": "أساسيات نظم قواعد البيانات"
+  },
+  {
+    "source": "Fundamentals of Information Systems",
+    "en": "Fundamentals of Information Systems",
+    "ar": "أساسيات نظم المعلومات"
+  },
+  {
+    "source": "Fundamentals of Operating Systems",
+    "en": "Fundamentals of Operating Systems",
+    "ar": "أساسيات نظم التشغيل"
+  },
+  {
+    "source": "Fundamentals of Project Management",
+    "en": "Fundamentals of Project Management",
+    "ar": "أساسيات إدارة المشاريع"
+  },
+  {
+    "source": "Furniture Design",
+    "en": "Furniture Design",
+    "ar": "تصميم الأثاث"
+  },
+  {
+    "source": "GE",
+    "en": "GE",
+    "ar": "تعليم عام"
+  },
+  {
+    "source": "GE - General Engineering",
+    "en": "GE - General Engineering",
+    "ar": "تعليم عام - هندسة عامة"
+  },
+  {
+    "source": "GED",
+    "en": "GED",
+    "ar": "تعليم عام - تنوع"
+  },
+  {
+    "source": "GED - General Education - Diversity",
+    "en": "GED - General Education - Diversity",
+    "ar": "تعليم عام - التنوع"
+  },
+  {
+    "source": "GIAS",
+    "en": "GIAS",
+    "ar": "GIAS"
+  },
+  {
+    "source": "GIAS 101",
+    "en": "GIAS 101",
+    "ar": "GIAS 101"
+  },
+  {
+    "source": "GIAS 102",
+    "en": "GIAS 102",
+    "ar": "GIAS 102"
+  },
+  {
+    "source": "GPA",
+    "en": "GPA",
+    "ar": "المعدل التراكمي"
+  },
+  {
+    "source": "General Chemistry",
+    "en": "General Chemistry",
+    "ar": "كيمياء عامة"
+  },
+  {
+    "source": "General Chemistry I",
+    "en": "General Chemistry I",
+    "ar": "كيمياء عامة ١"
+  },
+  {
+    "source": "General Education - Diversity",
+    "en": "General Education - Diversity",
+    "ar": "تعليم عام - التنوع"
+  },
+  {
+    "source": "General Education - Islamic",
+    "en": "General Education - Islamic",
+    "ar": "تعليم عام - دراسات إسلامية"
+  },
+  {
+    "source": "General Education - Social Sc",
+    "en": "General Education - Social Science",
+    "ar": "تعليم عام - علوم اجتماعية"
+  },
+  {
+    "source": "General Engineering",
+    "en": "General Engineering",
+    "ar": "هندسة عامة"
+  },
+  {
+    "source": "General Physics I",
+    "en": "General Physics I",
+    "ar": "فيزياء عامة ١"
+  },
+  {
+    "source": "General Physics I (Mechanics & Heat)",
+    "en": "General Physics I (Mechanics & Heat)",
+    "ar": "فيزياء عامة ١ (الميكانيكا والحرارة)"
+  },
+  {
+    "source": "General Physics II",
+    "en": "General Physics II",
+    "ar": "فيزياء عامة ٢"
+  },
+  {
+    "source": "General Physics II (Electricity & Magnetism)",
+    "en": "General Physics II (Electricity & Magnetism)",
+    "ar": "فيزياء عامة ٢ (الكهرباء والمغناطيسية)"
+  },
+  {
+    "source": "Geology",
+    "en": "Geology",
+    "ar": "جيولوجيا"
+  },
+  {
+    "source": "Geotechnical Engineering",
+    "en": "Geotechnical Engineering",
+    "ar": "هندسة جيوتقنية"
+  },
+  {
+    "source": "Geotechnical Engineering Lab",
+    "en": "Geotechnical Engineering Lab",
+    "ar": "مختبر الهندسة الجيوتقنية"
+  },
+  {
+    "source": "Ghost Hover Preview",
+    "en": "Ghost Hover Preview",
+    "ar": "معاينة التمرير الشبح"
+  },
+  {
+    "source": "Good Standing",
+    "en": "Good Standing",
+    "ar": "وضع أكاديمي جيد"
+  },
+  {
+    "source": "Grade",
+    "en": "Grade",
+    "ar": "التقدير"
+  },
+  {
+    "source": "Green: Completed",
+    "en": "Green: Completed",
+    "ar": "أخضر: مكتمل"
+  },
+  {
+    "source": "Green: Completed (From Transcript)",
+    "en": "Green: Completed (From Transcript)",
+    "ar": "أخضر: مكتمل (من السجل الأكاديمي)"
+  },
+  {
+    "source": "HAL",
+    "en": "HAL",
+    "ar": "إنسانيات وفنون ولغات"
+  },
+  {
+    "source": "HAL - Humanities Arts and Languages",
+    "en": "HAL - Humanities Arts and Languages",
+    "ar": "إنسانيات وفنون ولغات"
+  },
+  {
+    "source": "HIGH_TO_LOW",
+    "en": "HIGH_TO_LOW",
+    "ar": "من الأعلى إلى الأقل"
+  },
+  {
+    "source": "HMGT",
+    "en": "HMGT",
+    "ar": "HMGT"
+  },
+  {
+    "source": "HVAC Systems",
+    "en": "HVAC Systems",
+    "ar": "أنظمة التكييف والتهوية"
+  },
+  {
+    "source": "Heritage and History of the Arabian Peninsula",
+    "en": "Heritage and History of the Arabian Peninsula",
+    "ar": "تراث وتاريخ شبه الجزيرة العربية"
+  },
+  {
+    "source": "Hide Evening (18:00-21:00)",
+    "en": "Hide Evening (18:00-21:00)",
+    "ar": "إخفاء الفترة المسائية (١٨:٠٠-٢١:٠٠)"
+  },
+  {
+    "source": "Hide password",
+    "en": "Hide password",
+    "ar": "إخفاء كلمة المرور"
+  },
+  {
+    "source": "Highway Engineering",
+    "en": "Highway Engineering",
+    "ar": "هندسة الطرق"
+  },
+  {
+    "source": "History and Theory of Architecture",
+    "en": "History and Theory of Architecture",
+    "ar": "تاريخ ونظريات العمارة"
+  },
+  {
+    "source": "History of Architecture",
+    "en": "History of Architecture",
+    "ar": "تاريخ العمارة"
+  },
+  {
+    "source": "History of Architecture I",
+    "en": "History of Architecture I",
+    "ar": "تاريخ العمارة ١"
+  },
+  {
+    "source": "History of Architecture II",
+    "en": "History of Architecture II",
+    "ar": "تاريخ العمارة ٢"
+  },
+  {
+    "source": "History of Interior Design",
+    "en": "History of Interior Design",
+    "ar": "تاريخ التصميم الداخلي"
+  },
+  {
+    "source": "History of KSA from Foundation to Vision",
+    "en": "History of KSA from Foundation to Vision",
+    "ar": "تاريخ المملكة العربية السعودية من التأسيس إلى الرؤية"
+  },
+  {
+    "source": "Hospitality Economics",
+    "en": "Hospitality Economics",
+    "ar": "اقتصاديات الضيافة"
+  },
+  {
+    "source": "Hospitality Management",
+    "en": "Hospitality Management",
+    "ar": "إدارة الضيافة"
+  },
+  {
+    "source": "Hospitality Marketing and Sales (Direct Selling and Customer Service)",
+    "en": "Hospitality Marketing and Sales (Direct Selling and Customer Service)",
+    "ar": "تسويق ومبيعات الضيافة (البيع المباشر وخدمة العملاء)"
+  },
+  {
+    "source": "Hospitality/Tourism Student Business Projects",
+    "en": "Hospitality/Tourism Student Business Projects",
+    "ar": "مشاريع أعمال طلاب الضيافة والسياحة"
+  },
+  {
+    "source": "Hospitality/Tourism Students Business Project",
+    "en": "Hospitality/Tourism Students Business Project",
+    "ar": "مشروع أعمال طلاب الضيافة والسياحة"
+  },
+  {
+    "source": "Human Computer Interaction",
+    "en": "Human Computer Interaction",
+    "ar": "التفاعل بين الإنسان والحاسب"
+  },
+  {
+    "source": "Human Resource Management",
+    "en": "Human Resource Management",
+    "ar": "إدارة الموارد البشرية"
+  },
+  {
+    "source": "Human-Computer Interaction",
+    "en": "Human-Computer Interaction",
+    "ar": "التفاعل بين الإنسان والحاسب"
+  },
+  {
+    "source": "Humanities & Languages",
+    "en": "Humanities & Languages",
+    "ar": "إنسانيات ولغات"
+  },
+  {
+    "source": "Humanities Arts and Languages",
+    "en": "Humanities Arts and Languages",
+    "ar": "إنسانيات وفنون ولغات"
+  },
+  {
+    "source": "Humanities, Arts and Languages",
+    "en": "Humanities, Arts and Languages",
+    "ar": "إنسانيات وفنون ولغات"
+  },
+  {
+    "source": "Humanities, Arts and Languages Elective",
+    "en": "Humanities, Arts and Languages Elective",
+    "ar": "مادة اختيارية في الإنسانيات والفنون واللغات"
+  },
+  {
+    "source": "Humanities, Arts, and Languages Elective",
+    "en": "Humanities, Arts, and Languages Elective",
+    "ar": "مادة اختيارية في الإنسانيات والفنون واللغات"
+  },
+  {
+    "source": "Hydraulics",
+    "en": "Hydraulics",
+    "ar": "هيدروليكا"
+  },
+  {
+    "source": "Hydrology",
+    "en": "Hydrology",
+    "ar": "هيدرولوجيا"
+  },
+  {
+    "source": "Hygiene, Safety and Nutrition",
+    "en": "Hygiene, Safety and Nutrition",
+    "ar": "النظافة والسلامة والتغذية"
+  },
+  {
+    "source": "ID:",
+    "en": "ID:",
+    "ar": "رقم الهوية:"
+  },
+  {
+    "source": "INTD",
+    "en": "INTD",
+    "ar": "INTD"
+  },
+  {
+    "source": "INTD - Interior Design Engineering",
+    "en": "INTD - Interior Design Engineering",
+    "ar": "هندسة التصميم الداخلي"
+  },
+  {
+    "source": "IS",
+    "en": "IS",
+    "ar": "IS"
+  },
+  {
+    "source": "IS - Information Systems",
+    "en": "IS - Information Systems",
+    "ar": "نظم المعلومات"
+  }
+]

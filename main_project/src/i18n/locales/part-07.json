@@ -1,0 +1,402 @@
+[
+  {
+    "source": "ISLM",
+    "en": "ISLM",
+    "ar": "ISLM"
+  },
+  {
+    "source": "ISLM - General Education - Islamic",
+    "en": "ISLM - General Education - Islamic",
+    "ar": "ISLM - التعليم العام - الإسلامية"
+  },
+  {
+    "source": "Image Processing",
+    "en": "Image Processing",
+    "ar": "معالجة الصور"
+  },
+  {
+    "source": "Image processing",
+    "en": "Image processing",
+    "ar": "معالجة الصور"
+  },
+  {
+    "source": "In Schedule",
+    "en": "In Schedule",
+    "ar": "في الجدول"
+  },
+  {
+    "source": "Industry Internship",
+    "en": "Industry Internship",
+    "ar": "التدريب الصناعي"
+  },
+  {
+    "source": "Industry Internship II",
+    "en": "Industry Internship II",
+    "ar": "التدريب الصناعي II"
+  },
+  {
+    "source": "Information Systems",
+    "en": "Information Systems",
+    "ar": "نظم المعلومات"
+  },
+  {
+    "source": "Innovation Management",
+    "en": "Innovation Management",
+    "ar": "إدارة الابتكار"
+  },
+  {
+    "source": "Innovation management",
+    "en": "Innovation management",
+    "ar": "إدارة الابتكار"
+  },
+  {
+    "source": "Instagram",
+    "en": "Instagram",
+    "ar": "انستغرام"
+  },
+  {
+    "source": "Instructor",
+    "en": "Instructor",
+    "ar": "المحاضر"
+  },
+  {
+    "source": "Instructor: {0}",
+    "en": "Instructor: {0}",
+    "ar": "المحاضر: {0}"
+  },
+  {
+    "source": "Instructors:",
+    "en": "Instructors:",
+    "ar": "المحاضرون:"
+  },
+  {
+    "source": "Interior Design",
+    "en": "Interior Design",
+    "ar": "التصميم الداخلي"
+  },
+  {
+    "source": "Interior Design Engineering",
+    "en": "Interior Design Engineering",
+    "ar": "هندسة التصميم الداخلي"
+  },
+  {
+    "source": "Interior Lighting Design",
+    "en": "Interior Lighting Design",
+    "ar": "تصميم الإضاءة الداخلية"
+  },
+  {
+    "source": "Intermediate Accounting",
+    "en": "Intermediate Accounting",
+    "ar": "المحاسبة المتوسطة"
+  },
+  {
+    "source": "International Business Protocol",
+    "en": "International Business Protocol",
+    "ar": "بروتوكول الأعمال الدولية"
+  },
+  {
+    "source": "International Finance",
+    "en": "International Finance",
+    "ar": "المالية الدولية"
+  },
+  {
+    "source": "International Hospitality Management",
+    "en": "International Hospitality Management",
+    "ar": "إدارة الضيافة الدولية"
+  },
+  {
+    "source": "International Marketing",
+    "en": "International Marketing",
+    "ar": "التسويق الدولي"
+  },
+  {
+    "source": "Internet of Things",
+    "en": "Internet of Things",
+    "ar": "إنترنت الأشياء"
+  },
+  {
+    "source": "Intro to Macroeconomics",
+    "en": "Intro to Macroeconomics",
+    "ar": "مقدمة في الاقتصاد الكلي"
+  },
+  {
+    "source": "Intro to Microeconomics",
+    "en": "Intro to Microeconomics",
+    "ar": "مقدمة في الاقتصاد الجزئي"
+  },
+  {
+    "source": "Intro. to Physical Science",
+    "en": "Intro. to Physical Science",
+    "ar": "مقدمة في العلوم الفيزيائية"
+  },
+  {
+    "source": "Introduction Deep Learning",
+    "en": "Introduction Deep Learning",
+    "ar": "مقدمة في التعلم العميق"
+  },
+  {
+    "source": "Introduction to Architecture Design & Graphics",
+    "en": "Introduction to Architecture Design & Graphics",
+    "ar": "مقدمة في التصميم المعماري والرسومات"
+  },
+  {
+    "source": "Introduction to Architecture Design and Graphics",
+    "en": "Introduction to Architecture Design and Graphics",
+    "ar": "مقدمة في التصميم المعماري والرسومات"
+  },
+  {
+    "source": "Introduction to Artificial Intelligence",
+    "en": "Introduction to Artificial Intelligence",
+    "ar": "مقدمة في الذكاء الاصطناعي"
+  },
+  {
+    "source": "Introduction to Cloud Computing and Security",
+    "en": "Introduction to Cloud Computing and Security",
+    "ar": "مقدمة في الحوسبة السحابية والأمن"
+  },
+  {
+    "source": "Introduction to Computer Vision",
+    "en": "Introduction to Computer Vision",
+    "ar": "مقدمة في الرؤية الحاسوبية"
+  },
+  {
+    "source": "Introduction to Computing and Programming",
+    "en": "Introduction to Computing and Programming",
+    "ar": "مقدمة في الحوسبة والبرمجة"
+  },
+  {
+    "source": "Introduction to Computing for Engineers",
+    "en": "Introduction to Computing for Engineers",
+    "ar": "مقدمة في الحوسبة للمهندسين"
+  },
+  {
+    "source": "Introduction to Cyber Security",
+    "en": "Introduction to Cyber Security",
+    "ar": "مقدمة في الأمن السيبراني"
+  },
+  {
+    "source": "Introduction to Digital Forensics",
+    "en": "Introduction to Digital Forensics",
+    "ar": "مقدمة في الأدلة الجنائية الرقمية"
+  },
+  {
+    "source": "Introduction to Digital Signal Processing",
+    "en": "Introduction to Digital Signal Processing",
+    "ar": "مقدمة في معالجة الإشارات الرقمية"
+  },
+  {
+    "source": "Introduction to Discrete Systems",
+    "en": "Introduction to Discrete Systems",
+    "ar": "مقدمة في النظم المتقطعة"
+  },
+  {
+    "source": "Introduction to Engineering Design",
+    "en": "Introduction to Engineering Design",
+    "ar": "مقدمة في التصميم الهندسي"
+  },
+  {
+    "source": "Introduction to Engineering Design and Ethics",
+    "en": "Introduction to Engineering Design and Ethics",
+    "ar": "مقدمة في التصميم الهندسي والأخلاقيات"
+  },
+  {
+    "source": "Introduction to Engineering Drawing",
+    "en": "Introduction to Engineering Drawing",
+    "ar": "مقدمة في الرسم الهندسي"
+  },
+  {
+    "source": "Introduction to Entrepreneurship",
+    "en": "Introduction to Entrepreneurship",
+    "ar": "مقدمة في ريادة الأعمال"
+  },
+  {
+    "source": "Introduction to Financial Accounting",
+    "en": "Introduction to Financial Accounting",
+    "ar": "مقدمة في المحاسبة المالية"
+  },
+  {
+    "source": "Introduction to Hospitality Business",
+    "en": "Introduction to Hospitality Business",
+    "ar": "مقدمة في أعمال الضيافة"
+  },
+  {
+    "source": "Introduction to Machine Learning",
+    "en": "Introduction to Machine Learning",
+    "ar": "مقدمة في التعلم الآلي"
+  },
+  {
+    "source": "Introduction to Marketing",
+    "en": "Introduction to Marketing",
+    "ar": "مقدمة في التسويق"
+  },
+  {
+    "source": "Introduction to Microeconomics",
+    "en": "Introduction to Microeconomics",
+    "ar": "مقدمة في الاقتصاد الجزئي"
+  },
+  {
+    "source": "Introduction to Modern Power Systems",
+    "en": "Introduction to Modern Power Systems",
+    "ar": "مقدمة في أنظمة الطاقة الحديثة"
+  },
+  {
+    "source": "Introduction to OT Systems",
+    "en": "Introduction to OT Systems",
+    "ar": "مقدمة في أنظمة تقنية العمليات (OT)"
+  },
+  {
+    "source": "Introduction to Physics",
+    "en": "Introduction to Physics",
+    "ar": "مقدمة في الفيزياء"
+  },
+  {
+    "source": "Introduction to Programming (Python)",
+    "en": "Introduction to Programming (Python)",
+    "ar": "مقدمة في البرمجة (بايثون)"
+  },
+  {
+    "source": "Introduction to Programming I",
+    "en": "Introduction to Programming I",
+    "ar": "مقدمة في البرمجة I"
+  },
+  {
+    "source": "Introduction to Programming for Engineers",
+    "en": "Introduction to Programming for Engineers",
+    "ar": "مقدمة في البرمجة للمهندسين"
+  },
+  {
+    "source": "Introduction to Python",
+    "en": "Introduction to Python",
+    "ar": "مقدمة في بايثون"
+  },
+  {
+    "source": "Introduction to Report Writing",
+    "en": "Introduction to Report Writing",
+    "ar": "مقدمة في كتابة التقارير"
+  },
+  {
+    "source": "Introduction to Robotics",
+    "en": "Introduction to Robotics",
+    "ar": "مقدمة في الروبوتات"
+  },
+  {
+    "source": "Introduction to Social Sciences and Society",
+    "en": "Introduction to Social Sciences and Society",
+    "ar": "مقدمة في العلوم الاجتماعية والمجتمع"
+  },
+  {
+    "source": "Introduction to Statistics and Probability",
+    "en": "Introduction to Statistics and Probability",
+    "ar": "مقدمة في الإحصاء والاحتمالات"
+  },
+  {
+    "source": "Invalid credentials. Please enter a valid Student ID (e.g. 441019283) or university email.",
+    "en": "Invalid credentials. Please enter a valid Student ID (e.g. 441019283) or university email.",
+    "ar": "بيانات اعتماد غير صالحة. يرجى إدخال رقم جامعي صالح (مثل 441019283) أو البريد الإلكتروني الجامعي."
+  },
+  {
+    "source": "Investment",
+    "en": "Investment",
+    "ar": "الاستثمار"
+  },
+  {
+    "source": "Islamic Culture",
+    "en": "Islamic Culture",
+    "ar": "الثقافة الإسلامية"
+  },
+  {
+    "source": "Islamic Culture and Universal Values",
+    "en": "Islamic Culture and Universal Values",
+    "ar": "الثقافة الإسلامية والقيم العالمية"
+  },
+  {
+    "source": "Islamic Education",
+    "en": "Islamic Education",
+    "ar": "التربية الإسلامية"
+  },
+  {
+    "source": "Islamic Finance",
+    "en": "Islamic Finance",
+    "ar": "التمويل الإسلامي"
+  },
+  {
+    "source": "Islamic Studies",
+    "en": "Islamic Studies",
+    "ar": "الدراسات الإسلامية"
+  },
+  {
+    "source": "Islamic Studies Elective",
+    "en": "Islamic Studies Elective",
+    "ar": "مقرر اختياري في الدراسات الإسلامية"
+  },
+  {
+    "source": "Islamic and Arabic Studies",
+    "en": "Islamic and Arabic Studies",
+    "ar": "الدراسات الإسلامية والعربية"
+  },
+  {
+    "source": "Issued:",
+    "en": "Issued:",
+    "ar": "تاريخ الإصدار:"
+  },
+  {
+    "source": "Key bottleneck unlocking {0} future courses",
+    "en": "Key bottleneck unlocking {0} future courses",
+    "ar": "عنق الزجاجة الرئيسي لفتح {0} من المقررات المستقبلية"
+  },
+  {
+    "source": "Kitchen Production I",
+    "en": "Kitchen Production I",
+    "ar": "إنتاج المطبخ I"
+  },
+  {
+    "source": "Kitchen Production II",
+    "en": "Kitchen Production II",
+    "ar": "إنتاج المطبخ II"
+  },
+  {
+    "source": "Know your progress",
+    "en": "Know your progress",
+    "ar": "تعرف على مستوى تقدمك"
+  },
+  {
+    "source": "L",
+    "en": "L",
+    "ar": "L"
+  },
+  {
+    "source": "L01",
+    "en": "L01",
+    "ar": "L01"
+  },
+  {
+    "source": "LB01",
+    "en": "LB01",
+    "ar": "LB01"
+  },
+  {
+    "source": "LMS",
+    "en": "LMS",
+    "ar": "نظام إدارة التعلم (LMS)"
+  },
+  {
+    "source": "LOCAL-2026F-{0}-{1}",
+    "en": "LOCAL-2026F-{0}-{1}",
+    "ar": "LOCAL-2026F-{0}-{1}"
+  },
+  {
+    "source": "LOCATION:{0}",
+    "en": "LOCATION:{0}",
+    "ar": "الموقع:{0}"
+  },
+  {
+    "source": "LOW_TO_HIGH",
+    "en": "LOW_TO_HIGH",
+    "ar": "من الأدنى إلى الأعلى"
+  },
+  {
+    "source": "Language",
+    "en": "Language",
+    "ar": "اللغة"
+  }
+]

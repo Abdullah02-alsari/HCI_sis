@@ -14,6 +14,8 @@ import {
   GraduationCap,
 } from 'lucide-react';
 
+import { usePreferences } from '../preferences/usePreferences';
+
 interface CompletedCoursesModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -31,6 +33,7 @@ export const CompletedCoursesModal: React.FC<CompletedCoursesModalProps> = ({
   department,
   onSave,
 }) => {
+  const { t } = usePreferences();
   // 1. Resolve matching study plan for the student's department
   const activePlan: StudyPlan | null = useMemo(() => {
     const dept = (department || 'AI').toUpperCase();
@@ -312,7 +315,8 @@ const [searchQuery, setSearchQuery] = useState('');
                 r.kind === 'course' &&
                 (!searchQuery ||
                   r.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                  r.title.toLowerCase().includes(searchQuery.toLowerCase()))
+                  r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                  t(r.title).toLowerCase().includes(searchQuery.toLowerCase()))
             );
 
             if (periodCourses.length === 0) return null;

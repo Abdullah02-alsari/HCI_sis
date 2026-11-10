@@ -1,0 +1,402 @@
+[
+  {
+    "source": "Courses (0 Secs)",
+    "en": "Courses (0 Sections)",
+    "ar": "المقررات (0 شعب)"
+  },
+  {
+    "source": "Cr",
+    "en": "Cr",
+    "ar": "ساعات"
+  },
+  {
+    "source": "Cr Completed",
+    "en": "Credits Completed",
+    "ar": "الساعات المكتملة"
+  },
+  {
+    "source": "Cr Passed",
+    "en": "Credits Passed",
+    "ar": "الساعات المجتازة"
+  },
+  {
+    "source": "Cr Registered",
+    "en": "Credits Registered",
+    "ar": "الساعات المسجلة"
+  },
+  {
+    "source": "Credit Hours",
+    "en": "Credit Hours",
+    "ar": "الساعات المعتمدة"
+  },
+  {
+    "source": "Credit Value",
+    "en": "Credit Value",
+    "ar": "قيمة الساعات"
+  },
+  {
+    "source": "Credits",
+    "en": "Credits",
+    "ar": "ساعات معتمدة"
+  },
+  {
+    "source": "Credits Meter",
+    "en": "Credits Meter",
+    "ar": "مقياس الساعات المعتمدة"
+  },
+  {
+    "source": "Crisis and Security Management",
+    "en": "Crisis and Security Management",
+    "ar": "إدارة الأزمات والأمن"
+  },
+  {
+    "source": "Cross Cultural Management",
+    "en": "Cross Cultural Management",
+    "ar": "إدارة التنوع الثقافي"
+  },
+  {
+    "source": "Cross-Cultural Management",
+    "en": "Cross-Cultural Management",
+    "ar": "إدارة التنوع الثقافي"
+  },
+  {
+    "source": "Cultural Diversity and Global Awareness",
+    "en": "Cultural Diversity and Global Awareness",
+    "ar": "التنوع الثقافي والوعي العالمي"
+  },
+  {
+    "source": "Cumulative GPA",
+    "en": "Cumulative GPA",
+    "ar": "المعدل التراكمي"
+  },
+  {
+    "source": "Current Semester Offering Sections",
+    "en": "Current Semester Offering Sections",
+    "ar": "شعب الفصل الدراسي الحالي"
+  },
+  {
+    "source": "Currently in your Schedule",
+    "en": "Currently in your Schedule",
+    "ar": "موجود حالياً في جدولك الدراسي"
+  },
+  {
+    "source": "Cyber Security",
+    "en": "Cyber Security",
+    "ar": "الأمن السيبراني"
+  },
+  {
+    "source": "Cyber Security & Forensic Computing",
+    "en": "Cyber Security & Forensic Computing",
+    "ar": "الأمن السيبراني والحوسبة الجنائية"
+  },
+  {
+    "source": "Cyber Security Risk Management",
+    "en": "Cyber Security Risk Management",
+    "ar": "إدارة مخاطر الأمن السيبراني"
+  },
+  {
+    "source": "DEFAULT",
+    "en": "DEFAULT",
+    "ar": "افتراضي"
+  },
+  {
+    "source": "DEMO PROFILES",
+    "en": "DEMO PROFILES",
+    "ar": "ملفات تجريبية"
+  },
+  {
+    "source": "DESCRIPTION:{0}\\nInstructor: {1}\\nCRN: {2}\\nCredits: {3} Cr",
+    "en": "DESCRIPTION:{0}\nInstructor: {1}\nCRN: {2}\nCredits: {3} Cr",
+    "ar": "الوصف:{0}\nالمحاضر: {1}\nالرقم المرجعي (CRN): {2}\nالساعات: {3} ساعة معتمدة"
+  },
+  {
+    "source": "DTEND:{0}",
+    "en": "DTEND:{0}",
+    "ar": "DTEND:{0}"
+  },
+  {
+    "source": "DTSTAMP:{0}",
+    "en": "DTSTAMP:{0}",
+    "ar": "DTSTAMP:{0}"
+  },
+  {
+    "source": "DTSTART:{0}",
+    "en": "DTSTART:{0}",
+    "ar": "DTSTART:{0}"
+  },
+  {
+    "source": "Data Mining",
+    "en": "Data Mining",
+    "ar": "تنقيب البيانات"
+  },
+  {
+    "source": "Data Structures and Algorithms",
+    "en": "Data Structures and Algorithms",
+    "ar": "هياكل البيانات والخوارزميات"
+  },
+  {
+    "source": "Data Visualization",
+    "en": "Data Visualization",
+    "ar": "تصور البيانات"
+  },
+  {
+    "source": "Data Warehousing and Data Analytics",
+    "en": "Data Warehousing and Data Analytics",
+    "ar": "مستودعات البيانات وتحليلات البيانات"
+  },
+  {
+    "source": "Database Management Systems",
+    "en": "Database Management Systems",
+    "ar": "نظم إدارة قواعد البيانات"
+  },
+  {
+    "source": "Days",
+    "en": "Days",
+    "ar": "الأيام"
+  },
+  {
+    "source": "Days & Time",
+    "en": "Days & Time",
+    "ar": "الأيام والوقت"
+  },
+  {
+    "source": "Days (Sun - Tue)",
+    "en": "Days (Sun - Tue)",
+    "ar": "الأيام (الأحد - الثلاثاء)"
+  },
+  {
+    "source": "Days (Wed - Thu)",
+    "en": "Days (Wed - Thu)",
+    "ar": "الأيام (الأربعاء - الخميس)"
+  },
+  {
+    "source": "Deanship of Admissions & Registration",
+    "en": "Deanship of Admissions & Registration",
+    "ar": "عمادة القبول والتسجيل"
+  },
+  {
+    "source": "Defense Mechanisms",
+    "en": "Defense Mechanisms",
+    "ar": "آليات الدفاع"
+  },
+  {
+    "source": "Degree Completion",
+    "en": "Degree Completion",
+    "ar": "إتمام الدرجة العلمية"
+  },
+  {
+    "source": "Degree Study Plan",
+    "en": "Degree Study Plan",
+    "ar": "الخطة الدراسية للدرجة العلمية"
+  },
+  {
+    "source": "Degree Study Plan (Full Matrix)",
+    "en": "Degree Study Plan (Full Matrix)",
+    "ar": "الخطة الدراسية للدرجة العلمية (المصفوفة الكاملة)"
+  },
+  {
+    "source": "Delayed course from Level {0} requiring immediate recovery",
+    "en": "Delayed course from Level {0} requiring immediate recovery",
+    "ar": "مقرر متعثر من المستوى {0} يتطلب معالجة فورية"
+  },
+  {
+    "source": "Demo",
+    "en": "Demo",
+    "ar": "تجريبي"
+  },
+  {
+    "source": "Department Chair Academic Approval",
+    "en": "Department Chair Academic Approval",
+    "ar": "الموافقة الأكاديمية لرئيس القسم"
+  },
+  {
+    "source": "Design Studio I: Residential",
+    "en": "Design Studio I: Residential",
+    "ar": "استوديو تصميم 1: سكني"
+  },
+  {
+    "source": "Design Studio II: Office Interiors",
+    "en": "Design Studio II: Office Interiors",
+    "ar": "استوديو تصميم 2: تصميم داخلي للمكاتب"
+  },
+  {
+    "source": "Design Studio III: Commercial",
+    "en": "Design Studio III: Commercial",
+    "ar": "استوديو تصميم 3: تجاري"
+  },
+  {
+    "source": "Design Studio IV: Hospitality",
+    "en": "Design Studio IV: Hospitality",
+    "ar": "استوديو تصميم 4: ضيافة"
+  },
+  {
+    "source": "Design Studio V: Specific Buildings",
+    "en": "Design Studio V: Specific Buildings",
+    "ar": "استوديو تصميم 5: مبانٍ متخصصة"
+  },
+  {
+    "source": "Design and Financing New Touristic Products",
+    "en": "Design and Financing New Touristic Products",
+    "ar": "تصميم وتمويل المنتجات السياحية الجديدة"
+  },
+  {
+    "source": "Detailing & Construction Documents",
+    "en": "Detailing & Construction Documents",
+    "ar": "التفاصيل ووثائق البناء"
+  },
+  {
+    "source": "Details",
+    "en": "Details",
+    "ar": "التفاصيل"
+  },
+  {
+    "source": "Developing Entrepreneurial Projects",
+    "en": "Developing Entrepreneurial Projects",
+    "ar": "تطوير المشاريع الريادية"
+  },
+  {
+    "source": "Differential Equation",
+    "en": "Differential Equation",
+    "ar": "المعادلات التفاضلية"
+  },
+  {
+    "source": "Differential Equations",
+    "en": "Differential Equations",
+    "ar": "المعادلات التفاضلية"
+  },
+  {
+    "source": "Digital Forensic Tools and Techniques",
+    "en": "Digital Forensic Tools and Techniques",
+    "ar": "أدوات وتقنيات الأدلة الجنائية الرقمية"
+  },
+  {
+    "source": "Digital Logic Design",
+    "en": "Digital Logic Design",
+    "ar": "تصميم المنطق الرقمي"
+  },
+  {
+    "source": "Display Options",
+    "en": "Display Options",
+    "ar": "خيارات العرض"
+  },
+  {
+    "source": "Diversity and Multiculturalism Elective",
+    "en": "Diversity and Multiculturalism Elective",
+    "ar": "مقرر اختياري عن التنوع وتعدد الثقافات"
+  },
+  {
+    "source": "Done / Return to Schedule",
+    "en": "Done / Return to Schedule",
+    "ar": "تم / العودة للجدول الدراسي"
+  },
+  {
+    "source": "Download Schedule PDF / Print",
+    "en": "Download Schedule PDF / Print",
+    "ar": "تحميل الجدول الدراسي (PDF) / طباعة"
+  },
+  {
+    "source": "Drawing I",
+    "en": "Drawing I",
+    "ar": "رسم 1"
+  },
+  {
+    "source": "Drawing II",
+    "en": "Drawing II",
+    "ar": "رسم 2"
+  },
+  {
+    "source": "Drop",
+    "en": "Drop",
+    "ar": "حذف"
+  },
+  {
+    "source": "Drop Section",
+    "en": "Drop Section",
+    "ar": "حذف شعبة"
+  },
+  {
+    "source": "Drop course section",
+    "en": "Drop course section",
+    "ar": "حذف شعبة المقرر"
+  },
+  {
+    "source": "Dropped {0} ({1} & paired {2})",
+    "en": "Dropped {0} ({1} & paired {2})",
+    "ar": "تم حذف {0} ({1} ومقترن بـ {2})"
+  },
+  {
+    "source": "Dropped {0} - {1}",
+    "en": "Dropped {0} - {1}",
+    "ar": "تم حذف {0} - {1}"
+  },
+  {
+    "source": "Dynamics",
+    "en": "Dynamics",
+    "ar": "الديناميكا"
+  },
+  {
+    "source": "EE",
+    "en": "EE",
+    "ar": "هندسة كهربائية (EE)"
+  },
+  {
+    "source": "EE - Electrical Engineering",
+    "en": "EE - Electrical Engineering",
+    "ar": "EE - الهندسة الكهربائية"
+  },
+  {
+    "source": "END:VCALENDAR",
+    "en": "END:VCALENDAR",
+    "ar": "END:VCALENDAR"
+  },
+  {
+    "source": "END:VEVENT",
+    "en": "END:VEVENT",
+    "ar": "END:VEVENT"
+  },
+  {
+    "source": "ENGG",
+    "en": "ENGG",
+    "ar": "هندسة (ENGG)"
+  },
+  {
+    "source": "ENGG - Engineering",
+    "en": "ENGG - Engineering",
+    "ar": "ENGG - الهندسة"
+  },
+  {
+    "source": "ENGL",
+    "en": "ENGL",
+    "ar": "لغة إنجليزية (ENGL)"
+  },
+  {
+    "source": "ENGL 101",
+    "en": "ENGL 101",
+    "ar": "ENGL 101"
+  },
+  {
+    "source": "ENGL 102",
+    "en": "ENGL 102",
+    "ar": "ENGL 102"
+  },
+  {
+    "source": "ENGL 201",
+    "en": "ENGL 201",
+    "ar": "ENGL 201"
+  },
+  {
+    "source": "EVENING",
+    "en": "EVENING",
+    "ar": "مسائي"
+  },
+  {
+    "source": "Early exit: high diploma only",
+    "en": "Early exit: high diploma only",
+    "ar": "خروج مبكر: الدبلوم العالي فقط"
+  },
+  {
+    "source": "Earned Credits",
+    "en": "Earned Credits",
+    "ar": "الساعات المكتسبة"
+  }
+]

@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
+import { PreferencesControls } from './preferences/PreferencesControls';
 import type { Course, CourseSection, EnrolledSection, ConflictResult, CalendarPreviewState } from './types/course';
 import type { StudentUser } from './types/auth';
 import { getAllCourses } from './data/coursesData';
@@ -591,9 +592,10 @@ export function App() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
 
 
+            <PreferencesControls />
             {/* Lightweight In-Browser AI Academic Advisor Trigger */}
             <button
               type="button"

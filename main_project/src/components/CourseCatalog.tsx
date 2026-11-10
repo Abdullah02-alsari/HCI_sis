@@ -1,4 +1,5 @@
 import type { DepartmentOption } from '../data/departments';
+import { usePreferences } from '../preferences/usePreferences';
 import {
   KNOWN_DEPARTMENT_NAMES,
   ENGINEERING_CODES,
@@ -163,6 +164,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   onOpenOverridePetition,
 }) => {
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
+  const { t } = usePreferences();
   const [searchQuery, setSearchQuery] = useState('');
   const [creditSort, setCreditSort] = useState<CreditSortOption>('DEFAULT');
   const [timeFilter, setTimeFilter] = useState<TimeFilterOption>('ALL');
@@ -244,6 +246,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
         (c) =>
           c.courseCode.toLowerCase().includes(q) ||
           c.courseName.toLowerCase().includes(q) ||
+          t(c.courseName).toLowerCase().includes(q) ||
           c.sections.some((s) => s.instructor.toLowerCase().includes(q) || s.crn.includes(q))
       );
     }
@@ -293,6 +296,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
     courses,
     effectiveDept,
     searchQuery,
+    t,
     timeFilter,
     creditSort,
     focusedCourse,

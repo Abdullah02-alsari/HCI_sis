@@ -1,10 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath, URL } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react({ jsxImportSource: '@portal-i18n' }), tailwindcss()],
+  resolve: {
+    alias: { '@portal-i18n': fileURLToPath(new URL('./src/i18n', import.meta.url)) },
+  },
+  // Keep the local JSX display boundary and app on the same context instance.
+  optimizeDeps: {
+    exclude: ['@portal-i18n/jsx-runtime', '@portal-i18n/jsx-dev-runtime'],
+  },
   server: {
     host: '0.0.0.0',
     port: 5000,

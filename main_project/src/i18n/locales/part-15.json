@@ -1,0 +1,402 @@
+[
+  {
+    "source": "تصفح شعب المادة المحددة:",
+    "en": "Browse sections for the selected course:",
+    "ar": "تصفح شعب المادة المحددة:"
+  },
+  {
+    "source": "تطابق الوقت",
+    "en": "Time conflict",
+    "ar": "تطابق الوقت"
+  },
+  {
+    "source": "تعارض زمني مع {0}",
+    "en": "Time conflict with {0}",
+    "ar": "تعارض زمني مع {0}"
+  },
+  {
+    "source": "تفريغ",
+    "en": "Clear",
+    "ar": "تفريغ"
+  },
+  {
+    "source": "تفريغ التحديد",
+    "en": "Clear selection",
+    "ar": "تفريغ التحديد"
+  },
+  {
+    "source": "تقديم طلب استثناء سعة (Capacity Override Petition)",
+    "en": "Submit capacity override petition",
+    "ar": "تقديم طلب استثناء سعة (Capacity Override Petition)"
+  },
+  {
+    "source": "تقديم طلب استثناء سعة لرئيس القسم",
+    "en": "Submit capacity override petition to the department head",
+    "ar": "تقديم طلب استثناء سعة لرئيس القسم"
+  },
+  {
+    "source": "تم إخفاء",
+    "en": "Hidden",
+    "ar": "تم إخفاء"
+  },
+  {
+    "source": "تم إرسال طلب استثناء السعة لمقرر {0} إلى رئيس القسم بنجاح! تم حفظ سلتك لمدة 24 ساعة (Token: OVR-2026-{1}).",
+    "en": "Capacity override petition for course {0} successfully sent to the department head! Your cart has been saved for 24 hours (Token: OVR-2026-{1}).",
+    "ar": "تم إرسال طلب استثناء السعة لمقرر {0} إلى رئيس القسم بنجاح! تم حفظ سلتك لمدة 24 ساعة (Token: OVR-2026-{1})."
+  },
+  {
+    "source": "تم اجتياز هذا المقرر مسبقاً (Completed)",
+    "en": "Course already completed",
+    "ar": "تم اجتياز هذا المقرر مسبقاً (Completed)"
+  },
+  {
+    "source": "تم استلام استفسارك! أنصحك بمراجعة تبويب \"مواد لازم تنزلها\" لمعرفة المقررات المفتاحية لهذا الفصل، وتبويب \"دورية الطرح\" لمعرفة المواد التي لا تطرح إلا مرة واحدة في السنة.",
+    "en": "Your inquiry has been received! I recommend checking the \"Required Courses\" tab to identify prerequisite courses for this term, and the \"Course Frequency\" tab for courses offered only once a year.",
+    "ar": "تم استلام استفسارك! أنصحك بمراجعة تبويب \"مواد لازم تنزلها\" لمعرفة المقررات المفتاحية لهذا الفصل، وتبويب \"دورية الطرح\" لمعرفة المواد التي لا تطرح إلا مرة واحدة في السنة."
+  },
+  {
+    "source": "تم تحديد",
+    "en": "Selected",
+    "ar": "تم تحديد"
+  },
+  {
+    "source": "تم رصد (",
+    "en": "Detected (",
+    "ar": "تم رصد ("
+  },
+  {
+    "source": "تنبيه ذكي: لديك مقررات حرجة عاجلة!",
+    "en": "Smart Alert: You have urgent critical courses!",
+    "ar": "تنبيه ذكي: لديك مقررات حرجة عاجلة!"
+  },
+  {
+    "source": "توسيع",
+    "en": "Expand",
+    "ar": "توسيع"
+  },
+  {
+    "source": "توسيع كافة المقررات",
+    "en": "Expand all courses",
+    "ar": "توسيع كافة المقررات"
+  },
+  {
+    "source": "تُطرح مرة في السنة (خريف أو ربيع). تفويتها يؤخر التخرج سنة كاملة!",
+    "en": "Offered once a year (Fall or Spring). Missing it will delay graduation by a full year!",
+    "ar": "تُطرح مرة في السنة (خريف أو ربيع). تفويتها يؤخر التخرج سنة كاملة!"
+  },
+  {
+    "source": "جاري الإرسال...",
+    "en": "Sending...",
+    "ar": "جاري الإرسال..."
+  },
+  {
+    "source": "جاري الاتصال بموقع الجامعة والمزامنة... (Connecting to UPM SIS...)",
+    "en": "Connecting to the university portal and syncing... (Connecting to UPM SIS...)",
+    "ar": "جاري الاتصال بموقع الجامعة والمزامنة... (Connecting to UPM SIS...)"
+  },
+  {
+    "source": "جامعة الأمير مقرن بن عبد العزيز",
+    "en": "University of Prince Mugrin",
+    "ar": "جامعة الأمير مقرن بن عبد العزيز"
+  },
+  {
+    "source": "جدول المحاضرات (Mobile Schedule)",
+    "en": "Lecture schedule (Mobile Schedule)",
+    "ar": "جدول المحاضرات (Mobile Schedule)"
+  },
+  {
+    "source": "جدولك يسير في المسار الصحيح!",
+    "en": "Your schedule is on the right track!",
+    "ar": "جدولك يسير في المسار الصحيح!"
+  },
+  {
+    "source": "جميع الأيام",
+    "en": "All days",
+    "ar": "جميع الأيام"
+  },
+  {
+    "source": "حالة التدقيق الأكاديمي الآلي (Degree Audit):",
+    "en": "Automated Degree Audit status:",
+    "ar": "حالة التدقيق الأكاديمي الآلي (Degree Audit):"
+  },
+  {
+    "source": "حجر زاوية يفتح مسار ({0}) مقررات قادمة في الخطة الدراسية",
+    "en": "Cornerstone opening a path to ({0}) future courses in the study plan",
+    "ar": "حجر زاوية يفتح مسار ({0}) مقررات قادمة في الخطة الدراسية"
+  },
+  {
+    "source": "حذف الشعبة من جدولك (Drop Section)",
+    "en": "Drop section from your schedule (Drop Section)",
+    "ar": "حذف الشعبة من جدولك (Drop Section)"
+  },
+  {
+    "source": "حذف الشعبة والشعبة المرتبطة ({0})",
+    "en": "Drop the section and the associated section ({0})",
+    "ar": "حذف الشعبة والشعبة المرتبطة ({0})"
+  },
+  {
+    "source": "حفظ ومتابعة للتسجيل",
+    "en": "Save and continue registration",
+    "ar": "حفظ ومتابعة للتسجيل"
+  },
+  {
+    "source": "خريج متوقع — المقرر متطلب إجباري للتخرج خلال هذا العام الأكاديمي",
+    "en": "Expected graduate — The course is a mandatory graduation requirement during this academic year",
+    "ar": "خريج متوقع — المقرر متطلب إجباري للتخرج خلال هذا العام الأكاديمي"
+  },
+  {
+    "source": "خطة التخصص الكاملة",
+    "en": "Full major study plan",
+    "ar": "خطة التخصص الكاملة"
+  },
+  {
+    "source": "دليل المقررات (Catalog)",
+    "en": "Course Catalog",
+    "ar": "دليل المقررات (Catalog)"
+  },
+  {
+    "source": "دليل المقررات للتسجيل (Course Catalog)",
+    "en": "Registration Course Catalog",
+    "ar": "دليل المقررات للتسجيل (Course Catalog)"
+  },
+  {
+    "source": "رقم الشعبة (CRN):",
+    "en": "Section number (CRN):",
+    "ar": "رقم الشعبة (CRN):"
+  },
+  {
+    "source": "ريثما يتم البت في الاستثناء من قِبل رئيس القسم.",
+    "en": "Pending department head approval for the petition.",
+    "ar": "ريثما يتم البت في الاستثناء من قِبل رئيس القسم."
+  },
+  {
+    "source": "ساعات",
+    "en": "Hours",
+    "ar": "ساعات"
+  },
+  {
+    "source": "ساعات (Cr)",
+    "en": "Credits (Cr)",
+    "ar": "ساعات (Cr)"
+  },
+  {
+    "source": "ساعة",
+    "en": "Hour",
+    "ar": "ساعة"
+  },
+  {
+    "source": "ساعة معتمدة (",
+    "en": "Credit hours (",
+    "ar": "ساعة معتمدة ("
+  },
+  {
+    "source": "ساعة معتمدة.",
+    "en": "Credit hours.",
+    "ar": "ساعة معتمدة."
+  },
+  {
+    "source": "سلسلة متطلبات سابقة حرجة — تأجيل المقرر يعطل مشروع التخرج (Capstone)",
+    "en": "Critical prerequisite sequence — Delaying this course will disrupt your Capstone project",
+    "ar": "سلسلة متطلبات سابقة حرجة — تأجيل المقرر يعطل مشروع التخرج (Capstone)"
+  },
+  {
+    "source": "سنة 1 + 2 (سارة)",
+    "en": "Year 1 + 2",
+    "ar": "سنة 1 + 2 (سارة)"
+  },
+  {
+    "source": "سنة 3 (خريج)",
+    "en": "Year 3 (Graduate)",
+    "ar": "سنة 3 (خريج)"
+  },
+  {
+    "source": "سنوي",
+    "en": "Annual",
+    "ar": "سنوي"
+  },
+  {
+    "source": "شعب متاحة",
+    "en": "Available sections",
+    "ar": "شعب متاحة"
+  },
+  {
+    "source": "شعب مسجلة",
+    "en": "Registered sections",
+    "ar": "شعب مسجلة"
+  },
+  {
+    "source": "شعبة",
+    "en": "Section",
+    "ar": "شعبة"
+  },
+  {
+    "source": "صباحاً (08-12)",
+    "en": "AM (08-12)",
+    "ar": "صباحاً (08-12)"
+  },
+  {
+    "source": "طلب استثناء طاقة استيعابية لرئيس القسم (Digital Petition)",
+    "en": "Capacity override petition to department head (Digital Petition)",
+    "ar": "طلب استثناء طاقة استيعابية لرئيس القسم (Digital Petition)"
+  },
+  {
+    "source": "طي",
+    "en": "Collapse",
+    "ar": "طي"
+  },
+  {
+    "source": "طي كافة المقررات",
+    "en": "Collapse all courses",
+    "ar": "طي كافة المقررات"
+  },
+  {
+    "source": "عرض كافة مواد القسم",
+    "en": "View all department courses",
+    "ar": "عرض كافة مواد القسم"
+  },
+  {
+    "source": "غير صحيحة",
+    "en": "Incorrect",
+    "ar": "غير صحيحة"
+  },
+  {
+    "source": "غير مؤهل (يتطلب:",
+    "en": "Ineligible (requires:",
+    "ar": "غير مؤهل (يتطلب:"
+  },
+  {
+    "source": "فصل واحد",
+    "en": "One term",
+    "ar": "فصل واحد"
+  },
+  {
+    "source": "فصلين",
+    "en": "Two terms",
+    "ar": "فصلين"
+  },
+  {
+    "source": "فلترة حسب وقت المحاضرة",
+    "en": "Filter by lecture time",
+    "ar": "فلترة حسب وقت المحاضرة"
+  },
+  {
+    "source": "كم عدد الساعات المتبقية لي للتخرج؟",
+    "en": "How many hours do I have left to graduate?",
+    "ar": "كم عدد الساعات المتبقية لي للتخرج؟"
+  },
+  {
+    "source": "لا توجد شعب حالية",
+    "en": "No current sections",
+    "ar": "لا توجد شعب حالية"
+  },
+  {
+    "source": "لا توجد مقررات حرجة معطلة أو متأخرة في سجلك حالياً. يمكنك تسجيل المقررات المقترحة بحرية.",
+    "en": "You currently have no critical, blocked, or delayed courses on your record. You may freely register for suggested courses.",
+    "ar": "لا توجد مقررات حرجة معطلة أو متأخرة في سجلك حالياً. يمكنك تسجيل المقررات المقترحة بحرية."
+  },
+  {
+    "source": "لا توجد مواد في {0} تطابق الفلاتر المحددة.",
+    "en": "No courses in {0} match the selected filters.",
+    "ar": "لا توجد مواد في {0} تطابق الفلاتر المحددة."
+  },
+  {
+    "source": "لا توجد مواد مطابقة للبحث",
+    "en": "No courses match the search",
+    "ar": "لا توجد مواد مطابقة للبحث"
+  },
+  {
+    "source": "لا يمكن الإضافة (يوجد تعارض زمني)",
+    "en": "Cannot add (time conflict exists)",
+    "ar": "لا يمكن الإضافة (يوجد تعارض زمني)"
+  },
+  {
+    "source": "لازم",
+    "en": "Required",
+    "ar": "لازم"
+  },
+  {
+    "source": "للاطلاع عليها فوراً.",
+    "en": "To view them immediately.",
+    "ar": "للاطلاع عليها فوراً."
+  },
+  {
+    "source": "لم تسجل أي شعب بعد",
+    "en": "No sections registered yet",
+    "ar": "لم تسجل أي شعب بعد"
+  },
+  {
+    "source": "لم تقم بإضافة مواد للجدول بعد",
+    "en": "No courses added to the schedule yet",
+    "ar": "لم تقم بإضافة مواد للجدول بعد"
+  },
+  {
+    "source": "لم يتم العثور على مقررات مطابقة لـ \"{0}\" في {1}.",
+    "en": "No courses found matching \"{0}\" in {1}.",
+    "ar": "لم يتم العثور على مقررات مطابقة لـ \"{0}\" في {1}."
+  },
+  {
+    "source": "لماذا هذه المقررات يجب تسجيلها فوراً؟",
+    "en": "Why must these courses be registered immediately?",
+    "ar": "لماذا هذه المقررات يجب تسجيلها فوراً؟"
+  },
+  {
+    "source": "ما هي المواد التي تفتح في ترم واحد فقط؟",
+    "en": "Which courses are offered in only one term?",
+    "ar": "ما هي المواد التي تفتح في ترم واحد فقط؟"
+  },
+  {
+    "source": "ما هي المواد التي تفتح في ترمين؟",
+    "en": "Which courses are offered in two terms?",
+    "ar": "ما هي المواد التي تفتح في ترمين؟"
+  },
+  {
+    "source": "ما هي المواد التي لازم لازم أنزلها هذا الفصل؟",
+    "en": "Which courses must I register for this semester?",
+    "ar": "ما هي المواد التي لازم لازم أنزلها هذا الفصل؟"
+  },
+  {
+    "source": "مادة)",
+    "en": "course)",
+    "ar": "مادة)"
+  },
+  {
+    "source": "متاح ترمين",
+    "en": "Available for two terms",
+    "ar": "متاح ترمين"
+  },
+  {
+    "source": "متاح في الترمين (خريف وربيع)",
+    "en": "Available in both terms (Fall and Spring)",
+    "ar": "متاح في الترمين (خريف وربيع)"
+  },
+  {
+    "source": "متاح في فصلي الخريف والربيع (ترمين)",
+    "en": "Available in Fall and Spring semesters (two terms)",
+    "ar": "متاح في فصلي الخريف والربيع (ترمين)"
+  },
+  {
+    "source": "متاحة (Open)",
+    "en": "Open",
+    "ar": "متاحة (Open)"
+  },
+  {
+    "source": "متبقي:",
+    "en": "Remaining:",
+    "ar": "متبقي:"
+  },
+  {
+    "source": "متطلب إجباري لمقرر لاحق ({0})",
+    "en": "Mandatory requirement for a subsequent course ({0})",
+    "ar": "متطلب إجباري لمقرر لاحق ({0})"
+  },
+  {
+    "source": "متطلب تخرج إجباري",
+    "en": "Mandatory graduation requirement",
+    "ar": "متطلب تخرج إجباري"
+  },
+  {
+    "source": "متطلب سابق:",
+    "en": "Prerequisite:",
+    "ar": "متطلب سابق:"
+  }
+]
