@@ -353,10 +353,10 @@ export function App() {
     <div className="sis-app flex flex-col min-h-[100dvh] bg-slate-100 text-slate-900 font-sans">
       {/* Institutional SIS Header */}
       <header className="bg-slate-900 text-white border-b border-slate-800 shadow-sm sticky top-0 z-30">
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
+        <div className="sis-header-inner max-w-[1720px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
           {/* Logo & Portal Title */}
           <div className="sis-brand flex items-center gap-3">
-            <img src="/brand/logo-color.png" alt="University of Prince Mugrin" />
+            <img src="/brand/logo-crest.png" alt="University of Prince Mugrin" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-extrabold tracking-tight text-white m-0">
@@ -374,7 +374,7 @@ export function App() {
 
           {/* Authenticated Student Profile & SSO Actions */}
           {currentUser ? (
-            <div className="hidden md:flex items-center gap-3.5 bg-slate-800/80 border border-slate-700/80 rounded-lg px-3 py-1.5 shadow-xs">
+            <div className="sis-profile hidden md:flex items-center gap-3.5 bg-slate-800/80 border border-slate-700/80 rounded-lg px-3 py-1.5 shadow-xs">
               {/* Avatar with initials */}
               <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 border border-emerald-400 shadow-xs">
                 {currentUser.name
@@ -683,9 +683,9 @@ export function App() {
             </button>
           </div>
 
-          <main className="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden min-h-0">
+          <main className="sis-workspace flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden min-h-0">
             {/* Left Column: Course Catalog Drawer */}
-            <section className={`w-full lg:w-[460px] xl:w-[500px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 flex flex-col min-h-0 ${
+            <section className={`catalog-column w-full lg:w-[460px] xl:w-[500px] h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] shrink-0 flex flex-col min-h-0 ${
               mobileScheduleTab === 'catalog' ? 'block' : 'hidden lg:block'
             }`}>
             <CourseCatalog
@@ -708,7 +708,7 @@ export function App() {
           </section>
 
           {/* Right Column: SIS Weekly Calendar & List View */}
-          <section className={`flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] flex flex-col min-h-0 ${
+          <section className={`schedule-column flex-1 min-w-0 h-[calc(100vh-190px)] lg:h-[calc(100vh-140px)] flex flex-col min-h-0 ${
             mobileScheduleTab === 'schedule' ? 'block' : 'hidden lg:block'
           }`}>
             <SisCalendarView

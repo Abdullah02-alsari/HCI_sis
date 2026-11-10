@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @layer base {
@@ -33,56 +34,6 @@
   }
 }
 
-/* Signed-in workspace: UPM's calm teal-and-navy institutional palette. */
-.sis-app { background: #f1f6f5 !important; color: #174e68 !important; font-family: var(--font-sans) !important; }
-.sis-app h1, .sis-app h2, .sis-app h3 { font-family: var(--font-heading); }
-.sis-app > header { background: #fff !important; color: #074a77 !important; border-color: #dbe8e6 !important; box-shadow: 0 3px 14px rgba(13,69,88,.06) !important; }
-.sis-app > nav { background: #e8f2f0 !important; border-color: #d4e3e0 !important; box-shadow: none !important; }
-.sis-app > header > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-.sis-app > :is(header, nav) :is(.bg-slate-800, .bg-slate-800\/80, .bg-slate-800\/90) { background-color: #f5f9f8 !important; }
-.sis-app > :is(header, nav) .bg-slate-800\/40 { background-color: transparent !important; }
-.sis-app > :is(header, nav) :is(.border-slate-800, .border-slate-700, .border-slate-700\/80) { border-color: #d9e6e4 !important; }
-.sis-app > :is(header, nav) :is(.text-slate-100, .text-slate-200) { color: #174e68 !important; }
-.sis-app > :is(header, nav) :is(.text-slate-300, .text-slate-400, .text-slate-500) { color: #587988 !important; }
-.sis-app > :is(header, nav) :is(.text-emerald-400, .text-emerald-300, .text-emerald-200) { color: #08776e !important; }
-.sis-app > :is(header, nav) :is(.text-cyan-200, .text-cyan-300) { color: #087e83 !important; }
-.sis-app > :is(header, nav) :is(.text-amber-200, .text-amber-300) { color: #896519 !important; }
-.sis-app > header .text-red-300 { color: #b44343 !important; }
-.sis-app .credit-panel span[class*="bg-emerald-900"] { background: #e0f3ef; border-color: #9dd5c9; }
-.sis-app .credit-panel span[class*="bg-amber-900"] { background: #fff3d5; color: #896519 !important; border-color: #e2c783; }
-.sis-app .credit-panel span[class*="bg-purple-900"] { background: #efe5f8; color: #75449a; border-color: #c9b0dd; }
-.sis-app .bg-emerald-600, .sis-app .bg-emerald-700 { background-color: #008e86 !important; }
-.sis-app .bg-emerald-500\/20, .sis-app .bg-emerald-500\/25, .sis-app .bg-emerald-500\/30 { background-color: #e0f3ef !important; }
-.sis-app .border-emerald-500\/30, .sis-app .border-emerald-400 { border-color: #9dd5c9 !important; }
-.sis-app .border-emerald-400 { border-color: #9dd5c9 !important; }
-.sis-app .hover\:bg-slate-800\/40:hover, .sis-app .hover\:bg-slate-800:hover { background-color: #eaf3f1 !important; }
-.sis-app > :is(header, nav) :is(.hover\:text-slate-200:hover, .hover\:text-white:hover) { color: #03587f !important; }
-.sis-app .sis-brand { display: flex; align-items: center; gap: 13px; }
-.sis-app .sis-brand img { display: block; width: 54px; height: 56px; object-fit: contain; }
-.sis-app .sis-brand h1 { color: #063b5e !important; font-family: var(--font-heading); font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
-.sis-app .sis-brand p { color: #6e8995 !important; }
-.sis-app .workspace-chip { border-radius: 999px !important; background: #e4f4f0 !important; color: #087c73 !important; border-color: #c4e3da !important; }
-.sis-app .credit-panel { background: #f3f8f6 !important; border-color: #dce9e6 !important; }
-.sis-app .tab-active { border-color: #00a69c !important; background: #f7fbfa !important; color: #063b5e !important; }
-.sis-app nav .tab-active { color: #063b5e !important; }
-.sis-app main { color: #174e68; }
-.sis-app [class*="bg-white"] { box-shadow: 0 2px 10px rgba(18,65,81,.045); }
-
-
-@media (max-width: 767px) {
- .sis-app > header > div { display:flex; flex-wrap:wrap; gap:12px; padding-block:12px; }
- .sis-app .credit-panel { flex:1 1 100%; }
- .sis-app > nav > div { flex-wrap:wrap; }
- .sis-app > nav > div > div { max-width:100%; flex-wrap:wrap; }
- .sis-app > nav > div > div:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; flex:0 0 100%; }
- .sis-app > nav > div > div:first-child button { min-width:0; padding:10px; text-align:start; }
- .sis-app .sis-brand img { width:42px; height:45px; }
- .sis-app .sis-brand h1 { font-size:16px; }
- .sis-app .study-plan-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
- .sis-app .study-plan-controls > :first-child,.sis-app .study-plan-controls > button { grid-column:1/-1; }
- .sis-app .study-plan-controls label { position:static; display:block; width:auto; height:auto; margin:0 0 5px; overflow:visible; clip:auto; clip-path:none; white-space:normal; font-size:12px; color:var(--portal-muted); }
- .sis-app .study-plan-controls select { min-height:40px; width:100%; }
-}
 @media (prefers-reduced-motion:reduce) {
  *, *::before, *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }

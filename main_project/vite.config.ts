@@ -12,6 +12,8 @@ export default defineConfig({
   // Keep the local JSX display boundary and app on the same context instance.
   optimizeDeps: {
     exclude: ['@portal-i18n/jsx-runtime', '@portal-i18n/jsx-dev-runtime'],
+    include: ['react', 'react-dom/client', 'lucide-react'],
+    noDiscovery: true,
   },
   server: {
     host: '0.0.0.0',

@@ -1,6 +1,6 @@
-import { Children, createElement } from 'react';
+import { createElement } from 'react';
 import type { ReactNode } from 'react';
-import { usePreferences } from '../preferences/usePreferences';
+import { getPresentationLanguage, translatePresentationText } from './presentationRuntime';
 
 interface HostProps {
   element: string;
@@ -15,7 +15,8 @@ interface HostProps {
  * input focus, component state, and React's normal reconciliation on a switch.
  */
 export function LocalizedHost({ element, elementProps }: HostProps) {
-  const { language, t } = usePreferences();
+  const language = getPresentationLanguage();
+  const t = translatePresentationText;
   const props = { ...elementProps };
   const translate = props.translate !== 'no' && !['script', 'style', 'code', 'pre'].includes(element);
   const children = props.children;
@@ -31,5 +32,8 @@ export function LocalizedHost({ element, elementProps }: HostProps) {
   if (element === 'input' && ['password', 'email', 'number', 'tel'].includes(String(props.type))) props.dir ??= 'ltr';
   if (element === 'input' && props.autoComplete === 'username') props.dir ??= 'ltr';
   if (language === 'ar' && typeof props.className === 'string' && props.className.includes('font-mono')) props.dir ??= 'ltr';
-  return createElement(element, { ...props, children: Children.toArray(props.children as ReactNode) });
+  const { children: renderChildren, ...hostProps } = props;
+  return renderChildren === undefined || (Array.isArray(renderChildren) && renderChildren.length === 0)
+    ? createElement(element, hostProps)
+    : createElement(element, { ...hostProps, children: renderChildren as ReactNode });
 }

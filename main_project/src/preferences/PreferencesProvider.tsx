@@ -5,6 +5,8 @@ import type { Language } from '../i18n/translator';
 import { translationRows } from '../i18n/catalog';
 import { PreferencesContext } from './usePreferences';
 import type { Theme } from './usePreferences';
+import { cloneElement, isValidElement } from 'react';
+import { updatePresentationRuntime } from '../i18n/presentationRuntime';
 function initialLanguage(): Language {
   try { return localStorage.getItem('upm-ui-language') === 'ar' ? 'ar' : 'en'; }
   catch { return 'en'; }
@@ -20,6 +22,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(initialLanguage);
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const t = useMemo(() => makeTranslator(translationRows, language), [language]);
+  updatePresentationRuntime(language, t);
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -32,5 +35,6 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     } catch { /* No authentication or academic storage is changed here. */ }
   }, [language, theme]);
   const value = useMemo(() => ({ language, theme, setLanguage, setTheme, t }), [language, theme, t]);
-  return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;
+  const refreshedChildren = isValidElement(children) ? cloneElement(children) : children;
+  return <PreferencesContext.Provider value={value}>{refreshedChildren}</PreferencesContext.Provider>;
 }

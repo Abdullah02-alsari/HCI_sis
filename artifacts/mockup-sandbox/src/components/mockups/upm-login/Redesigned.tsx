@@ -178,7 +178,7 @@ export const Redesigned: React.FC<LoginPageProps> = ({ onLogin = () => {} }) => 
     >
       <section className="login-story" aria-label={language === 'ar' ? 'جامعة الأمير مقرن' : 'University of Prince Mugrin'}>
         <div className="story-top">
-          <img className="story-logo story-logo-color" src="/__mockup/images/upm-login-logo-wordmark.png" alt={language === 'ar' ? 'شعار جامعة الأمير مقرن' : 'University of Prince Mugrin logo'} />
+          <img className="story-logo story-logo-color" src="/__mockup/images/upm-login-logo-wordmark-contrast.png" alt={language === 'ar' ? 'شعار جامعة الأمير مقرن' : 'University of Prince Mugrin logo'} />
           <div className="portal-label">{copy.portal}</div>
         </div>
 
@@ -200,7 +200,7 @@ export const Redesigned: React.FC<LoginPageProps> = ({ onLogin = () => {} }) => 
       <section className="login-panel" style={isDark ? { backgroundColor: '#092a3b' } : undefined}>
         <div className="login-panel-inner">
           <div className="mobile-brand">
-            <img src="/__mockup/images/upm-login-logo-wordmark.png" alt={language === 'ar' ? 'شعار جامعة الأمير مقرن' : 'University of Prince Mugrin logo'} />
+            <img src={isDark ? '/__mockup/images/upm-login-logo-wordmark-contrast.png' : '/__mockup/images/upm-login-logo-wordmark.png'} alt={language === 'ar' ? 'شعار جامعة الأمير مقرن' : 'University of Prince Mugrin logo'} />
             <span>{copy.portal}</span>
           </div>
           <div className="login-toolbar">

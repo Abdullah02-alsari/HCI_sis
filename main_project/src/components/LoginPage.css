@@ -40,8 +40,8 @@
   background: linear-gradient(145deg,#087b88 0%,#075b78 48%,#063b5e 100%);
 }
 .story-top { display:flex; align-items:center; justify-content:space-between; gap:22px; position:relative; z-index:1; }
-.story-logo { width:150px; max-height:112px; object-fit:contain; object-position:left center; }
-.story-logo-color { padding:5px; border-radius:5px; background:#fff; }
+.story-logo { width:58px; height:52px; object-fit:contain; object-position:left center; }
+.story-logo-crest { flex:0 0 58px; }
 .portal-label { color:rgba(255,255,255,.9); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
 .story-content { max-width:590px; position:relative; z-index:1; margin:50px 0; }
 .eyebrow,.welcome-kicker { font-size:10px; font-weight:700; letter-spacing:.13em; color:#e3c66e; }
@@ -67,7 +67,8 @@
 .theme-switch { min-height:36px; padding:6px 10px; display:inline-flex; align-items:center; gap:8px; border:1px solid var(--login-line); border-radius:8px; background:var(--login-surface); color:var(--login-ink); cursor:pointer; font-size:10px; font-weight:500; transition:background-color .18s,border-color .18s,color .18s; }
 .theme-switch:hover { border-color:#90bdb5; background:var(--login-mint); }
 .theme-switch svg { width:15px; height:15px; color:#896a25; }
-.mobile-brand { display:none; }
+.login-brand { display:flex; justify-content:flex-start; margin:-4px 0 17px; }
+.login-brand img { display:block; width:min(188px,68%); height:68px; object-fit:contain; object-position:left center; }
 .welcome { margin-bottom:24px; }
 .welcome-kicker { color:#087c73; font-size:9px; }
 .welcome h2 { margin:8px 0 5px; color:var(--login-heading); font:700 36px/1.15 'Tajawal',sans-serif; letter-spacing:-.02em; }
@@ -169,8 +170,8 @@
 .upm-login[dir=rtl] .demo-account { direction:rtl; text-align:right; }
 .upm-login[dir=rtl] .demo-gpa { border-left:0; border-right:1px solid var(--login-line); padding-left:0; padding-right:10px; text-align:left; }
 .upm-login[dir=rtl] .demo-person { text-align:right; }
-.upm-login[dir=rtl] .mobile-brand { flex-direction:row-reverse; }
-.upm-login[dir=rtl] .mobile-brand span { border-left:0; border-right:1px solid var(--login-line); padding-left:0; padding-right:12px; }
+.upm-login[dir=rtl] .login-brand { justify-content:flex-end; }
+.upm-login[dir=rtl] .login-brand img { object-position:right center; }
 .upm-login[dir=rtl] .welcome,.upm-login[dir=rtl] .demo-note { text-align:right; }
 
 @media (max-width:1000px) and (min-width:768px) {
@@ -184,9 +185,7 @@
   .login-story { display:none; }
   .login-panel { min-height:100dvh; align-items:flex-start; padding:20px 20px 28px; }
   .login-panel-inner { width:min(100%,480px); margin:0 auto; }
-  .mobile-brand { min-height:60px; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
-  .mobile-brand img { width:57px; height:63px; object-fit:contain; }
-  .mobile-brand span { padding-left:12px; border-left:1px solid var(--login-line); color:var(--login-muted); font-size:10px; }
+  .login-brand { margin-bottom:14px; }
   .login-toolbar { margin-bottom:21px; }
   .welcome { margin-bottom:21px; }
   .welcome h2 { font-size:32px; }
@@ -204,4 +203,3 @@
   .upm-login *, .upm-login *::before, .upm-login *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
 
-.mobile-brand img { background: #fff; padding: 3px; border-radius: 4px; }
