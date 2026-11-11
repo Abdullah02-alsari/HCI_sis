@@ -162,7 +162,7 @@ export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-white shadow-2xl border-l border-slate-200 flex flex-col animate-in slide-in-from-right duration-200 text-slate-800 font-sans">
+    <div className="upm-advisor fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-white shadow-2xl border-l border-slate-200 flex flex-col animate-in slide-in-from-right duration-200 text-slate-800 font-sans">
       {/* ========================================================================= */}
       {/* DRAWER HEADER                                                             */}
       {/* ========================================================================= */}

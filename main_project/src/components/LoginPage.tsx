@@ -49,7 +49,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, language: portalL
   return (
     <div className="upm-login" dir={language === 'Arabic' ? 'rtl' : 'ltr'} lang={language === 'Arabic' ? 'ar' : 'en'}>
       <header className="upm-login-header">
-        <img src="/branding/upm-mark.png" alt="University of Prince Mugrin" />
+        <img src="/branding/upm-logo-white.png" alt="University of Prince Mugrin" />
         <div className="upm-login-brand"><strong>{text('بوابة الطالب', 'Student Portal')}</strong><span>{text('جامعة الأمير مقرن بن عبد العزيز', 'University of Prince Mugrin')}</span></div>
         <button type="button" className="upm-login-lang" onClick={() => setLanguage(language === 'Arabic' ? 'English' : 'Arabic')}><Globe size={13} />{language === 'Arabic' ? 'English' : 'العربية'}</button>
       </header>

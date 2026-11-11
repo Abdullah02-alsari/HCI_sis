@@ -16,7 +16,7 @@ export const TranscriptModal: React.FC<TranscriptModalProps> = ({ isOpen, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="upm-transcript fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-200">
       <div
         className="bg-white w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200"
         role="dialog"
@@ -57,13 +57,7 @@ export const TranscriptModal: React.FC<TranscriptModalProps> = ({ isOpen, onClos
           <div className="border-b-2 border-slate-800 pb-5 mb-6">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
               <div className="flex items-center gap-3.5">
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 p-0.5 shadow-md flex items-center justify-center shrink-0">
-                  <div className="w-full h-full rounded-[10px] bg-[#0c2e44] flex items-center justify-center border border-amber-300/40">
-                    <div className="w-6 h-6 border-2 border-amber-400 rounded-full flex items-center justify-center">
-                      <div className="w-2.5 h-2.5 bg-amber-400 rotate-45" />
-                    </div>
-                  </div>
-                </div>
+                <img className="upm-transcript-logo" src="/branding/upm-logo.png" alt="University of Prince Mugrin" />
                 <div>
                   <h1 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
                     UNIVERSITY OF PRINCE MUGRIN

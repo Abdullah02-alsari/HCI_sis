@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import type { StudentUser } from '../types/auth';
 import { authService, DEMO_STUDENTS } from '../services/authService';
 import {
-  GraduationCap,
   X,
   Lock,
   Mail,
@@ -83,16 +82,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col"
+        className="upm-login-modal bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col"
         role="dialog"
         aria-modal="true"
       >
         {/* Institutional Top Header */}
         <div className="bg-slate-900 text-white px-6 py-5 border-b border-slate-800 relative">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-inner">
-              <GraduationCap className="w-6 h-6" />
-            </div>
+            <img className="upm-modal-logo" src="/branding/upm-logo-white.png" alt="" />
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-extrabold text-white tracking-tight m-0">

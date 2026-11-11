@@ -187,7 +187,7 @@ export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
   }, [activeCourseRequirement, transcript, courseMap, enrolledSections]);
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-slate-100 overflow-hidden">
+    <div className="upm-study-plan flex-1 flex flex-col h-full bg-slate-100 overflow-hidden">
       {/* Top Banner & Control Deck */}
       <div className="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 sm:py-5 shadow-2xs shrink-0">
         <div className="max-w-[1720px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">

@@ -227,3 +227,169 @@
   .sis-enrolled-block > div > div { font-size:6px !important; line-height:1.1 !important; margin-top:0 !important; }
   .sis-enrolled-block > div > div:first-child { font-size:7px !important; }
 }
+
+/* Readable UPM portal scale: keep the reference layout, but avoid micro-sized controls. */
+.portal-header,.portal-header-inner { min-height:44px; }
+.portal-header-inner { padding:5px 12px !important; }
+.portal-logo { width:32px; height:32px; }
+.portal-sidebar { width:150px; flex-basis:150px; padding:10px 8px; }
+.portal-side-link { padding:10px 8px; font-size:13px; gap:8px; }
+.portal-sidebar-stats { padding:9px; font-size:12px; line-height:1.5; }
+.portal-sidebar-stats button { min-height:36px; font-size:12px !important; }
+.portal-summary { min-height:54px; padding:8px 12px; }
+.portal-summary > div:first-child { font-size:13px !important; }
+.portal-summary button { min-height:36px; padding:7px 10px !important; font-size:12px !important; }
+.portal-dark-toggle,.portal-header button { font-size:12px !important; }
+.portal-content { gap:12px !important; padding:10px 12px !important; }
+.portal-catalog-column,.portal-calendar-column { height:calc(100dvh - 120px) !important; }
+.sis-catalog-header { padding:9px 10px; min-height:40px; }
+.sis-catalog-header h2 { font-size:14px; }
+.sis-catalog-header button { font-size:11px; padding:5px 7px; }
+.sis-catalog-header svg { width:15px; height:15px; }
+.sis-catalog-filters { gap:8px; padding:9px; }
+.sis-catalog-search input { font-size:12px; padding-block:8px; }
+.sis-catalog-search select { font-size:11px; padding-block:7px; }
+.sis-catalog-search button { font-size:11px; padding:4px 6px; }
+.sis-catalog-search > div:last-child > div:last-child button::before { font-size:14px; }
+.sis-departments { gap:5px; }
+.sis-departments > button { padding:5px 8px; font-size:11px; }
+.sis-departments select { padding-block:5px; font-size:11px; }
+.sis-catalog-options { gap:6px; }
+.sis-catalog-options > div { gap:7px; }
+.sis-catalog-options > div > span { font-size:11px; }
+.sis-catalog-options button[aria-pressed] { font-size:10px; gap:5px; }
+.sis-catalog-options button[aria-pressed]::before { width:12px; height:12px; }
+.sis-catalog-list { padding:9px; }
+.sis-catalog-list > div { margin-top:8px; }
+.sis-catalog-list > div:first-child { font-size:11px; padding:9px; }
+.sis-calendar-header { padding:9px 10px; gap:7px; }
+.sis-calendar-header h2 { font-size:13px; }
+.sis-calendar-header svg { width:15px; height:15px; }
+.sis-calendar-header > div { gap:7px; }
+.sis-calendar-header > div:first-child > span { font-size:10px; padding:4px 6px; }
+.sis-calendar-header label,.sis-calendar-header button { font-size:11px; }
+.sis-calendar-header label input { width:13px; height:13px; }
+.sis-calendar-header > div:last-child > div { padding:5px 7px; gap:8px; }
+.sis-selected-courses { gap:6px; min-height:36px; padding:6px 9px; font-size:11px; }
+.sis-selected-courses button { padding:5px 8px; font-size:11px; }
+.sis-week-grid > div:first-child > div { padding:7px 2px; font-size:10px; }
+.sis-enrolled-block > div { padding:3px !important; line-height:1.15 !important; }
+.sis-enrolled-block > div > div { font-size:9px !important; line-height:1.15 !important; margin-top:1px !important; }
+.sis-enrolled-block > div > div:first-child { font-size:10px !important; }
+
+/* Login uses the same compact UPM shell with readable form fields and labels. */
+.upm-login-header { height:46px; min-height:46px; gap:10px; padding:4px 12px; }
+.upm-login-header img { width:32px; height:38px; }
+.upm-login-brand { font-size:14px; }
+.upm-login-brand span { font-size:11px; }
+.upm-login-lang { min-height:36px; padding:6px 10px; font-size:12px; }
+.upm-login-aside { padding:12px 9px; }
+.upm-login-aside-nav { gap:5px; }
+.upm-login-aside-nav span { padding:11px 10px; font-size:13px; }
+.upm-login-rail-footer { padding:10px 5px 3px; gap:5px; font-size:11px; }
+.upm-login-rail-footer b { font-size:11px; }
+.upm-login-aside-note { padding:24px 18px; }
+.upm-kicker { font-size:11px; }
+.upm-login-aside-note h1 { font-size:28px; }
+.upm-login-aside-note p { font-size:14px; }
+.upm-login-term { font-size:12px; }
+.upm-login-term b { font-size:13px; }
+.upm-login-main { padding:12px; overflow-y:auto; }
+.upm-login-card { padding:16px; }
+.upm-login-card-title { margin-bottom:12px; }
+.upm-login-card-title h2 { font-size:22px; }
+.upm-login-card-title p { font-size:13px; }
+.upm-login-icon { width:40px; height:40px; }
+.upm-login-card form { gap:8px; }
+.upm-login-card form label { margin-top:5px; font-size:13px; }
+.upm-login-input { height:44px; gap:9px; padding:0 10px; }
+.upm-login-input input { font-size:14px; }
+.upm-login-submit { min-height:44px; margin-top:7px; font-size:14px; }
+.upm-login-error { margin-bottom:10px; padding:10px; font-size:13px; }
+.upm-demo-title { gap:9px; margin:14px 0 8px; font-size:12px; }
+.upm-demo-list { gap:7px; }
+.upm-demo-row { gap:9px; padding:7px 8px; }
+.upm-demo-avatar { width:34px; height:34px; font-size:11px; }
+.upm-demo-info { gap:2px; }
+.upm-demo-info b { font-size:13px; }
+.upm-demo-info small { font-size:11px; }
+.upm-demo-enter { gap:5px; font-size:11px; }
+.upm-login-help { margin-top:12px; padding-top:9px; font-size:11px; }
+.upm-login-footer { margin-top:14px; font-size:10px; }
+.upm-login-calendar-head { min-height:48px; padding:9px 12px; font-size:13px; }
+.upm-login-calendar-grid { font-size:11px; }
+.upm-login-calendar-grid > .upm-login-time { font-size:11px; }
+.upm-login-welcome b { font-size:18px; }
+.upm-login-welcome span { font-size:13px; }
+
+/* Other portal tabs and overlays share the same palette, font, corners, and readable type. */
+.upm-study-plan { background:#f3f6f6 !important; color:#173b4b; font-family:var(--font-sans); }
+.upm-study-plan > div:first-child { border-bottom:2px solid var(--upm-teal); }
+.upm-study-plan .bg-slate-900,.upm-study-plan .bg-slate-800 { background-color:var(--upm-navy) !important; }
+.upm-study-plan .bg-emerald-800,.upm-study-plan .bg-emerald-700,.upm-study-plan .bg-emerald-600 { background-color:var(--upm-teal) !important; }
+.upm-study-plan .text-emerald-950,.upm-study-plan .text-emerald-900,.upm-study-plan .text-emerald-800,.upm-study-plan .text-emerald-700 { color:var(--upm-navy) !important; }
+.upm-study-plan .border-emerald-500,.upm-study-plan .border-emerald-400 { border-color:var(--upm-teal) !important; }
+.upm-study-plan [class*="rounded-"] { border-radius:5px !important; }
+.upm-study-plan [class~="text-xs"] { font-size:14px !important; }
+.upm-study-plan [class*="text-[11px]"] { font-size:13px !important; }
+.upm-study-plan [class*="text-[10px]"] { font-size:12px !important; }
+.upm-study-plan [class*="text-[9px]"] { font-size:12px !important; }
+.upm-study-plan select,.upm-study-plan input { min-height:42px; font-size:14px !important; border-radius:4px !important; }
+.upm-study-plan button { font-family:var(--font-sans); }
+.upm-study-plan [role="dialog"] { font-family:var(--font-sans); }
+.upm-transcript,.upm-confirm-modal,.upm-login-modal,.upm-override-modal,.upm-advisor { font-family:var(--font-sans); }
+.upm-transcript [class*="bg-slate-900"],.upm-confirm-modal [class*="bg-slate-900"],.upm-login-modal [class*="bg-slate-900"],.upm-override-modal [class*="bg-slate-900"],.upm-advisor > div:first-child {
+  background:var(--upm-navy) !important;
+}
+.upm-transcript .bg-emerald-600,.upm-confirm-modal .bg-emerald-600,.upm-login-modal .bg-emerald-600,.upm-override-modal .bg-emerald-600 { background-color:var(--upm-teal) !important; }
+.upm-transcript .text-emerald-700,.upm-transcript .text-emerald-800,.upm-confirm-modal .text-emerald-700,.upm-confirm-modal .text-emerald-800 { color:var(--upm-navy) !important; }
+.upm-modal-logo { width:36px; height:40px; object-fit:contain; flex:none; }
+.upm-login-modal input,.upm-login-modal button,.upm-confirm-modal button,.upm-override-modal button,.upm-override-modal select,.upm-override-modal textarea { font-family:var(--font-sans); }
+.upm-login-modal input,.upm-override-modal select,.upm-override-modal textarea { font-size:14px !important; }
+.upm-login-modal input { min-height:44px; }
+.upm-login-modal button,.upm-confirm-modal button,.upm-override-modal button { min-height:40px; }
+.upm-login-modal [class*="text-[10px]"],.upm-login-modal [class*="text-[9px]"] { font-size:12px !important; }
+.upm-login-modal [class~="text-xs"],.upm-confirm-modal [class~="text-xs"],.upm-override-modal [class~="text-xs"],.upm-transcript [class~="text-xs"] { font-size:14px !important; }
+.upm-transcript-logo { width:48px; height:58px; object-fit:contain; flex:none; }
+.upm-transcript [class*="text-[10px]"],.upm-confirm-modal [class*="text-[10px]"],.upm-override-modal [class*="text-[10px]"] { font-size:12px !important; }
+.upm-transcript [class*="text-[11px]"],.upm-confirm-modal [class*="text-[11px]"],.upm-override-modal [class*="text-[11px]"] { font-size:13px !important; }
+.upm-advisor .bg-indigo-600 { background-color:var(--upm-blue) !important; }
+.upm-advisor .text-indigo-700,.upm-advisor .text-indigo-600 { color:var(--upm-blue) !important; }
+.upm-advisor .bg-indigo-50 { background-color:#e9f4f2 !important; }
+.upm-advisor .border-indigo-200,.upm-advisor .border-indigo-400 { border-color:#a9d8d2 !important; }
+.upm-advisor [class*="text-[10px]"],.upm-advisor [class*="text-[11px]"] { font-size:13px !important; }
+.upm-advisor [class~="text-xs"] { font-size:14px !important; }
+.upm-advisor button { min-height:38px; font-family:var(--font-sans); }
+.upm-advisor input { min-height:44px; font-size:14px !important; }
+.upm-override-modal .text-indigo-600,.upm-override-modal .text-indigo-700 { color:var(--upm-blue) !important; }
+.upm-override-modal .bg-indigo-600 { background-color:var(--upm-blue) !important; }
+.upm-override-modal .focus\:ring-indigo-500:focus { --tw-ring-color:var(--upm-teal) !important; }
+
+@media (min-width:650px) and (max-width:1023px) {
+  .portal-catalog-column { width:43% !important; }
+  .portal-catalog-column,.portal-calendar-column { height:calc(100dvh - 120px) !important; }
+}
+@media (min-width:650px) and (max-width:900px) {
+  .upm-login-aside { display:none; }
+  .upm-login-body { grid-template-columns:minmax(0,1fr) minmax(300px,42%); }
+  .upm-login-rtl { grid-template-columns:minmax(0,1fr) minmax(300px,42%); }
+  .upm-login-rtl .upm-login-main { grid-column:2; }
+  .upm-login-rtl .upm-login-calendar { grid-column:1; }
+}
+@media (max-width:649px) {
+  .portal-sidebar { width:52px; flex-basis:52px; padding:8px 4px; }
+  .portal-side-link { justify-content:center; padding:9px 4px; font-size:0; }
+  .portal-side-link svg { width:18px; height:18px; }
+  .portal-sidebar-stats { padding:4px 2px; font-size:8px; overflow:hidden; }
+  .portal-sidebar-stats > div { display:none; }
+  .portal-sidebar-stats button { min-height:36px; padding:3px 0 !important; font-size:9px !important; line-height:1.2; }
+  .portal-side-link { min-height:42px; }
+  .portal-summary { padding:8px; }
+  .portal-summary button { padding:6px !important; }
+  .portal-header [class*="text-[9px]"] { font-size:10px !important; }
+  .upm-study-plan [class*="flex-1"][class*="sm:flex-initial"] { flex:1 1 100% !important; }
+  .upm-study-plan select { width:100% !important; }
+  .upm-login-header { height:50px; }
+  .upm-login-main { padding:14px 10px; }
+  .upm-login-card { padding:20px 16px; }
+}
