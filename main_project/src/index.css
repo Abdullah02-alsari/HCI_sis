@@ -430,13 +430,14 @@
   min-height:calc(100dvh - 68px);
   margin:0 auto;
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(390px,500px);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:stretch;
   gap:clamp(24px,5vw,72px);
   padding:clamp(24px,5vh,64px) clamp(20px,6vw,88px);
   direction:ltr;
 }
-.upm-login-rtl { direction:rtl; }
+.upm-login-rtl { direction:ltr; }
+.upm-login-rtl .upm-login-brand-panel,.upm-login-rtl .upm-login-main { direction:rtl; }
 .upm-login-brand-panel {
   position:relative;
   isolation:isolate;
@@ -503,7 +504,7 @@
 }
 .upm-login-card {
   width:100%;
-  max-width:500px;
+  max-width:none;
   margin-inline:auto;
   padding:clamp(22px,3vw,38px);
   border:1px solid #dce5e5;
@@ -557,7 +558,7 @@
 }
 
 @media (min-width:901px) {
-  .upm-login-body { grid-template-columns:minmax(0,1fr) minmax(390px,500px); }
+  .upm-login-body { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
 @media (max-width:900px) {
@@ -873,6 +874,7 @@
 .portal-dark .upm-login-card { background:var(--upm-panel) !important; border-color:var(--upm-line); }
 .portal-dark .upm-login-card-title h2,
 .portal-dark .upm-login-demo-title { color:#eef6f7; }
+.portal-dark .upm-login-card form label { color:#d0e0e3; }
 .portal-dark .upm-login-card-title p,
 .portal-dark .upm-login-help,
 .portal-dark .upm-login-footer { color:#afc0c6; }
@@ -927,6 +929,60 @@ body:has(.portal-dark) .upm-confirm-modal [class*="border-slate-"],
 body:has(.portal-dark) .upm-login-modal [class*="border-slate-"],
 body:has(.portal-dark) .upm-override-modal [class*="border-slate-"],
 body:has(.portal-dark) .upm-advisor [class*="border-slate-"] { border-color:var(--upm-line) !important; }
+body:has(.portal-dark) .upm-transcript input,
+body:has(.portal-dark) .upm-transcript select,
+body:has(.portal-dark) .upm-transcript textarea,
+body:has(.portal-dark) .upm-confirm-modal input,
+body:has(.portal-dark) .upm-confirm-modal select,
+body:has(.portal-dark) .upm-confirm-modal textarea,
+body:has(.portal-dark) .upm-login-modal input,
+body:has(.portal-dark) .upm-login-modal select,
+body:has(.portal-dark) .upm-login-modal textarea,
+body:has(.portal-dark) .upm-override-modal input,
+body:has(.portal-dark) .upm-override-modal select,
+body:has(.portal-dark) .upm-override-modal textarea,
+body:has(.portal-dark) .upm-advisor input,
+body:has(.portal-dark) .upm-advisor select,
+body:has(.portal-dark) .upm-advisor textarea {
+  color:#eff7f8 !important;
+  background:#102028 !important;
+  border-color:#425a64 !important;
+}
+body:has(.portal-dark) .upm-transcript input::placeholder,
+body:has(.portal-dark) .upm-confirm-modal input::placeholder,
+body:has(.portal-dark) .upm-login-modal input::placeholder,
+body:has(.portal-dark) .upm-override-modal input::placeholder,
+body:has(.portal-dark) .upm-advisor input::placeholder { color:#9cb0b7 !important; }
+body:has(.portal-dark) .upm-transcript [class*="bg-emerald-50"],
+body:has(.portal-dark) .upm-transcript [class*="bg-emerald-100"],
+body:has(.portal-dark) .upm-confirm-modal [class*="bg-emerald-50"],
+body:has(.portal-dark) .upm-confirm-modal [class*="bg-emerald-100"],
+body:has(.portal-dark) .upm-login-modal [class*="bg-emerald-50"],
+body:has(.portal-dark) .upm-login-modal [class*="bg-emerald-100"],
+body:has(.portal-dark) .upm-override-modal [class*="bg-emerald-50"],
+body:has(.portal-dark) .upm-override-modal [class*="bg-emerald-100"],
+body:has(.portal-dark) .upm-advisor [class*="bg-emerald-50"],
+body:has(.portal-dark) .upm-advisor [class*="bg-emerald-100"] { background-color:#153c38 !important; }
+body:has(.portal-dark) .upm-transcript [class*="text-emerald-900"],
+body:has(.portal-dark) .upm-transcript [class*="text-emerald-800"],
+body:has(.portal-dark) .upm-confirm-modal [class*="text-emerald-900"],
+body:has(.portal-dark) .upm-confirm-modal [class*="text-emerald-800"],
+body:has(.portal-dark) .upm-login-modal [class*="text-emerald-900"],
+body:has(.portal-dark) .upm-login-modal [class*="text-emerald-800"],
+body:has(.portal-dark) .upm-override-modal [class*="text-emerald-900"],
+body:has(.portal-dark) .upm-override-modal [class*="text-emerald-800"],
+body:has(.portal-dark) .upm-advisor [class*="text-emerald-900"],
+body:has(.portal-dark) .upm-advisor [class*="text-emerald-800"] { color:#a4e5dc !important; }
+body:has(.portal-dark) .upm-transcript [class*="bg-sky-"],
+body:has(.portal-dark) .upm-confirm-modal [class*="bg-sky-"],
+body:has(.portal-dark) .upm-login-modal [class*="bg-sky-"],
+body:has(.portal-dark) .upm-override-modal [class*="bg-sky-"],
+body:has(.portal-dark) .upm-advisor [class*="bg-sky-"] { background-color:#173345 !important; }
+body:has(.portal-dark) .upm-transcript [class*="text-sky-"],
+body:has(.portal-dark) .upm-confirm-modal [class*="text-sky-"],
+body:has(.portal-dark) .upm-login-modal [class*="text-sky-"],
+body:has(.portal-dark) .upm-override-modal [class*="text-sky-"],
+body:has(.portal-dark) .upm-advisor [class*="text-sky-"] { color:#b7ddf1 !important; }
 body:has(.portal-dark) { background:#0d171e; }
 
 @media (max-width:900px) {
@@ -1014,3 +1070,144 @@ body:has(.portal-dark) .upm-transcript [class*="bg-[#fdfdfd]"] {
   .portal-sidebar.portal-sidebar-collapsed .portal-side-link { font-size:11px !important; }
   .portal-sidebar.portal-sidebar-collapsed .portal-sidebar-stats button { font-size:11px !important; }
 }
+
+/* Study plan keeps its own information layout, while sharing the registration
+   page's UPM palette, type scale, borders, and control finish. */
+.upm-study-plan { color:var(--upm-ink) !important; background:var(--upm-canvas) !important; }
+.upm-study-plan > div:first-child { background:#fff; border-color:var(--upm-line); }
+.upm-study-plan > div:first-child h1,
+.upm-study-plan > div:nth-child(2) h2,
+.upm-study-plan > div:nth-child(2) h3 { color:var(--upm-navy); font-family:var(--font-sans); }
+.upm-study-plan > div:first-child [class*="bg-emerald-800"] { background:var(--upm-navy) !important; }
+.upm-study-plan [class*="border-slate-"] { border-color:var(--upm-line); }
+.upm-study-plan [class*="bg-slate-50"] { background-color:#f6f9f9; }
+.upm-study-plan [class*="text-slate-900"],
+.upm-study-plan [class*="text-slate-800"] { color:#183d4c; }
+.upm-study-plan [class*="text-slate-700"],
+.upm-study-plan [class*="text-slate-600"] { color:#48616b; }
+.upm-study-plan select,
+.upm-study-plan input { color:#173b4b; border-color:#cbd9dc; }
+.upm-study-plan select:focus,
+.upm-study-plan input:focus { border-color:var(--upm-teal); outline-color:var(--upm-teal); }
+.upm-study-plan button { transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease; }
+.upm-study-plan section[class*="rounded"] { border-radius:6px; }
+.upm-study-plan section[class*="shadow"] { box-shadow:0 2px 8px rgba(6,59,94,.05); }
+.upm-study-plan .bg-emerald-50,
+.upm-study-plan .bg-emerald-100 { background-color:#e5f4f1; }
+.upm-study-plan .text-emerald-950,
+.upm-study-plan .text-emerald-900,
+.upm-study-plan .text-emerald-800 { color:var(--upm-navy); }
+.upm-study-plan .border-emerald-300,
+.upm-study-plan .border-emerald-400 { border-color:#9bcfc9; }
+.upm-study-plan .bg-emerald-600,
+.upm-study-plan .bg-emerald-700 { background-color:var(--upm-teal); }
+.upm-study-plan .bg-sky-50 { background-color:#eaf4f8; }
+.upm-study-plan .border-sky-300,
+.upm-study-plan .border-sky-400 { border-color:#a8cbd8; }
+.upm-study-plan .bg-rose-50,
+.upm-study-plan .bg-rose-100 { background-color:#fbefef; }
+.upm-study-plan .border-rose-200,
+.upm-study-plan .border-rose-300 { border-color:#e6c1c4; }
+
+.portal-dark .upm-study-plan {
+  color:#e7f0f2 !important;
+  background:#0d171e !important;
+}
+.portal-dark .upm-study-plan > div:first-child,
+.portal-dark .upm-study-plan > div:nth-child(2) { background:#0d171e !important; }
+.portal-dark .upm-study-plan h1,
+.portal-dark .upm-study-plan h2,
+.portal-dark .upm-study-plan h3 { color:#edf5f6 !important; }
+.portal-dark .upm-study-plan [class*="bg-slate-300"] { background-color:#263b45 !important; }
+.portal-dark .upm-study-plan .bg-emerald-50,
+.portal-dark .upm-study-plan .bg-emerald-100,
+.portal-dark .upm-study-plan [class*="bg-emerald-50"],
+.portal-dark .upm-study-plan [class*="bg-emerald-100"],
+.portal-dark .upm-study-plan [class*="bg-emerald-200"] { background-color:#153c38 !important; }
+.portal-dark .upm-study-plan .text-emerald-950,
+.portal-dark .upm-study-plan .text-emerald-900,
+.portal-dark .upm-study-plan .text-emerald-800,
+.portal-dark .upm-study-plan [class*="text-emerald-950"],
+.portal-dark .upm-study-plan [class*="text-emerald-900"],
+.portal-dark .upm-study-plan [class*="text-emerald-800"] { color:#a4e5dc !important; }
+.portal-dark .upm-study-plan .bg-sky-50,
+.portal-dark .upm-study-plan [class*="bg-sky-50"],
+.portal-dark .upm-study-plan [class*="bg-sky-100"],
+.portal-dark .upm-study-plan [class*="bg-sky-200"] { background-color:#173345 !important; }
+.portal-dark .upm-study-plan .text-sky-950,
+.portal-dark .upm-study-plan .text-sky-900,
+.portal-dark .upm-study-plan .text-sky-800 { color:#b7ddf1 !important; }
+.portal-dark .upm-study-plan .bg-rose-50,
+.portal-dark .upm-study-plan .bg-rose-100,
+.portal-dark .upm-study-plan [class*="bg-rose-50"],
+.portal-dark .upm-study-plan [class*="bg-rose-100"],
+.portal-dark .upm-study-plan [class*="bg-rose-200"] { background-color:#3b252b !important; }
+.portal-dark .upm-study-plan .text-rose-950,
+.portal-dark .upm-study-plan .text-rose-900,
+.portal-dark .upm-study-plan .text-rose-800 { color:#f1bbc2 !important; }
+.portal-dark .upm-study-plan [class*="bg-amber-50"],
+.portal-dark .upm-study-plan [class*="bg-amber-100"],
+.portal-dark .upm-study-plan [class*="bg-amber-200"] { background-color:#3b3423 !important; }
+.portal-dark .upm-study-plan [class*="text-amber-900"] { color:#f1d99b !important; }
+.portal-dark .upm-study-plan [class*="bg-indigo-50"] { background-color:#202f44 !important; }
+.portal-dark .upm-study-plan [class*="text-indigo-"] { color:#b7c7f2 !important; }
+
+.portal-dark [class*="bg-slate-300"] { background-color:#263b45 !important; }
+.portal-dark [class*="bg-emerald-50"],
+.portal-dark [class*="bg-emerald-100"],
+.portal-dark [class*="bg-emerald-200"],
+.portal-dark [class*="bg-teal-50"],
+.portal-dark [class*="bg-teal-100"] { background-color:#153c38 !important; }
+.portal-dark [class*="text-emerald-900"],
+.portal-dark [class*="text-emerald-800"],
+.portal-dark [class*="text-teal-900"],
+.portal-dark [class*="text-teal-800"] { color:#a4e5dc !important; }
+.portal-dark [class*="bg-sky-50"],
+.portal-dark [class*="bg-sky-100"],
+.portal-dark [class*="bg-blue-50"],
+.portal-dark [class*="bg-blue-100"] { background-color:#173345 !important; }
+.portal-dark [class*="text-sky-900"],
+.portal-dark [class*="text-sky-800"],
+.portal-dark [class*="text-blue-900"],
+.portal-dark [class*="text-blue-800"] { color:#b7ddf1 !important; }
+.portal-dark [class*="bg-rose-50"],
+.portal-dark [class*="bg-rose-100"],
+.portal-dark [class*="bg-red-50"],
+.portal-dark [class*="bg-red-100"] { background-color:#3b252b !important; }
+.portal-dark [class*="text-rose-900"],
+.portal-dark [class*="text-rose-800"],
+.portal-dark [class*="text-red-900"],
+.portal-dark [class*="text-red-800"] { color:#f1bbc2 !important; }
+.portal-dark [class*="bg-amber-50"],
+.portal-dark [class*="bg-amber-100"],
+.portal-dark [class*="bg-amber-200"] { background-color:#3b3423 !important; }
+.portal-dark [class*="text-amber-900"],
+.portal-dark [class*="text-amber-800"] { color:#f1d99b !important; }
+.portal-dark .sis-week-grid > div:first-child > div {
+  color:#e6eff1 !important;
+  background-color:#1b303a !important;
+  border-color:#344953 !important;
+}
+.portal-dark .sis-week-grid > div:first-child > div:first-child { background-color:#263b45 !important; }
+.portal-dark [class*="text-emerald-"],
+.portal-dark [class*="text-teal-"] { color:#a4e5dc !important; }
+.portal-dark [class*="text-blue-"],
+.portal-dark [class*="text-sky-"] { color:#b7ddf1 !important; }
+.portal-dark [class*="text-rose-"],
+.portal-dark [class*="text-red-"] { color:#f1bbc2 !important; }
+.portal-dark [class*="text-amber-"] { color:#f1d99b !important; }
+body:has(.portal-dark) .upm-transcript [class*="text-blue-"],
+body:has(.portal-dark) .upm-confirm-modal [class*="text-blue-"],
+body:has(.portal-dark) .upm-login-modal [class*="text-blue-"],
+body:has(.portal-dark) .upm-override-modal [class*="text-blue-"],
+body:has(.portal-dark) .upm-advisor [class*="text-blue-"] { color:#b7ddf1 !important; }
+body:has(.portal-dark) .upm-transcript [class*="text-red-"],
+body:has(.portal-dark) .upm-transcript [class*="text-rose-"],
+body:has(.portal-dark) .upm-confirm-modal [class*="text-red-"],
+body:has(.portal-dark) .upm-confirm-modal [class*="text-rose-"],
+body:has(.portal-dark) .upm-login-modal [class*="text-red-"],
+body:has(.portal-dark) .upm-login-modal [class*="text-rose-"],
+body:has(.portal-dark) .upm-override-modal [class*="text-red-"],
+body:has(.portal-dark) .upm-override-modal [class*="text-rose-"],
+body:has(.portal-dark) .upm-advisor [class*="text-red-"],
+body:has(.portal-dark) .upm-advisor [class*="text-rose-"] { color:#f1bbc2 !important; }

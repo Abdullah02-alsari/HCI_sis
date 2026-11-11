@@ -1,1 +1,1 @@
-- [UPM visual fidelity](upm-visual-fidelity.md) — screenshot-driven restyling must preserve registration/login behavior and use official transparent branding.
+- [UPM visual fidelity](upm-visual-fidelity.md) — honor each page's requested layout scope, preserve portal behavior, and use official transparent branding.
