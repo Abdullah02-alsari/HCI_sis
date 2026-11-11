@@ -177,18 +177,24 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => setMobileScheduleMode('grid')}
             className={`flex-1 py-1.5 px-2 rounded-md font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
               mobileScheduleMode === 'grid'
                 ? 'bg-emerald-600 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
+            onClick={() => {
+              setMobileScheduleMode('grid');
+              onViewModeChange('calendar');
+            }}
           >
             <span>{t('الشبكة', 'Grid')}</span>
           </button>
           <button
             type="button"
-            onClick={() => setMobileScheduleMode('list')}
+            onClick={() => {
+              setMobileScheduleMode('list');
+              onViewModeChange('list');
+            }}
             className={`flex-1 py-1.5 px-2 rounded-md font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
               mobileScheduleMode === 'list'
                 ? 'bg-emerald-600 text-white shadow-xs'
@@ -420,7 +426,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
       )}
 
             {/* MOBILE CARDS VIEW (Displayed on mobile when mobileScheduleMode === 'cards') */}
-      <div className={`${mobileScheduleMode === 'cards' ? 'block md:hidden' : 'hidden'} flex-1 p-3 overflow-y-auto bg-slate-100 space-y-3`}>
+      <div className={`${mobileScheduleMode === 'cards' ? 'block md:hidden' : 'hidden'} sis-calendar-mobile-cards flex-1 p-3 overflow-y-auto bg-slate-100 space-y-3`}>
         {enrolledSections.length === 0 ? (
           <div className="text-center py-12 px-4 bg-white rounded-xl border border-dashed border-slate-300">
             <CalendarIcon className="w-10 h-10 mx-auto text-slate-400 mb-2" />
@@ -535,7 +541,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
       {/* Main Content Area: Calendar View or List View */}
       {viewMode === 'list' ? (
         /* SIS List View */
-        <div className="flex-1 p-5 overflow-auto">
+        <div className={`sis-calendar-main flex-1 p-5 overflow-auto ${mobileScheduleMode === 'cards' ? 'hidden md:flex' : 'flex'}`}>
           {enrolledSections.length === 0 ? (
             <div className="text-center py-16 text-slate-500 bg-slate-50 border border-dashed border-slate-200 rounded-lg">
               <CalendarIcon className="w-10 h-10 mx-auto text-slate-400 mb-2" />
@@ -611,7 +617,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
         </div>
       ) : (
         /* SIS Weekly Calendar Grid View */
-        <div className="flex-1 overflow-x-auto overflow-y-auto bg-slate-50 w-full"><div className="sis-week-grid flex flex-col min-w-[760px]">
+        <div className={`sis-calendar-main flex-1 overflow-x-auto overflow-y-auto bg-slate-50 w-full ${mobileScheduleMode === 'cards' ? 'hidden md:flex' : 'flex'}`}><div className="sis-week-grid flex flex-col min-w-[760px]">
           {/* Header Row: Time + Active Days */}
           <div
             className="grid bg-slate-200 border-b border-slate-300 sticky top-0 z-20 shadow-2xs"

@@ -393,3 +393,624 @@
   .upm-login-main { padding:14px 10px; }
   .upm-login-card { padding:20px 16px; }
 }
+
+/* Dedicated authentication page: the login experience is intentionally not a
+   copy of the signed-in portal shell. */
+.upm-login {
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden;
+  background:#f3f6f6;
+  color:var(--upm-ink);
+}
+.upm-login-header {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  min-height:68px;
+  height:auto;
+  padding:8px clamp(16px,4vw,56px);
+  border:0;
+  border-bottom:3px solid var(--upm-teal);
+  background:var(--upm-navy);
+}
+.upm-login-brand { display:flex; align-items:center; flex-direction:row; gap:12px; min-width:0; line-height:1.25; }
+.upm-login-brand img { width:44px; height:48px; object-fit:contain; flex:none; }
+.upm-login-brand span { display:flex; flex-direction:column; gap:3px; }
+.upm-login-brand strong { color:#fff; font-size:15px; font-weight:700; }
+.upm-login-brand small { color:#c9e0e4; font-size:12px; }
+.upm-login-lang { min-height:42px; padding:8px 13px; border-radius:5px; font-size:13px; }
+.upm-login-body {
+  flex:1;
+  width:min(100%,1440px);
+  min-height:calc(100dvh - 68px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(390px,500px);
+  align-items:stretch;
+  gap:clamp(24px,5vw,72px);
+  padding:clamp(24px,5vh,64px) clamp(20px,6vw,88px);
+  direction:ltr;
+}
+.upm-login-rtl { direction:rtl; }
+.upm-login-brand-panel {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  overflow:hidden;
+  padding:clamp(28px,5vw,72px);
+  border-radius:12px;
+  color:white;
+  background:
+    radial-gradient(ellipse at 95% 12%,rgba(0,166,156,.32),transparent 42%),
+    linear-gradient(145deg,#063b5e 4%,#064a6b 60%,#063b5e 100%);
+}
+.upm-login-brand-panel::before,.upm-login-brand-panel::after {
+  position:absolute;
+  z-index:-1;
+  content:"";
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;
+  pointer-events:none;
+}
+.upm-login-brand-panel::before { width:min(54vw,640px); aspect-ratio:1; inset:auto -22% -52% auto; }
+.upm-login-brand-panel::after { width:min(40vw,470px); aspect-ratio:1; inset:auto -11% -39% auto; }
+.upm-login-brand-content { width:min(100%,560px); }
+.upm-login-seal {
+  width:60px;
+  height:60px;
+  display:grid;
+  place-items:center;
+  margin-bottom:30px;
+  color:#073e5e;
+  background:#d6f2ed;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:10px;
+}
+.upm-login-seal svg { width:30px; height:30px; }
+.upm-login-brand-panel .upm-kicker { color:#70ded0; font-size:12px; letter-spacing:.14em; }
+.upm-login-brand-panel h1 { max-width:12ch; margin:12px 0 14px; color:#fff; font-size:clamp(32px,4vw,54px); line-height:1.13; font-weight:700; }
+.upm-login-brand-copy { max-width:48ch; margin:0; color:#d7e7eb; font-size:17px; line-height:1.8; }
+.upm-login-term {
+  margin-top:34px;
+  border:0;
+  border-inline-start:3px solid #51cbbf;
+  padding:6px 14px;
+  gap:7px;
+  color:#d7e7eb;
+  font-size:13px;
+}
+.upm-login-term span { color:#9bc3cb; font-size:11px; font-weight:700; letter-spacing:.08em; }
+.upm-login-term b { color:#fff; font-size:15px; }
+.upm-login-security { display:flex; align-items:center; gap:9px; margin-top:30px; color:#c7dde2; font-size:13px; }
+.upm-login-security svg { width:18px; height:18px; color:#6fdbce; flex:none; }
+.upm-login-main {
+  grid-column:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:stretch;
+  min-width:0;
+  padding:0;
+  background:transparent;
+  overflow:visible;
+}
+.upm-login-card {
+  width:100%;
+  max-width:500px;
+  margin-inline:auto;
+  padding:clamp(22px,3vw,38px);
+  border:1px solid #dce5e5;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 14px 42px rgba(6,59,94,.08);
+}
+.upm-login-card-title { align-items:flex-start; margin-bottom:24px; }
+.upm-login-card-title h2 { margin:6px 0 4px; color:var(--upm-navy); font-size:27px; line-height:1.3; }
+.upm-login-card-title p { margin:0; color:#71838a; font-size:14px; line-height:1.55; }
+.upm-kicker { color:var(--upm-teal); font-size:12px; letter-spacing:.12em; }
+.upm-login-icon { width:46px; height:46px; color:var(--upm-blue); border-radius:8px; }
+.upm-login-card form { gap:10px; }
+.upm-login-card form label { margin-top:6px; color:#345663; font-size:14px; }
+.upm-login-input { min-height:48px; height:48px; gap:10px; padding:0 12px; border-radius:5px; color:#819397; }
+.upm-login-input input { font-size:15px; }
+.upm-login-input button { min-width:36px; min-height:36px; justify-content:center; }
+.upm-login-submit { min-height:48px; margin-top:10px; border-radius:5px; background:var(--upm-blue); font-size:15px; }
+.upm-login-error { margin-bottom:16px; padding:12px; font-size:14px; }
+.upm-demo-title { gap:12px; margin:22px 0 12px; font-size:13px; text-align:center; }
+.upm-demo-title i { min-width:12px; }
+.upm-demo-list { gap:8px; }
+.upm-demo-row { min-height:58px; gap:11px; padding:9px 10px; border-radius:5px; }
+.upm-demo-avatar { width:38px; height:38px; font-size:12px; }
+.upm-demo-info { text-align:start; }
+.upm-demo-info b { font-size:14px; }
+.upm-demo-info small { font-size:12px; }
+.upm-demo-enter { font-size:12px; white-space:nowrap; }
+.upm-login-help { margin-top:18px; padding-top:14px; font-size:12px; line-height:1.65; }
+.upm-login-help button { min-height:36px; font-size:13px; }
+.upm-login-footer { margin:18px auto 0; color:#70848a; font-size:11px; text-align:center; }
+
+/* Keep the portal within the device viewport so each page scrolls in its
+   content area instead of expanding the entire document. */
+.portal-shell { height:100dvh; min-height:0; overflow:hidden; }
+.portal-main { min-height:0; overflow:hidden; }
+.portal-workspace { height:100%; min-height:0; overflow:hidden; }
+.portal-summary { flex:none; }
+.portal-view { min-height:0; overflow:hidden; }
+.portal-view > main { min-height:0; }
+.upm-study-plan { min-height:0; }
+.upm-study-plan > div:first-child { flex:none; max-height:55%; overflow-y:auto; }
+.upm-study-plan > div:nth-child(2) { min-height:0; }
+.upm-study-plan .bg-amber-50 { background-color:#e9f4f2 !important; }
+.upm-study-plan .text-amber-900,.upm-study-plan .text-amber-600 { color:var(--upm-navy) !important; }
+.upm-study-plan .border-amber-300 { border-color:#9bcfc9 !important; }
+.portal-side-link:focus-visible,.portal-header button:focus-visible,.portal-summary button:focus-visible,
+.upm-login button:focus-visible,.upm-login input:focus-visible {
+  outline:3px solid #46c8ba;
+  outline-offset:2px;
+}
+
+@media (min-width:901px) {
+  .upm-login-body { grid-template-columns:minmax(0,1fr) minmax(390px,500px); }
+}
+
+@media (max-width:900px) {
+  .portal-shell { height:100dvh; min-height:0; }
+  .portal-main { flex:1; }
+  .portal-sidebar {
+    position:fixed;
+    inset:auto 0 0;
+    z-index:60;
+    width:100%;
+    height:68px;
+    flex:0 0 68px;
+    flex-direction:row;
+    align-items:stretch;
+    justify-content:space-around;
+    gap:2px;
+    padding:5px 6px calc(5px + env(safe-area-inset-bottom));
+    border:0;
+    border-top:1px solid var(--upm-line);
+    box-shadow:0 -5px 18px rgba(6,59,94,.08);
+  }
+  .portal-sidebar > .portal-side-link:first-child { display:none !important; }
+  .portal-sidebar .portal-side-link {
+    display:flex;
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    min-height:54px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    padding:5px 2px;
+    border-radius:5px;
+    font-size:11px !important;
+    line-height:1.15;
+    text-align:center;
+    white-space:normal;
+  }
+  .portal-sidebar .portal-side-link svg { width:19px; height:19px; }
+  .portal-sidebar-stats { display:contents; margin:0; padding:0; border:0; background:transparent; }
+  .portal-sidebar-stats > div { display:none !important; }
+  .portal-sidebar-stats button {
+    display:flex;
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    min-height:54px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    margin:0 !important;
+    padding:5px 2px !important;
+    border:0;
+    border-radius:5px;
+    background:transparent !important;
+    color:#435c67 !important;
+    font-size:11px !important;
+    line-height:1.15;
+    white-space:normal;
+  }
+  .portal-sidebar-stats button::before {
+    width:19px;
+    height:19px;
+    margin-bottom:4px;
+    content:"↪";
+    color:var(--upm-blue);
+    font-size:19px;
+    line-height:19px;
+  }
+  .portal-sidebar-stats button:hover { background:#e3f4f1 !important; color:var(--upm-navy) !important; }
+  .portal-content {
+    flex:1 1 0;
+    min-height:0;
+    flex-direction:column !important;
+    gap:8px !important;
+    overflow:hidden !important;
+    padding:8px !important;
+  }
+  .portal-content > section.portal-catalog-column:not(.hidden),
+  .portal-content > section.portal-calendar-column:not(.hidden) {
+    display:flex !important;
+    flex:1 1 0;
+    width:100% !important;
+    height:100% !important;
+    min-height:0;
+  }
+  .portal-content > section.hidden { display:none !important; }
+  .portal-view > .lg\:hidden { display:flex !important; }
+  .portal-view > main { height:auto !important; flex:1 1 0; min-height:0; }
+  .portal-calendar-column > .sis-calendar { min-height:0; }
+  .sis-catalog-header { min-height:46px; }
+  .sis-catalog-filters { flex:none; max-height:50%; overflow-y:auto; }
+  .sis-catalog-list { min-height:0; }
+}
+
+@media (max-width:767px) {
+  .portal-header,.portal-header-inner { min-height:50px; }
+  .portal-header-inner {
+    flex-wrap:nowrap !important;
+    gap:6px !important;
+    padding:4px 8px !important;
+  }
+  .portal-header-inner > div:first-child { min-width:0; flex:1 1 auto; gap:6px; }
+  .portal-header-inner > div:first-child > div { min-width:0; }
+  .portal-header-inner > div:first-child > div > strong { font-size:12px !important; white-space:nowrap; }
+  .portal-header-inner > div:first-child > div > span { display:none; }
+  .portal-logo { width:30px; height:30px; }
+  .portal-header-inner > div:last-child { flex:none; gap:3px; }
+  .portal-header-inner > div:last-child button { min-height:36px; padding:5px 7px; font-size:11px !important; white-space:nowrap; }
+  .portal-header-inner > div:last-child button svg { width:15px; height:15px; }
+  .portal-summary {
+    align-items:stretch;
+    flex-direction:column;
+    gap:7px;
+    margin:6px 8px 0;
+    padding:8px;
+  }
+  .portal-summary > div:first-child { justify-content:space-between; font-size:12px !important; }
+  .portal-summary > div:last-child { display:grid; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .portal-summary button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:0;
+    min-height:38px;
+    padding:5px 4px !important;
+    font-size:11px !important;
+    line-height:1.2;
+    text-align:center;
+    white-space:normal;
+  }
+  .portal-view > .lg\:hidden { min-height:48px; padding:4px 8px; }
+  .portal-view > .lg\:hidden button { min-height:40px; padding:6px 8px; border-radius:5px; font-size:12px; }
+  .portal-content { padding:6px !important; }
+  .portal-catalog-column,.portal-calendar-column { width:100% !important; }
+  .sis-calendar > .md\:hidden { padding:10px; }
+  .sis-calendar > .md\:hidden > div:first-child { min-height:36px; font-size:14px; }
+  .sis-calendar > .md\:hidden button { min-height:40px; font-size:13px !important; }
+  .sis-calendar > .md\:hidden > div:last-child button { padding:7px 11px; }
+  .sis-calendar > .md\:hidden + .sis-calendar-header { font-size:13px; }
+  .upm-study-plan > div:first-child { max-height:58%; }
+  .upm-study-plan > div:first-child h1 { font-size:18px !important; line-height:1.3; }
+  .upm-study-plan > div:first-child > div:first-child { padding:14px 12px !important; }
+  .upm-study-plan > div:first-child > div:first-child > div:first-child { align-items:stretch; }
+  .upm-study-plan > div:first-child > div:first-child > div:first-child > div:first-child { width:100%; }
+  .upm-study-plan > div:first-child > div:first-child > div:first-child > div:last-child { width:100%; }
+  .upm-study-plan > div:first-child > div:first-child > div:first-child > div:last-child > button { width:100%; min-height:42px; justify-content:center; }
+  .upm-study-plan > div:first-child > div:nth-child(2) { gap:7px; }
+  .upm-study-plan > div:first-child > div:nth-child(2) > button { min-height:58px; padding:8px !important; }
+  .upm-study-plan > div:first-child > div:nth-child(3) { margin-top:12px; padding-top:10px; }
+  .upm-study-plan > div:nth-child(2) { padding:10px !important; }
+  .upm-study-plan > div:nth-child(2) section > div:first-child { padding:10px 12px !important; }
+  .upm-study-plan > div:nth-child(2) section > div:last-child { grid-template-columns:1fr !important; padding:10px !important; gap:8px !important; }
+  .upm-study-plan > div:nth-child(2) section > div:last-child > div { min-height:100px; padding:12px !important; }
+  .upm-login { min-height:100dvh; }
+  .upm-login-header { min-height:60px; padding:7px 14px; }
+  .upm-login-brand { gap:8px; }
+  .upm-login-brand img { width:36px; height:40px; }
+  .upm-login-brand strong { font-size:12px; }
+  .upm-login-brand small { font-size:11px; }
+  .upm-login-lang { min-height:40px; padding:7px 10px; }
+  .upm-login-body { display:flex; min-height:calc(100dvh - 60px); padding:20px 14px 24px; }
+  .upm-login-brand-panel { display:none; }
+  .upm-login-main { width:100%; justify-content:flex-start; }
+  .upm-login-card { max-width:520px; padding:22px 18px; border-radius:8px; }
+  .upm-login-card-title { margin-bottom:19px; }
+  .upm-login-card-title h2 { font-size:23px; }
+  .upm-login-card-title p { font-size:13px; }
+  .upm-login-demo-title { font-size:12px; }
+  .upm-login-footer { margin-top:14px; }
+}
+
+@media (max-width:390px) {
+  .portal-header-inner > div:last-child button { padding-inline:5px; }
+  .portal-header-inner > div:last-child button:first-child { font-size:10px !important; }
+  .portal-summary button { font-size:10px !important; }
+  .portal-sidebar .portal-side-link,.portal-sidebar-stats button { font-size:10px !important; }
+  .upm-demo-enter { font-size:11px; }
+}
+
+/* Match the public UPM site: white masthead, navy actions, turquoise accents,
+   and the official transparent logo. Arabic and English deliberately mirror
+   the order of the two desktop panels. */
+.upm-login-header {
+  background:#fff;
+  border-bottom:1px solid #dce5e5;
+  box-shadow:0 2px 12px rgba(6,59,94,.04);
+}
+.upm-login-brand strong { color:var(--upm-navy); }
+.upm-login-brand small { color:#637a83; }
+.upm-login-header-actions { display:flex; align-items:center; gap:8px; }
+.upm-login-theme {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:42px;
+  padding:8px 12px;
+  color:var(--upm-navy);
+  background:#fff;
+  border:1px solid #cbdadd;
+  border-radius:5px;
+  font-size:13px;
+}
+.upm-login-theme:hover { background:#eef8f6; border-color:#8fcac4; }
+.upm-login-lang { color:#fff; background:var(--upm-navy); border-color:var(--upm-navy); }
+.upm-login-lang:hover { background:var(--upm-blue); }
+.upm-login-ltr .upm-login-brand-panel { grid-column:1; }
+.upm-login-ltr .upm-login-main { grid-column:2; }
+.upm-login-rtl .upm-login-brand-panel { grid-column:2; }
+.upm-login-rtl .upm-login-main { grid-column:1; }
+
+/* Dark appearance applies to every portal tab, login screen, and modal. */
+.portal-dark {
+  --upm-canvas:#0d171e;
+  --upm-ink:#e7f0f2;
+  --upm-panel:#152630;
+  --upm-panel-raised:#1b303a;
+  --upm-line:#344953;
+  --upm-muted:#aec0c6;
+  color:var(--upm-ink) !important;
+  background:var(--upm-canvas) !important;
+  filter:none !important;
+}
+.portal-dark .portal-workspace,
+.portal-dark .portal-view,
+.portal-dark .portal-summary,
+.portal-dark .portal-content,
+.portal-dark .portal-catalog-column,
+.portal-dark .portal-calendar-column,
+.portal-dark .sis-calendar,
+.portal-dark .sis-catalog-list,
+.portal-dark .sis-calendar-main {
+  color:var(--upm-ink) !important;
+  background:var(--upm-canvas) !important;
+}
+.portal-dark .portal-sidebar,
+.portal-dark .portal-sidebar-stats {
+  color:var(--upm-ink);
+  background:var(--upm-panel);
+  border-color:var(--upm-line);
+}
+.portal-dark .portal-summary,
+.portal-dark .sis-catalog-header,
+.portal-dark .sis-calendar-header,
+.portal-dark .sis-catalog-filters,
+.portal-dark .sis-selected-courses,
+.portal-dark .sis-week-grid > div:first-child {
+  color:var(--upm-ink);
+  background:var(--upm-panel) !important;
+  border-color:var(--upm-line) !important;
+}
+.portal-dark .portal-sidebar .portal-side-link { color:#c5d2d6; }
+.portal-dark .portal-sidebar .portal-side-link.active,
+.portal-dark .portal-sidebar .portal-side-link:hover { color:#f2ffff; background:#16434a; }
+.portal-dark .portal-summary button:not(:last-child) { color:#d4e1e4 !important; border-color:var(--upm-line) !important; background:var(--upm-panel-raised); }
+.portal-dark [class*="bg-white"],
+.portal-dark [class*="bg-slate-50"],
+.portal-dark [class*="bg-slate-100"],
+.portal-dark [class*="bg-slate-200"] {
+  background-color:var(--upm-panel) !important;
+}
+.portal-dark [class*="border-slate-"] { border-color:var(--upm-line) !important; }
+.portal-dark [class*="text-slate-900"],
+.portal-dark [class*="text-slate-800"] { color:#eff6f7 !important; }
+.portal-dark [class*="text-slate-700"],
+.portal-dark [class*="text-slate-600"] { color:#d1dfe2 !important; }
+.portal-dark [class*="text-slate-500"],
+.portal-dark [class*="text-slate-400"] { color:#a7bac0 !important; }
+.portal-dark input,
+.portal-dark select,
+.portal-dark textarea {
+  color:#eff7f8 !important;
+  background-color:#102028 !important;
+  border-color:#425a64 !important;
+}
+.portal-dark input::placeholder,
+.portal-dark textarea::placeholder { color:#9cb0b7 !important; }
+.portal-dark .sis-week-grid .grid > div { border-color:#344953 !important; }
+.portal-dark .sis-enrolled-block { filter:brightness(.78) saturate(.88); }
+.portal-dark .upm-study-plan [class*="bg-emerald-50"],
+.portal-dark .upm-study-plan [class*="bg-emerald-100"],
+.portal-dark .upm-study-plan [class*="bg-emerald-200"] { background-color:#153c38 !important; }
+.portal-dark .upm-study-plan [class*="text-emerald-950"],
+.portal-dark .upm-study-plan [class*="text-emerald-900"],
+.portal-dark .upm-study-plan [class*="text-emerald-800"] { color:#a4e5dc !important; }
+.portal-dark .upm-study-plan [class*="bg-sky-50"],
+.portal-dark .upm-study-plan [class*="bg-sky-100"],
+.portal-dark .upm-study-plan [class*="bg-sky-200"] { background-color:#173345 !important; }
+.portal-dark .upm-study-plan [class*="text-sky-950"],
+.portal-dark .upm-study-plan [class*="text-sky-900"],
+.portal-dark .upm-study-plan [class*="text-sky-800"] { color:#b7ddf1 !important; }
+.portal-dark .upm-study-plan [class*="bg-rose-50"],
+.portal-dark .upm-study-plan [class*="bg-rose-100"],
+.portal-dark .upm-study-plan [class*="bg-rose-200"] { background-color:#3b252b !important; }
+.portal-dark .upm-study-plan [class*="text-rose-950"],
+.portal-dark .upm-study-plan [class*="text-rose-900"],
+.portal-dark .upm-study-plan [class*="text-rose-800"] { color:#f1bbc2 !important; }
+.portal-dark .upm-study-plan [class*="bg-amber-50"],
+.portal-dark .upm-study-plan [class*="bg-amber-100"],
+.portal-dark .upm-study-plan [class*="bg-amber-200"] { background-color:#3b3423 !important; }
+.portal-dark .upm-study-plan [class*="text-amber-900"] { color:#f1d99b !important; }
+.portal-dark .upm-login-header { background:#13232c; border-color:#344953; }
+.portal-dark .upm-login-brand strong { color:#f1f7f8; }
+.portal-dark .upm-login-brand small { color:#b7c8ce; }
+.portal-dark .upm-login-theme { color:#eef8f8; background:#1a3039; border-color:#3d5962; }
+.portal-dark .upm-login-theme:hover { background:#20404a; }
+.portal-dark .upm-login-lang { color:#fff; background:var(--upm-blue); border-color:var(--upm-blue); }
+.portal-dark .upm-login-brand-panel { background:linear-gradient(145deg,#092c43,#0e4558 65%,#06354f); }
+.portal-dark .upm-login-card,
+.portal-dark .upm-login-main { color:var(--upm-ink); }
+.portal-dark .upm-login-card { background:var(--upm-panel) !important; border-color:var(--upm-line); }
+.portal-dark .upm-login-card-title h2,
+.portal-dark .upm-login-demo-title { color:#eef6f7; }
+.portal-dark .upm-login-card-title p,
+.portal-dark .upm-login-help,
+.portal-dark .upm-login-footer { color:#afc0c6; }
+.portal-dark .upm-demo-row { color:#e7f0f2; background:#1a3039; border-color:#3a515b; }
+.portal-dark .upm-demo-row:hover { background:#21404a; border-color:#50a9a1; }
+.portal-dark .upm-demo-info small { color:#adc0c5; }
+.portal-dark .upm-login-input { background:#102028; border-color:#425a64; }
+.portal-dark .upm-login-input input { color:#eff7f8; }
+.portal-dark .upm-login-icon { background:#193d41; color:#73d2c7; }
+.portal-dark .upm-login-help button { color:#8adbd2; }
+.portal-dark .upm-login-footer { color:#9eb1b8; }
+.portal-dark .upm-login-error { color:#ffd6d6; background:#3a2428; border-color:#674047; }
+.portal-dark .upm-confirm-modal,
+.portal-dark .upm-login-modal,
+.portal-dark .upm-override-modal,
+.portal-dark .upm-advisor {
+  color:#e7f0f2 !important;
+  background-color:var(--upm-panel) !important;
+  border-color:var(--upm-line) !important;
+}
+.portal-dark .upm-transcript [class*="bg-white"],
+.portal-dark .upm-confirm-modal [class*="bg-white"],
+.portal-dark .upm-login-modal [class*="bg-white"],
+.portal-dark .upm-override-modal [class*="bg-white"],
+.portal-dark .upm-advisor [class*="bg-white"],
+body:has(.portal-dark) .upm-transcript [class*="bg-white"],
+body:has(.portal-dark) .upm-confirm-modal [class*="bg-white"],
+body:has(.portal-dark) .upm-login-modal [class*="bg-white"],
+body:has(.portal-dark) .upm-override-modal [class*="bg-white"],
+body:has(.portal-dark) .upm-advisor [class*="bg-white"] {
+  background-color:var(--upm-panel) !important;
+}
+.portal-dark .upm-transcript [class*="bg-slate-50"],
+.portal-dark .upm-confirm-modal [class*="bg-slate-50"],
+.portal-dark .upm-login-modal [class*="bg-slate-50"],
+.portal-dark .upm-override-modal [class*="bg-slate-50"],
+.portal-dark .upm-advisor [class*="bg-slate-50"],
+body:has(.portal-dark) .upm-transcript [class*="bg-slate-50"],
+body:has(.portal-dark) .upm-confirm-modal [class*="bg-slate-50"],
+body:has(.portal-dark) .upm-login-modal [class*="bg-slate-50"],
+body:has(.portal-dark) .upm-override-modal [class*="bg-slate-50"],
+body:has(.portal-dark) .upm-advisor [class*="bg-slate-50"] {
+  background-color:#1b303a !important;
+}
+body:has(.portal-dark) .upm-transcript [class*="text-slate-"],
+body:has(.portal-dark) .upm-confirm-modal [class*="text-slate-"],
+body:has(.portal-dark) .upm-login-modal [class*="text-slate-"],
+body:has(.portal-dark) .upm-override-modal [class*="text-slate-"],
+body:has(.portal-dark) .upm-advisor [class*="text-slate-"] { color:#cfdee2 !important; }
+body:has(.portal-dark) .upm-transcript [class*="border-slate-"],
+body:has(.portal-dark) .upm-confirm-modal [class*="border-slate-"],
+body:has(.portal-dark) .upm-login-modal [class*="border-slate-"],
+body:has(.portal-dark) .upm-override-modal [class*="border-slate-"],
+body:has(.portal-dark) .upm-advisor [class*="border-slate-"] { border-color:var(--upm-line) !important; }
+body:has(.portal-dark) { background:#0d171e; }
+
+@media (max-width:900px) {
+  .upm-login-body { display:flex; justify-content:center; padding:32px 20px; }
+  .upm-login-brand-panel { display:none; }
+  .upm-login-main { width:100%; max-width:520px; }
+  .portal-shell .fixed.bottom-5 { bottom:calc(78px + env(safe-area-inset-bottom)) !important; }
+  .portal-shell .fixed.right-5 { right:12px !important; left:12px !important; }
+}
+@media (max-width:767px) {
+  .upm-login-header-actions { gap:5px; }
+  .upm-login-theme,.upm-login-lang { min-height:40px; padding:6px 8px; font-size:11px; }
+}
+
+/* The collapsed state changes the desktop rail width as well as its labels. */
+.portal-sidebar.portal-sidebar-collapsed {
+  width:52px;
+  flex:0 0 52px;
+}
+.portal-sidebar.portal-sidebar-collapsed .portal-side-link {
+  justify-content:center;
+  gap:0;
+  padding-inline:4px;
+  font-size:0;
+}
+.portal-sidebar.portal-sidebar-collapsed .portal-side-link svg { width:18px; height:18px; }
+.portal-sidebar.portal-sidebar-collapsed .portal-sidebar-stats { padding:5px; }
+.portal-sidebar.portal-sidebar-collapsed .portal-sidebar-stats > div { display:none; }
+.portal-sidebar.portal-sidebar-collapsed .portal-sidebar-stats button {
+  overflow:hidden;
+  min-height:36px;
+  padding:4px 2px !important;
+  font-size:0 !important;
+}
+.portal-sidebar.portal-sidebar-collapsed .portal-sidebar-stats button::before { content:"↪"; font-size:17px; }
+
+/* At tablet widths, use one full-width schedule pane instead of compressing
+   the calendar beside the catalog. The visible switcher selects the pane. */
+@media (max-width:1023px) {
+  .portal-content { flex-direction:column !important; overflow:hidden !important; }
+  .portal-view > .lg\:hidden { display:flex !important; }
+  .portal-content > section.portal-catalog-column:not(.hidden),
+  .portal-content > section.portal-calendar-column:not(.hidden) {
+    display:flex !important;
+    flex:1 1 0;
+    width:100% !important;
+    height:100% !important;
+    min-height:0;
+  }
+  .portal-content > section.hidden { display:none !important; }
+  .portal-calendar-column,.portal-calendar-column > .sis-calendar { min-height:0; }
+}
+.sis-calendar-main { min-width:0; min-height:0; }
+.sis-week-grid { width:100%; min-width:min(760px,100%) !important; }
+
+/* Dark mode extends beyond the portal shell to its sibling modal layers. */
+body:has(.portal-dark) {
+  --upm-panel:#152630;
+  --upm-panel-raised:#1b303a;
+  --upm-line:#344953;
+  --upm-ink:#e7f0f2;
+  --upm-muted:#aec0c6;
+  background:#0d171e;
+  color:#e7f0f2;
+}
+body:has(.portal-dark) .upm-confirm-modal,
+body:has(.portal-dark) .upm-login-modal,
+body:has(.portal-dark) .upm-override-modal,
+body:has(.portal-dark) .upm-advisor {
+  color:#e7f0f2 !important;
+  background-color:#152630 !important;
+  border-color:#344953 !important;
+}
+body:has(.portal-dark) .upm-transcript > div[role="dialog"] {
+  color:#e7f0f2 !important;
+  background-color:#152630 !important;
+  border-color:#344953 !important;
+}
+body:has(.portal-dark) .upm-transcript [class*="bg-[#fdfdfd]"] {
+  background-color:#1b303a !important;
+}
+
+@media (max-width:1023px) {
+  .portal-sidebar.portal-sidebar-collapsed { width:100%; flex-basis:68px; }
+  .portal-sidebar.portal-sidebar-collapsed .portal-side-link { font-size:11px !important; }
+  .portal-sidebar.portal-sidebar-collapsed .portal-sidebar-stats button { font-size:11px !important; }
+}

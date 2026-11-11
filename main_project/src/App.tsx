@@ -36,6 +36,8 @@ import {
   FileText,
   CircleHelp,
   ChevronRight,
+  Moon,
+  Sun,
 } from 'lucide-react';
 
 const MAX_CREDITS = 18;
@@ -48,7 +50,13 @@ export function App() {
   const [activeDept, setActiveDept] = useState<string>(() => authService.getCurrentUser()?.department || 'AI');
   const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
   const [language, setLanguage] = useState<'ar' | 'en'>('ar');
-  const [darkTheme, setDarkTheme] = useState(false);
+  const [darkTheme, setDarkTheme] = useState(() => {
+    try {
+      return localStorage.getItem('upm_dark_theme') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
@@ -76,6 +84,14 @@ export function App() {
       ? transcriptService.getStudentTranscript(currentUser.id, currentUser.department, currentUser.name)
       : null;
   });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('upm_dark_theme', String(darkTheme));
+    } catch {
+      // The theme still applies for this session when browser storage is unavailable.
+    }
+  }, [darkTheme]);
 
   // All courses loaded from centralized data layer for catalog
   const courses = useMemo(() => {
@@ -348,7 +364,15 @@ export function App() {
 
   // If unauthenticated, render the authentic UPM SIS Login Page
   if (!currentUser) {
-    return <LoginPage onLogin={handleLoginSuccess} language={language} onLanguageChange={setLanguage} />;
+    return (
+      <LoginPage
+        onLogin={handleLoginSuccess}
+        language={language}
+        onLanguageChange={setLanguage}
+        darkTheme={darkTheme}
+        onToggleDarkTheme={() => setDarkTheme(value => !value)}
+      />
+    );
   }
 
   return (
@@ -364,7 +388,10 @@ export function App() {
           </div>
           <div className="flex items-center gap-1.5">
             <div className="hidden sm:flex items-center gap-1 text-[9px] text-white/75"><span>{currentUser.name}</span><span className="bg-[#00a69c] text-white px-1.5 py-0.5 rounded">{currentUser.id}</span></div>
-            <button type="button" className="portal-dark-toggle" onClick={() => setDarkTheme(v => !v)} title={language === 'ar' ? 'تغيير المظهر' : 'Toggle appearance'}>{language === 'ar' ? 'المظهر' : 'Theme'}</button>
+            <button type="button" className="portal-dark-toggle" onClick={() => setDarkTheme(v => !v)} title={language === 'ar' ? 'تغيير المظهر' : 'Toggle appearance'} aria-label={language === 'ar' ? (darkTheme ? 'تفعيل المظهر الفاتح' : 'تفعيل المظهر الداكن') : (darkTheme ? 'Switch to light mode' : 'Switch to dark mode')}>
+              {darkTheme ? <Sun className="inline h-4 w-4" /> : <Moon className="inline h-4 w-4" />}
+              <span>{language === 'ar' ? (darkTheme ? 'فاتح' : 'داكن') : (darkTheme ? 'Light' : 'Dark')}</span>
+            </button>
             <button type="button" onClick={() => setLanguage(v => v === 'ar' ? 'en' : 'ar')} className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[9px] text-white hover:bg-white/20" aria-label="Change language"><Languages className="h-3 w-3" />{language === 'ar' ? 'English' : 'العربية'}</button>
             <button type="button" onClick={() => setIsLoginModalOpen(true)} className="rounded bg-white/10 px-2 py-1 text-[9px] text-white hover:bg-white/20" title={language === 'ar' ? 'تبديل الحساب' : 'Switch account'} aria-label={language === 'ar' ? 'تبديل الحساب' : 'Switch account'}><Users className="inline h-3 w-3" /></button>
           </div>
