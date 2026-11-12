@@ -23,6 +23,7 @@ interface RegistrationConfirmModalProps {
   totalCredits: number;
   onConfirmSuccess: () => void;
   currentUser?: StudentUser | null;
+  maxCredits?: number;
 }
 
 export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> = ({
@@ -32,6 +33,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
   totalCredits,
   onConfirmSuccess,
   currentUser,
+  maxCredits = 18,
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -151,8 +153,13 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                       <span className="text-xl font-black text-slate-900 font-mono">
                         {totalCredits}
                       </span>
-                      <span className="text-xs text-slate-500 font-medium">/ 18 Max</span>
+                      <span className="text-xs text-slate-500 font-medium">/ {maxCredits} Max</span>
                     </div>
+                    {maxCredits === 11 && (
+                      <p className="text-[10px] text-amber-800 font-semibold mt-1 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        معدلك أقل من 2: الحد الأعلى 11 ساعة
+                      </p>
+                    )}
                     <span
                       className={`text-[10px] font-semibold inline-block px-1.5 py-0.2 rounded mt-0.5 ${
                         totalCredits >= 12

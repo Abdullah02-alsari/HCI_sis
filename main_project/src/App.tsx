@@ -22,6 +22,7 @@ import { OverridePetitionModal } from './components/OverridePetitionModal';
 import { transcriptService } from './services/transcriptService';
 import { getDefaultPlanId } from './data/studyPlansData';
 import type { StudentTranscript } from './types/transcript';
+import { creditPolicy, creditLimitIssue } from './utils/creditPolicy';
 import {
   GraduationCap,
   AlertCircle,
@@ -39,8 +40,6 @@ import {
   Moon,
   Sun,
 } from 'lucide-react';
-
-const MAX_CREDITS = 18;
 
 export function App() {
   const [currentUser, setCurrentUser] = useState<StudentUser | null>(() => {
@@ -84,6 +83,9 @@ export function App() {
       ? transcriptService.getStudentTranscript(currentUser.id, currentUser.department, currentUser.name)
       : null;
   });
+
+  const policy = creditPolicy(studentTranscript);
+  const maxCredits = policy.maxCredits ?? 18;
 
   useEffect(() => {
     try {
@@ -250,14 +252,12 @@ export function App() {
 
     const paired = getPairedSection(section, course);
 
-    // 2. Credit hour limit check
+    // 2. Credit hour limit check (Enforcing GPA Policy: 11 cr for GPA < 2.0, 18 otherwise)
     const isNewCourse = !enrolledSections.some(s => s.courseCode === course.courseCode);
     const prospectiveCredits = isNewCourse ? totalCredits + course.credits : totalCredits;
-    if (prospectiveCredits > MAX_CREDITS) {
-      showToast(
-        `Cannot enroll: Exceeds maximum allowance of ${MAX_CREDITS} credit hours (${prospectiveCredits} cr requested)`,
-        'error'
-      );
+    const creditIssue = creditLimitIssue(prospectiveCredits, studentTranscript, language);
+    if (creditIssue) {
+      showToast(creditIssue, 'error');
       return;
     }
 
@@ -360,7 +360,7 @@ export function App() {
   };
 
   // Credit bar percentage
-  const creditPercent = Math.min((totalCredits / MAX_CREDITS) * 100, 100);
+  const creditPercent = Math.min((totalCredits / maxCredits) * 100, 100);
 
   // If unauthenticated, render the authentic UPM SIS Login Page
   if (!currentUser) {
@@ -412,7 +412,20 @@ export function App() {
         </aside>
         <div className="portal-workspace">
           <div className="portal-summary">
-            <div className="flex items-center gap-2 text-[10px]"><strong className="text-sm text-[#063b5e]">{totalCredits}</strong><span>{language === 'ar' ? `من ${MAX_CREDITS} ساعة معتمدة` : `of ${MAX_CREDITS} credits`}</span><div className="hidden sm:block h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-[#00a69c]" style={{ width: `${creditPercent}%` }} /></div></div>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+              <div className="flex items-center gap-2 text-[10px]">
+                <strong className="text-sm text-[#063b5e]">{totalCredits}</strong>
+                <span>{language === 'ar' ? `من ${maxCredits} ساعة معتمدة` : `of ${maxCredits} credits`}</span>
+                <div className="hidden sm:block h-1.5 w-24 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-full bg-[#00a69c]" style={{ width: `${creditPercent}%` }} />
+                </div>
+              </div>
+              {maxCredits === 11 && (
+                <span dir="rtl" className="text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+                  {policy.reason}
+                </span>
+              )}
+            </div>
             <div className="flex items-center gap-1.5">
               <button type="button" onClick={handleResetDemo} className="rounded border border-slate-200 px-2 py-1 text-[9px] text-slate-600"><RotateCcw className="inline h-3 w-3" /> {language === 'ar' ? 'إعادة' : 'Reset'}</button>
               <button type="button" onClick={handleClearAll} className="rounded border border-slate-200 px-2 py-1 text-[9px] text-slate-600">{language === 'ar' ? 'مسح الكل' : 'Clear all'}</button>
@@ -558,6 +571,7 @@ export function App() {
         totalCredits={totalCredits}
         onConfirmSuccess={handleConfirmSuccess}
         currentUser={currentUser}
+        maxCredits={maxCredits}
       />
 
       {/* UPM Student Portal SSO Login Modal */}
