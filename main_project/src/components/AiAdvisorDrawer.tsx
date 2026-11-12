@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useRef, useState, type FormEvent } from 'react';
 import type { StudentTranscript } from '../types/transcript';
 import type { StudyPlan } from '../types/studyPlan';
 import { studyPlans } from '../data/studyPlansData';
@@ -59,6 +59,7 @@ export const AiAdvisorDrawer = ({
     { id: 'welcome', sender: 'ai', text: welcomeMessage(isArabic, department) },
   ]);
   const [inputVal, setInputVal] = useState('');
+  const messageIdCounter = useRef(0);
 
   const activePlan: StudyPlan | null = useMemo(() => {
     const dept = (department || 'AI').toUpperCase();
@@ -132,7 +133,7 @@ export const AiAdvisorDrawer = ({
   };
 
   const handleQuickQuestion = (question: string, intent?: AdvisorIntent) => {
-    const userMessage: Message = { id: `${Date.now()}-user`, sender: 'user', text: question };
+    const userMessage: Message = { id: `user-${messageIdCounter.current++}`, sender: 'user', text: question };
     const selectedIntent = intent ?? resolveIntent(question);
     let response: string;
 
@@ -185,7 +186,7 @@ export const AiAdvisorDrawer = ({
       );
     }
 
-    const aiMessage: Message = { id: `${Date.now()}-assistant`, sender: 'ai', text: response };
+    const aiMessage: Message = { id: `advisor-${messageIdCounter.current++}`, sender: 'ai', text: response };
     setMessages((previous) => [...previous, userMessage, aiMessage]);
   };
 
