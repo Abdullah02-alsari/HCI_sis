@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', error => messages.push(error.message));
   await page.goto('/');
   await page.evaluate(user => localStorage.setItem('upm_auth_user', JSON.stringify(user)), student);
-  await page.evaluate(() => localStorage.setItem('upm_transcripts', JSON.stringify({'999999999': {confirmed:true,sourceName:'fixture.csv',entries:['MATH 002','MATH 204','CS 112','CS 201','CS 211','SE 262','ENGL 005','ENGL 101','AI 381','AI 306'].map(courseCode=>({courseCode,title:'Prerequisite fixture',credits:3,grade:'A',outcome:'passed'}))}})));
+  await page.evaluate(() => localStorage.setItem('upm_transcripts', JSON.stringify({'999999999': {confirmed:true,cumulativeGpa:3,gpaSource:'student',sourceName:'fixture.csv',entries:['MATH 002','MATH 204','CS 112','CS 201','CS 211','SE 262','ENGL 005','ENGL 101','AI 381','AI 306'].map(courseCode=>({courseCode,title:'Prerequisite fixture',credits:3,grade:'A',outcome:'passed'}))}})));
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Major study plans', exact: true })).toBeVisible();
 });
@@ -151,18 +151,18 @@ test('real demo sign-in restores valid defaults, clear stays cleared, and accoun
   await page.reload();
   await page.getByText('Explore demo profiles',{exact:true}).click();
   await page.getByRole('button',{name:'Abdulrahman Al-Ghamdi',exact:true}).click();
-  await expect(page.getByText('7 / 18 Max',{exact:true})).toBeVisible();
+  await expect(page.getByText('7 / — Max',{exact:true})).toBeVisible();
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Clear',exact:true}).click();
   await page.reload();
-  await expect(page.getByText('0 / 18 Max',{exact:true})).toBeVisible();
+  await expect(page.getByText('0 / — Max',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Switch',exact:true}).click();
   await page.getByRole('button',{name:/Sara Al-Otaibi/}).click();
   await expect(page.locator('#plan-major')).toHaveValue('SE');
-  await expect(page.getByText('7 / 18 Max',{exact:true})).toBeVisible();
+  await expect(page.getByText('7 / — Max',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Switch',exact:true}).click();
   await page.getByRole('button',{name:/Abdulrahman Al-Ghamdi/}).click();
-  await expect(page.getByText('0 / 18 Max',{exact:true})).toBeVisible();
+  await expect(page.getByText('0 / — Max',{exact:true})).toBeVisible();
 });
 
 test('confirmation identifies the correct student, states local saving accurately, and exports the actual schedule', async ({ page }) => {

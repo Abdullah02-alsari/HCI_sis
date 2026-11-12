@@ -9,7 +9,7 @@ export function TranscriptPanel({ transcript, onChange }: { transcript: Transcri
   async function upload(file?: File) {
     if (!file) return;
     setBusy(true); setError('');
-    try { onChange({ entries: await readTranscriptFile(file), sourceName: file.name, confirmed: true }); }
+    try { onChange(await readTranscriptFile(file)); }
     catch (problem) { setError(problem instanceof Error ? problem.message : 'Unable to read transcript'); }
     finally { setBusy(false); }
   }
@@ -24,6 +24,13 @@ export function TranscriptPanel({ transcript, onChange }: { transcript: Transcri
     {busy && <p role="status">Reading transcript…</p>}{error && <p role="alert" className="text-red-700">{error}</p>}
     {transcript && <>
       <p role="status" className="text-xs text-emerald-800">Applied {transcript.sourceName} · {transcript.entries.length} course attempts</p>
+      {transcript.metadataWarning && <p className="text-xs text-amber-800">{transcript.metadataWarning}</p>}
+      <label className="block text-xs font-semibold">Cumulative GPA / المعدل التراكمي
+        <input aria-label="Cumulative GPA" type="number" min="0" max="5" step="0.01" value={transcript.cumulativeGpa ?? ''} readOnly={transcript.gpaSource === 'transcript'}
+          onChange={event => onChange({ ...transcript, cumulativeGpa: event.target.value === '' ? undefined : Number(event.target.value), gpaSource: 'student' })} className="mt-1 block w-full border rounded-lg p-2" />
+      </label>
+      <p className="text-xs text-slate-600">{transcript.gpaSource === 'transcript' ? 'GPA read from the transcript.' : 'GPA was not read from the file. Enter the exact cumulative GPA from your transcript; it will be marked as student-provided.'}</p>
+      {transcript.cumulativeGpa !== undefined && transcript.cumulativeGpa < 2 && <p dir="rtl" className="text-xs font-semibold text-amber-900">معدلك أقل من 2: الحد الأعلى 11 ساعة. لطلب أكثر من ذلك راجع القبول والتسجيل.</p>}
       <details className="text-xs"><summary className="cursor-pointer font-semibold">View or correct extracted results</summary>
         <p className="my-2 text-slate-600">Unknown grades do not count as passed. Corrections update your plan immediately.</p>
         <div className="max-h-64 overflow-auto rounded-lg border border-slate-200"><table className="w-full text-xs"><thead className="sticky top-0 bg-slate-100"><tr><th className="p-2 text-left">Course</th><th>Grade</th><th>Credits</th><th>Result</th></tr></thead><tbody>

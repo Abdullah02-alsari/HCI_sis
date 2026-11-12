@@ -146,14 +146,14 @@ test('clearing a demo schedule remains empty across reloads and is isolated by s
   const original=globalThis.localStorage;
   globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};
   try {
-    assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),['1823','2226','2197']);
-    await scheduleService.clearStudentSchedule('441019283');
-    assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),[]);
-    assert.deepEqual(await scheduleService.getStudentSchedule('442005511'),['2197','2199','2201']);
-    await scheduleService.saveStudentSchedule('441019283','2026-Fall',['custom']);
-    assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),['custom']);
+    assert.deepEqual(await scheduleService.getStudentSchedule('441019283','2026-Fall',true),['1823','2226','2197']);
+    await scheduleService.clearStudentSchedule('441019283','2026-Fall',true);
+    assert.deepEqual(await scheduleService.getStudentSchedule('441019283','2026-Fall',true),[]);
+    assert.deepEqual(await scheduleService.getStudentSchedule('442005511','2026-Fall',true),['2197','2199','2201']);
+    await scheduleService.saveStudentSchedule('441019283','2026-Fall',['custom'],true);
+    assert.deepEqual(await scheduleService.getStudentSchedule('441019283','2026-Fall',true),['custom']);
     await scheduleService.clearStudentSchedule('441019283','2027-Spring');
-    assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),['custom']);
+    assert.deepEqual(await scheduleService.getStudentSchedule('441019283','2026-Fall',true),['custom']);
   } finally { globalThis.localStorage=original; }
 });
 
@@ -166,7 +166,7 @@ test('every demo preset refers to an existing CRN in the canonical offering data
   globalThis.localStorage={getItem:()=>null};
   try {
     for (const userId of ['441019283','442005511','443007890']) {
-      const crns=await scheduleService.getStudentSchedule(userId);
+      const crns=await scheduleService.getStudentSchedule(userId,'2026-Fall',true);
       assert.ok(crns.length>0);
       assert.ok(crns.every(crn=>sectionCrns.has(crn)),userId);
       assert.equal(scheduleService.rehydrateSectionsFromCrns(crns,courses).length,crns.length);
@@ -176,11 +176,23 @@ test('every demo preset refers to an existing CRN in the canonical offering data
 
 test('storage failures reject saves and malformed saved CRN lists do not crash rehydration', async () => {
   const original=globalThis.localStorage;
-  globalThis.localStorage={getItem:()=>JSON.stringify({crnList:{invalid:'object'}}),setItem:()=>{throw Error('Storage blocked');}};
+  globalThis.localStorage={getItem:()=>JSON.stringify({userId:'999999999',semester:'2026-Fall',crnList:{invalid:'object'}}),setItem:()=>{throw Error('Storage blocked');}};
   try {
     await assert.rejects(scheduleService.saveStudentSchedule('999999999','2026-Fall',[]),/Storage blocked/);
     assert.deepEqual(await scheduleService.getStudentSchedule('999999999'),[]);
-    globalThis.localStorage.getItem=()=>JSON.stringify({crnList:['1823',123,null]});
+    globalThis.localStorage.getItem=()=>JSON.stringify({userId:'999999999',semester:'2026-Fall',crnList:['1823',123,null]});
     assert.deepEqual(await scheduleService.getStudentSchedule('999999999'),['1823']);
   } finally { globalThis.localStorage=original; }
+});
+
+test('a real student ID never inherits a demo schedule and demo storage is isolated',async()=>{
+ const previous=globalThis.localStorage;const storage=new Map();
+ globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};
+ try {
+   assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),[]);
+   await scheduleService.saveStudentSchedule('441019283','2026-Fall',['real']);
+   assert.deepEqual(await scheduleService.getStudentSchedule('441019283','2026-Fall',true),['1823','2226','2197']);
+   await scheduleService.clearStudentSchedule('441019283','2026-Fall',true);
+   assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),['real']);
+ } finally {globalThis.localStorage=previous;}
 });

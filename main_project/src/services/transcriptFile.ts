@@ -1,7 +1,7 @@
-import type { TranscriptEntry } from '../types/transcript';
-import { parseTranscriptText } from '../utils/transcript';
+import type { Transcript } from '../types/transcript';
+import { parseTranscriptText, parseTranscriptMetadata } from '../utils/transcript';
 
-export async function readTranscriptFile(file: File): Promise<TranscriptEntry[]> {
+export async function readTranscriptFile(file: File): Promise<Transcript> {
   if (file.size > 10 * 1024 * 1024) throw new Error('Choose a transcript smaller than 10 MB.');
   let text: string;
   if (/\.pdf$/i.test(file.name)) {
@@ -33,5 +33,5 @@ export async function readTranscriptFile(file: File): Promise<TranscriptEntry[]>
   else throw new Error('Choose a PDF, CSV, TSV, or text transcript.');
   const entries = parseTranscriptText(text);
   if (!entries.length) throw new Error('No course rows could be read. For a scanned PDF, export a text PDF or use CSV: course code, title, credits, grade.');
-  return entries;
+  return { entries, ...parseTranscriptMetadata(text), sourceName: file.name, confirmed: true };
 }

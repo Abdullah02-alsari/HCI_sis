@@ -6,7 +6,7 @@ test('degree options exclude IS and ME, architecture links real AE sections, and
   await expect(major.locator('option[value="IS"],option[value="ME"]')).toHaveCount(0);
   await page.getByLabel('Student ID',{exact:true}).fill('999888775');
   await major.selectOption('AE');
-  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from('MATH002,Mathematics,3,A')});
+  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from('Cumulative GPA,3.00\nMATH002,Mathematics,3,A')});
   await expect(page.getByText(/Applied test.csv/)).toBeVisible();
   await page.getByRole('button',{name:'Build my schedule'}).click();
   await expect(page.locator('#plan-major')).toHaveValue('AE');
@@ -36,7 +36,8 @@ test('degree options exclude IS and ME, architecture links real AE sections, and
 test('all SIS subjects have named groups and matching shortcuts; business and hospitality programs are accessible', async ({page}) => {
   await page.goto('/'); await page.evaluate(() => localStorage.clear()); await page.reload();
   await page.getByLabel('Student ID',{exact:true}).fill('999888773');
-  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from('MATH204,Mathematics,3,A')});
+  await page.getByLabel('Your major').selectOption('AI');
+  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from('Cumulative GPA,3.00\nMATH204,Mathematics,3,A')});
   await expect(page.getByText(/Applied test.csv/)).toBeVisible();
   await page.getByRole('button',{name:'Build my schedule'}).click();
   await page.getByRole('button',{name:'Course catalog',exact:true}).click();

@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-const csv = 'Course Code,Title,Credits,Grade\nMATH 204,Linear Algebra,3,A\nCS112,Programming,4,B+\nAI305,Machine Learning,4,F\nENGL101,Composition,3,W\nAI361,Image Processing,4,IP';
+const csv = 'Cumulative GPA,3.00\nCourse Code,Title,Credits,Grade\nMATH 204,Linear Algebra,3,A\nCS112,Programming,4,B+\nAI305,Machine Learning,4,F\nENGL101,Composition,3,W\nAI361,Image Processing,4,IP';
 
 function textPdf() {
-  const stream='BT /F1 12 Tf 50 750 Td (MATH 204 Linear Algebra 3 A) Tj 0 -20 Td (AI 305 Machine Learning 4 F) Tj ET';
+  const stream='BT /F1 12 Tf 50 750 Td (Cumulative GPA: 3.00) Tj 0 -20 Td (MATH 204 Linear Algebra 3 A) Tj 0 -20 Td (AI 305 Machine Learning 4 F) Tj ET';
   const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`];
   let pdf='%PDF-1.4\n';const offsets=[0];
   objects.forEach((object,index)=>{offsets.push(pdf.length);pdf+=`${index+1} 0 obj\n${object}\nendobj\n`;});
@@ -14,6 +14,7 @@ async function signInPage(page: import('@playwright/test').Page, id = '999888777
   await page.goto('/'); await page.evaluate(() => localStorage.clear()); await page.reload();
   await expect(page.getByLabel('Upload transcript', {exact:true})).toHaveCount(1);
   await page.getByLabel('Student ID', {exact:true}).fill(id);
+  await page.getByLabel('Your major').selectOption('AI');
 }
 async function openPlanner(page: import('@playwright/test').Page) {
   await page.getByRole('button', {name:'Build my schedule'}).click();
@@ -61,7 +62,7 @@ test('sign-in transcript colors the advisor plan and preserves the selected sche
 
 test('unknown and failed prerequisites lock courses; sign-in corrections apply and invalid uploads preserve results',async({page})=>{
   await signInPage(page, '999888776');
-  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'failed.csv',mimeType:'text/csv',buffer:Buffer.from('MATH204,Linear Algebra,3,F')});
+  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'failed.csv',mimeType:'text/csv',buffer:Buffer.from('Cumulative GPA,3.00\nMATH204,Linear Algebra,3,F')});
   await page.getByText('View or correct extracted results',{exact:true}).click();
   await page.getByLabel('Result for MATH 204 attempt 1').selectOption('unknown');
   await openPlanner(page);
@@ -69,6 +70,7 @@ test('unknown and failed prerequisites lock courses; sign-in corrections apply a
   await expect(page.locator('[data-course-state="blocked"]')).toHaveCount(1);
   await page.getByRole('button',{name:'Sign Out',exact:true}).click();
   await page.getByLabel('Student ID',{exact:true}).fill('999888776');
+  await page.getByLabel('Your major').selectOption('AI');
   await expect(page.getByText('Applied failed.csv · 1 course attempts',{exact:true})).toBeVisible();
   await page.getByText('View or correct extracted results',{exact:true}).click();
   await page.getByLabel('Result for MATH 204 attempt 1').selectOption('passed');
@@ -80,6 +82,7 @@ test('unknown and failed prerequisites lock courses; sign-in corrections apply a
   await expect(page.locator('[data-course-state="eligible"]')).toHaveCount(1);
   await page.getByRole('button',{name:'Sign Out',exact:true}).click();
   await page.getByLabel('Student ID',{exact:true}).fill('999888776');
+  await page.getByLabel('Your major').selectOption('AI');
   await page.getByRole('button',{name:'Remove transcript'}).click();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('upm_transcripts') ?? '{}')['999888776'])).toBeUndefined();
   await page.getByRole('button',{name:'Build my schedule'}).click();

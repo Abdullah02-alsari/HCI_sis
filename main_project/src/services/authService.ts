@@ -32,109 +32,45 @@ export const DEMO_STUDENTS: StudentUser[] = [
   },
 ];
 
-/**
- * Authentication Service Abstraction Layer.
- * Currently uses browser localStorage with asynchronous Promise signatures.
- * Can be swapped immediately with Supabase (supabase.auth) or AWS Cognito / Firebase.
- */
+function validUser(value: unknown): value is StudentUser {
+  if (!value || typeof value !== 'object') return false;
+  const user = value as StudentUser;
+  return typeof user.id === 'string' && /^\d{7,10}$/.test(user.id) && typeof user.name === 'string' && !!user.name.trim()
+    && typeof user.department === 'string' && !!user.department && typeof user.program === 'string' && !!user.program;
+}
+function profiles(): Record<string, StudentUser> {
+  try { const value = JSON.parse(localStorage.getItem('upm_planning_profiles') ?? '{}'); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
+  catch { return {}; }
+}
+
+/** Local planning profiles only. This service does not authenticate university accounts. */
 export const authService = {
-  /**
-   * Retrieves the currently authenticated student, or the default demo student on initial visit.
-   */
   getCurrentUser(): StudentUser | null {
-    try {
-      const stored = localStorage.getItem(AUTH_STORAGE_KEY);
-      if (stored) {
-        return JSON.parse(stored) as StudentUser;
-      }
-      return null;
-    } catch (e) {
-      console.error('Failed to read auth state from localStorage:', e);
-      return null;
-    }
+    try { const user = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) ?? 'null'); return validUser(user) ? user : null; }
+    catch { return null; }
   },
-
-  /**
-   * Authenticates a student via ID or Email and optional password.
-   * Simulates network latency for realistic UX feedback.
-   */
+  createPlanningProfile(user: StudentUser): StudentUser {
+    if (!validUser(user)) throw new Error('Invalid planning profile. Enter your student ID and select your actual major.');
+    const profile = { ...user, profileMode: 'local' as const };
+    localStorage.setItem('upm_planning_profiles', JSON.stringify({ ...profiles(), [profile.id]: profile }));
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(profile));
+    return profile;
+  },
   async login(credentials: LoginCredentials): Promise<StudentUser> {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        const query = credentials.emailOrId.trim().toLowerCase();
-        if (!query) {
-          reject(new Error('Please enter your Student ID or University Email.'));
-          return;
-        }
-
-        // Look for existing demo student
-        const matched = DEMO_STUDENTS.find(
-          s => s.id.toLowerCase() === query || s.email.toLowerCase() === query
-        );
-
-        if (matched) {
-          try {
-            localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(matched));
-          } catch (e) {
-            console.error('Failed to write auth state to localStorage:', e);
-          }
-          resolve(matched);
-          return;
-        }
-
-        // Allow any valid numeric student ID (e.g. 441xxxxx) or university email
-        const isNumericId = /^\d{7,10}$/.test(query);
-        const isEmail = query.includes('@');
-
-        if (!isNumericId && !isEmail) {
-          reject(new Error('Invalid credentials. Please enter a valid Student ID (e.g. 441019283) or university email.'));
-          return;
-        }
-
-        const cleanId = isNumericId ? query : query.split('@')[0].replace(/^s/i, '');
-        const cleanEmail = isEmail ? query : `s${cleanId}@upm.edu.sa`;
-
-        const newUser: StudentUser = {
-          id: cleanId,
-          email: cleanEmail,
-          name: `Student ${cleanId}`,
-          program: 'B.S. Artificial Intelligence & CS',
-          department: 'AI',
-          standing: 'Good Standing',
-          enrolledSemester: 'Fall 2026-2027',
-        };
-
-        try {
-          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(newUser));
-        } catch (e) {
-          console.error('Failed to write auth state to localStorage:', e);
-        }
-
-        resolve(newUser);
-      }, 500);
-    });
+    const query = credentials.emailOrId.trim();
+    if (!/^\d{7,10}$/.test(query)) throw new Error('Enter a valid student ID.');
+    const profile = profiles()[query];
+    if (!validUser(profile) || profile.id !== query) throw new Error('No saved profile for this ID. Sign out and enter your actual major and transcript on the sign-in page.');
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(profile));
+    return profile;
   },
-
-  /**
-   * Signs out the current student.
-   */
-  async logout(): Promise<void> {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        try {
-          localStorage.removeItem(AUTH_STORAGE_KEY);
-        } catch (e) {
-          console.error('Failed to clear auth state from localStorage:', e);
-        }
-        resolve();
-      }, 250);
-    });
+  async loginDemo(id: string): Promise<StudentUser> {
+    const user = DEMO_STUDENTS.find(item => item.id === id);
+    if (!user) throw new Error('Unknown demo profile.');
+    const demo = { ...user, standing: 'Synthetic demo profile', profileMode: 'demo' as const };
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(demo));
+    return demo;
   },
-
-  /**
-   * Returns predefined demo students for 1-click quick-fill.
-   */
-  getDemoStudents(): StudentUser[] {
-    return DEMO_STUDENTS;
-  },
+  async logout(): Promise<void> { localStorage.removeItem(AUTH_STORAGE_KEY); },
+  getDemoStudents(): StudentUser[] { return DEMO_STUDENTS; },
 };

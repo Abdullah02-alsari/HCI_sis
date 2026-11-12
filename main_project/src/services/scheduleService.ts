@@ -24,23 +24,23 @@ export const scheduleService = {
   /**
    * Retrieves the saved CRN list for a student in a specific semester.
    */
-  async getStudentSchedule(userId: string, semester = '2026-Fall'): Promise<string[]> {
+  async getStudentSchedule(userId: string, semester = '2026-Fall', demo = false): Promise<string[]> {
     return new Promise((resolve) => {
       try {
-        const key = `${SCHEDULE_STORAGE_PREFIX}${userId}_${semester}`;
+        const key = `${SCHEDULE_STORAGE_PREFIX}${demo ? 'demo_' : ''}${userId}_${semester}`;
         const stored = localStorage.getItem(key);
         if (stored) {
           const record = JSON.parse(stored) as StudentScheduleRecord;
-          resolve(Array.isArray(record.crnList) ? record.crnList.filter((crn): crn is string => typeof crn === 'string') : []);
+          resolve(record.userId === userId && record.semester === semester && Array.isArray(record.crnList) ? record.crnList.filter((crn): crn is string => typeof crn === 'string') : []);
           return;
         }
 
         // Return default preset for known demo student if not yet persisted
-        const defaultCrns = DEFAULT_STUDENT_SCHEDULES[userId] || [];
+        const defaultCrns = demo ? DEFAULT_STUDENT_SCHEDULES[userId] || [] : [];
         resolve(defaultCrns);
       } catch (e) {
         console.error('Failed to load schedule from localStorage:', e);
-        resolve(DEFAULT_STUDENT_SCHEDULES[userId] || []);
+        resolve([]);
       }
     });
   },
@@ -51,7 +51,8 @@ export const scheduleService = {
   async saveStudentSchedule(
     userId: string,
     semester: string,
-    crnList: string[]
+    crnList: string[],
+    demo = false
   ): Promise<StudentScheduleRecord> {
       const record: StudentScheduleRecord = {
         userId,
@@ -60,7 +61,7 @@ export const scheduleService = {
         updatedAt: new Date().toISOString(),
       };
 
-      const key = `${SCHEDULE_STORAGE_PREFIX}${userId}_${semester}`;
+      const key = `${SCHEDULE_STORAGE_PREFIX}${demo ? 'demo_' : ''}${userId}_${semester}`;
       localStorage.setItem(key, JSON.stringify(record));
       return record;
   },
@@ -68,9 +69,9 @@ export const scheduleService = {
   /**
    * Clears a student's enrolled schedule.
    */
-  async clearStudentSchedule(userId: string, semester = '2026-Fall'): Promise<void> {
+  async clearStudentSchedule(userId: string, semester = '2026-Fall', demo = false): Promise<void> {
     // An empty saved schedule is distinct from a first visit with a demo preset.
-    await this.saveStudentSchedule(userId, semester, []);
+    await this.saveStudentSchedule(userId, semester, [], demo);
   },
 
   /**

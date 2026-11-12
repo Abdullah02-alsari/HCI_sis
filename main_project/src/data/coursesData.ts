@@ -1,4 +1,5 @@
 import type { Course, CourseSection, DepartmentCode } from '../types/course';
+import { validateOfferingCatalog } from '../utils/catalogIntegrity';
 import { studyPlans } from './studyPlansData';
 import { mergeStudyPlanCourses, normalizeCourseCode } from '../utils/studyPlan';
 
@@ -40,7 +41,7 @@ function normalizeSection(raw: RawSection): CourseSection {
     crn: String(raw.crn ?? ''),
     section: String(raw.section ?? '').trim(),
     type: String(raw.type ?? 'Lecture').trim(),
-    status: (raw.status ? String(raw.status).toLowerCase().trim() : 'open'),
+    status: (raw.status ? String(raw.status).toLowerCase().trim() : 'unknown'),
     days: Array.isArray(raw.days) ? raw.days.filter(Boolean) : [],
     startTime: raw.startTime && raw.startTime !== 'TBA' ? raw.startTime.trim() : 'TBA',
     endTime: raw.endTime && raw.endTime !== 'TBA' ? raw.endTime.trim() : 'TBA',
@@ -65,22 +66,20 @@ function normalizeCourse(raw: RawCourse, fallbackDept: DepartmentCode): Course {
     department: (raw.department || fallbackDept) as DepartmentCode,
     courseCode: normalizeCourseCode(String(raw.courseCode ?? '')),
     courseName: String(raw.courseName ?? '').trim(),
-    credits: typeof raw.credits === 'number' ? raw.credits : Number(raw.credits) || 3,
+    credits: typeof raw.credits === 'number' ? raw.credits : String(raw.credits ?? '').trim() ? Number(raw.credits) : NaN,
     sections: Array.isArray(raw.sections) ? raw.sections.map(normalizeSection) : [],
     prerequisites: raw.prerequisites,
     corequisites: raw.corequisites,
   };
 }
 
-// Dynamically import all JSON datasets from src/data/json/
-const jsonModules = import.meta.glob<RawCourse[] | { courses?: RawCourse[] }>(
-  './json/*.json',
-  { eager: true, import: 'default' }
-);
+// Only the count-verified snapshot can supply actual sections. Never silently fall back to legacy data.
 const liveModules = import.meta.glob<RawCourse[]>('../../../data_Schedule/live/2621/*.json', { eager: true, import: 'default' });
-const manifests = import.meta.glob<{ complete: boolean; termLabel: string; collectedAt: string; scope: string }>('../../../data_Schedule/live/2621/manifest.json', { eager: true, import: 'default' });
+const manifests = import.meta.glob<{ complete: boolean; termLabel: string; collectedAt: string; scope: string; subjects: {code: string; courses: number; sections: number}[] }>('../../../data_Schedule/live/2621/manifest.json', { eager: true, import: 'default' });
 export const offeringSnapshot = Object.values(manifests)[0];
-const selectedModules = offeringSnapshot?.complete ? Object.fromEntries(Object.entries(liveModules).filter(([file]) => !file.endsWith('/manifest.json'))) : jsonModules;
+const selectedModules = Object.fromEntries(Object.entries(liveModules).filter(([file]) => !file.endsWith('/manifest.json')));
+const normalizedSnapshot = Object.entries(selectedModules).flatMap(([file, list]) => Array.isArray(list) ? list.map(raw => normalizeCourse(raw, file.split('/').pop()!.replace('.json', ''))) : []);
+export const catalogIssues = validateOfferingCatalog(normalizedSnapshot, offeringSnapshot?.subjects ?? [], offeringSnapshot?.complete === true);
 
 // Map of unique courses keyed by upper-cased courseCode
 const courseMap = new Map<string, Course>();
@@ -104,7 +103,7 @@ for (const [path, rawData] of moduleEntries) {
     ? (rawData as { courses: RawCourse[] }).courses
     : [];
 
-  for (const raw of rawList) {
+  for (const raw of catalogIssues.length ? [] : rawList) {
     const course = normalizeCourse(raw, fallbackDept);
     if (!course.courseCode || course.department === 'IS') continue;
 

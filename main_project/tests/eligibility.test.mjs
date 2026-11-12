@@ -17,7 +17,7 @@ async function moduleFrom(name) {
   const url='data:text/javascript;base64,'+Buffer.from(js).toString('base64');
   const exports=await import(url);const result={url,exports};cache.set(name,result);return result;
 }
-const {parseTranscriptText,outcomeForGrade,passedCourseCodes,completedCredits}=(await moduleFrom('utils/transcript')).exports;
+const {parseTranscriptText,parseTranscriptMetadata,isUsableTranscript,outcomeForGrade,passedCourseCodes,completedCredits}=(await moduleFrom('utils/transcript')).exports;
 const {evaluateRule,getCourseEligibility,sectionAvailability,missingComponents}=(await moduleFrom('utils/eligibility')).exports;
 const {checkSectionConflict}=(await moduleFrom('utils/conflictDetector')).exports;
 const {generateIcsCalendar}=(await moduleFrom('utils/calendarExporter')).exports;
@@ -80,4 +80,75 @@ test('required component checks catch missing labs and resolve only exact proven
   assert.deepEqual(resolveStudyPlanIdentities(plans,[{...offerings[0],courseName:'Strength of Materials'}])[0].periods[0].requirements[0].blockedCodes,['CE 201']);
   assert.deepEqual(plans[0].periods[0].requirements[0].blockedCodes,['CE 201']);
   assert.equal(mergeStudyPlanCourses([{...course,credits:3}],[{periods:[{requirements:[{code:'AI 305',credits:4,kind:'course'}]}]}],true)[0].credits,3);
+});
+
+const {creditPolicy,creditLimitIssue}=(await moduleFrom('utils/creditPolicy')).exports;
+const {validateSchedule,selectCanonicalSection}=(await moduleFrom('services/registrationService')).exports;
+const {validateOfferingCatalog}=(await moduleFrom('utils/catalogIntegrity')).exports;
+const {authService}=(await moduleFrom('services/authService')).exports;
+
+test('GPA is extracted only from explicit unambiguous cumulative metadata, never inferred from grades',()=>{
+  assert.equal(parseTranscriptMetadata('Term GPA: 3.75').cumulativeGpa,undefined);
+  assert.equal(parseTranscriptMetadata('Cumulative GPA: 1.99 / 4').cumulativeGpa,1.99);
+  assert.equal(parseTranscriptMetadata('CGPA,2.00').cumulativeGpa,2);
+  assert.equal(parseTranscriptMetadata('Cumulative GPA: 4.5 / 4').cumulativeGpa,undefined);
+  assert.equal(parseTranscriptMetadata('Cumulative GPA: 1.5\nCumulative GPA: 2.5').cumulativeGpa,undefined);
+  assert.equal(parseTranscriptMetadata('Student ID: 999888777').studentId,'999888777');
+  assert.equal(parseTranscriptMetadata('Student ID: 999888777\nStudent ID: 999888778').studentIdConflict,true);
+  assert.equal(isUsableTranscript(null),false);assert.equal(isUsableTranscript({confirmed:true,sourceName:'invalid.csv',entries:{}}),false);
+  assert.equal(isUsableTranscript(transcript),true);
+  assert.equal(parseTranscriptText('CS111 Introduction to C')[0].outcome,'unknown');
+});
+
+test('GPA below 2 has an inclusive 11-credit limit; exactly 2 has 18; missing/invalid GPA never defaults to good standing',()=>{
+  for(const gpa of [0,1,1.99]) {
+    const data={...transcript,cumulativeGpa:gpa};
+    assert.equal(creditPolicy(data).maxCredits,11);assert.equal(creditLimitIssue(11,data),null);
+    assert.ok(creditLimitIssue(12,data));
+  }
+  assert.equal(creditPolicy({...transcript,cumulativeGpa:2}).maxCredits,18);
+  assert.equal(creditLimitIssue(18,{...transcript,cumulativeGpa:2}),null);
+  assert.ok(creditLimitIssue(19,{...transcript,cumulativeGpa:2}));
+  for(const gpa of [undefined,null,NaN,Infinity,-1,6]) assert.equal(creditPolicy({...transcript,cumulativeGpa:gpa}).maxCredits,null);
+});
+
+test('canonical registration validates the whole schedule and counts paired components once at the 11-credit boundary',()=>{
+  const offerings=[4,4,3,1].map((credits,index)=>({...course,courseCode:`CS ${300+index}`,credits,prerequisites:'',sections:[{...section,crn:String(100+index),days:['Sunday'],startTime:`${String(8+index).padStart(2,'0')}:00`,endTime:`${String(9+index).padStart(2,'0')}:00`}]}));
+  const context={courses:offerings,transcript:{...transcript,cumulativeGpa:1.5},route:'standard'};
+  const valid=validateSchedule(['100','101','102'],context);
+  assert.deepEqual(valid.issues,[]);assert.equal(valid.credits,11);
+  const rejected=selectCanonicalSection(['100','101','102'],'CS 303','103',context);
+  assert.ok(rejected.issues.length);assert.equal(validateSchedule(['100','101','102','103'],context).credits,12);
+  assert.ok(validateSchedule(['nonexistent'],context).issues.some(issue=>issue.includes('does not exist')));
+  assert.ok(selectCanonicalSection([],'CS 999','100',context).issues.length);
+  assert.ok(validateSchedule(['100','100'],context).issues.some(issue=>issue.includes('Duplicate')));
+  assert.equal(validateSchedule(['100'],context).sections[0].credits,4);
+  assert.ok(validateSchedule(['100'],{...context,studentId:'999888777',transcript:{...context.transcript,studentId:'999888776'}}).issues.some(issue=>issue.includes('different student')));
+  const paired={...offerings[0],department:'MATH',courseCode:'MATH 101',sections:[{...offerings[0].sections[0],section:'L01'},{...offerings[0].sections[0],crn:'200',section:'T01',type:'Tutorial',days:['Monday']}]};
+  const pairResult=selectCanonicalSection([],'MATH 101','100',{...context,courses:[paired]});
+  assert.deepEqual(pairResult.issues,[]);assert.equal(pairResult.credits,4);assert.equal(pairResult.sections.length,2);
+});
+
+test('catalog integrity rejects extra/duplicate classes, course-credit errors and incomplete subject counts',()=>{
+  const catalog=[{...course,department:'AI'}];const subjects=[{code:'AI',courses:1,sections:1}];
+  assert.deepEqual(validateOfferingCatalog(catalog,subjects,true),[]);
+  assert.ok(validateOfferingCatalog(catalog,subjects,false).length);
+  assert.ok(validateOfferingCatalog([...catalog,...catalog],subjects,true).length);
+  assert.ok(validateOfferingCatalog([{...course,credits:NaN}],subjects,true).length);
+  assert.ok(validateOfferingCatalog(catalog,[{code:'AI',courses:1,sections:2}],true).length);
+});
+
+test('profile switching preserves actual major and rejects unknown IDs instead of inventing AI/standing/email',async()=>{
+  const previous=globalThis.localStorage;const storage=new Map();
+  globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};
+  try {
+    await assert.rejects(authService.login({emailOrId:'999777666'}),/No saved profile/);
+    const user={id:'999777666',name:'Test',email:'',department:'CE',program:'Civil Engineering',standing:'Local planning profile'};
+    authService.createPlanningProfile(user);
+    assert.equal((await authService.login({emailOrId:user.id})).department,'CE');
+    assert.equal((await authService.login({emailOrId:user.id})).email,'');
+    assert.equal((await authService.loginDemo('441019283')).profileMode,'demo');
+    await authService.logout();assert.equal(authService.getCurrentUser(),null);
+    storage.set('upm_auth_user',JSON.stringify({id:'fake'}));assert.equal(authService.getCurrentUser(),null);
+  } finally {globalThis.localStorage=previous;}
 });

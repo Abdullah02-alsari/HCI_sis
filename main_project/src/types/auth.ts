@@ -5,6 +5,7 @@ export interface StudentUser {
   program: string; // e.g. "B.S. Artificial Intelligence & CS"
   department: string; // e.g. "AI"
   standing: 'Good Standing' | 'Academic Probation' | string;
+  profileMode?: 'local' | 'demo';
   avatarUrl?: string;
   enrolledSemester?: string;
 }

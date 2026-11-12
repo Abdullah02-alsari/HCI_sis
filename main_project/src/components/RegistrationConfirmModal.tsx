@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import type { EnrolledSection } from '../types/course';
 import type { StudentUser } from '../types/auth';
 import { downloadIcsFile } from '../utils/calendarExporter';
-import { scheduleService } from '../services/scheduleService';
 import {
   CheckCircle2,
-  AlertCircle,
   X,
   Printer,
   Calendar,
@@ -22,6 +20,8 @@ interface RegistrationConfirmModalProps {
   enrolledSections: EnrolledSection[];
   totalCredits: number;
   onConfirmSuccess: () => void;
+  onSave: () => Promise<void>;
+  maxCredits: number | null;
   currentUser?: StudentUser | null;
 }
 
@@ -31,6 +31,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
   enrolledSections,
   totalCredits,
   onConfirmSuccess,
+  onSave, maxCredits,
   currentUser,
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -50,7 +51,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
     setSubmissionError('');
 
     try {
-      await scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', enrolledSections.map(section => section.crn));
+      await onSave();
       const randomSuffix = Math.floor(1000 + Math.random() * 9000);
       const ref = `LOCAL-2026F-${currentUser?.id ?? 'student'}-${randomSuffix}`;
       const nowStr = new Date().toLocaleDateString('en-US', {
@@ -68,8 +69,8 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
       setIsSubmitting(false);
       setIsSubmitted(true);
       onConfirmSuccess();
-    } catch {
-      setSubmissionError('Unable to save your schedule in this browser. Allow browser storage and try again.');
+    } catch (problem) {
+      setSubmissionError(problem instanceof Error ? problem.message : 'Unable to save your schedule in this browser.');
     } finally {
       setIsSubmitting(false);
     }
@@ -151,7 +152,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                       <span className="text-xl font-black text-slate-900 font-mono">
                         {totalCredits}
                       </span>
-                      <span className="text-xs text-slate-500 font-medium">/ 18 Max</span>
+                      <span className="text-xs text-slate-500 font-medium">/ {maxCredits ?? '—'} Max</span>
                     </div>
                     <span
                       className={`text-[10px] font-semibold inline-block px-1.5 py-0.2 rounded mt-0.5 ${
@@ -160,7 +161,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                           : 'bg-amber-100 text-amber-800'
                       }`}
                     >
-                      {totalCredits >= 12 ? 'Full-Time Status' : 'Part-Time Status (<12 Cr)'}
+                      Local planning load
                     </span>
                   </div>
                 </div>
@@ -211,29 +212,10 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                     Zero Time Conflicts Detected
                   </div>
                   <p className="text-emerald-800 mt-0.5 leading-relaxed">
-                    All class lectures, laboratory periods, and tutorial sessions have been fully
-                    cross-verified against university time slots. Your chosen schedule contains zero
-                    overlapping blocks.
+                    The selected meeting patterns have been checked against the dated SIS snapshot. Saving rechecks course requirements, required components, GPA limits, and conflicts.
                   </p>
                 </div>
               </div>
-
-              {/* Under 12 credits advisory warning */}
-              {totalCredits < 12 && (
-                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3.5 flex items-start gap-3 text-amber-900">
-                  <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                  <div className="text-xs">
-                    <div className="font-bold text-amber-950">
-                      Advisory: Part-Time Enrollment Notice
-                    </div>
-                    <p className="text-amber-800 mt-0.5">
-                      You are registering for {totalCredits} credit hours, which is under the standard
-                      12-credit full-time minimum load. You can proceed with registration, or add more
-                      courses from the catalog.
-                    </p>
-                  </div>
-                </div>
-              )}
 
               {/* Enrolled Courses Table Summary */}
               <div className="border border-slate-200 rounded-lg overflow-hidden shadow-2xs">

@@ -1,12 +1,10 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import type { Course, CourseSection, EnrolledSection, ConflictResult, CalendarPreviewState } from './types/course';
 import type { StudentUser } from './types/auth';
-import { getAllCourses, offeringSnapshot } from './data/coursesData';
+import { getAllCourses, offeringSnapshot, catalogIssues } from './data/coursesData';
 import {
   checkSectionConflict,
-  calculateTotalCredits,
   getPairedSection,
-  checkCoupledSectionConflict,
 } from './utils/conflictDetector';
 import { authService } from './services/authService';
 import { scheduleService } from './services/scheduleService';
@@ -16,8 +14,10 @@ import { RegistrationConfirmModal } from './components/RegistrationConfirmModal'
 import { LoginModal } from './components/LoginModal';
 import { LoginPage } from './components/LoginPage';
 import type { Transcript } from './types/transcript';
+import { isUsableTranscript } from './utils/transcript';
 import { studyPlans, getDefaultPlanId } from './data/studyPlansData';
-import { getCourseEligibility, sectionAvailability, missingComponents } from './utils/eligibility';
+import { creditPolicy } from './utils/creditPolicy';
+import { selectCanonicalSection, validateSchedule } from './services/registrationService';
 import { resolveStudyPlanIdentities } from './utils/studyPlan';
 import {
   GraduationCap,
@@ -28,7 +28,6 @@ import {
   Users,
 } from 'lucide-react';
 
-const MAX_CREDITS = 18;
 
 export function App() {
   const [currentUser, setCurrentUser] = useState<StudentUser | null>(() => {
@@ -40,12 +39,19 @@ export function App() {
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [transcripts, setTranscripts] = useState<Record<string, Transcript>>(() => {
-    try { return JSON.parse(localStorage.getItem('upm_transcripts') ?? '{}'); } catch { return {}; }
+    try {
+      const stored: unknown = JSON.parse(localStorage.getItem('upm_transcripts') ?? '{}');
+      return stored && typeof stored === 'object' && !Array.isArray(stored)
+        ? Object.fromEntries(Object.entries(stored).filter(([id, value]) => /^\d{7,10}$/.test(id) && isUsableTranscript(value))) : {};
+    } catch { return {}; }
   });
   const [planId, setPlanId] = useState(() => getDefaultPlanId(currentUser?.department ?? 'AI'));
   const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
   const transcript = currentUser ? transcripts[currentUser.id] ?? null : null;
   const selectedPlan = resolveStudyPlanIdentities(studyPlans, getAllCourses()).find(plan => plan.id === planId);
+  const policy = creditPolicy(transcript);
+  const MAX_CREDITS = policy.maxCredits ?? 0;
+  const [loadIssues, setLoadIssues] = useState<string[]>([]);
   const [browsingMode, setBrowsingMode] = useState<'plan' | 'catalog'>('plan');
   const updateTranscript = (value: Transcript | null, id = currentUser?.id) => {
     if (!id) return;
@@ -87,10 +93,11 @@ export function App() {
       };
     }
 
-    scheduleService.getStudentSchedule(currentUser.id, '2026-Fall').then((crnList) => {
+    scheduleService.getStudentSchedule(currentUser.id, '2026-Fall', currentUser.profileMode === 'demo').then((crnList) => {
       if (isCancelled) return;
       const rehydrated = scheduleService.rehydrateSectionsFromCrns(crnList, courses);
       setEnrolledSections(rehydrated);
+      setLoadIssues(crnList.filter(crn => !rehydrated.some(section => section.crn === crn)).map(crn => `Saved class ${crn} is not in the verified semester catalog. Clear the old schedule before continuing.`));
     });
 
     return () => {
@@ -116,18 +123,18 @@ export function App() {
     showToast('Planning profile closed', 'info');
   };
 
-  // Live total credits calculation
-  const totalCredits = useMemo(() => {
-    return calculateTotalCredits(enrolledSections);
-  }, [enrolledSections]);
-  const scheduleIssues = [...missingComponents(enrolledSections), ...enrolledSections.flatMap(section => {
-    const course = courses.find(item => item.courseCode === section.courseCode);
-    if (!course) return [`${section.courseCode}: offering no longer exists`];
-    const status = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites }, transcript, selectedPlan, planRoute, enrolledSections);
-    const availability = sectionAvailability(section);
-    const conflict = checkSectionConflict(section, enrolledSections.filter(item => item.crn !== section.crn));
-    return status.state !== 'eligible' ? [`${section.courseCode}: ${status.reason}`] : availability.state !== 'eligible' ? [`${section.courseCode}: ${availability.reason}`] : conflict.hasConflict ? [`${section.courseCode}: ${conflict.conflictReason}`] : [];
-  }), ...(totalCredits > MAX_CREDITS ? [`Planned credits exceed ${MAX_CREDITS}`] : [])];
+  const registrationContext = { courses, transcript, plan: selectedPlan, route: planRoute, studentId: currentUser?.id };
+  const validation = validateSchedule(enrolledSections.map(section => section.crn), registrationContext);
+  const totalCredits = validation.credits;
+  const scheduleIssues = [...catalogIssues, ...loadIssues, ...validation.issues];
+  const saveCurrentSchedule = async () => {
+    if (!currentUser) throw new Error('Open your planning profile first.');
+    const checked = validateSchedule(enrolledSections.map(section => section.crn), registrationContext);
+    const issues = [...catalogIssues, ...loadIssues, ...checked.issues];
+    if (!checked.sections.length || issues.length) throw new Error(issues[0] ?? 'Add courses before saving.');
+    try { await scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', checked.sections.map(section => section.crn), currentUser.profileMode === 'demo'); }
+    catch { throw new Error('Unable to save your schedule in this browser. Allow browser storage and try again.'); }
+  };
 
   // Handle Hover Section (HCI Ghost Preview & Real-time Conflict Computation with paired support)
   const handleHoverSection = useCallback(
@@ -160,68 +167,13 @@ export function App() {
 
   // Handle Enroll / Select Section (Simultaneous paired registration & paired conflict prevention)
   const handleSelectSection = (section: CourseSection, course: Course) => {
-    const eligibility = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites }, transcript, selectedPlan, planRoute, enrolledSections);
-    const availability = sectionAvailability(section);
-    if (eligibility.state !== 'eligible' || availability.state !== 'eligible') {
-      showToast(eligibility.state !== 'eligible' ? eligibility.reason : availability.reason, 'error');
-      return;
-    }
-    // 1. Paired Conflict check (checks primary and paired co-requisite)
-    const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
-    if (conflict.hasConflict) {
-      showToast(conflict.conflictReason || 'Time conflict detected!', 'error');
-      return;
-    }
-
-    const paired = getPairedSection(section, course);
-
-    // 2. Credit hour limit check
-    const isNewCourse = !enrolledSections.some(s => s.courseCode === course.courseCode);
-    const prospectiveCredits = isNewCourse ? totalCredits + course.credits : totalCredits;
-    if (prospectiveCredits > MAX_CREDITS) {
-      showToast(
-        `Cannot enroll: Exceeds maximum allowance of ${MAX_CREDITS} credit hours (${prospectiveCredits} cr requested)`,
-        'error'
-      );
-      return;
-    }
-
-    // 3. Simultaneous Registration: Add primary + paired (if present)
-    const newItems: EnrolledSection[] = [
-      {
-        ...section,
-        courseCode: course.courseCode,
-        courseName: course.courseName,
-        credits: course.credits,
-        department: course.department,
-        enrolledAt: Date.now(),
-      },
-    ];
-
-    if (paired) {
-      newItems.push({
-        ...paired,
-        courseCode: course.courseCode,
-        courseName: course.courseName,
-        credits: course.credits,
-        department: course.department,
-        enrolledAt: Date.now(),
-      });
-    }
-
-    setEnrolledSections(prev => {
-      const updated = [...prev, ...newItems];
-      if (currentUser) {
-        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn))
-          .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
-      }
-      return updated;
-    });
-    if (paired) {
-      showToast(`Successfully added ${course.courseCode} (${section.section} & paired ${paired.section})`, 'success');
-    } else {
-      showToast(`Successfully added ${course.courseCode} (${section.section})`, 'success');
-    }
+    if (catalogIssues.length || loadIssues.length) { showToast([...catalogIssues, ...loadIssues][0], 'error'); return; }
+    const result = selectCanonicalSection(enrolledSections.map(item => item.crn), course.courseCode, section.crn, registrationContext);
+    if (result.issues.length) { showToast(result.issues[0], 'error'); return; }
+    setEnrolledSections(result.sections);
+    if (currentUser) scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', result.sections.map(item => item.crn), currentUser.profileMode === 'demo')
+      .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
+    showToast(`Added ${course.courseCode} to your local plan`, 'success');
   };
 
   // Handle Drop Section (Coupled drop: drops paired tutorial or lecture together)
@@ -242,7 +194,7 @@ export function App() {
     setEnrolledSections(prev => {
       const updated = prev.filter(s => !crnsToRemove.has(s.crn));
       if (currentUser) {
-        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn))
+        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn), currentUser.profileMode === 'demo')
           .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
       }
       return updated;
@@ -258,8 +210,9 @@ export function App() {
   const handleClearAll = () => {
     if (window.confirm('Are you sure you want to clear your registered schedule?')) {
       setEnrolledSections([]);
+      setLoadIssues([]);
       if (currentUser) {
-        scheduleService.clearStudentSchedule(currentUser.id, '2026-Fall')
+        scheduleService.clearStudentSchedule(currentUser.id, '2026-Fall', currentUser.profileMode === 'demo')
           .catch(() => showToast('Unable to save the cleared schedule in your browser. It may return after a reload.', 'error'));
       }
       showToast('All registered sections cleared', 'info');
@@ -275,7 +228,7 @@ export function App() {
   };
 
   // Credit bar percentage
-  const creditPercent = Math.min((totalCredits / MAX_CREDITS) * 100, 100);
+  const creditPercent = Math.min((MAX_CREDITS ? totalCredits / MAX_CREDITS : 0) * 100, 100);
 
   // If unauthenticated, render the authentic UPM SIS Login Page
   if (!currentUser) {
@@ -288,8 +241,8 @@ export function App() {
       <header className="bg-slate-900 text-white border-b border-slate-800 shadow-sm sticky top-0 z-30">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3"><GraduationCap className="size-7 text-emerald-400"/><div><h1 className="font-semibold">UPM Course Planner</h1><p className="text-xs text-slate-400">Fall 2026–2027</p></div></div>
-          <div className="flex flex-wrap items-center gap-3 text-xs"><span>{currentUser.name}</span><button type="button" onClick={() => setIsLoginModalOpen(true)} className="flex items-center gap-1 text-slate-300 hover:text-white"><Users className="size-3.5"/>Switch</button><button type="button" onClick={handleLogout} className="flex items-center gap-1 text-slate-300 hover:text-white"><LogOut className="size-3.5"/>Sign Out</button></div>
-          <div className="flex items-center gap-3 text-xs"><span className="font-mono">{totalCredits} / {MAX_CREDITS} Max</span><div className="w-20 h-1.5 rounded bg-slate-700"><div className="h-full rounded bg-emerald-400" style={{width: `${Math.min(100, creditPercent)}%`}}/></div><button type="button" onClick={handleClearAll} className="text-slate-300 hover:text-white">Clear</button></div>
+          <div className="flex flex-wrap items-center gap-3 text-xs"><span>{currentUser.name}{currentUser.profileMode === 'demo' ? ' · Demo data' : ''}</span><button type="button" onClick={() => setIsLoginModalOpen(true)} className="flex items-center gap-1 text-slate-300 hover:text-white"><Users className="size-3.5"/>Switch</button><button type="button" onClick={handleLogout} className="flex items-center gap-1 text-slate-300 hover:text-white"><LogOut className="size-3.5"/>Sign Out</button></div>
+          <div className="flex items-center gap-3 text-xs"><span className="font-mono">{totalCredits} / {policy.maxCredits ?? '—'} Max</span><div className="w-20 h-1.5 rounded bg-slate-700"><div className="h-full rounded bg-emerald-400" style={{width: `${Math.min(100, creditPercent)}%`}}/></div><button type="button" onClick={handleClearAll} className="text-slate-300 hover:text-white">Clear</button></div>
 
           {/* Save the planned schedule beside the credit tracker. */}
           <div className="flex items-center">
@@ -326,8 +279,10 @@ export function App() {
         </div>
       </header>
       <div className="max-w-[1720px] w-full mx-auto px-4 pt-3 space-y-3">
-        <p className="text-[11px] text-slate-500">{offeringSnapshot?.complete ? `${offeringSnapshot.termLabel} · SIS snapshot ${new Date(offeringSnapshot.collectedAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Riyadh' })} · ${offeringSnapshot.scope}. Seat counts may change.` : 'Existing offering dataset · live SIS collection not yet complete'}</p>
+        <p className="text-[11px] text-slate-500">{!catalogIssues.length && offeringSnapshot?.complete ? `${offeringSnapshot.termLabel} · SIS snapshot ${new Date(offeringSnapshot.collectedAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Riyadh' })} · ${offeringSnapshot.scope}. Seat counts may change.` : 'Verified semester offerings unavailable; only study-plan requirements are shown.'}</p>
         <div className="flex flex-wrap gap-3 items-center text-xs"><span className="text-emerald-800">● Passed</span><span className="text-red-700">● Unavailable / requirements missing</span><span className="border rounded px-2 py-1 bg-white">Eligible</span></div>
+        {transcript?.cumulativeGpa !== undefined && <p className="text-xs text-slate-600">GPA: {transcript.cumulativeGpa} · {transcript.gpaSource === 'transcript' ? 'Read from transcript' : 'Student-provided'}</p>}
+        {policy.maxCredits === 11 && <p dir="rtl" className="text-sm text-amber-900 font-semibold">{policy.reason}</p>}
         {!transcript?.confirmed && <p className="text-xs text-slate-600">Browsing without a transcript. Sign out and upload on the sign-in page to check your eligibility.</p>}
         {scheduleIssues.length > 0 && <details className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs"><summary className="cursor-pointer font-semibold">Schedule needs attention ({new Set(scheduleIssues).size})</summary><ul className="mt-2 space-y-1">{[...new Set(scheduleIssues)].map(issue => <li key={issue}>{issue}</li>)}</ul></details>}
       </div>
@@ -397,6 +352,8 @@ export function App() {
         enrolledSections={enrolledSections}
         totalCredits={totalCredits}
         onConfirmSuccess={handleConfirmSuccess}
+        onSave={saveCurrentSchedule}
+        maxCredits={policy.maxCredits}
         currentUser={currentUser}
       />
 
