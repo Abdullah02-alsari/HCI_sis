@@ -1,29 +1,31 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import {
+  AlertCircle,
+  BookOpen,
+  CalendarDays,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  GraduationCap,
+  Plus,
+  Search,
+  X,
+} from 'lucide-react';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import type { StudentTranscript } from '../types/transcript';
 import type { PlanPeriod, PlanRequirement } from '../types/studyPlan';
 import { studyPlans } from '../data/studyPlansData';
 import { getPlanPeriods, getRequiredCredits, getRequirementCodes, normalizeCourseCode } from '../utils/studyPlan';
 import { transcriptService } from '../services/transcriptService';
-import { determineOfferingFrequency } from '../utils/courseOffering';
-import {
-  AlertCircle,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
-  ChevronRight,
-  Clock,
-  GraduationCap,
-  Layers,
-  MapPin,
-  Plus,
-  Search,
-  Trash2,
-  User,
-  X
-} from 'lucide-react';
+import { StudyPlanCourseDetailDialog, type StudyPlanCourseDetail } from './StudyPlanCourseDetailDialog';
+
+type PlanStatus = 'completed' | 'available' | 'not-offered' | 'enrolled';
+type StatusFilter = 'all' | PlanStatus;
 
 interface FullStudyPlanViewProps {
+  language: 'ar' | 'en';
   planId: string;
   onSelectPlan: (id: string) => void;
   route: 'standard' | 'coop';
@@ -36,7 +38,8 @@ interface FullStudyPlanViewProps {
   onOpenTranscript: () => void;
 }
 
-export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
+export const FullStudyPlanView = ({
+  language,
   planId,
   onSelectPlan,
   route,
@@ -47,914 +50,395 @@ export const FullStudyPlanView: React.FC<FullStudyPlanViewProps> = ({
   onSelectSection,
   onDropSection,
   onOpenTranscript,
-}) => {
-  const [selectedLevel, setSelectedLevel] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'completed' | 'available' | 'not-offered' | 'enrolled'>('all');
+}: FullStudyPlanViewProps) => {
+  const isArabic = language === 'ar';
+  const t = (ar: string, en: string) => isArabic ? ar : en;
+  const [selectedLevel, setSelectedLevel] = useState('all');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [expandedPeriods, setExpandedPeriods] = useState<Record<string, boolean>>({});
   const [activeCourseRequirement, setActiveCourseRequirement] = useState<{
     requirement: PlanRequirement;
     period: PlanPeriod;
   } | null>(null);
 
-  // Active plan lookup
   const plan = studyPlans.find((item) => item.id === planId) ?? studyPlans[0];
   const majorPlans = studyPlans.filter((item) => item.majorCode === plan.majorCode);
   const majors = studyPlans.filter(
-    (item, index, all) => all.findIndex((p) => p.majorCode === item.majorCode) === index
+    (item, index, all) => all.findIndex((candidate) => candidate.majorCode === item.majorCode) === index,
   );
-
   const periods = useMemo(() => getPlanPeriods(plan, route), [plan, route]);
   const totalRequiredCredits = useMemo(() => getRequiredCredits(periods), [periods]);
-
-  // Fast course lookup map
   const courseMap = useMemo(
     () => new Map(courses.map((course) => [normalizeCourseCode(course.courseCode), course])),
-    [courses]
+    [courses],
   );
 
-  // Evaluate requirements across the degree plan
-  const requirementStats = useMemo(() => {
+  const getStatus = (requirement: PlanRequirement) => transcriptService.getRequirementStatus(
+    getRequirementCodes(requirement),
+    transcript,
+    courseMap,
+    enrolledSections,
+  );
+
+  const stats = useMemo(() => {
     let completedCredits = 0;
-    let enrolledCredits = 0;
-    let availableCount = 0;
-    let notOfferedCount = 0;
 
     for (const period of periods) {
-      for (const req of period.requirements) {
-        const codes = getRequirementCodes(req);
+      for (const requirement of period.requirements) {
         const resolved = transcriptService.getRequirementStatus(
-          codes,
+          getRequirementCodes(requirement),
           transcript,
           courseMap,
-          enrolledSections
+          enrolledSections,
         );
-
         if (resolved.status === 'completed') {
-          completedCredits += req.credits;
-        } else if (resolved.status === 'enrolled') {
-          enrolledCredits += req.credits;
-        } else if (resolved.status === 'available') {
-          availableCount++;
-        } else if (resolved.status === 'not-offered') {
-          notOfferedCount++;
+          completedCredits += requirement.credits;
         }
       }
     }
 
-    const completionPercent = totalRequiredCredits > 0
-      ? Math.min(100, Math.round((completedCredits / totalRequiredCredits) * 100))
-      : 0;
+    return { completedCredits };
+  }, [periods, transcript, courseMap, enrolledSections]);
 
-    return {
-      completedCredits,
-      enrolledCredits,
-      availableCount,
-      notOfferedCount,
-      completionPercent,
-    };
-  }, [periods, transcript, courseMap, enrolledSections, totalRequiredCredits]);
-
-  // Filter periods and requirements
   const filteredPeriods = useMemo(() => {
+    const query = searchQuery.trim().toLocaleLowerCase();
     return periods
       .filter((period) => selectedLevel === 'all' || String(period.level) === selectedLevel)
-      .map((period) => {
-        const filteredReqs = period.requirements.filter((req) => {
-          const codes = getRequirementCodes(req);
-          const resolved = transcriptService.getRequirementStatus(
-            codes,
-            transcript,
-            courseMap,
-            enrolledSections
-          );
-
-          // Status filter check
-          if (statusFilter !== 'all' && resolved.status !== statusFilter) {
-            return false;
+      .map((period) => ({
+        ...period,
+        requirements: period.requirements.filter((requirement) => {
+          if (statusFilter !== 'all') {
+            const status = transcriptService.getRequirementStatus(
+              getRequirementCodes(requirement),
+              transcript,
+              courseMap,
+              enrolledSections,
+            ).status;
+            if (status !== statusFilter) return false;
           }
-
-          // Search query check
-          if (searchQuery.trim()) {
-            const query = searchQuery.trim().toLowerCase();
-            const textToSearch = [
-              req.title,
-              req.code ?? '',
-              ...(req.alternatives ?? []),
-              req.prerequisites ?? '',
-            ]
-              .join(' ')
-              .toLowerCase();
-            if (!textToSearch.includes(query)) return false;
-          }
-
-          return true;
-        });
-
-        return { ...period, requirements: filteredReqs };
-      })
+          if (!query) return true;
+          return [
+            requirement.title,
+            requirement.code ?? '',
+            ...(requirement.alternatives ?? []),
+            requirement.prerequisites ?? '',
+          ].join(' ').toLocaleLowerCase().includes(query);
+        }),
+      }))
       .filter((period) => period.requirements.length > 0);
   }, [periods, selectedLevel, statusFilter, searchQuery, transcript, courseMap, enrolledSections]);
 
-  // Details for currently selected active course requirement (Drawer modal)
-  const activeCourseData = useMemo(() => {
+  const isPeriodExpanded = (periodId: string) =>
+    expandedPeriods[periodId] ?? periodId === periods[0]?.id;
+  const allVisibleExpanded = filteredPeriods.length > 0 &&
+    filteredPeriods.every((period) => isPeriodExpanded(period.id));
+  const toggleAllPeriods = () => {
+    const nextState = !allVisibleExpanded;
+    setExpandedPeriods((previous) => {
+      const next = { ...previous };
+      filteredPeriods.forEach((period) => { next[period.id] = nextState; });
+      return next;
+    });
+  };
+
+  const completionPercent = totalRequiredCredits > 0
+    ? Math.min(100, Math.round((stats.completedCredits / totalRequiredCredits) * 100))
+    : 0;
+
+  const formatPeriodLabel = (label: string) => {
+    if (!isArabic) return label;
+    const match = label.match(/Year\s+(\d+),\s*semester\s+(\d+)/i);
+    return match ? `السنة ${match[1]}، الفصل ${match[2]}` : label;
+  };
+
+  const openRequirement = (requirement: PlanRequirement, period: PlanPeriod) => {
+    setActiveCourseRequirement({ requirement, period });
+  };
+
+  const activeCourseData = useMemo<StudyPlanCourseDetail | null>(() => {
     if (!activeCourseRequirement) return null;
     const { requirement } = activeCourseRequirement;
     const codes = getRequirementCodes(requirement);
-    const resolved = transcriptService.getRequirementStatus(
-      codes,
-      transcript,
-      courseMap,
-      enrolledSections
-    );
+    const resolved = transcriptService.getRequirementStatus(codes, transcript, courseMap, enrolledSections);
+    const offeringCourse = codes
+      .map((code) => courseMap.get(normalizeCourseCode(code)))
+      .find((course) => course && course.sections.length > 0);
 
-    // Find actual offering course if available
-    let offeringCourse: Course | undefined = undefined;
-    for (const code of codes) {
-      const match = courseMap.get(normalizeCourseCode(code));
-      if (match && match.sections.length > 0) {
-        offeringCourse = match;
-        break;
-      }
-    }
-
-    return {
-      requirement,
-      codes,
-      resolved,
-      offeringCourse,
-      period: activeCourseRequirement.period,
-    };
+    return { requirement, codes, resolved, offeringCourse, period: activeCourseRequirement.period };
   }, [activeCourseRequirement, transcript, courseMap, enrolledSections]);
 
+  const statusText = (status: PlanStatus) => ({
+    completed: t('مكتمل', 'Completed'),
+    available: t('متاح', 'Available'),
+    enrolled: t('في الجدول', 'In schedule'),
+    'not-offered': t('غير مطروح', 'Not offered'),
+  })[status];
+
+  const statusIcon = (status: PlanStatus) => {
+    if (status === 'completed') return <CheckCircle2 size={14} />;
+    if (status === 'enrolled') return <CalendarDays size={14} />;
+    if (status === 'available') return <Plus size={14} />;
+    return <AlertCircle size={14} />;
+  };
+
   return (
-    <div className="upm-study-plan flex-1 flex flex-col h-full bg-slate-100 overflow-hidden">
-      {/* Top Banner & Control Deck */}
-      <div className="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 sm:py-5 shadow-2xs shrink-0">
-        <div className="max-w-[1720px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="p-2 rounded-xl bg-emerald-800 text-white shadow-xs">
-                <BookOpen className="w-5 h-5" />
-              </span>
-              <div>
-                <h1 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                  <span>{plan.majorName} Degree Study Plan</span>
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                    {plan.majorCode}
-                  </span>
-                </h1>
-                <p className="text-xs text-slate-500 font-medium">
-                  {plan.college} · {plan.version} · {plan.statedCredits ? `${plan.statedCredits} Total Program Credits` : `${totalRequiredCredits} Required Credits`}
-                </p>
+    <div className="studyplan-redesign" dir={isArabic ? 'rtl' : 'ltr'} lang={language}>
+      <div className="sp-fixed-top">
+        <header className="sp-page-header">
+          <div className="sp-page-heading">
+            <span className="sp-program-mark"><BookOpen size={19} /></span>
+            <div className="sp-program-title">
+              <div className="sp-title-line">
+                <h1>{t(`الخطة الدراسية: ${plan.majorName}`, `${plan.majorName} degree plan`)}</h1>
+                <span className="sp-major-code">{plan.majorCode}</span>
               </div>
+              <p>{plan.college} <span>·</span> {plan.version} <span>·</span> {plan.statedCredits ?? totalRequiredCredits} {t('ساعة معتمدة', 'program credits')}</p>
             </div>
           </div>
+          <button type="button" className="sp-transcript-link" onClick={onOpenTranscript}>
+            <GraduationCap size={15} />
+            <span>{t('السجل الأكاديمي الرسمي', 'Official transcript')}</span>
+            {transcript && <strong>GPA {transcript.cumulativeGpa.toFixed(2)}</strong>}
+          </button>
+        </header>
 
-          {/* Quick Selectors & Transcript Trigger */}
-          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-            {/* Major Dropdown */}
-            <div className="flex-1 sm:flex-initial">
-              <label htmlFor="full-plan-major" className="sr-only">Major</label>
-              <select
-                id="full-plan-major"
-                value={plan.majorCode}
-                onChange={(e) => {
-                  const targetMajor = e.target.value;
-                  const fallbackPlan = studyPlans.find((item) => item.majorCode === targetMajor && item.id === 'ai-v2')
-                    ?? studyPlans.find((item) => item.majorCode === targetMajor)!;
+        <div className="sp-control-row">
+          <div className="sp-plan-selectors">
+            <label className="sr-only" htmlFor="full-plan-major">{t('التخصص', 'Major')}</label>
+            <select
+              id="full-plan-major"
+              value={plan.majorCode}
+              onChange={(event) => {
+                const targetMajor = event.target.value;
+                const fallbackPlan = studyPlans.find((item) => item.majorCode === targetMajor && item.id === 'ai-v2')
+                  ?? studyPlans.find((item) => item.majorCode === targetMajor);
+                if (fallbackPlan) {
                   onSelectPlan(fallbackPlan.id);
                   onSelectRoute('standard');
-                }}
-                className="w-full sm:w-auto border border-slate-300 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 cursor-pointer shadow-2xs"
-              >
-                {majors.map((item) => (
-                  <option key={item.majorCode} value={item.majorCode}>
-                    {item.majorName} ({item.majorCode})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Version Dropdown if multiple */}
-            {majorPlans.length > 1 && (
-              <div className="flex-1 sm:flex-initial">
-                <label htmlFor="full-plan-version" className="sr-only">Plan Version</label>
-                <select
-                  id="full-plan-version"
-                  value={plan.id}
-                  onChange={(e) => onSelectPlan(e.target.value)}
-                  className="w-full sm:w-auto border border-slate-300 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-emerald-500 cursor-pointer shadow-2xs"
-                >
-                  {majorPlans.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.version}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {/* Co-op / Standard Route if available */}
-            {plan.coop && (
-              <div className="flex-1 sm:flex-initial">
-                <label htmlFor="full-plan-route" className="sr-only">Study Route</label>
-                <select
-                  id="full-plan-route"
-                  value={route}
-                  onChange={(e) => onSelectRoute(e.target.value as 'standard' | 'coop')}
-                  className="w-full sm:w-auto border border-slate-300 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-emerald-500 cursor-pointer shadow-2xs"
-                >
-                  <option value="standard">Standard Electives Route</option>
-                  <option value="coop">Co-op Internship Route (9 Cr)</option>
-                </select>
-              </div>
-            )}
-
-            {/* View Official Transcript Button */}
-            <button
-              type="button"
-              onClick={onOpenTranscript}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition-colors shadow-2xs cursor-pointer"
+                  setExpandedPeriods({});
+                }
+              }}
             >
-              <GraduationCap className="w-3.5 h-3.5 text-amber-600" />
-              <span>Official Transcript</span>
-              {transcript && (
-                <span className="font-mono text-[10px] bg-amber-200/60 px-1 rounded">
-                  GPA {transcript.cumulativeGpa.toFixed(2)}
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Degree Progress Strip & KPI Badges */}
-        <div className="max-w-[1720px] mx-auto mt-4 pt-3 border-t border-slate-150 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 items-center">
-          {/* Degree Progress Bar */}
-          <div className="col-span-2 sm:col-span-4 lg:col-span-1 pr-0 lg:pr-4">
-            <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-semibold text-slate-600">Degree Completion</span>
-              <span className="font-mono font-black text-emerald-800">
-                {requirementStats.completionPercent}%
-              </span>
-            </div>
-            <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-emerald-600 transition-all duration-500 rounded-full"
-                style={{ width: `${requirementStats.completionPercent}%` }}
-              />
-            </div>
-          </div>
-
-          {/* KPI 1: Completed Credits (Green) */}
-          <button
-            type="button"
-            onClick={() => setStatusFilter(statusFilter === 'completed' ? 'all' : 'completed')}
-            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-              statusFilter === 'completed'
-                ? 'bg-emerald-100 border-emerald-500 ring-2 ring-emerald-400'
-                : 'bg-emerald-50/80 border-emerald-200 hover:bg-emerald-100/60'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                Completed
-              </span>
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <p className="text-base font-black text-emerald-950 font-mono mt-0.5">
-              {requirementStats.completedCredits}{' '}
-              <span className="text-xs font-normal text-emerald-700">/ {totalRequiredCredits} Cr</span>
-            </p>
-          </button>
-
-          {/* KPI 2: Available this Semester (White) */}
-          <button
-            type="button"
-            onClick={() => setStatusFilter(statusFilter === 'available' ? 'all' : 'available')}
-            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-              statusFilter === 'available'
-                ? 'bg-slate-200 border-slate-500 ring-2 ring-slate-400'
-                : 'bg-white border-slate-300 hover:bg-slate-50 shadow-2xs'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700">
-                Available to Register
-              </span>
-              <Plus className="w-3.5 h-3.5 text-slate-500" />
-            </div>
-            <p className="text-base font-black text-slate-900 font-mono mt-0.5">
-              {requirementStats.availableCount}{' '}
-              <span className="text-xs font-normal text-slate-500">Offered Courses</span>
-            </p>
-          </button>
-
-          {/* KPI 3: Not Offered this Term (Red) */}
-          <button
-            type="button"
-            onClick={() => setStatusFilter(statusFilter === 'not-offered' ? 'all' : 'not-offered')}
-            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-              statusFilter === 'not-offered'
-                ? 'bg-rose-100 border-rose-500 ring-2 ring-rose-400'
-                : 'bg-rose-50/70 border-rose-200 hover:bg-rose-100/60'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-rose-800">
-                Not Offered This Term
-              </span>
-              <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
-            </div>
-            <p className="text-base font-black text-rose-950 font-mono mt-0.5">
-              {requirementStats.notOfferedCount}{' '}
-              <span className="text-xs font-normal text-rose-700">Courses (0 Secs)</span>
-            </p>
-          </button>
-
-          {/* KPI 4: Currently Enrolled (Blue) */}
-          <button
-            type="button"
-            onClick={() => setStatusFilter(statusFilter === 'enrolled' ? 'all' : 'enrolled')}
-            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-              statusFilter === 'enrolled'
-                ? 'bg-sky-100 border-sky-500 ring-2 ring-sky-400'
-                : 'bg-sky-50/80 border-sky-200 hover:bg-sky-100/60'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800">
-                In Schedule
-              </span>
-              <Calendar className="w-3.5 h-3.5 text-sky-600" />
-            </div>
-            <p className="text-base font-black text-sky-950 font-mono mt-0.5">
-              {requirementStats.enrolledCredits}{' '}
-              <span className="text-xs font-normal text-sky-700">Cr Registered</span>
-            </p>
-          </button>
-        </div>
-
-        {/* Color Legend & Search Filters Toolbar */}
-        <div className="max-w-[1720px] mx-auto mt-4 pt-3 border-t border-slate-150 flex flex-wrap items-center justify-between gap-3 text-xs">
-          {/* Interactive Legend Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-slate-700 text-[11px] uppercase tracking-wider mr-1">
-              Legend:
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-100/80 border border-emerald-300 text-emerald-900 font-semibold text-[11px]">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" />
-              <span>Green: Completed (From Transcript)</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-300 text-slate-800 font-semibold text-[11px] shadow-2xs">
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-400 border border-slate-500 shrink-0" />
-              <span>White: Available this Semester</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-100/80 border border-rose-300 text-rose-900 font-semibold text-[11px]">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0" />
-              <span>Red: Not Offered this Term</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-100/80 border border-sky-300 text-sky-900 font-semibold text-[11px]">
-              <span className="w-2.5 h-2.5 rounded-full bg-sky-600 shrink-0" />
-              <span>Blue: Enrolled in Schedule</span>
-            </span>
-          </div>
-
-          {/* Search & Level Filters */}
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            <div className="relative flex-1 sm:w-64">
-              <Search className="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-slate-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search course code or name..."
-                className="w-full border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs bg-white text-slate-800 focus:ring-2 focus:ring-emerald-500 shadow-2xs"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              )}
-            </div>
-
-            <select
-              aria-label="Filter by academic level"
-              value={selectedLevel}
-              onChange={(e) => setSelectedLevel(e.target.value)}
-              className="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold bg-white text-slate-800 shadow-2xs cursor-pointer"
-            >
-              <option value="all">All Academic Levels</option>
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((lvl) => (
-                <option key={lvl} value={lvl}>
-                  Level {lvl}
-                </option>
+              {majors.map((item) => (
+                <option key={item.majorCode} value={item.majorCode}>{item.majorName} ({item.majorCode})</option>
               ))}
             </select>
 
-            {statusFilter !== 'all' && (
-              <button
-                type="button"
-                onClick={() => setStatusFilter('all')}
-                className="text-[11px] font-semibold text-emerald-800 hover:underline px-1"
-              >
-                Clear filter
-              </button>
+            {majorPlans.length > 1 && (
+              <>
+                <label className="sr-only" htmlFor="full-plan-version">{t('إصدار الخطة', 'Plan version')}</label>
+                <select
+                  id="full-plan-version"
+                  value={plan.id}
+                  onChange={(event) => {
+                    onSelectPlan(event.target.value);
+                    setExpandedPeriods({});
+                  }}
+                >
+                  {majorPlans.map((item) => <option key={item.id} value={item.id}>{item.version}</option>)}
+                </select>
+              </>
+            )}
+
+            {plan.coop && (
+              <>
+                <label className="sr-only" htmlFor="full-plan-route">{t('المسار الدراسي', 'Study route')}</label>
+                <select
+                  id="full-plan-route"
+                  value={route}
+                  onChange={(event) => {
+                    onSelectRoute(event.target.value as 'standard' | 'coop');
+                    setExpandedPeriods({});
+                  }}
+                >
+                  <option value="standard">{t('المسار العادي', 'Standard route')}</option>
+                  <option value="coop">{t('مسار التدريب التعاوني (9 ساعات)', 'Co-op route (9 credits)')}</option>
+                </select>
+              </>
             )}
           </div>
-        </div>
-      </div>
 
-      {/* Main 8-Semester Matrix Grid Canvas */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-        <div className="max-w-[1720px] mx-auto space-y-8">
-          {filteredPeriods.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
-              <Layers className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-base font-bold text-slate-800">No study plan courses match your filter</h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Try resetting your search query, status filter, or level selector above.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedLevel('all');
-                  setStatusFilter('all');
-                }}
-                className="mt-4 px-4 py-2 bg-emerald-700 text-white rounded-lg text-xs font-bold hover:bg-emerald-600 transition-colors cursor-pointer"
-              >
-                Reset All Filters
-              </button>
+          <div className="sp-progress-inline">
+            <div className="sp-progress-copy">
+              <span>{t('إكمال الخطة', 'Degree completion')}</span>
+              <strong>{completionPercent}% <small>{stats.completedCredits} / {totalRequiredCredits} {t('ساعة', 'cr')}</small></strong>
             </div>
-          ) : (
-            filteredPeriods.map((period) => {
-              const periodRequiredCredits = getRequiredCredits([period]);
-              const periodCompletedCredits = period.requirements.reduce((acc, req) => {
-                const codes = getRequirementCodes(req);
-                const res = transcriptService.getRequirementStatus(
-                  codes,
-                  transcript,
-                  courseMap,
-                  enrolledSections
-                );
-                return res.status === 'completed' ? acc + req.credits : acc;
-              }, 0);
+            <div
+              className="sp-progress-track"
+              role="progressbar"
+              aria-label={t('نسبة إكمال الخطة', 'Degree completion')}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={completionPercent}
+            >
+              <span style={{ width: `${completionPercent}%` }} />
+            </div>
+          </div>
+        </div>
 
-              return (
-                <section
-                  key={period.id}
-                  className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
-                >
-                  {/* Semester Header */}
-                  <div className="bg-slate-50/90 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-lg bg-slate-800 text-white flex items-center justify-center font-bold text-xs font-mono shadow-2xs">
-                        L{period.level}
-                      </span>
-                      <div>
-                        <h2 className="text-sm sm:text-base font-black text-slate-900 tracking-tight">
-                          {period.label}
-                        </h2>
-                        <p className="text-[11px] text-slate-500 font-medium">
-                          Academic Level {period.level} · {period.requirements.length} Required Courses
-                        </p>
-                      </div>
-                    </div>
+        <div className="sp-toolbar">
+          <label className="sp-search">
+            <Search size={16} aria-hidden="true" />
+            <span className="sr-only">{t('البحث في المقررات', 'Search courses')}</span>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder={t('ابحث برمز المقرر أو اسمه', 'Search course code or name')}
+            />
+            {searchQuery && (
+              <button type="button" onClick={() => setSearchQuery('')} aria-label={t('مسح البحث', 'Clear search')}>
+                <X size={14} />
+              </button>
+            )}
+          </label>
 
-                    <div className="flex items-center gap-3">
-                      <div className="text-right text-xs">
-                        <span className="font-semibold text-slate-600">
-                          {periodCompletedCredits} / {periodRequiredCredits} Cr Completed
-                        </span>
-                      </div>
-                      <div className="w-20 h-2 bg-slate-200 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-emerald-600 rounded-full"
-                          style={{
-                            width: `${
-                              periodRequiredCredits > 0
-                                ? Math.min(100, (periodCompletedCredits / periodRequiredCredits) * 100)
-                                : 0
-                            }%`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </div>
+          <label className="sr-only" htmlFor="sp-level-filter">{t('المستوى الدراسي', 'Academic level')}</label>
+          <select id="sp-level-filter" value={selectedLevel} onChange={(event) => setSelectedLevel(event.target.value)}>
+            <option value="all">{t('كل المستويات', 'All levels')}</option>
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((level) => (
+              <option key={level} value={level}>{t(`المستوى ${level}`, `Level ${level}`)}</option>
+            ))}
+          </select>
 
-                  {/* Course Cards Grid */}
-                  <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
-                    {period.requirements.map((req) => {
-                      const codes = getRequirementCodes(req);
-                      const resolved = transcriptService.getRequirementStatus(
-                        codes,
-                        transcript,
-                        courseMap,
-                        enrolledSections
-                      );
+          <label className="sr-only" htmlFor="sp-status-filter">{t('حالة المقرر', 'Course status')}</label>
+          <select
+            id="sp-status-filter"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
+          >
+            <option value="all">{t('كل الحالات', 'All statuses')}</option>
+            <option value="completed">{t('مكتمل', 'Completed')}</option>
+            <option value="enrolled">{t('في الجدول', 'In schedule')}</option>
+            <option value="available">{t('متاح للتسجيل', 'Available')}</option>
+            <option value="not-offered">{t('غير مطروح هذا الفصل', 'Not offered this term')}</option>
+          </select>
 
-                      // Style Card Based on the 4 Defined States
-                      let cardStyle = '';
-                      let badge = null;
-
-                      if (resolved.status === 'completed') {
-                        // GREEN: Completed from transcript
-                        cardStyle =
-                          'bg-emerald-50/90 border-emerald-400 hover:border-emerald-500 shadow-2xs text-emerald-950';
-                        badge = (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">
-                            <CheckCircle2 className="w-3 h-3" />
-                            <span>Grade {resolved.completedDetails?.grade || 'Passed'}</span>
-                          </span>
-                        );
-                      } else if (resolved.status === 'enrolled') {
-                        // BLUE: Currently enrolled in schedule
-                        cardStyle =
-                          'bg-sky-50 border-sky-400 hover:border-sky-500 shadow-xs ring-2 ring-sky-300 text-sky-950';
-                        badge = (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-200 text-sky-900">
-                            <Calendar className="w-3 h-3" />
-                            <span>In Schedule</span>
-                          </span>
-                        );
-                      } else if (resolved.status === 'available') {
-                        // WHITE: Available for registration this semester
-                        cardStyle =
-                          'bg-white border-slate-300 hover:border-emerald-500 hover:shadow-md text-slate-800 transition-all';
-                        badge = (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                            <Plus className="w-3 h-3" />
-                            <span>Available</span>
-                          </span>
-                        );
-                      } else {
-                        // RED: Not offered this term
-                        cardStyle =
-                          'bg-rose-50/80 border-rose-300 hover:border-rose-400 text-rose-950';
-                        badge = (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-200 text-rose-900">
-                            <AlertCircle className="w-3 h-3" />
-                            <span>Not Offered</span>
-                          </span>
-                        );
-                      }
-
-                      return (
-                        <div
-                          key={req.id}
-                          onClick={() => setActiveCourseRequirement({ requirement: req, period })}
-                          className={`rounded-xl border p-3.5 flex flex-col justify-between transition-all cursor-pointer select-none group relative ${cardStyle}`}
-                          role="button"
-                          tabIndex={0}
-                          aria-label={`View requirement details for ${req.title}`}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              setActiveCourseRequirement({ requirement: req, period });
-                            }
-                          }}
-                        >
-                          <div>
-                            {/* Card Top: Code & Status Badge */}
-                            <div className="flex items-start justify-between gap-1.5 mb-2">
-                              <div className="flex items-center gap-1.5">
-                                <span className="font-mono font-bold text-xs tracking-tight">
-                                  {req.alternatives?.join(' / ') ?? req.code ?? 'Elective Slot'}
-                                </span>
-                                {req.code && (
-                                  <span
-                                    className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                                      determineOfferingFrequency(req.code, period.level) === 'BOTH_TERMS'
-                                        ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                                        : 'bg-amber-100 text-amber-900 border border-amber-300'
-                                    }`}
-                                    title={
-                                      determineOfferingFrequency(req.code, period.level) === 'BOTH_TERMS'
-                                        ? 'متاح في الترمين (خريف وربيع)'
-                                        : 'يُطرح في ترم واحد فقط في العام الدراسي'
-                                    }
-                                  >
-                                    {determineOfferingFrequency(req.code, period.level) === 'BOTH_TERMS'
-                                      ? 'ترمين'
-                                      : 'ترم واحد'}
-                                  </span>
-                                )}
-                              </div>
-                              {badge}
-                            </div>
-
-                            {/* Course Title */}
-                            <h3 className="font-bold text-xs leading-snug line-clamp-2">
-                              {req.title}
-                            </h3>
-
-                            {/* Prerequisites / Corequisites */}
-                            {req.prerequisites && (
-                              <p className="text-[10px] opacity-75 mt-1.5 font-medium line-clamp-1">
-                                Prereq: {req.prerequisites}
-                              </p>
-                            )}
-                          </div>
-
-                          {/* Card Footer: Credits & Action Pill */}
-                          <div className="mt-3 pt-2.5 border-t border-black/5 flex items-center justify-between text-[11px]">
-                            <span className="font-bold font-mono opacity-80">{req.credits} Credits</span>
-                            <span className="inline-flex items-center gap-1 font-semibold group-hover:underline text-[10px]">
-                              <span>
-                                {resolved.status === 'available'
-                                  ? 'Register'
-                                  : resolved.status === 'enrolled'
-                                  ? 'Manage'
-                                  : resolved.status === 'completed'
-                                  ? 'View Grade'
-                                  : 'Details'}
-                              </span>
-                              <ChevronRight className="w-3 h-3 opacity-60" />
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            })
+          <button type="button" className="sp-expand-all" onClick={toggleAllPeriods}>
+            {allVisibleExpanded ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
+            {allVisibleExpanded ? t('طي الفصول', 'Collapse terms') : t('توسيع الفصول', 'Expand terms')}
+          </button>
+          {(statusFilter !== 'all' || selectedLevel !== 'all' || searchQuery) && (
+            <button
+              type="button"
+              className="sp-clear-filters"
+              onClick={() => {
+                setStatusFilter('all');
+                setSelectedLevel('all');
+                setSearchQuery('');
+              }}
+            >
+              {t('مسح التصفية', 'Clear filters')}
+            </button>
           )}
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* INTERACTIVE COURSE DETAIL & REGISTRATION DRAWER MODAL                     */}
-      {/* Enables user to select from study plan itself and enroll in sections       */}
-      {/* ========================================================================= */}
-      {activeCourseData && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/65 backdrop-blur-xs animate-in fade-in duration-150">
-          <div
-            className="bg-white w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="course-drawer-title"
-          >
-            {/* Drawer Header */}
-            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-3">
-                <span className="p-2 rounded-xl bg-emerald-700 text-white">
-                  <BookOpen className="w-5 h-5" />
-                </span>
-                <div>
-                  <h3 id="course-drawer-title" className="text-base font-black tracking-tight text-white flex items-center gap-2">
-                    <span>{activeCourseData.requirement.code ?? activeCourseData.requirement.title}</span>
-                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-300">
-                      {activeCourseData.requirement.credits} Credits
-                    </span>
-                  </h3>
-                  <p className="text-xs text-slate-300 font-medium">
-                    {activeCourseData.requirement.title}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveCourseRequirement(null)}
-                className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
-                aria-label="Close dialog"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+      <div className="sp-plan-scroll">
+        {filteredPeriods.length === 0 ? (
+          <div className="sp-empty-state">
+            <Search size={20} />
+            <strong>{t('لا توجد مقررات مطابقة', 'No matching courses')}</strong>
+            <span>{t('غيّر البحث أو خيارات التصفية.', 'Change your search or filters.')}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedLevel('all');
+                setStatusFilter('all');
+              }}
+            >
+              {t('إعادة ضبط', 'Reset filters')}
+            </button>
+          </div>
+        ) : (
+          <div className="sp-semester-list">
+            {filteredPeriods.map((period) => {
+              const periodRequiredCredits = getRequiredCredits([period]);
+              const periodCompletedCredits = period.requirements.reduce((sum, requirement) => (
+                getStatus(requirement).status === 'completed' ? sum + requirement.credits : sum
+              ), 0);
+              const percent = periodRequiredCredits
+                ? Math.min(100, Math.round((periodCompletedCredits / periodRequiredCredits) * 100))
+                : 0;
+              const expanded = isPeriodExpanded(period.id);
 
-            {/* Drawer Body Content */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs text-slate-700">
-              {/* Status Alert Banner */}
-              {activeCourseData.resolved.status === 'completed' && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-bold text-sm text-emerald-900">Requirement Completed</h4>
-                    <p className="mt-0.5">
-                      You completed this course in{' '}
-                      <strong>{activeCourseData.resolved.completedDetails?.term}</strong> with grade{' '}
-                      <strong className="font-mono text-emerald-700 text-sm">
-                        {activeCourseData.resolved.completedDetails?.grade}
-                      </strong>{' '}
-                      ({activeCourseData.resolved.completedDetails?.points.toFixed(2)} Points).
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeCourseData.resolved.status === 'enrolled' && (
-                <div className="p-4 rounded-xl bg-sky-50 border border-sky-300 text-sky-950 flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3">
-                    <Calendar className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-bold text-sm text-sky-900">Currently in your Schedule</h4>
-                      <p className="mt-0.5">
-                        Enrolled section: <strong>{activeCourseData.resolved.enrolledSection?.section}</strong> (CRN:{' '}
-                        <span className="font-mono font-bold">{activeCourseData.resolved.enrolledSection?.crn}</span>).
-                      </p>
-                    </div>
-                  </div>
+              return (
+                <section className={`sp-semester ${expanded ? 'is-expanded' : ''}`} key={period.id}>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (activeCourseData.resolved.enrolledSection) {
-                        onDropSection(activeCourseData.resolved.enrolledSection.crn);
-                      }
-                    }}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-red-600 hover:bg-red-500 text-white rounded-lg transition-colors cursor-pointer shadow-xs"
+                    className="sp-semester-trigger"
+                    aria-expanded={expanded}
+                    onClick={() => setExpandedPeriods((previous) => ({
+                      ...previous,
+                      [period.id]: !isPeriodExpanded(period.id),
+                    }))}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Drop Section</span>
-                  </button>
-                </div>
-              )}
-
-              {activeCourseData.resolved.status === 'not-offered' && (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-950 flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-bold text-sm text-rose-900">Not Offered this Semester</h4>
-                    <p className="mt-0.5">
-                      This course belongs to your official degree study plan, but has{' '}
-                      <strong>0 active sections scheduled</strong> in the current Fall 2026 course offerings catalog.
-                      It will become available in its respective scheduled academic term.
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeCourseData.resolved.status === 'available' && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-bold text-sm text-emerald-900">Available for Registration</h4>
-                    <p className="mt-0.5">
-                      Open sections are scheduled this semester! You can register directly from the list below.
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {/* Requirement Details Grid */}
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <span className="text-slate-500 font-semibold text-[10px] uppercase tracking-wider">
-                    Academic Level
-                  </span>
-                  <p className="font-bold text-slate-800 mt-0.5">
-                    Level {activeCourseData.period.level} ({activeCourseData.period.label})
-                  </p>
-                </div>
-                <div>
-                  <span className="text-slate-500 font-semibold text-[10px] uppercase tracking-wider">
-                    Credit Value
-                  </span>
-                  <p className="font-bold text-slate-800 mt-0.5">
-                    {activeCourseData.requirement.credits} Academic Credit Hours
-                  </p>
-                </div>
-                <div>
-                  <span className="text-slate-500 font-semibold text-[10px] uppercase tracking-wider">
-                    Prerequisites
-                  </span>
-                  <p className="font-medium text-slate-800 mt-0.5">
-                    {activeCourseData.requirement.prerequisites || 'None'}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-slate-500 font-semibold text-[10px] uppercase tracking-wider">
-                    Co-requisites
-                  </span>
-                  <p className="font-medium text-slate-800 mt-0.5">
-                    {activeCourseData.requirement.corequisites || 'None'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Offering Sections Table / Cards if Available */}
-              {activeCourseData.offeringCourse && activeCourseData.offeringCourse.sections.length > 0 ? (
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-emerald-700" />
-                      <span>Current Semester Offering Sections</span>
-                    </h4>
-                    <span className="text-[11px] text-slate-500 font-medium">
-                      {activeCourseData.offeringCourse.sections.length} Section(s) Found
+                    <span className="sp-level-badge">L{period.level ?? '—'}</span>
+                    <span className="sp-semester-name">
+                      <strong>{formatPeriodLabel(period.label)}</strong>
+                      <small>{period.requirements.length} {t('مقررات', 'courses')} <span>·</span> {periodRequiredCredits} {t('ساعة معتمدة', 'credits')}</small>
                     </span>
-                  </div>
+                    <span className="sp-semester-progress">
+                      <strong>{periodCompletedCredits} / {periodRequiredCredits} {t('ساعة مكتملة', 'credits complete')}</strong>
+                      <span className="sp-semester-track"><span style={{ width: `${percent}%` }} /></span>
+                    </span>
+                    <ChevronDown className="sp-semester-chevron" size={17} />
+                  </button>
 
-                  <div className="space-y-2">
-                    {activeCourseData.offeringCourse.sections.map((section) => {
-                      const isEnrolled = enrolledSections.some((s) => s.crn === section.crn);
-                      const isClosed = section.status.toLowerCase() === 'closed';
-
-                      return (
-                        <div
-                          key={section.crn}
-                          className={`p-3.5 rounded-xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-colors ${
-                            isEnrolled
-                              ? 'bg-sky-50 border-sky-300'
-                              : isClosed
-                              ? 'bg-slate-50 border-slate-200 opacity-60'
-                              : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs'
-                          }`}
-                        >
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono font-bold text-xs text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
-                                CRN {section.crn}
-                              </span>
-                              <span className="font-semibold text-slate-800 text-xs">
-                                {section.section} · {section.type}
-                              </span>
-                              <span
-                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${
-                                  isClosed ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'
-                                }`}
-                              >
-                                {section.status}
-                              </span>
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-3 text-slate-600 text-[11px]">
-                              <span className="flex items-center gap-1">
-                                <Clock className="w-3.5 h-3.5 text-slate-400" />
-                                {section.days && section.days.length > 0
-                                  ? `${section.days.join(', ')} · ${section.startTime} - ${section.endTime}`
-                                  : 'TBA Schedule'}
-                              </span>
-                              {section.instructor && section.instructor !== 'TBA' && (
-                                <span className="flex items-center gap-1">
-                                  <User className="w-3.5 h-3.5 text-slate-400" />
-                                  {section.instructor}
-                                </span>
+                  {expanded && (
+                    <div className="sp-course-list">
+                      {period.requirements.map((requirement) => {
+                        const resolved = getStatus(requirement);
+                        const status = resolved.status as PlanStatus;
+                        const courseCode = requirement.alternatives?.join(' / ') ?? requirement.code ?? t('مقرر اختياري', 'Elective slot');
+                        return (
+                          <button
+                            type="button"
+                            className={`sp-course-row sp-course-${status}`}
+                            key={requirement.id}
+                            onClick={() => openRequirement(requirement, period)}
+                            aria-label={`${t('تفاصيل المقرر', 'Course details')}: ${requirement.title}`}
+                          >
+                            <span className="sp-course-code">{courseCode}</span>
+                            <span className="sp-course-main">
+                              <strong>{requirement.title}</strong>
+                              {requirement.prerequisites && (
+                                <small>{t('المتطلب السابق', 'Prerequisite')}: {requirement.prerequisites}</small>
                               )}
-                              {section.room && section.room !== 'TBA' && (
-                                <span className="flex items-center gap-1">
-                                  <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                                  Room {section.room}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          <div className="shrink-0 w-full sm:w-auto">
-                            {isEnrolled ? (
-                              <button
-                                type="button"
-                                onClick={() => onDropSection(section.crn)}
-                                className="w-full sm:w-auto px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-600 hover:bg-red-500 text-white transition-colors cursor-pointer"
-                              >
-                                Drop
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                disabled={isClosed}
-                                onClick={() => {
-                                  if (activeCourseData.offeringCourse) {
-                                    onSelectSection(section, activeCourseData.offeringCourse);
-                                  }
-                                }}
-                                className={`w-full sm:w-auto px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs ${
-                                  isClosed
-                                    ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                                    : 'bg-emerald-600 hover:bg-emerald-500 text-white active:scale-95'
-                                }`}
-                              >
-                                {isClosed ? 'Closed' : '+ Add to Schedule'}
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : null}
-            </div>
-
-            {/* Drawer Footer */}
-            <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
-              <span className="text-slate-500">
-                Course Requirement ID: <span className="font-mono">{activeCourseData.requirement.id}</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setActiveCourseRequirement(null)}
-                className="px-4 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-semibold hover:bg-slate-700 transition-colors cursor-pointer"
-              >
-                Close
-              </button>
-            </div>
+                            </span>
+                            <span className={`sp-course-status sp-label-${status}`}>
+                              {statusIcon(status)}{statusText(status)}
+                            </span>
+                            <span className="sp-course-credits">{requirement.credits} {t('س', 'cr')}</span>
+                            <span className="sp-course-action">
+                              {resolved.status === 'available' ? t('تسجيل', 'Register') :
+                                resolved.status === 'enrolled' ? t('إدارة', 'Manage') :
+                                  resolved.status === 'completed' ? t('التقدير', 'Grade') : t('تفاصيل', 'Details')}
+                              <ChevronRight size={14} />
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
           </div>
-        </div>
+        )}
+      </div>
+
+      {activeCourseData && (
+        <StudyPlanCourseDetailDialog
+          language={language}
+          detail={activeCourseData}
+          enrolledSections={enrolledSections}
+          onSelectSection={onSelectSection}
+          onDropSection={onDropSection}
+          onClose={() => setActiveCourseRequirement(null)}
+        />
       )}
     </div>
   );

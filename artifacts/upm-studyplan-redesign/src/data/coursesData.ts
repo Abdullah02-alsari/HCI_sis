@@ -1,0 +1,148 @@
+import type { Course, CourseSection, DepartmentCode } from '../types/course';
+import { studyPlans } from './studyPlansData';
+import { mergeStudyPlanCourses, normalizeCourseCode } from '../utils/studyPlan';
+
+interface RawSection {
+  crn: string | number;
+  section: string;
+  type: string;
+  status: string;
+  days?: string[];
+  startTime?: string;
+  endTime?: string;
+  room?: string;
+  instructor?: string;
+  notes?: string;
+  maxSeats?: number;
+  availableSeats?: number;
+}
+
+interface RawCourse {
+  department: string;
+  courseCode: string;
+  courseName: string;
+  credits: number | string;
+  sections: RawSection[];
+}
+
+function normalizeSection(raw: RawSection): CourseSection {
+  return {
+    crn: String(raw.crn ?? ''),
+    section: String(raw.section ?? '').trim(),
+    type: String(raw.type ?? 'Lecture').trim(),
+    // Start of semester: all sections are open
+    status: 'open',
+    days: Array.isArray(raw.days) ? raw.days.filter(Boolean) : [],
+    startTime: raw.startTime && raw.startTime !== 'TBA' ? raw.startTime.trim() : 'TBA',
+    endTime: raw.endTime && raw.endTime !== 'TBA' ? raw.endTime.trim() : 'TBA',
+    room: raw.room ? String(raw.room).trim() : 'TBA',
+    instructor: raw.instructor ? String(raw.instructor).trim() : 'TBA',
+    notes: raw.notes ? String(raw.notes).trim() : undefined,
+  };
+}
+
+function normalizeCourse(raw: RawCourse, fallbackDept: DepartmentCode): Course {
+  return {
+    department: (raw.department || fallbackDept) as DepartmentCode,
+    courseCode: normalizeCourseCode(String(raw.courseCode ?? '')),
+    courseName: String(raw.courseName ?? '').trim(),
+    credits: typeof raw.credits === 'number' ? raw.credits : Number(raw.credits) || 3,
+    sections: Array.isArray(raw.sections) ? raw.sections.map(normalizeSection) : [],
+  };
+}
+
+// Dynamically import all JSON datasets from src/data/json/
+const jsonModules = import.meta.glob<RawCourse[] | { courses?: RawCourse[] }>(
+  './json/*.json',
+  { eager: true, import: 'default' }
+);
+
+// Map of unique courses keyed by upper-cased courseCode
+const courseMap = new Map<string, Course>();
+
+// Prioritize uppercase canonical files (e.g. AI.json over ai_courses.json)
+const moduleEntries = Object.entries(jsonModules).sort(([pathA], [pathB]) => {
+  const isUpperA = !pathA.includes('_courses');
+  const isUpperB = !pathB.includes('_courses');
+  if (isUpperA && !isUpperB) return -1;
+  if (!isUpperA && isUpperB) return 1;
+  return pathA.localeCompare(pathB);
+});
+
+for (const [path, rawData] of moduleEntries) {
+  const fileName = path.split('/').pop()?.replace('.json', '') || '';
+  const fallbackDept = fileName.replace(/_courses$/i, '').toUpperCase() as DepartmentCode;
+
+  const rawList: RawCourse[] = Array.isArray(rawData)
+    ? rawData
+    : (rawData && typeof rawData === 'object' && 'courses' in rawData && Array.isArray((rawData as { courses?: RawCourse[] }).courses))
+    ? (rawData as { courses: RawCourse[] }).courses
+    : [];
+
+  for (const raw of rawList) {
+    const course = normalizeCourse(raw, fallbackDept);
+    if (!course.courseCode) continue;
+
+    const key = course.courseCode.toUpperCase();
+    if (!courseMap.has(key)) {
+      courseMap.set(key, course);
+    } else {
+      // Merge unique sections into existing course
+      const existing = courseMap.get(key)!;
+      for (const sec of course.sections) {
+        if (!existing.sections.some(s => s.crn === sec.crn)) {
+          existing.sections.push(sec);
+        }
+      }
+    }
+  }
+}
+
+const allCourses: Course[] = mergeStudyPlanCourses(Array.from(courseMap.values()), studyPlans);
+
+/**
+ * Returns all normalized courses from all departments.
+ */
+export function getAllCourses(): Course[] {
+  return allCourses;
+}
+
+/**
+ * Returns courses filtered by department code (e.g. 'MATH', 'AI', 'SE', 'FC', 'CS', 'IS', 'EE', 'ME')
+ * or all courses if dept is 'All' (case-insensitive).
+ */
+export function getCoursesByDept(dept: string): Course[] {
+  if (!dept || dept.toUpperCase() === 'ALL') {
+    return allCourses;
+  }
+  return allCourses.filter(
+    c => String(c.department).toUpperCase() === dept.toUpperCase()
+  );
+}
+
+/**
+ * Find a specific course by its courseCode (e.g. 'AI 305').
+ */
+export function getCourseByCode(courseCode: string): Course | undefined {
+  const clean = normalizeCourseCode(courseCode);
+  return allCourses.find(c => c.courseCode.toUpperCase() === clean);
+}
+
+/**
+ * Get distinct list of department codes dynamically loaded from dataset.
+ */
+export function getAllDepartments(): string[] {
+  const preferredOrder = ['MATH', 'AI', 'CS', 'SE', 'FC', 'IS', 'EE', 'ME'];
+  const deptsInCourses = new Set<string>();
+
+  allCourses.forEach(c => {
+    if (c.department) {
+      deptsInCourses.add(String(c.department).toUpperCase());
+    }
+  });
+
+  const ordered = preferredOrder.filter(d => deptsInCourses.has(d));
+  const remaining = Array.from(deptsInCourses).filter(d => !preferredOrder.includes(d)).sort();
+
+  return ['All', ...ordered, ...remaining];
+}

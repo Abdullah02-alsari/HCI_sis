@@ -1,31 +1,26 @@
-import React, { useState, useMemo } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import type { StudentTranscript } from '../types/transcript';
 import type { StudyPlan } from '../types/studyPlan';
 import { studyPlans } from '../data/studyPlansData';
 import { normalizeCourseCode } from '../utils/studyPlan';
 import { analyzeCurriculumOfferingAndBottlenecks } from '../utils/courseOffering';
 import {
+  AlertTriangle,
+  Bot,
+  CalendarDays,
+  CheckCircle2,
+  ChevronRight,
+  Clock3,
+  Flame,
+  GraduationCap,
+  Send,
   Sparkles,
   X,
-  Bot,
-  Send,
-  GraduationCap,
-  Flame,
-  Calendar,
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  HelpCircle,
 } from 'lucide-react';
 
-interface AiAdvisorDrawerProps {
-  isOpen: boolean;
-  onClose: () => void;
-  transcript: StudentTranscript | null;
-  department: string;
-  onOpenOverrideModal?: () => void;
-  onBrowseCourse?: (courseCode: string) => void;
-}
+type AdvisorTab = 'chat' | 'mustTake' | 'offerings';
+type OfferingFilter = 'ALL' | 'SINGLE' | 'BOTH';
+type AdvisorIntent = 'critical' | 'single' | 'both' | 'credits' | 'override' | 'general';
 
 interface Message {
   id: string;
@@ -33,53 +28,59 @@ interface Message {
   text: string;
 }
 
-type AdvisorTab = 'chat' | 'mustTake' | 'offerings';
+interface AiAdvisorDrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  transcript: StudentTranscript | null;
+  department: string;
+  language: 'ar' | 'en';
+  onOpenOverrideModal?: () => void;
+  onBrowseCourse?: (courseCode: string) => void;
+}
 
-export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
+const welcomeMessage = (isArabic: boolean, department: string) => isArabic
+  ? `مرحباً بك. أنا مرشدك الأكاديمي الذكي. راجعت سجلك وخطتك لتخصص ${department}، ويمكنني مساعدتك في المقررات ذات الأولوية، ودورية طرحها، والساعات المتبقية. كيف أساعدك؟`
+  : `Welcome. I’m your academic advisor. I’ve reviewed your ${department} plan and can help you spot priority courses, understand term availability, and estimate your remaining credits. What would you like to check?`;
+
+export const AiAdvisorDrawer = ({
   isOpen,
   onClose,
   transcript,
   department,
+  language,
   onOpenOverrideModal,
   onBrowseCourse,
-}) => {
+}: AiAdvisorDrawerProps) => {
+  const isArabic = language === 'ar';
+  const t = (ar: string, en: string) => isArabic ? ar : en;
   const [activeTab, setActiveTab] = useState<AdvisorTab>('chat');
-  const [offeringFilter, setOfferingFilter] = useState<'ALL' | 'SINGLE' | 'BOTH'>('ALL');
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 'welcome',
-      sender: 'ai',
-      text: `مرحباً بك! أنا مرشدك الأكاديمي الذكي (AdaptiveSIS Advisor). قمت بتحليل سجلك الأكاديمي وخطتك لتخصص ${department}.\n\nأعرفك على المقررات التي تُطرح في ترم واحد vs ترمين، والمقررات الحرجة التي "لازم لازم تنزلها" هذا الفصل لتفادي تأخير التخرج. كيف يمكنني مساعدتك؟`,
-    },
+  const [offeringFilter, setOfferingFilter] = useState<OfferingFilter>('ALL');
+  const [messages, setMessages] = useState<Message[]>(() => [
+    { id: 'welcome', sender: 'ai', text: welcomeMessage(isArabic, department) },
   ]);
   const [inputVal, setInputVal] = useState('');
 
-  // 1. Resolve active study plan
   const activePlan: StudyPlan | null = useMemo(() => {
     const dept = (department || 'AI').toUpperCase();
     return (
-      studyPlans.find((p) => p.majorCode === dept && p.id === 'ai-v2') ??
-      studyPlans.find((p) => p.majorCode === dept) ??
+      studyPlans.find((plan) => plan.majorCode === dept && plan.id === 'ai-v2') ??
+      studyPlans.find((plan) => plan.majorCode === dept) ??
       studyPlans[0] ??
       null
     );
   }, [department]);
 
-  // 2. Identify passed courses
   const completedCodes = useMemo(() => {
-    const set = new Set<string>();
-    if (!transcript) return set;
+    const completed = new Set<string>();
+    if (!transcript) return completed;
     for (const term of transcript.terms) {
       for (const course of term.courses) {
-        if (course.status === 'Passed') {
-          set.add(normalizeCourseCode(course.courseCode));
-        }
+        if (course.status === 'Passed') completed.add(normalizeCourseCode(course.courseCode));
       }
     }
-    return set;
+    return completed;
   }, [transcript]);
 
-  // 3. Deep Curriculum Analysis (Offerings + Bottlenecks)
   const curriculumAnalysis = useMemo(() => {
     if (!activePlan) {
       return {
@@ -98,502 +99,397 @@ export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
   const statedCredits = activePlan?.statedCredits || curriculumAnalysis.totalStatedCredits;
   const creditsRemaining = Math.max(0, statedCredits - totalCreditsEarned);
 
-  // Quick preset questions handler
-  const handleQuickQuestion = (question: string) => {
-    const userMsg: Message = { id: String(Date.now()), sender: 'user', text: question };
-    let aiReply = '';
-
-    if (question.includes('لازم') || question.includes('الحرجة') || question.includes('إجبارية')) {
-      if (curriculumAnalysis.criticalMustTakeCourses.length === 0) {
-        aiReply = `ممتاز! بناءً على سجلك الأكاديمي الحالي، لا توجد مقررات حرجة متأخرة أو سلاسل معطلة. يمكنك اختيار المقررات المقترحة المتاحة لك بحرية.`;
-      } else {
-        const list = curriculumAnalysis.criticalMustTakeCourses
-          .slice(0, 4)
-          .map(
-            (c, i) =>
-              `${i + 1}. **${c.code}** (${c.title}) - ${c.credits} ساعات\n   • ${c.mustTakeReasonsAr.join('\n   • ')}`
-          )
-          .join('\n\n');
-        aiReply = `🚨 **المقررات الحرجة التي (لازم لازم تنزلها) هذا الفصل:**\n\n${list}\n\n⚠️ **نصيحة المرشد:** إهمال هذه المقررات سيؤدي إلى تعطيل سلاسل مقررات لاحقة أو تأخير تخرجك سنة كاملة نظراً لطرح بعضها سنوياً فقط!`;
-      }
-    } else if (question.includes('ترمين') || question.includes('فصلين')) {
-      const bothList = curriculumAnalysis.bothTermsCourses
-        .slice(0, 6)
-        .map((c) => `• ${c.code} (${c.title}) - مستوى ${c.level}`)
-        .join('\n');
-      aiReply = `🟢 **المقررات التي تفتح في الترمين (خريف وربيع - Both Semesters):**\n\n${bothList}\n\n💡 **ميزة هذه المقررات:** تشمل الإعداد العام والعلوم الأساسية (مثل الرياضيات، الفيزياء، الثقافة الإسلامية، البرمجة التأسيسية). هذه المقررات مرنة جداً ويمكنك تأجيلها أو تعويضها في أي فصل دون تعطيل تخرجك.`;
-    } else if (question.includes('ترم واحد') || question.includes('فصل واحد') || question.includes('سنوي')) {
-      const singleList = curriculumAnalysis.singleTermCourses
-        .slice(0, 6)
-        .map((c) => `• ${c.code} (${c.title}) - ${c.frequencyLabelAr}`)
-        .join('\n');
-      aiReply = `⚠️ **المقررات التي تفتح في ترم واحد فقط (Annual Offering):**\n\n${singleList}\n\n🚨 **تحذير أكاديمي:** المقررات التخصصية المتقدمة ومشاريع التخرج لا تُطرح إلا مرة واحدة في العام الأكاديمي (الخريف فقط أو الربيع فقط). إذا فاتك التسجيل فيها هذا الفصل، ستضطر للانتظار سنة كاملة (فصلين دراسيين) لإعادة طرحها!`;
-    } else if (question.includes('المتبقية') || question.includes('الساعات')) {
-      aiReply = `بناءً على سجلك الأكاديمي، أنجزت حتى الآن **${totalCreditsEarned}** ساعة معتمدة من أصل **${statedCredits}** ساعة. يتبقى لك **${creditsRemaining}** ساعة معتمدة للتخرج (حوالي ${Math.ceil(
-        creditsRemaining / 15
-      )} فصول دراسية اعتيادية). مستواك التقديري الحالي: المستوى ${curriculumAnalysis.estimatedCurrentLevel}.`;
-    } else if (question.includes('استثناء') || question.includes('ممتلئة') || question.includes('override')) {
-      aiReply = `إذا واجهت شعبة ممتلئة كمتطلب تخرج، يمكنك تقديم طلب استثناء رسمي لرئيس القسم (Screen S4). سيقوم النظام آلياً بصياغة خطاب رسمي يوضح أنك خريج ويحفظ سلتك لمدة 24 ساعة.`;
-    } else {
-      aiReply = `تم استلام استفسارك! أنصحك بمراجعة تبويب "مواد لازم تنزلها" لمعرفة المقررات المفتاحية لهذا الفصل، وتبويب "دورية الطرح" لمعرفة المواد التي لا تطرح إلا مرة واحدة في السنة.`;
-    }
-
-    const aiMsg: Message = { id: String(Date.now() + 1), sender: 'ai', text: aiReply };
-    setMessages((prev) => [...prev, userMsg, aiMsg]);
-  };
-
-  const handleSendMessage = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!inputVal.trim()) return;
-
-    handleQuickQuestion(inputVal);
-    setInputVal('');
-  };
-
-  // Filtered list for Offerings Tab
   const displayedOfferings = useMemo(() => {
     if (offeringFilter === 'SINGLE') return curriculumAnalysis.singleTermCourses;
     if (offeringFilter === 'BOTH') return curriculumAnalysis.bothTermsCourses;
-    return [...curriculumAnalysis.singleTermCourses, ...curriculumAnalysis.bothTermsCourses].sort(
-      (a, b) => a.level - b.level
-    );
+    return [...curriculumAnalysis.singleTermCourses, ...curriculumAnalysis.bothTermsCourses]
+      .sort((first, second) => first.level - second.level);
   }, [curriculumAnalysis, offeringFilter]);
+
+  const resolveIntent = (question: string): AdvisorIntent => {
+    const normalized = question.toLocaleLowerCase();
+    if (
+      question.includes('لازم') || question.includes('الحرجة') || question.includes('إجبارية') ||
+      /critical|must[- ]?take|urgent|priority|bottleneck/.test(normalized)
+    ) return 'critical';
+    if (
+      question.includes('ترمين') || question.includes('فصلين') ||
+      /both terms|two semesters|every semester/.test(normalized)
+    ) return 'both';
+    if (
+      question.includes('ترم واحد') || question.includes('فصل واحد') || question.includes('سنوي') ||
+      /single term|one term|annual|once a year|fall only|spring only/.test(normalized)
+    ) return 'single';
+    if (
+      question.includes('المتبقية') || question.includes('الساعات') ||
+      /remaining credits|credits left|graduate|graduation/.test(normalized)
+    ) return 'credits';
+    if (
+      question.includes('استثناء') || question.includes('ممتلئة') || question.includes('override') ||
+      /full section|closed section|registration exception/.test(normalized)
+    ) return 'override';
+    return 'general';
+  };
+
+  const handleQuickQuestion = (question: string, intent?: AdvisorIntent) => {
+    const userMessage: Message = { id: `${Date.now()}-user`, sender: 'user', text: question };
+    const selectedIntent = intent ?? resolveIntent(question);
+    let response: string;
+
+    if (selectedIntent === 'critical') {
+      if (curriculumAnalysis.criticalMustTakeCourses.length === 0) {
+        response = t(
+          'لا توجد مقررات حرجة متأخرة أو سلاسل معطلة في خطتك حالياً. يمكنك التركيز على المقررات المتاحة التي تناسب جدولك.',
+          'There are no delayed bottleneck courses in your current plan. You can focus on the eligible courses that fit your schedule.',
+        );
+      } else {
+        const list = curriculumAnalysis.criticalMustTakeCourses.slice(0, 4).map((course, index) => {
+          const reasons = isArabic ? course.mustTakeReasonsAr : course.mustTakeReasonsEn;
+          return `${index + 1}. **${course.code}** · ${course.title} · ${course.credits} ${t('ساعات', 'credits')}\n${reasons.map((reason) => `• ${reason}`).join('\n')}`;
+        }).join('\n\n');
+        response = t(
+          `المقررات ذات الأولوية هذا الفصل:\n\n${list}\n\nراجع المتطلبات السابقة ومواعيد طرح كل مقرر قبل التسجيل.`,
+          `Priority courses to consider this term:\n\n${list}\n\nCheck each prerequisite and offering term before registering.`,
+        );
+      }
+    } else if (selectedIntent === 'both') {
+      const list = curriculumAnalysis.bothTermsCourses.slice(0, 6)
+        .map((course) => `• **${course.code}** · ${course.title} · ${t('المستوى', 'Level')} ${course.level}`)
+        .join('\n');
+      response = t(
+        `المقررات التي تُطرح في الفصلين:\n\n${list || 'لا توجد مقررات ضمن هذه الفئة.'}\n\nتمنحك هذه المقررات مرونة أكبر في اختيار الفصل.`,
+        `Courses offered in both terms:\n\n${list || 'No courses are listed in this category.'}\n\nThese courses give you more flexibility when planning your term.`,
+      );
+    } else if (selectedIntent === 'single') {
+      const list = curriculumAnalysis.singleTermCourses.slice(0, 6)
+        .map((course) => `• **${course.code}** · ${course.title} · ${isArabic ? course.frequencyLabelAr : course.frequencyLabelEn}`)
+        .join('\n');
+      response = t(
+        `المقررات التي تُطرح مرة واحدة في السنة:\n\n${list || 'لا توجد مقررات ضمن هذه الفئة.'}\n\nتحقق من الفصل المحدد للمقرر حتى لا يتأخر تسجيله إلى العام التالي.`,
+        `Courses offered once per academic year:\n\n${list || 'No courses are listed in this category.'}\n\nCheck each course’s term so a missed offering does not delay your sequence.`,
+      );
+    } else if (selectedIntent === 'credits') {
+      response = t(
+        `أنجزت ${totalCreditsEarned} من أصل ${statedCredits} ساعة معتمدة، ويتبقى ${creditsRemaining} ساعة. التقدير الحالي للمستوى: ${curriculumAnalysis.estimatedCurrentLevel}.`,
+        `You have completed ${totalCreditsEarned} of ${statedCredits} credits, with ${creditsRemaining} remaining. Your estimated current level is ${curriculumAnalysis.estimatedCurrentLevel}.`,
+      );
+    } else if (selectedIntent === 'override') {
+      response = t(
+        'إذا كانت الشعبة ممتلئة لمقرر مطلوب، يمكنك تقديم طلب استثناء رسمي للقسم. استخدم زر طلب الاستثناء لفتح النموذج.',
+        'If a required course section is full, you can submit an official department exception request. Use the request action to open the form.',
+      );
+    } else {
+      response = t(
+        'أستطيع مساعدتك في تحديد المقررات ذات الأولوية، ومواعيد طرحها، والساعات المتبقية. اختر أحد الأسئلة المقترحة أو اسألني مباشرة.',
+        'I can help identify priority courses, term availability, and remaining credits. Choose a suggested question or ask me directly.',
+      );
+    }
+
+    const aiMessage: Message = { id: `${Date.now()}-assistant`, sender: 'ai', text: response };
+    setMessages((previous) => [...previous, userMessage, aiMessage]);
+  };
+
+  const handleSendMessage = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!inputVal.trim()) return;
+    handleQuickQuestion(inputVal.trim());
+    setInputVal('');
+  };
 
   if (!isOpen) return null;
 
+  const visibleMessages = messages.map((message) => (
+    message.id === 'welcome'
+      ? { ...message, text: welcomeMessage(isArabic, department) }
+      : message
+  ));
+  const tabs: { id: AdvisorTab; label: string; shortLabel: string; icon: typeof Bot }[] = [
+    { id: 'chat', label: t('المحادثة والإرشاد', 'Chat and guidance'), shortLabel: t('المحادثة', 'Chat'), icon: Bot },
+    { id: 'mustTake', label: t('مقررات ذات أولوية', 'Priority courses'), shortLabel: t('الأولوية', 'Priority'), icon: Flame },
+    { id: 'offerings', label: t('دورية الطرح', 'Course offerings'), shortLabel: t('الطرح', 'Offerings'), icon: CalendarDays },
+  ];
+
+  const promptActions: { label: string; question: string; intent: AdvisorIntent; icon: typeof Bot; tone: string }[] = [
+    { label: t('مقررات الأولوية', 'Priority courses'), question: t('ما هي مقررات الأولوية هذا الفصل؟', 'Which courses should I prioritize this term?'), intent: 'critical', icon: Flame, tone: 'priority' },
+    { label: t('طرح سنوي', 'Annual offerings'), question: t('ما المقررات التي تُطرح مرة واحدة في السنة؟', 'Which courses are offered once a year?'), intent: 'single', icon: Clock3, tone: 'annual' },
+    { label: t('الفصلان', 'Both terms'), question: t('ما المقررات التي تُطرح في الفصلين؟', 'Which courses are offered in both terms?'), intent: 'both', icon: CheckCircle2, tone: 'flexible' },
+    { label: t('الساعات المتبقية', 'Credits remaining'), question: t('كم ساعة متبقية لي للتخرج؟', 'How many credits do I have left?'), intent: 'credits', icon: GraduationCap, tone: 'credits' },
+  ];
+
   return (
-    <div className="upm-advisor fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-white shadow-2xl border-l border-slate-200 flex flex-col animate-in slide-in-from-right duration-200 text-slate-800 font-sans">
-      {/* ========================================================================= */}
-      {/* DRAWER HEADER                                                             */}
-      {/* ========================================================================= */}
-      <div className="p-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex items-center justify-between flex-shrink-0 shadow-md">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center text-amber-300">
-            <Sparkles className="w-5 h-5 animate-pulse" />
+    <div
+      className="advisor-overlay"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <aside
+        className="upm-advisor-redesign"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="advisor-title"
+        dir={isArabic ? 'rtl' : 'ltr'}
+        lang={language}
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <header className="advisor-header">
+          <span className="advisor-mark"><Sparkles size={18} /></span>
+          <div className="advisor-header-copy">
+            <div className="advisor-title-line">
+              <h2 id="advisor-title">{t('المرشد الأكاديمي', 'Academic advisor')}</h2>
+              <span className="advisor-ai-tag">AI</span>
+            </div>
+            <p>{t(`إرشاد أكاديمي · ${department}`, `Academic guidance · ${department}`)}</p>
           </div>
-          <div>
-            <h3 className="text-sm font-extrabold flex items-center gap-1.5 m-0">
-              <span>المرشد الأكاديمي الذكي</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-mono">
-                AI Advisor
-              </span>
-            </h3>
-            <p className="text-[11px] text-indigo-200 m-0 mt-0.5">
-              {department} Track · دورية الطرح والمقررات الحرجة
-            </p>
-          </div>
+          <button type="button" className="advisor-close" onClick={onClose} aria-label={t('إغلاق المرشد', 'Close advisor')}>
+            <X size={18} />
+          </button>
+        </header>
+
+        <div className="advisor-context">
+          <div><GraduationCap size={15} /><span>{t('المنجز', 'Completed')}</span><strong>{totalCreditsEarned}/{statedCredits}</strong><small>{t('ساعة', 'cr')}</small></div>
+          <div><CalendarDays size={14} /><span>{t('المستوى', 'Level')}</span><strong>{curriculumAnalysis.estimatedCurrentLevel}</strong></div>
+          <div><Clock3 size={14} /><span>{t('المتبقي', 'Remaining')}</span><strong>{creditsRemaining}</strong><small>{t('ساعة', 'cr')}</small></div>
         </div>
 
-        <button
-          onClick={onClose}
-          className="p-1.5 rounded-lg text-indigo-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          title="إغلاق"
-        >
-          <X className="w-5 h-5" />
-        </button>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* STUDENT CONTEXT SUMMARY STRIP                                            */}
-      {/* ========================================================================= */}
-      <div className="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-700">
-        <div className="flex items-center gap-1.5">
-          <GraduationCap className="w-4 h-4 text-indigo-600" />
-          <span>
-            المنجز: <strong>{totalCreditsEarned}</strong> / {statedCredits} ساعة
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded font-mono font-bold">
-            المستوى {curriculumAnalysis.estimatedCurrentLevel}
-          </span>
-          <span className="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-mono font-bold">
-            متبقي: {creditsRemaining} ساعة
-          </span>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* THREE INTERACTIVE TABS                                                    */}
-      {/* ========================================================================= */}
-      <div className="flex items-center border-b border-slate-200 bg-white p-1 gap-1 flex-shrink-0">
-        <button
-          type="button"
-          onClick={() => setActiveTab('chat')}
-          className={`flex-1 py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-            activeTab === 'chat'
-              ? 'bg-indigo-600 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          <Bot className="w-3.5 h-3.5" />
-          <span>المحادثة والإرشاد</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('mustTake')}
-          className={`flex-1 py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer relative ${
-            activeTab === 'mustTake'
-              ? 'bg-red-600 text-white shadow-xs'
-              : 'text-red-700 hover:bg-red-50'
-          }`}
-        >
-          <Flame className="w-3.5 h-3.5 text-amber-300" />
-          <span>مواد لازم تنزلها</span>
-          {curriculumAnalysis.criticalMustTakeCourses.length > 0 && (
-            <span
-              className={`text-[9px] px-1.5 rounded-full font-bold ${
-                activeTab === 'mustTake' ? 'bg-white text-red-700' : 'bg-red-600 text-white'
-              }`}
+        <nav className="advisor-tabs" aria-label={t('أقسام المرشد', 'Advisor sections')}>
+          {tabs.map(({ id, label, shortLabel, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              className={`advisor-tab ${activeTab === id ? 'is-active' : ''} ${id === 'mustTake' ? 'is-priority' : ''}`}
+              aria-current={activeTab === id ? 'page' : undefined}
+              onClick={() => setActiveTab(id)}
             >
-              {curriculumAnalysis.criticalMustTakeCourses.length}
-            </span>
-          )}
-        </button>
+              <Icon size={15} />
+              <span className="advisor-tab-long">{label}</span>
+              <span className="advisor-tab-short">{shortLabel}</span>
+              {id === 'mustTake' && curriculumAnalysis.criticalMustTakeCourses.length > 0 && (
+                <strong className="advisor-tab-count">{curriculumAnalysis.criticalMustTakeCourses.length}</strong>
+              )}
+            </button>
+          ))}
+        </nav>
 
-        <button
-          type="button"
-          onClick={() => setActiveTab('offerings')}
-          className={`flex-1 py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-            activeTab === 'offerings'
-              ? 'bg-slate-800 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          <Calendar className="w-3.5 h-3.5 text-indigo-400" />
-          <span>ترم واحد vs ترمين</span>
-        </button>
-      </div>
+        {activeTab === 'chat' && (
+          <section className="advisor-chat-panel">
+            {curriculumAnalysis.criticalMustTakeCourses.length > 0 && (
+              <div className="advisor-alert">
+                <Flame size={16} />
+                <p>
+                  <strong>{t('لديك مقررات تستحق الانتباه', 'Some courses need attention')}</strong>
+                  <span>{t(
+                    `رُصد ${curriculumAnalysis.criticalMustTakeCourses.length} مقرر ذي أولوية في خطتك.`,
+                    `${curriculumAnalysis.criticalMustTakeCourses.length} priority courses were found in your plan.`,
+                  )}</span>
+                </p>
+                <button type="button" onClick={() => setActiveTab('mustTake')}>{t('عرض', 'View')}</button>
+              </div>
+            )}
 
-      {/* ========================================================================= */}
-      {/* TAB 1: MUST-TAKE CRITICAL BOTTLENECK COURSES                             */}
-      {/* ========================================================================= */}
-      {activeTab === 'mustTake' && (
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
-          <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900 leading-relaxed flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-            <div>
-              <strong className="block font-bold">لماذا هذه المقررات يجب تسجيلها فوراً؟</strong>
-              هذه المقررات حاسمة لمسارك لأنها إما تفتح سلاسل مقررات لاحقة، أو تُطرح مرة واحدة في السنة (ترم واحد)، أو متأخرة عن مستواك الحالي.
-            </div>
-          </div>
-
-          {curriculumAnalysis.criticalMustTakeCourses.length === 0 ? (
-            <div className="text-center py-10 bg-white rounded-xl border border-slate-200 p-6">
-              <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
-              <h4 className="text-sm font-bold text-slate-800 m-0">جدولك يسير في المسار الصحيح!</h4>
-              <p className="text-xs text-slate-500 mt-1 m-0">
-                لا توجد مقررات حرجة معطلة أو متأخرة في سجلك حالياً. يمكنك تسجيل المقررات المقترحة بحرية.
-              </p>
-            </div>
-          ) : (
-            curriculumAnalysis.criticalMustTakeCourses.map((course) => (
-              <div
-                key={course.code}
-                className="bg-white border-2 border-red-200 hover:border-red-400 rounded-xl p-3.5 shadow-xs transition-all space-y-2.5"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-extrabold text-sm text-slate-900 font-mono">
-                        {course.code}
-                      </span>
-                      <span className="text-[10px] bg-red-100 text-red-800 font-bold px-1.5 py-0.2 rounded border border-red-200">
-                        مستوى {course.level}
-                      </span>
-                      <span className="text-[10px] bg-slate-100 text-slate-700 font-bold px-1.5 py-0.2 rounded font-mono">
-                        {course.credits} ساعات
-                      </span>
-                    </div>
-                    <div className="text-xs font-semibold text-slate-800 mt-0.5">
-                      {course.title}
-                    </div>
-                  </div>
-
-                  {/* Offering Tag */}
-                  <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                      course.frequency === 'FALL_ONLY'
-                        ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                        : 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                    }`}
-                  >
-                    {course.frequencyLabelAr}
+            <div className="advisor-chat-scroll" aria-live="polite" aria-relevant="additions">
+              {visibleMessages.map((message) => (
+                <article className={`advisor-message ${message.sender}`} key={message.id}>
+                  <span className={`advisor-avatar ${message.sender}`}>
+                    {message.sender === 'ai' ? <Bot size={15} /> : t('أ', 'You')}
                   </span>
-                </div>
-
-                {/* Specific Reasons Why Student Must Take This Course */}
-                <div className="bg-red-50/70 rounded-lg p-2.5 border border-red-100 space-y-1">
-                  <div className="text-[11px] font-bold text-red-900 flex items-center gap-1">
-                    <Flame className="w-3.5 h-3.5 text-red-600" />
-                    <span>أسباب الأولوية القصوى:</span>
+                  <div className="advisor-message-content">
+                    {message.sender === 'ai' && <span className="advisor-message-label">{t('المرشد', 'Advisor')}</span>}
+                    <div className="advisor-bubble">
+                      {message.text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => (
+                        part.startsWith('**') && part.endsWith('**')
+                          ? <strong key={index}>{part.slice(2, -2)}</strong>
+                          : <span key={index}>{part}</span>
+                      ))}
+                    </div>
                   </div>
-                  <ul className="text-[11px] text-red-800 list-disc list-inside space-y-0.5 m-0 p-0">
-                    {course.mustTakeReasonsAr.map((reason, idx) => (
-                      <li key={idx} className="leading-snug">
-                        {reason}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </article>
+              ))}
+            </div>
 
-                {/* Action button: browse in catalog */}
-                {onBrowseCourse && (
+            <div className="advisor-prompts">
+              <div className="advisor-prompts-heading">
+                <span>{t('أسئلة مقترحة', 'Suggested questions')}</span>
+                <ChevronRight size={13} />
+              </div>
+              <div className="advisor-prompt-grid">
+                {promptActions.map(({ label, question, intent, icon: Icon, tone }) => (
                   <button
                     type="button"
-                    onClick={() => {
-                      onBrowseCourse(course.code);
-                      onClose();
-                    }}
-                    className="w-full text-center text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 py-1.5 rounded-lg border border-indigo-200 transition-colors cursor-pointer"
+                    className={`advisor-prompt ${tone}`}
+                    key={intent}
+                    onClick={() => handleQuickQuestion(question, intent)}
                   >
-                    🔍 استعراض الشعب في دليل المقررات
+                    <Icon size={13} /><span>{label}</span>
                   </button>
-                )}
+                ))}
               </div>
-            ))
-          )}
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* TAB 2: OFFERING FREQUENCY (ترم واحد vs ترمين)                              */}
-      {/* ========================================================================= */}
-      {activeTab === 'offerings' && (
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
-          {/* Explanation Header */}
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
-              <span className="font-bold flex items-center gap-1 text-[11px] text-amber-900 mb-1">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                ترم واحد فقط (سنوي)
-              </span>
-              <p className="text-[10px] text-amber-800 m-0 leading-snug">
-                تُطرح مرة في السنة (خريف أو ربيع). تفويتها يؤخر التخرج سنة كاملة!
-              </p>
+              {onOpenOverrideModal && (
+                <button
+                  type="button"
+                  className="advisor-override-link"
+                  onClick={() => {
+                    onClose();
+                    onOpenOverrideModal();
+                  }}
+                >
+                  {t('طلب استثناء لشعبة ممتلئة', 'Request an exception for a full section')}
+                </button>
+              )}
             </div>
 
-            <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-              <span className="font-bold flex items-center gap-1 text-[11px] text-emerald-900 mb-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                ترمين (خريف وربيع)
-              </span>
-              <p className="text-[10px] text-emerald-800 m-0 leading-snug">
-                مقررات مرنة (علوم أساسية وعامة) متاحة كل فصل يسهل تعويضها.
-              </p>
-            </div>
-          </div>
-
-          {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200 text-xs">
-            <button
-              type="button"
-              onClick={() => setOfferingFilter('ALL')}
-              className={`flex-1 py-1 rounded font-bold transition-colors cursor-pointer text-center ${
-                offeringFilter === 'ALL'
-                  ? 'bg-slate-800 text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              الكل ({curriculumAnalysis.singleTermCourses.length + curriculumAnalysis.bothTermsCourses.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setOfferingFilter('SINGLE')}
-              className={`flex-1 py-1 rounded font-bold transition-colors cursor-pointer text-center ${
-                offeringFilter === 'SINGLE'
-                  ? 'bg-amber-600 text-white'
-                  : 'text-amber-800 hover:bg-amber-50'
-              }`}
-            >
-              ترم واحد فقط ({curriculumAnalysis.singleTermCourses.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setOfferingFilter('BOTH')}
-              className={`flex-1 py-1 rounded font-bold transition-colors cursor-pointer text-center ${
-                offeringFilter === 'BOTH'
-                  ? 'bg-emerald-600 text-white'
-                  : 'text-emerald-800 hover:bg-emerald-50'
-              }`}
-            >
-              ترمين ({curriculumAnalysis.bothTermsCourses.length})
-            </button>
-          </div>
-
-          {/* Offerings List */}
-          <div className="space-y-2">
-            {displayedOfferings.map((c) => {
-              const isSingle = c.frequency === 'FALL_ONLY' || c.frequency === 'SPRING_ONLY';
-              const isPassed = completedCodes.has(normalizeCourseCode(c.code));
-
-              return (
-                <div
-                  key={c.code}
-                  className={`p-3 rounded-xl border bg-white flex items-center justify-between gap-3 text-xs ${
-                    isPassed
-                      ? 'opacity-60 bg-slate-50 border-slate-200'
-                      : isSingle
-                      ? 'border-amber-200 hover:border-amber-400'
-                      : 'border-slate-200 hover:border-emerald-300'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-extrabold font-mono text-slate-900">{c.code}</span>
-                      <span className="text-[10px] text-slate-500">مستوى {c.level}</span>
-                      {isPassed && (
-                        <span className="text-[9px] bg-slate-200 text-slate-700 px-1 rounded font-bold">
-                          مجتاز ✓
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-[11px] text-slate-600 truncate max-w-[240px]">
-                      {c.title}
-                    </div>
-                    {c.unlocksCount > 0 && (
-                      <div className="text-[10px] text-indigo-700 font-semibold mt-0.5">
-                        ⚡ يفتح {c.unlocksCount} مقررات لاحقة
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="text-right shrink-0">
-                    <span
-                      className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        isSingle
-                          ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                          : 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                      }`}
-                    >
-                      {c.frequencyLabelAr}
-                    </span>
-                    <div className="text-[10px] text-slate-400 font-mono mt-0.5">
-                      {c.credits} ساعات
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* TAB 3: SMART ADVISOR CHAT                                                 */}
-      {/* ========================================================================= */}
-      {activeTab === 'chat' && (
-        <>
-          {/* Quick Smart Insight Alert */}
-          {curriculumAnalysis.criticalMustTakeCourses.length > 0 && (
-            <div className="p-3 m-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-950 flex items-start gap-2">
-              <Flame className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-              <div>
-                <strong className="block font-bold">تنبيه ذكي: لديك مقررات حرجة عاجلة!</strong>
-                تم رصد ({curriculumAnalysis.criticalMustTakeCourses.length}) مقررات ذات أولوية قصوى.
-                اضغط على تبويب <strong>"مواد لازم تنزلها"</strong> للاطلاع عليها فوراً.
-              </div>
-            </div>
-          )}
-
-          {/* Chat Messages Stream */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs">
-            {messages.map((m) => (
-              <div
-                key={m.id}
-                className={`flex items-start gap-2 ${
-                  m.sender === 'user' ? 'flex-row-reverse' : 'flex-row'
-                }`}
-              >
-                <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs ${
-                    m.sender === 'user'
-                      ? 'bg-slate-800 text-white font-bold'
-                      : 'bg-indigo-600 text-white'
-                  }`}
-                >
-                  {m.sender === 'user' ? 'أنت' : <Bot className="w-3.5 h-3.5" />}
-                </div>
-
-                <div
-                  className={`max-w-[85%] p-3 rounded-2xl leading-relaxed whitespace-pre-line text-xs ${
-                    m.sender === 'user'
-                      ? 'bg-indigo-600 text-white rounded-tr-none'
-                      : 'bg-slate-100 text-slate-800 border border-slate-200/80 rounded-tl-none'
-                  }`}
-                >
-                  {m.text}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Quick Action Suggestion Buttons */}
-          <div className="p-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap gap-1.5">
-            <button
-              onClick={() => handleQuickQuestion('ما هي المواد التي لازم لازم أنزلها هذا الفصل؟')}
-              className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-50 border border-red-300 hover:bg-red-100 text-red-800 transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
-            >
-              <Flame className="w-3 h-3 text-red-600" />
-              <span>مواد لازم أنزلها</span>
-            </button>
-            <button
-              onClick={() => handleQuickQuestion('ما هي المواد التي تفتح في ترم واحد فقط؟')}
-              className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              <Clock className="w-3 h-3 text-amber-600" />
-              <span>ترم واحد فقط</span>
-            </button>
-            <button
-              onClick={() => handleQuickQuestion('ما هي المواد التي تفتح في ترمين؟')}
-              className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 text-emerald-900 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-              <span>ترمين (خريف وربيع)</span>
-            </button>
-            <button
-              onClick={() => handleQuickQuestion('كم عدد الساعات المتبقية لي للتخرج؟')}
-              className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-300 hover:border-indigo-400 text-slate-700 hover:text-indigo-600 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              <HelpCircle className="w-3 h-3 text-slate-400" />
-              <span>الساعات المتبقية</span>
-            </button>
-            {onOpenOverrideModal && (
-              <button
-                onClick={() => {
-                  onClose();
-                  onOpenOverrideModal();
-                }}
-                className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer"
-              >
-                📝 طلب استثناء (S4)
+            <form className="advisor-composer" onSubmit={handleSendMessage}>
+              <input
+                type="text"
+                value={inputVal}
+                onChange={(event) => setInputVal(event.target.value)}
+                placeholder={t('اسأل عن الخطة أو المقررات...', 'Ask about your plan or courses…')}
+                aria-label={t('اكتب سؤالك للمرشد', 'Ask the advisor a question')}
+              />
+              <button type="submit" disabled={!inputVal.trim()} aria-label={t('إرسال السؤال', 'Send question')}>
+                <Send size={16} />
               </button>
-            )}
-          </div>
+            </form>
+          </section>
+        )}
 
-          {/* Chat Input Form */}
-          <form
-            onSubmit={handleSendMessage}
-            className="p-3 bg-white border-t border-slate-200 flex items-center gap-2"
-          >
-            <input
-              type="text"
-              value={inputVal}
-              onChange={(e) => setInputVal(e.target.value)}
-              placeholder="اسأل المرشد الأكاديمي عن المواد وتأخير التخرج..."
-              className="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-sans"
-            />
-            <button
-              type="submit"
-              className="p-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors cursor-pointer"
-              title="إرسال"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </form>
-        </>
-      )}
+        {activeTab === 'mustTake' && (
+          <section className="advisor-tab-panel">
+            <div className="advisor-panel-intro priority">
+              <span className="advisor-intro-icon"><AlertTriangle size={17} /></span>
+              <div>
+                <h3>{t('مقررات تستحق الأولوية', 'Courses to prioritize')}</h3>
+                <p>{t(
+                  'تُظهر هذه القائمة المقررات المؤهلة التي قد تؤثر على تسلسل خطتك أو موعد تخرجك.',
+                  'These eligible courses may affect your course sequence or graduation timeline.',
+                )}</p>
+              </div>
+            </div>
+
+            {curriculumAnalysis.criticalMustTakeCourses.length === 0 ? (
+              <div className="advisor-empty">
+                <CheckCircle2 size={26} />
+                <strong>{t('خطتك تسير بشكل جيد', 'Your plan is on track')}</strong>
+                <p>{t('لا توجد مقررات أولوية متأخرة في السجل الحالي.', 'There are no delayed priority courses in the current transcript.')}</p>
+              </div>
+            ) : (
+              <div className="advisor-course-list">
+                {curriculumAnalysis.criticalMustTakeCourses.map((course) => (
+                  <article className="advisor-course-card" key={course.code}>
+                    <div className="advisor-course-heading">
+                      <div className="advisor-course-title">
+                        <div className="advisor-course-tags">
+                          <code>{course.code}</code>
+                          <span>{t(`المستوى ${course.level}`, `Level ${course.level}`)}</span>
+                          <span>{course.credits} {t('ساعات', 'cr')}</span>
+                        </div>
+                        <h4>{course.title}</h4>
+                      </div>
+                      <span className={`advisor-frequency ${course.frequency === 'BOTH_TERMS' ? 'flexible' : 'annual'}`}>
+                        {isArabic ? course.frequencyLabelAr : course.frequencyLabelEn}
+                      </span>
+                    </div>
+                    <div className="advisor-reasons">
+                      <strong><Flame size={13} />{t('سبب الأولوية', 'Why it matters')}</strong>
+                      <ul>
+                        {(isArabic ? course.mustTakeReasonsAr : course.mustTakeReasonsEn).map((reason, index) => (
+                          <li key={`${course.code}-${index}`}>{reason}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    {onBrowseCourse && (
+                      <button
+                        type="button"
+                        className="advisor-browse"
+                        onClick={() => {
+                          onBrowseCourse(course.code);
+                          onClose();
+                        }}
+                      >
+                        {t('استعراض الشعب في دليل المقررات', 'Browse course sections')}
+                        <ChevronRight size={14} />
+                      </button>
+                    )}
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {activeTab === 'offerings' && (
+          <section className="advisor-tab-panel">
+            <div className="advisor-panel-intro">
+              <span className="advisor-intro-icon"><CalendarDays size={17} /></span>
+              <div>
+                <h3>{t('دورية طرح المقررات', 'Course offering frequency')}</h3>
+                <p>{t(
+                  'تحقق من موعد طرح كل مقرر عند التخطيط للفصول القادمة.',
+                  'Check when each course is offered as you plan future terms.',
+                )}</p>
+              </div>
+            </div>
+
+            <div className="advisor-offering-guide">
+              <div className="annual">
+                <Clock3 size={15} />
+                <div><strong>{t('فصل واحد في السنة', 'Once a year')}</strong><span>{t('راجع الفصل المحدد قبل تأجيل المقرر.', 'Check its term before postponing it.')}</span></div>
+              </div>
+              <div className="flexible">
+                <CheckCircle2 size={15} />
+                <div><strong>{t('الفصلان', 'Both terms')}</strong><span>{t('مرونة أكبر في اختيار موعد التسجيل.', 'More flexibility when choosing a term.')}</span></div>
+              </div>
+            </div>
+
+            <div className="advisor-offering-filters" role="group" aria-label={t('تصفية دورية الطرح', 'Filter course offerings')}>
+              <button type="button" className={offeringFilter === 'ALL' ? 'is-active' : ''} onClick={() => setOfferingFilter('ALL')}>
+                {t('الكل', 'All')} <span>{curriculumAnalysis.singleTermCourses.length + curriculumAnalysis.bothTermsCourses.length}</span>
+              </button>
+              <button type="button" className={offeringFilter === 'SINGLE' ? 'is-active' : ''} onClick={() => setOfferingFilter('SINGLE')}>
+                {t('فصل واحد', 'Once a year')} <span>{curriculumAnalysis.singleTermCourses.length}</span>
+              </button>
+              <button type="button" className={offeringFilter === 'BOTH' ? 'is-active' : ''} onClick={() => setOfferingFilter('BOTH')}>
+                {t('الفصلان', 'Both terms')} <span>{curriculumAnalysis.bothTermsCourses.length}</span>
+              </button>
+            </div>
+
+            {displayedOfferings.length === 0 ? (
+              <div className="advisor-empty"><CalendarDays size={24} /><strong>{t('لا توجد مقررات في هذه الفئة', 'No courses in this category')}</strong></div>
+            ) : (
+              <div className="advisor-offering-list">
+                {displayedOfferings.map((course) => {
+                  const isSingle = course.frequency === 'FALL_ONLY' || course.frequency === 'SPRING_ONLY';
+                  const isPassed = completedCodes.has(normalizeCourseCode(course.code));
+                  return (
+                    <article className={`advisor-offering-row ${isPassed ? 'is-passed' : ''}`} key={course.code}>
+                      <div className="advisor-offering-course">
+                        <div className="advisor-offering-identity">
+                          <code>{course.code}</code>
+                          <span>{t(`المستوى ${course.level}`, `Level ${course.level}`)}</span>
+                          {isPassed && <strong><CheckCircle2 size={11} />{t('مجتاز', 'Passed')}</strong>}
+                        </div>
+                        <h4>{course.title}</h4>
+                        {course.unlocksCount > 0 && (
+                          <small>{t(
+                            `يفتح ${course.unlocksCount} مقررات لاحقة`,
+                            `Unlocks ${course.unlocksCount} future courses`,
+                          )}</small>
+                        )}
+                      </div>
+                      <div className="advisor-offering-meta">
+                        <span className={`advisor-frequency ${isSingle ? 'annual' : 'flexible'}`}>
+                          {isArabic ? course.frequencyLabelAr : course.frequencyLabelEn}
+                        </span>
+                        <span className="advisor-offering-credits">{course.credits} {t('ساعات', 'cr')}</span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
+      </aside>
     </div>
   );
 };

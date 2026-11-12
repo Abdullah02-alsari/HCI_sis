@@ -1,0 +1,36 @@
+[
+  {
+    "department": "CHEM",
+    "courseCode": "CHEM 101",
+    "courseName": "General Chemistry I",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "8501",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "09:30",
+        "endTime": "10:45",
+        "room": "SC105",
+        "instructor": "Dr Mansoor Al-Qurashi",
+        "maxSeats": 35,
+        "availableSeats": 12
+      },
+      {
+        "crn": "8502",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "13:00",
+        "endTime": "15:30",
+        "room": "CHEMLAB-1",
+        "instructor": "Eng Abdullah Bakr",
+        "maxSeats": 20,
+        "availableSeats": 7
+      }
+    ]
+  }
+]

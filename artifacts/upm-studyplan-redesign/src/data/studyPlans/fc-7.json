@@ -1,0 +1,447 @@
+{
+  "id": "fc-7",
+  "majorCode": "FC",
+  "majorName": "Cyber Security & Forensic Computing",
+  "college": "Computing & IT",
+  "version": "CSFC version 7.7 (standard)",
+  "source": "WhatsApp Image 2026-09-30 at 12.23.43 PM.jpeg",
+  "statedCredits": 132,
+  "periods": [
+    {
+      "id": "level-1",
+      "label": "Year 1, semester 1",
+      "level": 1,
+      "requirements": [
+        {
+          "code": "MATH 101",
+          "title": "Calculus I",
+          "credits": 4,
+          "prerequisites": "MATH 002",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-1:1"
+        },
+        {
+          "code": "ENGL 101",
+          "title": "First Year Composition",
+          "credits": 3,
+          "prerequisites": "ENGL 005",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-1:2"
+        },
+        {
+          "code": "GIAS 101",
+          "title": "Islamic Culture",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-1:3"
+        },
+        {
+          "code": "GHAL XXX",
+          "title": "Humanities, Arts, and Languages Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "fc-7:level-1:4"
+        },
+        {
+          "code": "CS 111",
+          "title": "Introduction to Computing and Programming",
+          "credits": 4,
+          "prerequisites": "PCS 001",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-1:5"
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Year 1, semester 2",
+      "level": 2,
+      "requirements": [
+        {
+          "code": "MATH 102",
+          "title": "Calculus II",
+          "credits": 4,
+          "prerequisites": "MATH 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-2:1"
+        },
+        {
+          "code": "ENGL 102",
+          "title": "Introduction to Report Writing",
+          "credits": 3,
+          "prerequisites": "ENGL 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-2:2"
+        },
+        {
+          "code": "CS 232",
+          "title": "Computer Networks",
+          "credits": 4,
+          "prerequisites": "CS 111",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-2:3"
+        },
+        {
+          "code": "CS 112",
+          "title": "Object Oriented Programming",
+          "credits": 4,
+          "prerequisites": "CS 111",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-2:4"
+        },
+        {
+          "code": "FC 112",
+          "title": "Introduction to Cyber Security",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "CS 232",
+          "kind": "course",
+          "id": "fc-7:level-2:5"
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Year 2, semester 1",
+      "level": 3,
+      "requirements": [
+        {
+          "code": "ENGL 201",
+          "title": "Technical Writing",
+          "credits": 3,
+          "prerequisites": "ENGL 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-3:1"
+        },
+        {
+          "code": "CS 201",
+          "title": "Introduction to Discrete Systems",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-3:2"
+        },
+        {
+          "code": "CS 221",
+          "title": "Fundamentals of Operating Systems",
+          "credits": 4,
+          "prerequisites": "CS 112",
+          "corequisites": "CS 211",
+          "kind": "course",
+          "id": "fc-7:level-3:3"
+        },
+        {
+          "code": "CS 211",
+          "title": "Data Structures and Algorithms",
+          "credits": 4,
+          "prerequisites": "CS 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-3:4"
+        },
+        {
+          "code": "FC 281",
+          "title": "Offensive Security and Ethical Hacking",
+          "credits": 4,
+          "prerequisites": "CS 232, FC 112",
+          "corequisites": "CS 221",
+          "kind": "course",
+          "id": "fc-7:level-3:5"
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Year 2, semester 2",
+      "level": 4,
+      "requirements": [
+        {
+          "code": "STAT 232",
+          "title": "Probability and Statistics",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-4:1"
+        },
+        {
+          "code": "SE 262",
+          "title": "Software Engineering",
+          "credits": 3,
+          "prerequisites": "CS 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-4:2"
+        },
+        {
+          "code": "CS 224",
+          "title": "Computer Architecture and Organization",
+          "credits": 3,
+          "prerequisites": "CS 111",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-4:3"
+        },
+        {
+          "code": "FC 254",
+          "title": "Operating System Hardening",
+          "credits": 3,
+          "prerequisites": "CS 221, FC 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-4:4"
+        },
+        {
+          "code": "FC 382",
+          "title": "Defense Mechanisms",
+          "credits": 3,
+          "prerequisites": "FC 281",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-4:5"
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Year 3, semester 1",
+      "level": 5,
+      "requirements": [
+        {
+          "code": "CS 317",
+          "title": "Web Application Development",
+          "credits": 3,
+          "prerequisites": "CS 112",
+          "corequisites": "CS 351",
+          "kind": "course",
+          "id": "fc-7:level-5:1"
+        },
+        {
+          "code": "CS 351",
+          "title": "Fundamentals of Database Systems",
+          "credits": 4,
+          "prerequisites": "CS 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-5:2"
+        },
+        {
+          "code": "FC 331",
+          "title": "Software Security",
+          "credits": 3,
+          "prerequisites": "FC 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-5:3"
+        },
+        {
+          "code": "AI 381",
+          "title": "Artificial Intelligence I",
+          "credits": 3,
+          "prerequisites": "CS 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-5:4"
+        },
+        {
+          "code": "FC 383",
+          "title": "Advanced Secure Network Design",
+          "credits": 3,
+          "prerequisites": "FC 382",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-5:5"
+        },
+        {
+          "code": "FC 315",
+          "title": "Ethics and Professionalism in Cyber Security",
+          "credits": 2,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-5:6"
+        }
+      ]
+    },
+    {
+      "id": "level-6",
+      "label": "Year 3, semester 2",
+      "level": 6,
+      "requirements": [
+        {
+          "code": "GIAS 102",
+          "title": "Arabic Language Skills",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-6:1"
+        },
+        {
+          "code": "FC 302",
+          "title": "Introduction to Digital Forensics",
+          "credits": 4,
+          "prerequisites": "FC 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-6:2"
+        },
+        {
+          "code": "FC 312",
+          "title": "Web Application Security",
+          "credits": 4,
+          "prerequisites": "CS 317",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-6:3"
+        },
+        {
+          "code": "FC 362",
+          "title": "Cyber Security Risk Management",
+          "credits": 3,
+          "prerequisites": "FC 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-6:4"
+        },
+        {
+          "code": "FC 322",
+          "title": "Advanced Cryptography",
+          "credits": 3,
+          "prerequisites": "STAT 232, CS 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-6:5"
+        }
+      ]
+    },
+    {
+      "id": "summer-3",
+      "label": "Summer after year 3",
+      "level": 6,
+      "requirements": [
+        {
+          "code": "FC 394",
+          "title": "Summer Practical Training",
+          "credits": 1,
+          "prerequisites": "All FC3xx Courses",
+          "corequisites": "",
+          "kind": "course",
+          "counted": true,
+          "id": "fc-7:summer-3:1"
+        }
+      ]
+    },
+    {
+      "id": "level-7",
+      "label": "Year 4, semester 1",
+      "level": 7,
+      "requirements": [
+        {
+          "code": "FC 491",
+          "title": "Capstone Project I",
+          "credits": 3,
+          "prerequisites": "FC 254, FC 282, FC 331, FC 383, FC 302, FC 312",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-7:1"
+        },
+        {
+          "code": "FC 403",
+          "title": "Advanced Digital Forensics",
+          "credits": 4,
+          "prerequisites": "FC 302",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-7:2"
+        },
+        {
+          "code": "FC 407",
+          "title": "Security and Privacy Standards and Policies",
+          "credits": 3,
+          "prerequisites": "FC 112",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-7:3"
+        },
+        {
+          "code": "FC XXX",
+          "title": "Professional Elective I",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "fc-7:level-7:4"
+        },
+        {
+          "code": "FC XXX",
+          "title": "Professional Elective II",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "fc-7:level-7:5"
+        }
+      ]
+    },
+    {
+      "id": "level-8",
+      "label": "Year 4, semester 2",
+      "level": 8,
+      "requirements": [
+        {
+          "code": "GSOS XXX",
+          "title": "Social Sciences Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "fc-7:level-8:1"
+        },
+        {
+          "code": "FC 492",
+          "title": "Capstone Project II",
+          "credits": 3,
+          "prerequisites": "FC 491",
+          "corequisites": "",
+          "kind": "course",
+          "id": "fc-7:level-8:2"
+        },
+        {
+          "code": "C 3S XXX",
+          "title": "College Elective I",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "fc-7:level-8:3"
+        },
+        {
+          "code": "C 3S XXX",
+          "title": "College Elective II",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "fc-7:level-8:4"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "FC 491 lists FC 282 as a prerequisite; the plan includes FC 382 instead. The source prerequisite is preserved without assuming equivalence."
+  ]
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "department": "ME",
+    "courseCode": "ME 201",
+    "courseName": "Engineering Mechanics (Statics)",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "5101",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "09:30",
+        "endTime": "10:45",
+        "room": "ME101",
+        "instructor": "Dr Farhan Al-Matrafi",
+        "maxSeats": 35,
+        "availableSeats": 18
+      },
+      {
+        "crn": "5102",
+        "section": "T01-TUT",
+        "type": "Tutorial",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "09:00",
+        "endTime": "09:50",
+        "room": "ME105",
+        "instructor": "Eng Omar Al-Jabri",
+        "maxSeats": 35,
+        "availableSeats": 18
+      }
+    ]
+  },
+  {
+    "department": "ME",
+    "courseCode": "ME 203",
+    "courseName": "Thermodynamics I",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "5105",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "10:00",
+        "endTime": "11:15",
+        "room": "ME102",
+        "instructor": "Dr Basem Al-Najjar",
+        "maxSeats": 35,
+        "availableSeats": 14
+      }
+    ]
+  },
+  {
+    "department": "ME",
+    "courseCode": "ME 210",
+    "courseName": "Computer Aided Design (CAD)",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "5110",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday"],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "ME-CAD",
+        "instructor": "Dr Ziad Haddad",
+        "maxSeats": 35,
+        "availableSeats": 15
+      },
+      {
+        "crn": "5111",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Tuesday"],
+        "startTime": "11:00",
+        "endTime": "13:30",
+        "room": "ME-CAD",
+        "instructor": "Eng Salem Ba-Wazir",
+        "maxSeats": 20,
+        "availableSeats": 8
+      }
+    ]
+  },
+  {
+    "department": "ME",
+    "courseCode": "ME 305",
+    "courseName": "Fluid Mechanics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "5120",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "11:30",
+        "endTime": "12:45",
+        "room": "ME201",
+        "instructor": "Dr Hassan Al-Garni",
+        "maxSeats": 35,
+        "availableSeats": 0
+      },
+      {
+        "crn": "5121",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Thursday"],
+        "startTime": "10:00",
+        "endTime": "12:30",
+        "room": "MELAB-1",
+        "instructor": "Eng Salem Ba-Wazir",
+        "maxSeats": 20,
+        "availableSeats": 4
+      }
+    ]
+  }
+]

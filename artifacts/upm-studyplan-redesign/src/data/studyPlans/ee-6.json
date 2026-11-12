@@ -1,0 +1,568 @@
+{
+  "id": "ee-6",
+  "majorCode": "EE",
+  "majorName": "Electrical Engineering",
+  "college": "Engineering",
+  "version": "Fall 2024 onwards",
+  "source": "WhatsApp Image 2026-09-30 at 12.23.59 PM.jpeg",
+  "statedCredits": null,
+  "periods": [
+    {
+      "id": "level-1",
+      "label": "Year 1, semester 1",
+      "level": 1,
+      "requirements": [
+        {
+          "code": "MATH 101",
+          "title": "Calculus I",
+          "credits": 4,
+          "prerequisites": "MATH 002",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-1:1"
+        },
+        {
+          "code": "PHYS 101",
+          "title": "General Physics I",
+          "credits": 4,
+          "prerequisites": "MATH 002",
+          "corequisites": "MATH 101",
+          "kind": "course",
+          "id": "ee-6:level-1:2"
+        },
+        {
+          "code": "CHEM 101",
+          "title": "General Chemistry",
+          "credits": 4,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-1:3"
+        },
+        {
+          "code": "ENGL 101",
+          "title": "First Year Composition",
+          "credits": 3,
+          "prerequisites": "ENGL 005",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-1:4"
+        },
+        {
+          "code": "CS 113",
+          "title": "Introduction to Python",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-1:5"
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Year 1, semester 2",
+      "level": 2,
+      "requirements": [
+        {
+          "code": "MATH 102",
+          "title": "Calculus II",
+          "credits": 4,
+          "prerequisites": "MATH 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-2:1"
+        },
+        {
+          "code": "PHYS 102",
+          "title": "General Physics II",
+          "credits": 4,
+          "prerequisites": "PHYS 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-2:2"
+        },
+        {
+          "code": "ENGL 102",
+          "title": "Introduction to Report Writing",
+          "credits": 3,
+          "prerequisites": "ENGL 101",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-2:3"
+        },
+        {
+          "code": "CS 141",
+          "title": "Introduction to Computing for Engineers",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-2:4"
+        },
+        {
+          "code": "ENGG 103",
+          "title": "Introduction to Engineering Drawing",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-2:5"
+        },
+        {
+          "code": "GIAS 101",
+          "title": "Islamic Culture",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-2:6"
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Year 2, semester 1",
+      "level": 3,
+      "requirements": [
+        {
+          "code": "MATH 201",
+          "title": "Differential Equations",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-3:1"
+        },
+        {
+          "code": "GIAS 102",
+          "title": "Arabic Language Skills",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-3:2"
+        },
+        {
+          "code": "EE 201",
+          "title": "Electric Circuits I",
+          "credits": 3,
+          "prerequisites": "MATH 102, PHYS 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-3:3"
+        },
+        {
+          "code": "EE 203",
+          "title": "Electric Circuits I Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 201",
+          "kind": "course",
+          "blockedCodes": [
+            "EE 203"
+          ],
+          "matchingNote": "The current offering data assigns a different course title to this code. University confirmation is needed before matching it to this plan requirement.",
+          "id": "ee-6:level-3:4"
+        },
+        {
+          "code": "EE 231",
+          "title": "Logic Circuits Design",
+          "credits": 3,
+          "prerequisites": "CS 141",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-3:5"
+        },
+        {
+          "code": "EE 233",
+          "title": "Logic Circuits Design Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 231",
+          "kind": "course",
+          "id": "ee-6:level-3:6"
+        },
+        {
+          "code": "ENGL 201",
+          "title": "Technical Writing",
+          "credits": 3,
+          "prerequisites": "ENGL 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-3:7"
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Year 2, semester 2",
+      "level": 4,
+      "requirements": [
+        {
+          "code": "MATH 202",
+          "title": "Calculus III",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-4:1"
+        },
+        {
+          "code": "MATH 204",
+          "title": "Linear Algebra",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-4:2"
+        },
+        {
+          "code": "EE 202",
+          "title": "Electric Circuits II",
+          "credits": 3,
+          "prerequisites": "MATH 201, EE 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-4:3"
+        },
+        {
+          "code": "EE 222",
+          "title": "Electronic Circuits I",
+          "credits": 3,
+          "prerequisites": "EE 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-4:4"
+        },
+        {
+          "code": "EE 224",
+          "title": "Electronic Circuits I Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 222",
+          "kind": "course",
+          "id": "ee-6:level-4:5"
+        },
+        {
+          "code": "STAT 342",
+          "title": "Statistical Methods for Engineers",
+          "credits": 3,
+          "prerequisites": "MATH 102",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-4:6"
+        },
+        {
+          "code": "AI 283",
+          "title": "Introduction to Artificial Intelligence",
+          "credits": 3,
+          "prerequisites": "CS 113",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-4:7"
+        }
+      ]
+    },
+    {
+      "id": "summer-2",
+      "label": "Summer after year 2 (optional)",
+      "level": 4,
+      "requirements": [
+        {
+          "code": "EE 294",
+          "title": "Summer Field Experience I",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "counted": false,
+          "id": "ee-6:summer-2:1"
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Year 3, semester 1",
+      "level": 5,
+      "requirements": [
+        {
+          "code": "MATH 301",
+          "title": "Advanced Mathematics for EE",
+          "credits": 3,
+          "prerequisites": "MATH 202, MATH 204",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-5:1"
+        },
+        {
+          "code": "EE 313",
+          "title": "Applied Electromagnetics",
+          "credits": 3,
+          "prerequisites": "PHYS 102, MATH 202",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-5:2"
+        },
+        {
+          "code": "EE 321",
+          "title": "Electronic Circuits II",
+          "credits": 3,
+          "prerequisites": "EE 222",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-5:3"
+        },
+        {
+          "code": "EE 323",
+          "title": "Electronic Circuits II Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 321",
+          "kind": "course",
+          "id": "ee-6:level-5:4"
+        },
+        {
+          "code": "EE 351",
+          "title": "Electric Machines",
+          "credits": 3,
+          "prerequisites": "EE 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-5:5"
+        },
+        {
+          "code": "EE 353",
+          "title": "Electric Machines Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 351",
+          "kind": "course",
+          "id": "ee-6:level-5:6"
+        },
+        {
+          "code": "EE 341",
+          "title": "Signals & Systems",
+          "credits": 3,
+          "prerequisites": "EE 201, MATH 201",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-5:7"
+        }
+      ]
+    },
+    {
+      "id": "level-6",
+      "label": "Year 3, semester 2",
+      "level": 6,
+      "requirements": [
+        {
+          "code": "EE 356",
+          "title": "Introduction to Modern Power Systems",
+          "credits": 3,
+          "prerequisites": "EE 351",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-6:1"
+        },
+        {
+          "code": "EE 358",
+          "title": "Power Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 356",
+          "kind": "course",
+          "id": "ee-6:level-6:2"
+        },
+        {
+          "code": "EE 326",
+          "title": "Microprocessor & Microcontroller",
+          "credits": 3,
+          "prerequisites": "EE 231, EE ... (remaining code unreadable in source)",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-6:3"
+        },
+        {
+          "code": "EE 328",
+          "title": "Microprocessor & Microcontroller Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 326",
+          "kind": "course",
+          "id": "ee-6:level-6:4"
+        },
+        {
+          "code": "ENGG 304",
+          "title": "Engineering Economy",
+          "credits": 2,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-6:5"
+        },
+        {
+          "code": "GHAL XXX",
+          "title": "Humanities, Arts and Languages Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ee-6:level-6:6"
+        },
+        {
+          "code": "GDMC XXX",
+          "title": "Diversity and Multiculturalism Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ee-6:level-6:7"
+        }
+      ]
+    },
+    {
+      "id": "summer-3",
+      "label": "Summer after year 3",
+      "level": 6,
+      "requirements": [
+        {
+          "code": "EE 394",
+          "title": "Summer Field Experience II",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "course",
+          "counted": true,
+          "id": "ee-6:summer-3:1"
+        }
+      ]
+    },
+    {
+      "id": "level-7",
+      "label": "Year 4, semester 1",
+      "level": 7,
+      "requirements": [
+        {
+          "code": "EE 491",
+          "title": "Capstone Project I",
+          "credits": 1,
+          "prerequisites": "Senior Status",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-7:1"
+        },
+        {
+          "code": "XXXX XXX",
+          "title": "Free Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ee-6:level-7:2"
+        },
+        {
+          "code": "EE 461",
+          "title": "Control Systems Analysis",
+          "credits": 3,
+          "prerequisites": "EE 341, MATH 301",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-7:3"
+        },
+        {
+          "code": "EE 463",
+          "title": "Control Systems Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 461",
+          "kind": "course",
+          "id": "ee-6:level-7:4"
+        },
+        {
+          "code": "EE 471",
+          "title": "Communication Systems",
+          "credits": 3,
+          "prerequisites": "EE 341, STAT 342",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-7:5"
+        },
+        {
+          "code": "EE 473",
+          "title": "Communication Systems Lab",
+          "credits": 1,
+          "prerequisites": "",
+          "corequisites": "EE 471",
+          "kind": "course",
+          "id": "ee-6:level-7:6"
+        },
+        {
+          "code": "EE 4XX",
+          "title": "Professional Elective I",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ee-6:level-7:7"
+        }
+      ]
+    },
+    {
+      "id": "level-8",
+      "label": "Year 4, semester 2",
+      "level": 8,
+      "requirements": [
+        {
+          "code": "EE 492",
+          "title": "Capstone Project II",
+          "credits": 3,
+          "prerequisites": "EE 491",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-8:1"
+        },
+        {
+          "code": "EE 4XX",
+          "title": "Professional Elective II",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ee-6:level-8:2"
+        },
+        {
+          "code": "EE 4XX",
+          "title": "Professional Elective III",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ee-6:level-8:3"
+        },
+        {
+          "code": "ENGG 401",
+          "title": "Engineering Management",
+          "credits": 3,
+          "prerequisites": "ENGG 304",
+          "corequisites": "",
+          "kind": "course",
+          "id": "ee-6:level-8:4"
+        },
+        {
+          "code": "GSOS XXX",
+          "title": "Social Sciences Elective",
+          "credits": 3,
+          "prerequisites": "",
+          "corequisites": "",
+          "kind": "elective",
+          "id": "ee-6:level-8:5"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The supplied announcement does not state a program-wide total. The required rows total 136 credits, excluding optional EE 294.",
+    "The EE 326 prerequisite cell shows EE 231 followed by an incomplete second EE course code. No missing digits are inferred."
+  ]
+}

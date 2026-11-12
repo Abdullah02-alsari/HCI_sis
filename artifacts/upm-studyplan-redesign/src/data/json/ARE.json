@@ -1,0 +1,78 @@
+[
+  {
+    "department": "ARE",
+    "courseCode": "ARE 201",
+    "courseName": "Architectural Design Studio I",
+    "credits": 4,
+    "sections": [
+      {
+        "crn": "8301",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "08:00",
+        "endTime": "08:50",
+        "room": "ARE-Studio 1",
+        "instructor": "Arch Hisham Al-Khatib",
+        "maxSeats": 25,
+        "availableSeats": 9
+      },
+      {
+        "crn": "8302",
+        "section": "LB01-LAB",
+        "type": "Lab",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "09:00",
+        "endTime": "11:30",
+        "room": "ARE-Studio 1",
+        "instructor": "Arch Hisham Al-Khatib",
+        "maxSeats": 25,
+        "availableSeats": 9
+      }
+    ]
+  },
+  {
+    "department": "ARE",
+    "courseCode": "ARE 211",
+    "courseName": "Building Materials and Construction Methods",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "8305",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "11:00",
+        "endTime": "12:15",
+        "room": "ARE102",
+        "instructor": "Dr Nabil Al-Zahrani",
+        "maxSeats": 35,
+        "availableSeats": 16
+      }
+    ]
+  },
+  {
+    "department": "ARE",
+    "courseCode": "ARE 320",
+    "courseName": "Building Environmental Systems and Acoustics",
+    "credits": 3,
+    "sections": [
+      {
+        "crn": "8310",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "14:35",
+        "endTime": "15:50",
+        "room": "ARE105",
+        "instructor": "Dr Nabil Al-Zahrani",
+        "maxSeats": 35,
+        "availableSeats": 11
+      }
+    ]
+  }
+]

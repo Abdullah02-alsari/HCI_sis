@@ -1,0 +1,70 @@
+[
+  {
+    "department": "ISLM",
+    "courseCode": "ISLM 101",
+    "courseName": "Islamic Culture and Universal Values",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "9101",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "08:00",
+        "endTime": "08:50",
+        "room": "BC110",
+        "instructor": "Dr Abdulrahman Al-Matrafi",
+        "maxSeats": 35,
+        "availableSeats": 12
+      },
+      {
+        "crn": "9102",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "09:00",
+        "endTime": "09:50",
+        "room": "BC110",
+        "instructor": "Dr Abdulrahman Al-Matrafi",
+        "maxSeats": 35,
+        "availableSeats": 7
+      }
+    ]
+  },
+  {
+    "department": "ISLM",
+    "courseCode": "ISLM 201",
+    "courseName": "Ethics in Islamic Jurisprudence and Work Life",
+    "credits": 2,
+    "sections": [
+      {
+        "crn": "9105",
+        "section": "L01-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Sunday", "Tuesday"],
+        "startTime": "10:00",
+        "endTime": "10:50",
+        "room": "BC112",
+        "instructor": "Dr Saleh Al-Tuwaijri",
+        "maxSeats": 35,
+        "availableSeats": 15
+      },
+      {
+        "crn": "9106",
+        "section": "L02-LEC",
+        "type": "Lecture",
+        "status": "open",
+        "days": ["Monday", "Wednesday"],
+        "startTime": "11:00",
+        "endTime": "11:50",
+        "room": "BC112",
+        "instructor": "Dr Saleh Al-Tuwaijri",
+        "maxSeats": 35,
+        "availableSeats": 0
+      }
+    ]
+  }
+]

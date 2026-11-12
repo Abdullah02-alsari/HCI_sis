@@ -532,6 +532,7 @@ export function App() {
       ) : (
         <main className="flex-1 w-full h-[calc(100vh-140px)] flex flex-col overflow-hidden">
           <FullStudyPlanView
+            language={language}
             planId={planId}
             onSelectPlan={setPlanId}
             route={planRoute}
@@ -577,6 +578,7 @@ export function App() {
           onClose={() => setIsAiAdvisorOpen(false)}
           transcript={studentTranscript}
           department={currentUser.department}
+          language={language}
           onOpenOverrideModal={() => {
             setIsAiAdvisorOpen(false);
             setOverridePetitionData({

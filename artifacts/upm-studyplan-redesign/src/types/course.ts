@@ -1,0 +1,76 @@
+export type DepartmentCode =
+  | 'MATH'
+  | 'AI'
+  | 'SE'
+  | 'FC'
+  | 'CS'
+  | 'IS'
+  | 'EE'
+  | 'ME'
+  | 'CE'
+  | 'ARE'
+  | 'GE'
+  | 'STAT'
+  | 'PHYS'
+  | 'CHEM'
+  | 'PCOM'
+  | 'HAL'
+  | 'SOC'
+  | 'GED'
+  | 'ISLM'
+  | string;
+
+export type SectionStatus = 'open' | 'closed' | 'waitlist';
+
+export interface CourseSection {
+  crn: string;
+  section: string;
+  type: string; // "Lecture" | "Lab" | "Tutorial" | "Project" | "Field" | string
+  status: SectionStatus | string;
+  days: string[]; // e.g. ["Monday", "Wednesday"]
+  startTime: string; // e.g. "08:00" or "TBA"
+  endTime: string; // e.g. "09:15" or "TBA"
+  room: string;
+  instructor: string;
+  notes?: string;
+}
+
+export interface Course {
+  department: DepartmentCode | string;
+  courseCode: string; // e.g. "AI 305"
+  courseName: string;
+  credits: number;
+  sections: CourseSection[];
+}
+
+export interface EnrolledSection extends CourseSection {
+  courseCode: string;
+  courseName: string;
+  credits: number;
+  department: string;
+  enrolledAt?: number;
+}
+
+export interface ConflictResult {
+  hasConflict: boolean;
+  conflictingCourse?: string;
+  conflictingSection?: string;
+  conflictReason?: string;
+  conflictType?: 'time' | 'duplicate_section' | 'credit_limit' | 'unavailable_section';
+}
+
+export interface SectionPreviewState {
+  section: CourseSection;
+  course: Course;
+}
+
+export interface CalendarPreviewState {
+  section: CourseSection;
+  course: Course;
+  conflict: ConflictResult;
+  paired?: {
+    section: CourseSection;
+    conflict: ConflictResult;
+  };
+}
+
