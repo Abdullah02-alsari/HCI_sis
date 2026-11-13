@@ -44,6 +44,7 @@ Thumbs.db
 
 # Browser test artifacts
 main_project/test-results/
+main_project/test-results-production/
 main_project/playwright-report/
 
 # Generated document previews and deliverables; committed examples live in examples/.

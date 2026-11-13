@@ -30,7 +30,7 @@ export function LoginPage({ onLogin, savedTranscripts = {}, onRemoveTranscript }
     const user: StudentUser = { id:studentId,name:name.trim()||`Student ${studentId}`,email:'',department:major,program:majors.find(plan=>plan.code===major)!.name,standing:'Local planning profile',enrolledSemester:'Fall 2026–2027' };
     try { onLogin(authService.createPlanningProfile(user), transcript); } catch { setError('This browser cannot save your profile. Enable local storage and try again.'); }
   }
-  async function demo(user: StudentUser) { setBusy(true); try { onLogin(await authService.loginDemo(user.id)); } finally {setBusy(false);} }
+  async function demo(user: StudentUser) { setBusy(true); setError(''); try { onLogin(await authService.loginDemo(user.id)); } catch { setError('This browser cannot save your profile. Enable local storage and try again.'); } finally {setBusy(false);} }
   return <main className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-5 sm:p-10">
     <div className="max-w-5xl w-full grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
       <section className="space-y-6"><div className="flex items-center gap-3"><GraduationCap className="size-9 text-emerald-700"/><span className="text-lg font-semibold">UPM Course Planner</span></div>

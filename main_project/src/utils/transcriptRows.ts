@@ -73,7 +73,7 @@ export function parseTranscriptRows(raw: string): { entries: TranscriptEntry[]; 
       const layout = columns;
       const starts = layout.flatMap((role, index) => role === 'code' || role === 'subject' ? [index] : []);
       for (let group = 0; group < starts.length; group++) {
-        const start = starts[group]; const end = starts[group + 1] ?? layout.length;
+        const start = starts.length === 1 ? 0 : starts[group]; const end = starts[group + 1] ?? layout.length;
         const find = (role: string) => layout.findIndex((value, index) => index >= start && index < end && value === role);
         const value = (role: string) => cells[find(role)] ?? '';
         const code = courseCode(value('code') || `${value('subject')} ${value('number')}`);

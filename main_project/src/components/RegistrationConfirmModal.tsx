@@ -112,10 +112,10 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
               <h3 className="text-base font-bold text-white tracking-tight leading-snug m-0">
                 {isSubmitted
                   ? 'Schedule Confirmed Locally'
-                  : 'Review & Confirm Schedule Registration'}
+                  : 'Review & Confirm Schedule'}
               </h3>
               <p className="text-xs text-slate-400 m-0">
-                Fall Semester 2026-2027 • Student: {currentUser?.name || 'Student'} ({currentUser?.id || '441019283'})
+                Fall Semester 2026-2027 • Student: {currentUser?.name || 'Student'} ({currentUser?.id || '—'})
               </p>
             </div>
           </div>
@@ -244,7 +244,9 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200 bg-white">
-                      {enrolledSections.map(sec => (
+                      {enrolledSections.map(sec => {
+                        const meetings = sec.meetings?.length ? sec.meetings : [sec];
+                        return (
                         <tr key={sec.crn} className="hover:bg-slate-50/80 transition-colors">
                           <td className="py-2.5 px-3 font-mono text-slate-600 font-medium">{sec.crn}</td>
                           <td className="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">
@@ -269,17 +271,18 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                           </td>
                           <td className="py-2.5 px-3 font-bold text-slate-800 font-mono">{sec.credits}</td>
                           <td className="py-2.5 px-3 font-medium text-slate-700 whitespace-nowrap">
-                            <div>{sec.days.join(', ')}</div>
-                            <div className="font-mono text-slate-500 text-[10.5px]">
-                              {sec.startTime !== 'TBA' ? `${sec.startTime} - ${sec.endTime}` : 'TBA'}
-                            </div>
+                            {meetings.map((meeting,index) => <div key={index} className={index ? 'mt-2 border-t border-slate-100 pt-1' : ''}>
+                              <div>{meeting.days.join(', ')}</div>
+                              <div className="font-mono text-slate-500 text-[10.5px]">{meeting.startTime !== 'TBA' ? `${meeting.startTime} - ${meeting.endTime}` : 'TBA'}</div>
+                              <div className="text-slate-500 text-[10px]">{meeting.dates ?? sec.dates ?? ''}</div>
+                            </div>)}
                           </td>
-                          <td className="py-2.5 px-3 text-slate-700 whitespace-nowrap">{sec.room}</td>
-                          <td className="py-2.5 px-3 text-slate-600 max-w-[140px] truncate" title={sec.instructor}>
-                            {sec.instructor}
+                          <td className="py-2.5 px-3 text-slate-700 whitespace-nowrap">{meetings.map((meeting,index) => <div key={index} className={index ? 'mt-2' : ''}>{meeting.room}</div>)}</td>
+                          <td className="py-2.5 px-3 text-slate-600 max-w-[140px]">
+                            {meetings.map((meeting,index) => <div key={index} title={meeting.instructor} className={`truncate ${index ? 'mt-2' : ''}`}>{meeting.instructor}</div>)}
                           </td>
                         </tr>
-                      ))}
+                      );})}
                     </tbody>
                   </table>
                 </div>
@@ -294,7 +297,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                   <CheckCircle2 className="w-9 h-9" />
                 </div>
                 <h4 className="text-xl font-extrabold text-slate-900 tracking-tight">
-                  Registration Successfully Confirmed!
+                  Schedule Saved Locally!
                 </h4>
                 <p className="text-sm text-slate-600 max-w-lg mx-auto">
                   Your class schedule is saved in this browser. This prototype does not submit registrations to the university SIS.
@@ -313,7 +316,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                     </span>
                   </div>
                   <span className="bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Enrolled Active
+                    <ShieldCheck className="w-3.5 h-3.5" /> Saved locally
                   </span>
                 </div>
 
@@ -321,10 +324,10 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                   <div>
                     <span className="text-slate-500 block text-[10px] uppercase font-semibold">Student</span>
                     <span className="font-bold text-slate-800 truncate block">
-                      {currentUser?.name || 'Abdulrahman Al-Ghamdi'}
+                      {currentUser?.name || 'Student'}
                     </span>
                     <span className="font-mono text-xs text-slate-500">
-                      ID: {currentUser?.id || '441019283'}
+                      ID: {currentUser?.id || '—'}
                     </span>
                   </div>
                   <div>

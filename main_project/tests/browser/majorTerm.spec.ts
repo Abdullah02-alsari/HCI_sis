@@ -77,4 +77,13 @@ test('browsing another major preserves the actual AI plan version and co-op rout
   await page.locator('#plan-major').selectOption('AI');
   await expect(page.locator('#plan-version')).toHaveValue('ai-normal');
   await expect(page.locator('#plan-route')).toHaveValue('coop');
+  await page.reload();
+  await expect(page.locator('#plan-version')).toHaveValue('ai-normal');
+  await expect(page.locator('#plan-route')).toHaveValue('coop');
+  await page.getByRole('button',{name:'Sign Out',exact:true}).click();
+  await page.getByLabel('Student ID',{exact:true}).fill('999444333');
+  await page.getByLabel('Your major').selectOption('AI');
+  await page.getByRole('button',{name:'Build my schedule',exact:true}).click();
+  await expect(page.locator('#plan-version')).toHaveValue('ai-normal');
+  await expect(page.locator('#plan-route')).toHaveValue('coop');
 });

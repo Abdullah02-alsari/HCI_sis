@@ -8,6 +8,7 @@ import {
 } from './utils/conflictDetector';
 import { authService } from './services/authService';
 import { scheduleService } from './services/scheduleService';
+import { loadPlanSelection, savePlanSelection, type PlanSelection } from './services/planPreference';
 import { CourseCatalog } from './components/CourseCatalog';
 import { SisCalendarView } from './components/SisCalendarView';
 import { RegistrationConfirmModal } from './components/RegistrationConfirmModal';
@@ -51,13 +52,17 @@ export function App() {
         ? Object.fromEntries(Object.entries(stored).filter(([id, value]) => /^\d{7,10}$/.test(id) && isUsableTranscript(value) && value.parserVersion === 2)) : {};
     } catch { return {}; }
   });
-  const [planId, setPlanId] = useState(() => getDefaultPlanId(currentUser?.department ?? 'AI'));
-  const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
-  const [academicSelection, setAcademicSelection] = useState(() => ({ id: getDefaultPlanId(currentUser?.department ?? 'AI'), route: 'standard' as 'standard' | 'coop' }));
+  const [academicSelection, setAcademicSelection] = useState(() => loadPlanSelection(currentUser, studyPlans, getDefaultPlanId(currentUser?.department ?? 'AI')));
+  const [planId, setPlanId] = useState(academicSelection.id);
+  const [planRoute, setPlanRoute] = useState(academicSelection.route);
   const transcript = currentUser ? transcripts[currentUser.id] ?? null : null;
   const resolvedPlans = resolveStudyPlanIdentities(studyPlans, getAllCourses());
   const selectedPlan = resolvedPlans.find(plan => plan.id === academicSelection.id && plan.majorCode === currentUser?.department);
   const academicRoute = academicSelection.route;
+  const updateAcademicSelection = (value: PlanSelection) => {
+    setAcademicSelection(value);
+    if (currentUser && !savePlanSelection(currentUser, value)) showToast('Unable to save your plan version and route. These choices will not survive a reload.', 'error');
+  };
   const selectPlan = (id: string) => {
     const next = resolvedPlans.find(plan => plan.id === id);
     const previous = resolvedPlans.find(plan => plan.id === planId);
@@ -67,14 +72,14 @@ export function App() {
         setPlanRoute(academicSelection.route);
         return;
       }
-      setAcademicSelection({ id, route: 'standard' });
+      updateAcademicSelection({ id, route: 'standard' });
     }
     setPlanId(id);
     setPlanRoute('standard');
   };
   const selectRoute = (route: 'standard' | 'coop') => {
     setPlanRoute(route);
-    if (planId === academicSelection.id) setAcademicSelection({ id: planId, route });
+    if (planId === academicSelection.id) updateAcademicSelection({ id: planId, route });
   };
   const policy = creditPolicy(transcript);
   const MAX_CREDITS = policy.maxCredits ?? 0;
@@ -134,9 +139,10 @@ export function App() {
 
   const handleLoginSuccess = (user: StudentUser, uploaded?: Transcript) => {
     if (uploaded) updateTranscript(uploaded, user.id);
-    setPlanId(getDefaultPlanId(user.department));
-    setPlanRoute('standard');
-    setAcademicSelection({ id: getDefaultPlanId(user.department), route: 'standard' });
+    const selection = loadPlanSelection(user, studyPlans, getDefaultPlanId(user.department));
+    setPlanId(selection.id);
+    setPlanRoute(selection.route);
+    setAcademicSelection(selection);
     setCurrentUser(user);
     setEnrolledSections([]);
     setPreview(null);

@@ -438,7 +438,9 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
         ) : (
           /* 3. Cascading Display: Courses of selected department */
           filteredCourses.map((course) => {
-            const eligibility = getCourseEligibility(course, transcript, plan, academicRoute, enrolledSections, undefined, studentDepartment ?? plan?.majorCode);
+            const academicEligibility = getCourseEligibility(course, transcript, plan, academicRoute, enrolledSections, undefined, studentDepartment ?? plan?.majorCode);
+            const eligibility = academicEligibility.state === 'eligible' && !course.sections.some(section => sectionAvailability(section).state === 'eligible')
+              ? { state: 'blocked' as const, reason: 'No available timed sections' } : academicEligibility;
             const isExpanded = !!expandedCourses[course.courseCode];
 
             // Check if any section of this course is already enrolled
@@ -453,6 +455,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             return (
               <div
                 key={course.courseCode}
+                data-course-state={eligibility.state}
                 className={`${eligibility.state === 'completed' ? 'bg-emerald-50' : eligibility.state === 'eligible' ? 'bg-white' : 'bg-red-50'} rounded-lg border transition-all ${
                   isPartiallyEnrolled
                     ? 'border-blue-300 ring-1 ring-blue-200 shadow-2xs'

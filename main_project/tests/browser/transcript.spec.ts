@@ -23,6 +23,23 @@ async function openPlanner(page: import('@playwright/test').Page) {
   await expect(page.getByRole('button',{name:'Your transcript',exact:true})).toHaveCount(0);
 }
 
+test('a grade-first CSV reads EE results and credits without switching to another major',async({page})=>{
+  await signInPage(page);
+  const text='Major,Electrical Engineering\nCumulative GPA,3.00\nGrade,Credits,Course Code,Title\nA,3,MATH 204,Linear Algebra\nF,4,PHYS 102,Physics II\nW,3,ENGL 101,Composition';
+  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'grade-first.csv',mimeType:'text/csv',buffer:Buffer.from(text)});
+  await expect(page.getByLabel('Your major')).toHaveValue('EE');
+  await expect(page.getByText('Applied grade-first.csv · 3 course attempts',{exact:true})).toBeVisible();
+  await expect(page.getByText('3 completed credits',{exact:true})).toBeVisible();
+  await page.getByText('View or correct extracted results',{exact:true}).click();
+  await expect(page.getByLabel('Result for MATH 204 attempt 1')).toHaveValue('passed');
+  await expect(page.getByLabel('Result for PHYS 102 attempt 2')).toHaveValue('failed');
+  await expect(page.getByLabel('Credits for MATH 204 attempt 1')).toHaveValue('3');
+  await openPlanner(page);
+  await expect(page.locator('#plan-major')).toHaveValue('EE');
+  await page.getByLabel('Search study plan').fill('EE 201');
+  await expect(page.locator('[data-course-state="blocked"]')).toHaveCount(1);
+});
+
 test('the only PDF upload is on sign-in and results apply without confirmation', async ({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await signInPage(page);

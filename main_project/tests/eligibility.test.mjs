@@ -34,6 +34,19 @@ test('repeated passes count credits once and no course name is mistaken for a gr
   const entries=parseTranscriptText('MATH 101,Calculus I,4,A\nMATH101,Calculus I,4,B');assert.equal(completedCredits({confirmed:true,entries}),4);
   assert.equal(parseTranscriptText('CS 111 Introduction to Computing')[0].outcome,'unknown');
 });
+
+test('explicit transcript headers work when grade and credits precede the course code',()=>{
+  for (const text of [
+    'Grade,Credits,Course Code,Title\nA,3,EE 201,Electric Circuits',
+    'Credits,Title,Grade,Subject,Number\n3,Electric Circuits,A,EE,201',
+  ]) {
+    const entries=parseTranscriptText(text);
+    assert.equal(entries.length,1);
+    assert.equal(entries[0].courseCode,'EE 201');
+    assert.equal(entries[0].outcome,'passed');
+    assert.equal(entries[0].credits,3);
+  }
+});
 test('explicit prerequisite AND/OR and parentheses honor alternatives, missing courses and credit thresholds',()=>{
   const passed=new Set(['CS 112','MATH 204']);
   assert.equal(evaluateRule('CS112 AND (MATH 204 OR MATH 101)',passed).state,'eligible');
@@ -247,6 +260,30 @@ test('a saved lab becomes invalid when its required concurrent course is absent'
 
 const {majorTermEligibility,academicTermFromLabel,periodAcademicTerm}=(await moduleFrom('utils/majorTerm')).exports;
 const realPlan=id=>JSON.parse(readFileSync(new URL(`../src/data/studyPlans/${id}.json`,import.meta.url),'utf8'));
+const {loadPlanSelection,savePlanSelection}=(await moduleFrom('services/planPreference')).exports;
+
+test('plan preferences persist per student, major and demo mode and reject invalid saved plans',()=>{
+ const previous=globalThis.localStorage; const storage=new Map();
+ globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};
+ const user={id:'999444333',department:'AI',profileMode:'local'};
+ const plans=[realPlan('ai-v2'),realPlan('ai-normal'),realPlan('ee-6')];
+ const fallback={id:'ai-v2',route:'standard'};
+ try {
+  assert.deepEqual(loadPlanSelection(user,plans,'ai-v2'),fallback);
+  assert.equal(savePlanSelection(user,{id:'ai-normal',route:'coop'}),true);
+  assert.deepEqual(loadPlanSelection(user,plans,'ai-v2'),{id:'ai-normal',route:'coop'});
+  assert.deepEqual(loadPlanSelection({...user,id:'999444334'},plans,'ai-v2'),fallback);
+  assert.deepEqual(loadPlanSelection({...user,profileMode:'demo'},plans,'ai-v2'),fallback);
+  assert.deepEqual(loadPlanSelection({...user,department:'EE'},plans,'ee-6'),{id:'ee-6',route:'standard'});
+  savePlanSelection(user,{id:'ee-6',route:'standard'});
+  assert.deepEqual(loadPlanSelection(user,plans,'ai-v2'),fallback);
+  storage.set('upm_plan_999444333_AI','bad json');
+  assert.deepEqual(loadPlanSelection(user,plans,'ai-v2'),fallback);
+  globalThis.localStorage={getItem:()=>{throw Error('blocked')},setItem:()=>{throw Error('blocked')}};
+  assert.deepEqual(loadPlanSelection(user,plans,'ai-v2'),fallback);
+  assert.equal(savePlanSelection(user,{id:'ai-normal',route:'coop'}),false);
+ } finally {globalThis.localStorage=previous;}
+});
 
 test('major courses follow first/second plan semesters for all nine supplied majors',()=>{
  const cases=[['ee-6','EE 201','EE 202'],['ai-v2','AI 305','AI 306'],['fc-7','FC 281','FC 112'],['se-1','SE 311','SE 262'],['ae-2','AE 211','AE 212'],['ce-3','CE 201','CE 303'],['intd-4','INTD 101','INTD 102'],['bsa-5','BSA 330','BSA 201'],['ihm','HOSP 101','HOSP 192']];

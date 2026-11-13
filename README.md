@@ -54,3 +54,5 @@ See [setup, transcript behavior, collection scope, and limitations](docs/course-
 See [study-plan sources](docs/study-plans.md) and the [original curriculum audit](docs/verification.md). Source ambiguities remain visible; university permissions, approvals, and unrecognized eligibility rules require confirmation.
 
 See [curriculum verification and import requirements](docs/curriculum-imports.md) for Architecture, Hospitality, Accounting, Management, and the ready-to-use study-plan schema.
+
+See the [November 13 system audit](docs/system-audit-2026-11-13.md) for corrected edge cases, production browser checks, source reconciliation and remaining data boundaries.

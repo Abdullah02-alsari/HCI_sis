@@ -10,8 +10,8 @@ export async function readTranscriptFile(file: File): Promise<Transcript> {
     const { default: workerUrl } = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
     pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
     const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
-    const document = await task.promise;
     try {
+      const document = await task.promise;
       if (document.numPages > 50) throw new Error('Choose a transcript with at most 50 pages.');
       const pages: string[] = [];
       for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber++) {
