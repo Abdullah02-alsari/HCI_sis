@@ -20,8 +20,14 @@ The visual check also exposed a filtered-plan footer bug: searching for EE 201 d
 
 ## Remaining source boundaries
 
-EE 203's plan lists EE 201 as a co-requisite, while the loaded SIS requirement is evaluated as an EE 201 prerequisite. It stays blocked for this student; the test does not silently replace the SIS condition with the plan's condition. University confirmation is needed to reconcile this difference. EE 202 is not offered in the loaded account-scoped snapshot and stays unavailable.
+The initial EE 203 issue was traced to the collector: it put unclassified SIS enrollment text in a field named `prerequisites`. The original photographed EE plan explicitly puts EE 201 in the Co- column for EE 203, and EE 231 in the Co- column for EE 233. The loaded SIS text names these same courses without preserving a pre/co classification. It is not evidence of an explicitly contradictory SIS prerequisite.
+
+The corrected model marks those source records as `unclassified-enrollment`. Only complete plain course lists that agree with the derived source text can be classified using an applicable official plan. Matching co-requisites accept passed or concurrently planned courses; other course requirements still require prior passing. Explicitly marked SIS prerequisites and free-text/grade conditions retain their stricter checks. The original snapshot and source-plan rows are not rewritten.
+
+Both EE uploads now support EE 201 + its tutorial + EE 203 lab, and EE 231 + its tutorial + EE 233 lab: six sections totaling eight credits. Saving/reloading is tested, and removing the parent lecture/tutorial leaves the dependent lab blocked and final saving disabled. Catalog and save validation keep the actual student's academic plan even when another major is browsed. EE 202 is not offered in the loaded account-scoped snapshot and stays unavailable.
 
 This test validates these synthetic EE records and the observed browser flow. It does not establish compatibility with the unprovided transcript involved in the earlier user report, refresh live seats, or submit any university registration.
 
 Final verification: **36 unit tests and all 20 browser tests passed**, with the final browser suite run on its own. Production build and lint passed; the existing bundle-size advisory remains. The generated PDF was rendered and visually inspected, and the actual saved schedule was inspected in desktop/mobile browser screenshots.
+
+Co-requisite follow-up verification: **38 unit tests and all 20 browser tests passed**, plus production build, lint, and collector syntax checks. Both CSV and PDF tests save the six-section/eight-credit EE schedule and reload it. They then remove EE 201's lecture/tutorial, confirm EE 203 is blocked again, and confirm saving is disabled. The CSV test also browses the SE plan before adding the EE lab to verify that academic rules still follow the actual EE student program.

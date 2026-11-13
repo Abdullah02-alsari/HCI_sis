@@ -8,6 +8,7 @@ interface RawSection {
   campusCode?: string;
   enrollmentRequirements?: string;
   prerequisites?: string;
+  prerequisiteKind?: CourseSection['prerequisiteKind'];
   classComponents?: string;
   description?: string;
   dates?: string;
@@ -55,6 +56,7 @@ function normalizeSection(raw: RawSection): CourseSection {
     campusCode: raw.campusCode,
     enrollmentRequirements: raw.enrollmentRequirements,
     prerequisites: raw.prerequisites,
+    prerequisiteKind: raw.prerequisiteKind ?? (raw.enrollmentRequirements !== undefined ? 'unclassified-enrollment' : undefined),
     classComponents: raw.classComponents,
     description: raw.description,
     dates: raw.dates,

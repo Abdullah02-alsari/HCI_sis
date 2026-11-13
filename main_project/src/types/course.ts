@@ -20,6 +20,7 @@ export type DepartmentCode =
   | string;
 
 export type SectionStatus = 'open' | 'closed' | 'waitlist';
+export type PrerequisiteKind = 'explicit-prerequisite' | 'unclassified-enrollment';
 
 export interface CourseSection {
   crn: string;
@@ -38,6 +39,7 @@ export interface CourseSection {
   campusCode?: string;
   enrollmentRequirements?: string;
   prerequisites?: string;
+  prerequisiteKind?: PrerequisiteKind;
   classComponents?: string;
   description?: string;
   dates?: string;
@@ -51,6 +53,8 @@ export interface Course {
   credits: number;
   sections: CourseSection[];
   prerequisites?: string;
+  prerequisiteKind?: PrerequisiteKind;
+  enrollmentRequirements?: string;
   corequisites?: string;
 }
 

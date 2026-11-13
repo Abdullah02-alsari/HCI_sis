@@ -14,7 +14,7 @@ function meeting(raw, room, instructor, dates) {
 }
 function simpleRule(raw) {
   if (!raw.trim()) return '';
-  // A single fully labelled SIS course prerequisite is safe to simplify; retain complex rules verbatim.
+  // Keep plain course references searchable, but the source enrollment text does not classify pre/co requisites.
   const matches = [...raw.matchAll(/\b([A-Z]{2,6})\s*(\d{3})\s*:/g)];
   if (matches.length === 1 && !/\b(?:or|and|grade|minimum|concurrent|permission|standing|credits)\b/i.test(raw.replace(matches[0][0],''))) return `${matches[0][1]} ${matches[0][2]}`;
   return raw;
@@ -87,7 +87,7 @@ function simpleRule(raw) {
         const rawRule = fields.SSR_CLS_DTL_WRK_SSR_REQUISITE_LONG ?? '';
         const section = {crn:row.crn,section:row.section,type:({LEC:'Lecture',LAB:'Lab',TUT:'Tutorial',FLD:'Field',PRJ:'Project'})[row.section.split('-')[1]]??row.section.split('-')[1]??'Unknown',status:(fields.SSR_CLS_DTL_WRK_SSR_DESCRSHORT??row.status).toLowerCase(),...(meetings[0]??meeting('TBA','','','')),meetings,
           maxSeats:number('SSR_CLS_DTL_WRK_ENRL_CAP'),availableSeats:number('SSR_CLS_DTL_WRK_AVAILABLE_SEATS'),enrollmentTotal:number('SSR_CLS_DTL_WRK_ENRL_TOT'),waitlistCapacity:number('SSR_CLS_DTL_WRK_WAIT_CAP'),waitlistTotal:number('SSR_CLS_DTL_WRK_WAIT_TOT'),
-          campus:fields.CAMPUS_TBL_DESCR??'',campusCode:fields.SSR_CLS_DTL_WRK_CAMPUS??'',location:fields.CAMPUS_LOC_VW_DESCR??'',academicCareer:fields.PSXLATITEM_XLATLONGNAME??'',classComponents:(fields['SSR_CLS_DTL_WRK_SSR_COMPONENT_LONG$273$']??'').replace(/<[^>]*>/g,''),enrollmentRequirements:rawRule,prerequisites:simpleRule(rawRule),description:fields.DERIVED_CLSRCH_DESCRLONG??'',notes:fields.SSR_CLS_DTL_WRK_SSR_CLS_TXB_MSG??''};
+          campus:fields.CAMPUS_TBL_DESCR??'',campusCode:fields.SSR_CLS_DTL_WRK_CAMPUS??'',location:fields.CAMPUS_LOC_VW_DESCR??'',academicCareer:fields.PSXLATITEM_XLATLONGNAME??'',classComponents:(fields['SSR_CLS_DTL_WRK_SSR_COMPONENT_LONG$273$']??'').replace(/<[^>]*>/g,''),enrollmentRequirements:rawRule,prerequisiteKind:'unclassified-enrollment',prerequisites:simpleRule(rawRule),description:fields.DERIVED_CLSRCH_DESCRLONG??'',notes:fields.SSR_CLS_DTL_WRK_SSR_CLS_TXB_MSG??''};
         const units=/^(\d+(?:\.\d+)?) units?$/i.exec(fields.SSR_CLS_DTL_WRK_UNITS_RANGE??'');
         if(!units) throw new Error(`Variable or missing units for ${code}: ${fields.SSR_CLS_DTL_WRK_UNITS_RANGE}`);
         section.units=Number(units[1]);

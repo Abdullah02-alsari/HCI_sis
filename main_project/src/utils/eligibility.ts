@@ -5,16 +5,26 @@ import { completedCredits, passedCourseCodes } from './transcript';
 import { getPlanPeriods, getRequirementCodes, normalizeCourseCode } from './studyPlan';
 import { timeToMinutes } from './conflictDetector';
 
+/** Only complete labeled records or plain AND-lists can be classified automatically. */
+export function requiredCourseList(rule: string): string[] | null {
+  const text = rule.trim();
+  if (!text) return [];
+  const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const labeled = lines.map(line => /^([A-Z]{2,6}\s*\d{3}[A-Z]?)\s*:\s*(.+?)\s*\(\d{4,8}\)$/.exec(line));
+  if (labeled.every(match => match && !/(?:\b(?:grade|minimum|permission|approval|standing|concurrent|prerequisite|requisite|or)\b|[<>=]|[A-Z]{2,6}\s*\d{3})/i.test(match[2]))) {
+    return labeled.map(match => normalizeCourseCode(match![1]));
+  }
+  const parts = text.split(/\s+AND\s+|[,;&]/i).map(value => value.trim());
+  return parts.every(value => /^[A-Z]{2,6}\s*\d{3}[A-Z]?$/i.test(value)) ? parts.map(normalizeCourseCode) : null;
+}
+
 // Explicit grammar only. Free-text approvals, unreadable rules and unrecognized syntax require review.
 export function evaluateRule(rule: string, codes: Set<string>, credits = 0): Eligibility {
   const text = rule.trim();
   // SIS renders a required course as "CODE: Course title (catalog ID)".
   // Accept only a complete list of those records; preserve prose/grade conditions for review.
-  const labeled = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line =>
-    /^([A-Z]{2,6}\s*\d{3}[A-Z]?)\s*:\s*(.+?)\s*\(\d{4,8}\)$/.exec(line));
-  if (labeled.length && labeled.every(match => match && !/(?:\b(?:grade|minimum|permission|approval|standing|concurrent|prerequisite|requisite|or)\b|[<>=]|[A-Z]{2,6}\s*\d{3})/i.test(match[2]))) {
-    return evaluateRule(labeled.map(match => normalizeCourseCode(match![1])).join(' AND '), codes, credits);
-  }
+  const listed = requiredCourseList(text);
+  if (text.includes(':') && listed?.length) return evaluateRule(listed.join(' AND '), codes, credits);
   if (!text || /^(none|n\/a|no prerequisite|-|nil)$/i.test(text)) return { state: 'eligible', reason: 'No prerequisite' };
   const threshold = /^(?:completed\s*)?(?:credits?|credit hours?)\s*(?:>=|≥|:)\s*(\d+)$/i.exec(text);
   if (threshold) return credits >= Number(threshold[1]) ? { state: 'eligible', reason: 'Credit requirement met' } : { state: 'blocked', reason: `Requires ${threshold[1]} completed credits (${credits} confirmed)` };
@@ -61,15 +71,34 @@ export function getCourseEligibility(course: Course, transcript: Transcript | nu
   if (passed.has(code)) return { state: 'completed', reason: 'Successfully completed and passed' };
   if (course.sections.length === 0) return { state: 'blocked', reason: 'Not offered in the loaded semester data' };
   const req = requirementMatches.find(item => getRequirementCodes(item).some(value => normalizeCourseCode(value) === code));
-  const publishedRule = course.prerequisites ?? course.sections.find(section => section.type.toLowerCase() === 'lecture')?.prerequisites ?? course.sections[0]?.prerequisites;
+  const primary = course.sections.find(section => section.type.toLowerCase() === 'lecture') ?? course.sections[0];
+  const publishedRule = course.prerequisites ?? primary?.prerequisites;
+  const kind = course.prerequisites !== undefined ? course.prerequisiteKind : primary?.prerequisiteKind;
+  const rawEnrollment = course.prerequisites !== undefined ? course.enrollmentRequirements : primary?.enrollmentRequirements;
+  const concurrent = new Set([...passed, ...schedule.map(section => normalizeCourseCode(section.courseCode))]);
   if (!req && publishedRule === undefined) return { state: 'review', reason: 'No verified prerequisite rule in the selected plan or SIS data' };
-  const prereq = evaluateRule(publishedRule ?? req?.prerequisites ?? '', passed, completedCredits(transcript));
+  let prerequisiteRule = kind === 'unclassified-enrollment' && rawEnrollment !== undefined ? rawEnrollment : publishedRule ?? req?.prerequisites ?? '';
+  let publishedCorequisites: string[] = [];
+  // The collector did not distinguish pre/co requisites in SIS enrollment text.
+  // Use an applicable source plan to classify ONLY matching, complete course records.
+  // Explicit SIS prerequisites and unrecognized/free-text conditions are never weakened.
+  const enrollmentCodes = rawEnrollment !== undefined ? requiredCourseList(rawEnrollment) : null;
+  const derivedCodes = publishedRule !== undefined ? requiredCourseList(publishedRule) : null;
+  const planCorequisites = req ? requiredCourseList(req.corequisites) : null;
+  if (kind === 'unclassified-enrollment' && req && enrollmentCodes && derivedCodes && planCorequisites
+    && enrollmentCodes.length === derivedCodes.length && enrollmentCodes.every(value => derivedCodes.includes(value))) {
+    if (planCorequisites.includes(code)) return { state: 'review', reason: 'Study-plan co-requisite refers to the course itself; academic confirmation needed' };
+    publishedCorequisites = enrollmentCodes.filter(value => planCorequisites.includes(value));
+    prerequisiteRule = enrollmentCodes.filter(value => !planCorequisites.includes(value)).join(' AND ');
+  }
+  const prereq = evaluateRule(prerequisiteRule, passed, completedCredits(transcript));
   if (prereq.state !== 'eligible') return prereq;
   if (req && publishedRule !== undefined) {
     const planRule = evaluateRule(req.prerequisites, passed, completedCredits(transcript));
     if (planRule.state !== 'eligible') return { ...planRule, reason: `Study plan: ${planRule.reason}` };
   }
-  const concurrent = new Set([...passed, ...schedule.map(section => normalizeCourseCode(section.courseCode))]);
+  const publishedCoreq = evaluateRule(publishedCorequisites.join(' AND '), concurrent, completedCredits(transcript));
+  if (publishedCoreq.state !== 'eligible') return { ...publishedCoreq, reason: `Co-requisite: ${publishedCoreq.reason}` };
   const coreq = evaluateRule(course.corequisites ?? req?.corequisites ?? '', concurrent, completedCredits(transcript));
   if (coreq.state !== 'eligible') return { ...coreq, reason: `Co-requisite: ${coreq.reason}` };
   if (req && course.corequisites !== undefined) {

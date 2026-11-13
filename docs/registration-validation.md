@@ -37,3 +37,5 @@ The source verifier rechecked **361 rows** against supplied PDF/Excel files (cou
 Final verification on November 12: **28 unit tests and 14 browser tests passed**, production build passed, and lint completed without warnings. The build retains its existing bundle-size advisory. Desktop/sign-in and 390-pixel mobile views were visually checked with synthetic data; no page-width overflow was detected.
 
 Synthetic upload examples are `examples/fake-transcript.csv` (GPA 3.00) and `examples/fake-transcript-low-gpa.csv` (GPA 1.75). Neither contains a real student's academic record.
+
+Co-requisite provenance correction: SIS enrollment text collected without a pre/co classification is now marked `unclassified-enrollment`. An applicable source plan can classify matching complete course records as co-requisites. Explicitly typed prerequisites and unknown grade/approval conditions keep their checks. Catalog and save validation use the actual student's academic program even while another program's plan is browsed. See the updated [EE test findings](ee-browser-test.md).

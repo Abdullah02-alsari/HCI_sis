@@ -213,3 +213,33 @@ test('SIS labeled prerequisite records recognize each required course without di
  assert.equal(evaluateRule('CS141 :Introduction to Computing for Engineers minimum grade C (667834)',new Set(['CS 141'])).state,'review');
  assert.notEqual(evaluateRule(rule+'\nCollege approval required',new Set(['MATH 102','PHYS 102'])).state,'eligible');
 });
+
+
+test('unclassified enrollment relationships use the applicable plan corequisite without weakening explicit prerequisites',()=>{
+ const requirement={id:'ee-lab',code:'EE 203',title:'Electric Circuits I Lab',credits:1,kind:'course',prerequisites:'',corequisites:'EE 201'};
+ const plan={periods:[{requirements:[requirement]}]};
+ const lab={...course,courseCode:'EE 203',courseName:requirement.title,credits:1,prerequisites:undefined,sections:[{...section,type:'Lab',prerequisites:'EE 201',prerequisiteKind:'unclassified-enrollment',enrollmentRequirements:'EE201 :Electric Circuits I (667984)'}]};
+ const parent={...section,crn:'parent',courseCode:'EE 201',courseName:'Electric Circuits I',credits:3,days:['Monday']};
+ assert.equal(getCourseEligibility(lab,transcript,plan).state,'blocked');
+ assert.equal(getCourseEligibility(lab,transcript,plan,'standard',[parent]).state,'eligible');
+ const explicit={...lab,sections:[{...lab.sections[0],prerequisiteKind:'explicit-prerequisite'}]};
+ assert.equal(getCourseEligibility(explicit,transcript,plan,'standard',[parent]).state,'blocked');
+ const unknown={...lab,sections:[{...lab.sections[0],prerequisiteKind:undefined}]};
+ assert.equal(getCourseEligibility(unknown,transcript,plan,'standard',[parent]).state,'blocked');
+ const extraPlan={periods:[{requirements:[{...requirement,prerequisites:'MATH 101'}]}]};
+ assert.equal(getCourseEligibility(lab,transcript,extraPlan,'standard',[parent]).state,'blocked');
+ const prose={...lab,sections:[{...lab.sections[0],enrollmentRequirements:'EE201 :Electric Circuits I (667984)\nCollege approval required'}]};
+ assert.equal(getCourseEligibility(prose,transcript,plan,'standard',[parent]).state,'review');
+ const grade={...lab,sections:[{...lab.sections[0],enrollmentRequirements:'EE201 :Electric Circuits I minimum grade C (667984)'}]};
+ assert.equal(getCourseEligibility(grade,transcript,plan,'standard',[parent]).state,'review');
+});
+
+test('a saved lab becomes invalid when its required concurrent course is absent',()=>{
+ const requirement={id:'lab',code:'EE 203',title:'Electric Circuits I Lab',credits:1,kind:'course',prerequisites:'',corequisites:'EE 201'};
+ const main={...course,courseCode:'EE 201',prerequisites:'MATH 204',credits:3,sections:[{...section,crn:'main',type:'Lecture'}]};
+ const lab={...course,courseCode:'EE 203',prerequisites:undefined,credits:1,sections:[{...section,crn:'lab',type:'Lab',days:['Monday'],classComponents:'Lab Required',prerequisites:'EE 201',prerequisiteKind:'unclassified-enrollment',enrollmentRequirements:'EE201 :Electric Circuits I (667984)'}]};
+ const context={courses:[main,lab],transcript:{...transcript,cumulativeGpa:3},plan:{periods:[{requirements:[requirement]}]},route:'standard'};
+ assert.deepEqual(validateSchedule(['main','lab'],context).issues,[]);
+ assert.equal(validateSchedule(['main','lab'],context).credits,4);
+ assert.ok(validateSchedule(['lab'],context).issues.some(issue=>issue.includes('EE 201')));
+});

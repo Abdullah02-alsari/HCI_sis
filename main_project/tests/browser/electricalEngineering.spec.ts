@@ -34,18 +34,49 @@ for (const extension of ['csv','pdf']) test(`EE ${extension} upload reads the co
   await section('1705').getByRole('button',{name:'Select Section',exact:true}).click();
   await expect(page.getByText('3 / 18 Max',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Major study plans',exact:true}).click();
+  await page.getByLabel('Search study plan').fill('EE 203');
+  await expect(page.locator('[data-course-state="eligible"]')).toHaveCount(1);
+  await page.getByRole('button',{name:'View EE 203 sections',exact:true}).click();
+  if (extension === 'csv') {
+    // Browsing another curriculum must not change this EE student's academic rules.
+    await page.getByRole('button',{name:'Major study plans',exact:true}).click();
+    await page.locator('#plan-major').selectOption('SE');
+    await page.getByRole('button',{name:'Course catalog',exact:true}).click();
+    await page.locator('#department-select').selectOption('EE');
+    await page.getByPlaceholder(/^Search in/).fill('EE 203');
+    await page.getByRole('button',{name:'Expand All',exact:true}).click();
+  }
+  await section('1708').getByRole('button',{name:'Select Section',exact:true}).click();
+  await expect(page.getByText('4 / 18 Max',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Major study plans',exact:true}).click();
+  if (extension === 'csv') await page.locator('#plan-major').selectOption('EE');
   await page.getByLabel('Search study plan').fill('EE 231');
   await page.getByRole('button',{name:'View EE 231 sections',exact:true}).click();
   await section('1706').getByRole('button',{name:'Select Section',exact:true}).click();
   await section('1707').getByRole('button',{name:'Select Section',exact:true}).click();
-  await expect(page.getByText('6 / 18 Max',{exact:true})).toBeVisible();
+  await expect(page.getByText('7 / 18 Max',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Major study plans',exact:true}).click();
+  await page.getByLabel('Search study plan').fill('EE 233');
+  await expect(page.locator('[data-course-state="eligible"]')).toHaveCount(1);
+  await page.getByRole('button',{name:'View EE 233 sections',exact:true}).click();
+  await section('1709').getByRole('button',{name:'Select Section',exact:true}).click();
+  await expect(page.getByText('8 / 18 Max',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Save schedule',exact:true}).click();
   await page.getByRole('button',{name:'Confirm Schedule',exact:true}).click();
   await expect(page.getByText('Schedule Confirmed Locally',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Done / Return to Schedule',exact:true}).click();
-  await page.reload();await expect(page.getByText('6 / 18 Max',{exact:true})).toBeVisible();
+  await page.reload();await expect(page.getByText('8 / 18 Max',{exact:true})).toBeVisible();
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('upm_schedule_999555333_2026-Fall')!).crnList);
-  expect(saved).toEqual(['1704','1705','1706','1707']);
+  expect(saved).toEqual(['1704','1705','1708','1706','1707','1709']);
+  await page.getByLabel('Search study plan').fill('EE 201');
+  await page.getByRole('button',{name:'View EE 201 sections',exact:true}).click();
+  await section('1704').getByRole('button',{name:'Drop Section',exact:true}).click();
+  await section('1705').getByRole('button',{name:'Drop Section',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Save schedule',exact:true})).toBeDisabled();
+  await page.getByRole('button',{name:'Major study plans',exact:true}).click();
+  await page.getByLabel('Search study plan').fill('EE 203');
+  await expect(page.locator('[data-course-state="blocked"]')).toHaveCount(1);
+  await expect(page.getByText('Co-requisite: Missing EE 201',{exact:true})).toBeVisible();
 });
 
 test('EE 201 stays blocked when the actual PHYS 102 prerequisite was failed',async({page})=>{

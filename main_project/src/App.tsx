@@ -53,7 +53,11 @@ export function App() {
   const [planId, setPlanId] = useState(() => getDefaultPlanId(currentUser?.department ?? 'AI'));
   const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
   const transcript = currentUser ? transcripts[currentUser.id] ?? null : null;
-  const selectedPlan = resolveStudyPlanIdentities(studyPlans, getAllCourses()).find(plan => plan.id === planId);
+  const resolvedPlans = resolveStudyPlanIdentities(studyPlans, getAllCourses());
+  const browsedPlan = resolvedPlans.find(plan => plan.id === planId);
+  const selectedPlan = browsedPlan?.majorCode === currentUser?.department ? browsedPlan
+    : resolvedPlans.find(plan => plan.id === getDefaultPlanId(currentUser?.department ?? ''));
+  const academicRoute = selectedPlan?.id === planId ? planRoute : 'standard';
   const policy = creditPolicy(transcript);
   const MAX_CREDITS = policy.maxCredits ?? 0;
   const [loadIssues, setLoadIssues] = useState<string[]>([]);
@@ -128,7 +132,7 @@ export function App() {
     showToast('Planning profile closed', 'info');
   };
 
-  const registrationContext = { courses, transcript, plan: selectedPlan, route: planRoute, studentId: currentUser?.id, majorCode: currentUser?.department };
+  const registrationContext = { courses, transcript, plan: selectedPlan, route: academicRoute, studentId: currentUser?.id, majorCode: currentUser?.department };
   const validation = validateSchedule(enrolledSections.map(section => section.crn), registrationContext);
   const totalCredits = validation.credits;
   const scheduleIssues = [...catalogIssues, ...loadIssues, ...validation.issues];
