@@ -8,6 +8,7 @@ Updated October 4, 2026. Degree programs are listed in `main_project/src/data/ma
 | International Hospitality Management (IHM) | Existing uploaded `IHM Study Plan 1.xlsx` is populated | HOSP: 8 courses / 15 sections; HMGT: 18 courses / 22 sections |
 | Accounting (ACCT) | Official plan file still required; import schema ready | 7 courses / 8 sections |
 | Management (MGT) | Official plan file still required; import schema ready | 10 courses / 10 sections |
+| Computer Science (CS) | Official plan file still required; program selectable without substituting another major's plan | CS semester offerings available |
 
 Counts describe the October 2 SIS snapshot and its boys-campus account scope. The curriculum remains independent of semester availability. IHM/HOSP/HMGT and other differing prefixes are not automatically declared equivalent.
 

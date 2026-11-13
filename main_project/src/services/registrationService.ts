@@ -5,12 +5,14 @@ import { calculateTotalCredits, checkCoupledSectionConflict, checkSectionConflic
 import { getCourseEligibility, missingComponents, sectionAvailability } from '../utils/eligibility';
 import { creditLimitIssue, creditPolicy } from '../utils/creditPolicy';
 
-export interface RegistrationContext { courses: Course[]; transcript: Transcript | null; plan?: StudyPlan; route: 'standard' | 'coop'; studentId?: string }
+export interface RegistrationContext { courses: Course[]; transcript: Transcript | null; plan?: StudyPlan; route: 'standard' | 'coop'; studentId?: string; majorCode?: string }
 
 /** Resolve CRNs against the canonical catalog. UI/stored titles, credits and times are never trusted. */
 export function validateSchedule(crns: string[], context: RegistrationContext, complete = true) {
   const issues: string[] = [];
   if (context.transcript?.studentIdConflict) issues.push('Transcript contains conflicting student IDs.');
+  if (context.transcript?.majorConflict) issues.push('Transcript contains conflicting majors.');
+  if (context.majorCode && context.transcript?.majorCode && context.majorCode !== context.transcript.majorCode) issues.push('The profile major does not match the transcript.');
   if (context.studentId && context.transcript?.studentId && context.studentId !== context.transcript.studentId) issues.push('The transcript belongs to a different student ID.');
   const sections: EnrolledSection[] = [];
   const index = new Map(context.courses.flatMap(course => course.sections.map(section => [section.crn, { course, section }] as const)));

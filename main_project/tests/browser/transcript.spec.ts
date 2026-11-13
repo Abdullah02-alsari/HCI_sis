@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 const csv = 'Cumulative GPA,3.00\nCourse Code,Title,Credits,Grade\nMATH 204,Linear Algebra,3,A\nCS112,Programming,4,B+\nAI305,Machine Learning,4,F\nENGL101,Composition,3,W\nAI361,Image Processing,4,IP';
 
-function textPdf() {
-  const stream='BT /F1 12 Tf 50 750 Td (Cumulative GPA: 3.00) Tj 0 -20 Td (MATH 204 Linear Algebra 3 A) Tj 0 -20 Td (AI 305 Machine Learning 4 F) Tj ET';
+function textPdf(customStream?: string) {
+  const stream=customStream ?? 'BT /F1 12 Tf 50 750 Td (Cumulative GPA: 3.00) Tj 0 -20 Td (MATH 204 Linear Algebra 3 A) Tj 0 -20 Td (AI 305 Machine Learning 4 F) Tj ET';
   const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`];
   let pdf='%PDF-1.4\n';const offsets=[0];
   objects.forEach((object,index)=>{offsets.push(pdf.length);pdf+=`${index+1} 0 obj\n${object}\nendobj\n`;});
@@ -60,7 +60,7 @@ test('sign-in transcript colors the advisor plan and preserves the selected sche
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-test('unknown and failed prerequisites lock courses; sign-in corrections apply and invalid uploads preserve results',async({page})=>{
+test('unknown and failed prerequisites lock courses; invalid replacement uploads cannot reuse old results',async({page})=>{
   await signInPage(page, '999888776');
   await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'failed.csv',mimeType:'text/csv',buffer:Buffer.from('Cumulative GPA,3.00\nMATH204,Linear Algebra,3,F')});
   await page.getByText('View or correct extracted results',{exact:true}).click();
@@ -76,7 +76,11 @@ test('unknown and failed prerequisites lock courses; sign-in corrections apply a
   await page.getByLabel('Result for MATH 204 attempt 1').selectOption('passed');
   await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'bad.csv',mimeType:'text/csv',buffer:Buffer.from('No courses here')});
   await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.getByLabel('Result for MATH 204 attempt 1')).toHaveValue('passed');
+  await expect(page.getByLabel('Result for MATH 204 attempt 1')).toHaveCount(0);
+  await page.getByRole('button',{name:'Build my schedule'}).click();
+  await expect(page.getByRole('alert').last()).toContainText('Upload your transcript');
+  await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'corrected.csv',mimeType:'text/csv',buffer:Buffer.from('Cumulative GPA,3.00\nMATH204,Linear Algebra,3,A')});
+  await expect(page.getByText(/Applied corrected.csv/)).toBeVisible();
   await openPlanner(page);
   await page.getByLabel('Search study plan').fill('AI 305');
   await expect(page.locator('[data-course-state="eligible"]')).toHaveCount(1);
@@ -89,4 +93,56 @@ test('unknown and failed prerequisites lock courses; sign-in corrections apply a
   await expect(page.getByRole('alert')).toContainText('Upload your transcript');
   await page.getByLabel('Student ID',{exact:true}).fill('999888774');
   await expect(page.getByRole('button',{name:'Remove transcript'})).toHaveCount(0);
+});
+
+
+test('a column-written PDF reads actual grades and explicit SE major instead of using the previous AI selection', async({page})=>{
+ await signInPage(page,'999888771');
+ const draw=(x:number,y:number,value:string)=>`1 0 0 1 ${x} ${y} Tm (${value}) Tj`;
+ const stream='BT /F1 10 Tf '+[
+  draw(50,760,'Cumulative GPA: 3.00'),draw(50,740,'Major: Software Engineering'),
+  draw(50,700,'Course Code'),draw(50,675,'CS 112'),draw(50,650,'SE 262'),
+  draw(160,700,'Course Title'),draw(160,675,'Object Oriented Programming'),draw(160,650,'Software Engineering'),
+  draw(400,700,'Grade'),draw(400,675,'B+'),draw(400,650,'F'),
+  draw(470,700,'Credits'),draw(470,675,'4'),draw(470,650,'3'),
+ ].join(' ')+' ET';
+ await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'columns.pdf',mimeType:'application/pdf',buffer:textPdf(stream)});
+ await expect(page.getByText('Applied columns.pdf · 2 course attempts',{exact:true})).toBeVisible();
+ await expect(page.getByLabel('Your major')).toHaveValue('SE');
+ await page.getByText('View or correct extracted results',{exact:true}).click();
+ await expect(page.getByLabel('Result for CS 112 attempt 1')).toHaveValue('passed');
+ await expect(page.getByLabel('Result for SE 262 attempt 2')).toHaveValue('failed');
+ await page.getByLabel('Your major').selectOption('AI');
+ await page.getByRole('button',{name:'Build my schedule'}).click();
+ await expect(page.getByRole('alert')).toContainText('does not match');
+ await page.getByLabel('Your major').selectOption('SE');await openPlanner(page);
+ await expect(page.locator('#plan-major')).toHaveValue('SE');
+ await page.getByLabel('Search study plan').fill('CS 112');
+ await expect(page.locator('[data-course-state="completed"]')).toHaveCount(1);
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('upm_transcripts')!)['999888771']);
+ expect(saved.entries.map((entry:any)=>entry.courseCode)).toEqual(['CS 112','SE 262']);
+ expect(saved.majorCode).toBe('SE');
+});
+
+test('CS transcripts show the CS program and an honest missing-plan state, never another major curriculum',async({page})=>{
+ await signInPage(page,'999888770');
+ await page.getByLabel('Upload transcript',{exact:true}).setInputFiles({name:'cs.csv',mimeType:'text/csv',buffer:Buffer.from('Major,Computer Science\nCumulative GPA,3.00\nCourse Code,Title,Grade,Credits\nCS112,Programming,A,4')});
+ await expect(page.getByLabel('Your major')).toHaveValue('CS');
+ await openPlanner(page);await expect(page.locator('#plan-major')).toHaveValue('CS');
+ await expect(page.getByText('Computer Science official study plan is awaiting import.',{exact:true})).toBeVisible();
+ await expect(page.locator('[data-course-state]')).toHaveCount(0);
+});
+
+
+test('old parser imports cannot restore guessed courses or an old major after the reader update',async({page})=>{
+ await page.goto('/');await page.evaluate(()=>{
+  localStorage.clear();localStorage.setItem('upm_auth_user',JSON.stringify({id:'999888769',name:'Old Import',department:'AI',program:'Artificial Intelligence',standing:'Local planning profile'}));
+  localStorage.setItem('upm_transcripts',JSON.stringify({'999888769':{confirmed:true,sourceName:'old.csv',cumulativeGpa:3,entries:[{courseCode:'AI 305',title:'Old guessed result',grade:'A',credits:4,outcome:'passed'}]}}));
+ });await page.reload();
+ await expect(page.getByRole('button',{name:'Build my schedule'})).toBeVisible();
+ await expect(page.getByLabel('Your major')).toHaveValue('');
+ await page.getByLabel('Student ID',{exact:true}).fill('999888769');
+ await expect(page.getByText(/Applied old.csv/)).toHaveCount(0);
+ await page.getByRole('button',{name:'Build my schedule'}).click();
+ await expect(page.getByRole('alert')).toContainText('Upload your transcript');
 });

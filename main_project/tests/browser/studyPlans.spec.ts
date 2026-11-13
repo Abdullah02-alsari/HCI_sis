@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', error => messages.push(error.message));
   await page.goto('/');
   await page.evaluate(user => localStorage.setItem('upm_auth_user', JSON.stringify(user)), student);
-  await page.evaluate(() => localStorage.setItem('upm_transcripts', JSON.stringify({'999999999': {confirmed:true,cumulativeGpa:3,gpaSource:'student',sourceName:'fixture.csv',entries:['MATH 002','MATH 204','CS 112','CS 201','CS 211','SE 262','ENGL 005','ENGL 101','AI 381','AI 306'].map(courseCode=>({courseCode,title:'Prerequisite fixture',credits:3,grade:'A',outcome:'passed'}))}})));
+  await page.evaluate(() => localStorage.setItem('upm_transcripts', JSON.stringify({'999999999': {confirmed:true,parserVersion:2,cumulativeGpa:3,gpaSource:'student',sourceName:'fixture.csv',entries:['MATH 002','MATH 204','CS 112','CS 201','CS 211','SE 262','ENGL 005','ENGL 101','AI 381','AI 306'].map(courseCode=>({courseCode,title:'Prerequisite fixture',credits:3,grade:'A',outcome:'passed'}))}})));
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Major study plans', exact: true })).toBeVisible();
 });

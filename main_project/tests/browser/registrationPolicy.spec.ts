@@ -4,7 +4,7 @@ test('low GPA accepts exactly 11 credits, rejects more without changing saved da
   await page.goto('/'); await page.evaluate(() => localStorage.clear());
   await page.evaluate(() => {
     localStorage.setItem('upm_auth_user', JSON.stringify({ id:'999666555', name:'Synthetic GPA Test', email:'', department:'AI', program:'Artificial Intelligence', standing:'Local planning profile', profileMode:'local' }));
-    localStorage.setItem('upm_transcripts', JSON.stringify({'999666555': {confirmed:true,sourceName:'synthetic.csv',cumulativeGpa:1.75,gpaSource:'student',entries:['MATH 002','MATH 204','CS 112','CS 201','CS 211','SE 262','ENGL 005','ENGL 101','AI 381','AI 306'].map(courseCode=>({courseCode,title:'Synthetic prerequisite',credits:3,grade:'A',outcome:'passed'}))}}));
+    localStorage.setItem('upm_transcripts', JSON.stringify({'999666555': {confirmed:true,parserVersion:2,sourceName:'synthetic.csv',cumulativeGpa:1.75,gpaSource:'student',entries:['MATH 002','MATH 204','CS 112','CS 201','CS 211','SE 262','ENGL 005','ENGL 101','AI 381','AI 306'].map(courseCode=>({courseCode,title:'Synthetic prerequisite',credits:3,grade:'A',outcome:'passed'}))}}));
   });
   await page.reload();
   const fixture = await page.evaluate(async () => {

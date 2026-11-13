@@ -31,7 +31,12 @@ import {
 
 export function App() {
   const [currentUser, setCurrentUser] = useState<StudentUser | null>(() => {
-    return authService.getCurrentUser();
+    const user = authService.getCurrentUser();
+    if (!user || user.profileMode === 'demo') return user;
+    try {
+      const imported = JSON.parse(localStorage.getItem('upm_transcripts') ?? '{}')?.[user.id];
+      return isUsableTranscript(imported) && imported.parserVersion === 2 ? user : null;
+    } catch { return null; }
   });
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [activeDept, setActiveDept] = useState<string>('');
@@ -42,7 +47,7 @@ export function App() {
     try {
       const stored: unknown = JSON.parse(localStorage.getItem('upm_transcripts') ?? '{}');
       return stored && typeof stored === 'object' && !Array.isArray(stored)
-        ? Object.fromEntries(Object.entries(stored).filter(([id, value]) => /^\d{7,10}$/.test(id) && isUsableTranscript(value))) : {};
+        ? Object.fromEntries(Object.entries(stored).filter(([id, value]) => /^\d{7,10}$/.test(id) && isUsableTranscript(value) && value.parserVersion === 2)) : {};
     } catch { return {}; }
   });
   const [planId, setPlanId] = useState(() => getDefaultPlanId(currentUser?.department ?? 'AI'));
@@ -123,7 +128,7 @@ export function App() {
     showToast('Planning profile closed', 'info');
   };
 
-  const registrationContext = { courses, transcript, plan: selectedPlan, route: planRoute, studentId: currentUser?.id };
+  const registrationContext = { courses, transcript, plan: selectedPlan, route: planRoute, studentId: currentUser?.id, majorCode: currentUser?.department };
   const validation = validateSchedule(enrolledSections.map(section => section.crn), registrationContext);
   const totalCredits = validation.credits;
   const scheduleIssues = [...catalogIssues, ...loadIssues, ...validation.issues];

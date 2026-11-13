@@ -1,5 +1,6 @@
 import type { Transcript } from '../types/transcript';
-import { parseTranscriptText, parseTranscriptMetadata } from '../utils/transcript';
+import { parseTranscriptMetadata } from '../utils/transcript';
+import { extractPdfRows, parseTranscriptRows } from '../utils/transcriptRows';
 
 export async function readTranscriptFile(file: File): Promise<Transcript> {
   if (file.size > 10 * 1024 * 1024) throw new Error('Choose a transcript smaller than 10 MB.');
@@ -16,22 +17,14 @@ export async function readTranscriptFile(file: File): Promise<Transcript> {
       for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber++) {
         const page = await document.getPage(pageNumber);
         const content = await page.getTextContent();
-        let previousY: number | undefined; let line = ''; const lines: string[] = [];
-        for (const item of content.items) {
-          if (!('str' in item)) continue;
-          const y = item.transform[5];
-          if (previousY !== undefined && Math.abs(previousY - y) > 3) { lines.push(line); line = ''; }
-          line += ` ${item.str}`; previousY = y;
-          if (item.hasEOL) { lines.push(line); line = ''; previousY = undefined; }
-        }
-        if (line) lines.push(line);
-        pages.push(lines.join('\n'));
+        pages.push(extractPdfRows(content.items.filter((item): item is Extract<typeof item, { str: string }> => 'str' in item)));
       }
       text = pages.join('\n');
     } finally { await task.destroy(); }
   } else if (/\.(csv|tsv|txt)$/i.test(file.name)) text = await file.text();
   else throw new Error('Choose a PDF, CSV, TSV, or text transcript.');
-  const entries = parseTranscriptText(text);
+  const { entries, warnings } = parseTranscriptRows(text);
   if (!entries.length) throw new Error('No course rows could be read. For a scanned PDF, export a text PDF or use CSV: course code, title, credits, grade.');
-  return { entries, ...parseTranscriptMetadata(text), sourceName: file.name, confirmed: true };
+  if (entries.every(entry => entry.outcome === 'unknown')) throw new Error('Course codes were found, but the grade columns could not be identified reliably. Upload the original text PDF or a CSV with Course Code, Title, Credits, Grade headers.');
+  return { entries, ...parseTranscriptMetadata(text), sourceName: file.name, confirmed: true, parserVersion: 2, importWarnings: warnings };
 }

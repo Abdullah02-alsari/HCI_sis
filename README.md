@@ -25,6 +25,8 @@ For a synthetic example, select the AI major and upload [fake-transcript.csv](ex
 
 Use [fake-transcript-low-gpa.csv](examples/fake-transcript-low-gpa.csv) to test GPA 1.75 and the 11-hour limit. GPA must be read from the transcript or explicitly entered; missing GPA is never assumed to mean good standing. See [registration integration and data validation](docs/registration-validation.md).
 
+The improved reader supports explicit transcript column headers and spatial PDF rows. Try [the grade-first SE example](examples/fake-transcript-grade-first.csv). **Re-upload your original transcript after updating**; imports from the old reader are not reused. See [reader corrections and format limitations](docs/transcript-reader.md).
+
 ## Verify
 
 ```sh

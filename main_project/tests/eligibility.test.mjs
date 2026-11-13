@@ -17,7 +17,7 @@ async function moduleFrom(name) {
   const url='data:text/javascript;base64,'+Buffer.from(js).toString('base64');
   const exports=await import(url);const result={url,exports};cache.set(name,result);return result;
 }
-const {parseTranscriptText,parseTranscriptMetadata,isUsableTranscript,outcomeForGrade,passedCourseCodes,completedCredits}=(await moduleFrom('utils/transcript')).exports;
+const {parseTranscriptText,parseTranscriptMetadata,resolveTranscriptMajor,isUsableTranscript,outcomeForGrade,passedCourseCodes,completedCredits}=(await moduleFrom('utils/transcript')).exports;
 const {evaluateRule,getCourseEligibility,sectionAvailability,missingComponents}=(await moduleFrom('utils/eligibility')).exports;
 const {checkSectionConflict}=(await moduleFrom('utils/conflictDetector')).exports;
 const {generateIcsCalendar}=(await moduleFrom('utils/calendarExporter')).exports;
@@ -151,4 +151,56 @@ test('profile switching preserves actual major and rejects unknown IDs instead o
     await authService.logout();assert.equal(authService.getCurrentUser(),null);
     storage.set('upm_auth_user',JSON.stringify({id:'fake'}));assert.equal(authService.getCurrentUser(),null);
   } finally {globalThis.localStorage=previous;}
+});
+
+const {parseTranscriptRows,extractPdfRows}=(await moduleFrom('utils/transcriptRows')).exports;
+
+test('column headers determine grade and credit positions, including grade-first and repeated attempts',()=>{
+ const rows=parseTranscriptRows('Course Code,Course Title,Grade,Credit Hours,Quality Points\nCS112,Programming,B+,4,14\nCS112,Programming,F,4,0\nMATH204,Linear Algebra,W,3,0');
+ assert.deepEqual(rows.entries.map(entry=>[entry.courseCode,entry.credits,entry.outcome]),[['CS 112',4,'passed'],['CS 112',4,'failed'],['MATH 204',3,'withdrawn']]);
+ assert.deepEqual(passedCourseCodes({confirmed:true,entries:rows.entries}),new Set(['CS 112']));
+ assert.equal(completedCredits({confirmed:true,entries:rows.entries}),4);
+});
+
+test('quoted CSV titles and separate subject/number columns remain intact',()=>{
+ const rows=parseTranscriptRows('Subject,Course Number,Course Title,Grade,Units\nCS,112,"Programming, Objects and Data",B+,4');
+ assert.equal(rows.entries.length,1);assert.equal(rows.entries[0].title,'Programming, Objects and Data');
+ assert.equal(rows.entries[0].courseCode,'CS 112');assert.equal(rows.entries[0].credits,4);assert.equal(rows.entries[0].outcome,'passed');
+});
+
+test('PDF items written column by column are reconstructed into actual spatial rows',()=>{
+ const item=(str,x,y,width=30)=>({str,transform:[1,0,0,1,x,y],width});
+ const text=extractPdfRows([item('F',320,650,6),item('Grade',320,700),item('A',320,675,6),item('CS 112',40,675),item('CS 201',40,650),item('Course Code',40,700,60),item('Credits',400,700),item('4',400,675,6),item('3',400,650,6),item('Course Title',140,700,60),item('Programming',140,675,70),item('Discrete Systems',140,650,80)]);
+ const rows=parseTranscriptRows(text).entries;
+ assert.deepEqual(rows.map(row=>[row.courseCode,row.grade,row.credits,row.outcome]),[['CS 112','A',4,'passed'],['CS 201','F',3,'failed']]);
+});
+
+test('side-by-side PDF tables parse each explicit course column without shifting grades',()=>{
+ const rows=parseTranscriptRows('Course Code\tCourse Title\tCredits\tGrade\tCourse Code\tCourse Title\tGrade\tCredits\nCS112\tProgramming\t4\tA\tMATH204\tAlgebra\tF\t3').entries;
+ assert.deepEqual(rows.map(row=>[row.courseCode,row.grade,row.credits]),[['CS 112','A',4],['MATH 204','F',3]]);
+});
+
+test('prerequisite notes, GPA summaries and unsupported layouts never become passed attempts',()=>{
+ assert.equal(parseTranscriptText('Prerequisite: CS112 Programming 4 A').length,0);
+ assert.equal(parseTranscriptText('CS112 Programming C 4')[0].outcome,'unknown');
+ assert.equal(parseTranscriptText('CS112 Programming 4 A AI305 Machine Learning 4 F')[0].outcome,'unknown');
+ assert.ok(parseTranscriptRows('CS112 Programming C 4').warnings.length);
+});
+
+test('major comes from explicit metadata and never from the courses a student took',()=>{
+ assert.equal(parseTranscriptMetadata('CS112,Programming,4,A\nAI305,Machine Learning,4,A').majorCode,undefined);
+ assert.equal(parseTranscriptMetadata('Major: Software Engineering\nCS112,Programming,4,A').majorCode,'SE');
+ assert.equal(parseTranscriptMetadata('Program: B.S. in Computer Science').majorCode,'CS');
+  assert.equal(parseTranscriptMetadata('Major: SoftwareEngineering').majorCode,'SE');
+  assert.equal(parseTranscriptMetadata('التخصص: هندسة البرمجيات').majorCode,'SE');
+ assert.equal(parseTranscriptMetadata('Program: Bachelor of Science\nMajor: Civil Engineering').majorCode,'CE');
+ assert.equal(parseTranscriptMetadata('Major: Software Engineering\nMajor: Civil Engineering').majorConflict,true);
+ for(const unsupported of ['Management Information Systems','Mechanical Engineering','Nursing','Computer Science and Artificial Intelligence']) assert.equal(resolveTranscriptMajor(unsupported),undefined);
+});
+
+test('adjacent PDF glyph fragments retain course codes instead of adding spaces inside them',()=>{
+  const item=(str,x,width)=>({str,transform:[1,0,0,1,x,700],width});
+  const line=extractPdfRows([item('C',40,6),item('S',46,6),item('112',52,18),item('Programming',140,70),item('4',300,6),item('A',350,6)]);
+  assert.equal(parseTranscriptRows(line).entries[0].courseCode,'CS 112');
+  assert.equal(parseTranscriptRows(line).entries[0].outcome,'passed');
 });

@@ -7,5 +7,5 @@ export const studyPlans = Object.values(modules).sort((a, b) =>
 export function getDefaultPlanId(department: string): string {
   // V2 is explicitly identified; the earlier Normal sheet stays available.
   return studyPlans.find(plan => plan.majorCode === department && plan.id === 'ai-v2')?.id
-    ?? studyPlans.find(plan => plan.majorCode === department)?.id ?? (['ACCT', 'MGT'].includes(department) ? `pending:${department}` : '');
+    ?? studyPlans.find(plan => plan.majorCode === department)?.id ?? (['CS', 'ACCT', 'MGT'].includes(department) ? `pending:${department}` : '');
 }

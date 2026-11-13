@@ -48,7 +48,7 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
     return <div className="p-4 space-y-4"><h2 className="font-bold text-base">Major study plans</h2><label htmlFor="plan-major" className="text-xs font-semibold">Major</label><select id="plan-major" value={program?.code ?? ''} onChange={event => selectPlan(studyPlans.find(item => item.majorCode === event.target.value)?.id ?? `pending:${event.target.value}`)} className="w-full border rounded-lg p-2 text-sm">{majors.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select><p className="text-sm">{program?.name} official study plan is awaiting import.</p><p className="text-xs text-slate-600">Semester courses are available in the course catalog. Supply the approved plan with semester placement, credits, prerequisites, and co-requisites to show its curriculum here.</p></div>;
   }
 
-  if (!planId) return <div className="p-4 space-y-3">
+  if (!planId || !resolvedPlans.some(item => item.id === planId)) return <div className="p-4 space-y-3">
     <h2 className="font-bold text-base">Major study plans</h2>
     <label htmlFor="plan-major" className="block text-xs font-semibold">Select a major to see an uploaded study plan.</label>
     <select id="plan-major" value="" onChange={event => selectPlan(studyPlans.find(item => item.majorCode === event.target.value && item.id === 'ai-v2')?.id ?? (studyPlans.find(item => item.majorCode === event.target.value)?.id ?? `pending:${event.target.value}`))} className="w-full border border-slate-300 rounded-md bg-white px-2 py-2 text-xs">

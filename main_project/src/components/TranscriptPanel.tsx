@@ -1,17 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Transcript, CourseOutcome } from '../types/transcript';
 import { readTranscriptFile } from '../services/transcriptFile';
 import { completedCredits } from '../utils/transcript';
 
-export function TranscriptPanel({ transcript, onChange }: { transcript: Transcript | null; onChange: (value: Transcript | null) => void }) {
+export function TranscriptPanel({ transcript, onChange, onImportStart, onBusyChange }: { transcript: Transcript | null; onChange: (value: Transcript | null) => void; onImportStart?: () => void; onBusyChange?: (busy: boolean) => void }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const generation = useRef(0);
+  useEffect(() => () => { generation.current++; }, []);
   async function upload(file?: File) {
     if (!file) return;
-    setBusy(true); setError('');
-    try { onChange(await readTranscriptFile(file)); }
-    catch (problem) { setError(problem instanceof Error ? problem.message : 'Unable to read transcript'); }
-    finally { setBusy(false); }
+    const request = ++generation.current;
+    setBusy(true); onBusyChange?.(true); onImportStart?.(); setError('');
+    try { const value = await readTranscriptFile(file); if (request === generation.current) onChange(value); }
+    catch (problem) { if (request === generation.current) setError(problem instanceof Error ? problem.message : 'Unable to read transcript'); }
+    finally { if (request === generation.current) { setBusy(false); onBusyChange?.(false); } }
   }
   function correct(index: number, change: Partial<Transcript['entries'][number]>) {
     if (transcript) onChange({ ...transcript, confirmed: true, entries: transcript.entries.map((item, i) => i === index ? { ...item, ...change } : item) });
@@ -25,6 +28,9 @@ export function TranscriptPanel({ transcript, onChange }: { transcript: Transcri
     {transcript && <>
       <p role="status" className="text-xs text-emerald-800">Applied {transcript.sourceName} · {transcript.entries.length} course attempts</p>
       {transcript.metadataWarning && <p className="text-xs text-amber-800">{transcript.metadataWarning}</p>}
+      {transcript.programName && <p className="text-xs text-slate-700">Program in transcript: {transcript.programName}</p>}
+      {transcript.importWarnings?.map(warning => <p key={warning} className="text-xs text-amber-800">{warning}</p>)}
+      {transcript.parserVersion !== 2 && <p className="text-xs text-amber-800">This is an older import. Re-upload the original transcript to use the improved reader.</p>}
       <label className="block text-xs font-semibold">Cumulative GPA / المعدل التراكمي
         <input aria-label="Cumulative GPA" type="number" min="0" max="5" step="0.01" value={transcript.cumulativeGpa ?? ''} readOnly={transcript.gpaSource === 'transcript'}
           onChange={event => onChange({ ...transcript, cumulativeGpa: event.target.value === '' ? undefined : Number(event.target.value), gpaSource: 'student' })} className="mt-1 block w-full border rounded-lg p-2" />
