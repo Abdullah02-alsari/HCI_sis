@@ -138,7 +138,7 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
             </div>
           </div>;
         })}
-        <div className="border-t border-slate-300 px-3 py-2 flex justify-between font-semibold text-xs"><span>Semester total</span><span>{getRequiredCredits([period])} Cr</span></div>
+        <div className="border-t border-slate-300 px-3 py-2 flex justify-between font-semibold text-xs"><span>Semester total</span><span>{getRequiredCredits(periods.filter(item => item.id === period.id))} Cr</span></div>
       </section>)}
       </div>
     </div>

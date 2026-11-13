@@ -8,6 +8,13 @@ import { timeToMinutes } from './conflictDetector';
 // Explicit grammar only. Free-text approvals, unreadable rules and unrecognized syntax require review.
 export function evaluateRule(rule: string, codes: Set<string>, credits = 0): Eligibility {
   const text = rule.trim();
+  // SIS renders a required course as "CODE: Course title (catalog ID)".
+  // Accept only a complete list of those records; preserve prose/grade conditions for review.
+  const labeled = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line =>
+    /^([A-Z]{2,6}\s*\d{3}[A-Z]?)\s*:\s*(.+?)\s*\(\d{4,8}\)$/.exec(line));
+  if (labeled.length && labeled.every(match => match && !/(?:\b(?:grade|minimum|permission|approval|standing|concurrent|prerequisite|requisite|or)\b|[<>=]|[A-Z]{2,6}\s*\d{3})/i.test(match[2]))) {
+    return evaluateRule(labeled.map(match => normalizeCourseCode(match![1])).join(' AND '), codes, credits);
+  }
   if (!text || /^(none|n\/a|no prerequisite|-|nil)$/i.test(text)) return { state: 'eligible', reason: 'No prerequisite' };
   const threshold = /^(?:completed\s*)?(?:credits?|credit hours?)\s*(?:>=|≥|:)\s*(\d+)$/i.exec(text);
   if (threshold) return credits >= Number(threshold[1]) ? { state: 'eligible', reason: 'Credit requirement met' } : { state: 'blocked', reason: `Requires ${threshold[1]} completed credits (${credits} confirmed)` };

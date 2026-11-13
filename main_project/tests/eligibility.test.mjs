@@ -204,3 +204,12 @@ test('adjacent PDF glyph fragments retain course codes instead of adding spaces 
   assert.equal(parseTranscriptRows(line).entries[0].courseCode,'CS 112');
   assert.equal(parseTranscriptRows(line).entries[0].outcome,'passed');
 });
+
+test('SIS labeled prerequisite records recognize each required course without discarding extra restrictions',()=>{
+ const rule='MATH102 : Calculus II (100030)\nPHYS102 : General Physics II (100037)';
+ assert.equal(evaluateRule(rule,new Set(['MATH 102','PHYS 102'])).state,'eligible');
+ assert.equal(evaluateRule(rule,new Set(['MATH 102'])).state,'blocked');
+ assert.equal(evaluateRule('CS141 :Introduction to Computing for Engineers (667834)',new Set(['CS 141'])).state,'eligible');
+ assert.equal(evaluateRule('CS141 :Introduction to Computing for Engineers minimum grade C (667834)',new Set(['CS 141'])).state,'review');
+ assert.notEqual(evaluateRule(rule+'\nCollege approval required',new Set(['MATH 102','PHYS 102'])).state,'eligible');
+});

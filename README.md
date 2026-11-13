@@ -27,6 +27,8 @@ Use [fake-transcript-low-gpa.csv](examples/fake-transcript-low-gpa.csv) to test 
 
 The improved reader supports explicit transcript column headers and spatial PDF rows. Try [the grade-first SE example](examples/fake-transcript-grade-first.csv). **Re-upload your original transcript after updating**; imports from the old reader are not reused. See [reader corrections and format limitations](docs/transcript-reader.md).
 
+Electrical Engineering browser-test examples: [CSV](examples/fake-transcript-ee.csv) and [PDF](examples/fake-transcript-ee.pdf), both synthetic. Use student ID **999555333**. They contain 11 attempts, 7 passed courses, GPA 3.20, and 23 completed credits. See [the EE browser test findings](docs/ee-browser-test.md).
+
 ## Verify
 
 ```sh
