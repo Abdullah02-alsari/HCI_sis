@@ -4,6 +4,7 @@ import type { Eligibility, Transcript } from '../types/transcript';
 import { completedCredits, passedCourseCodes } from './transcript';
 import { getPlanPeriods, getRequirementCodes, normalizeCourseCode } from './studyPlan';
 import { timeToMinutes } from './conflictDetector';
+import { majorTermEligibility } from './majorTerm';
 
 /** Only complete labeled records or plain AND-lists can be classified automatically. */
 export function requiredCourseList(rule: string): string[] | null {
@@ -62,13 +63,17 @@ export function evaluateRule(rule: string, codes: Set<string>, credits = 0): Eli
   return { state: 'review', reason: `Academic confirmation needed: ${text}` };
 }
 
-export function getCourseEligibility(course: Course, transcript: Transcript | null, plan?: StudyPlan, route: 'standard' | 'coop' = 'standard', schedule: EnrolledSection[] = [], requirement?: PlanRequirement): Eligibility {
+export function getCourseEligibility(course: Course, transcript: Transcript | null, plan?: StudyPlan, route: 'standard' | 'coop' = 'standard', schedule: EnrolledSection[] = [], requirement?: PlanRequirement, studentMajorCode = plan?.majorCode): Eligibility {
   if (!transcript?.confirmed) return { state: 'review', reason: 'Upload your transcript to check eligibility' };
   const passed = passedCourseCodes(transcript);
   const code = normalizeCourseCode(course.courseCode);
   const requirementMatches = requirement ? [requirement] : plan ? getPlanPeriods(plan, route).flatMap(period => period.requirements).filter(item => normalizeCourseCode(item.code ?? '') === code || item.alternatives?.some(value => normalizeCourseCode(value) === code)) : [];
   if (requirementMatches.some(item => item.blockedCodes?.some(value => normalizeCourseCode(value) === code))) return { state: 'review', reason: 'Course identity needs university confirmation' };
   if (passed.has(code)) return { state: 'completed', reason: 'Successfully completed and passed' };
+  if (course.academicTerm !== undefined) {
+    const term = majorTermEligibility(code, plan, route, course.academicTerm, studentMajorCode);
+    if (term.state !== 'eligible') return term;
+  }
   if (course.sections.length === 0) return { state: 'blocked', reason: 'Not offered in the loaded semester data' };
   const req = requirementMatches.find(item => getRequirementCodes(item).some(value => normalizeCourseCode(value) === code));
   const primary = course.sections.find(section => section.type.toLowerCase() === 'lecture') ?? course.sections[0];

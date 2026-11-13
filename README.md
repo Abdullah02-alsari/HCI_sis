@@ -5,6 +5,7 @@ A responsive course planning system built with React 19, TypeScript, Vite, and T
 - Nine major study plans, ten versions, elective requirements, and AI co-op routes.
 - A single PDF/CSV/TSV/text upload on the sign-in page, applied automatically with optional corrections.
 - Green passed courses, red unavailable or blocked courses, and white eligible courses, with readable explanations.
+- Own-major courses follow their first/second/summer semester in the selected study plan. Shared subjects are exempt from this season rule; section and academic checks still apply. See [term availability policy](docs/major-term-policy.md).
 - Every account-visible current-term section, including closed/full classes, with actual seats, instructors, times, campus, and SIS requirements.
 - Compatible sections first, optional conflict filtering, keyboard/hover calendar previews, paired math sections, and required lab/tutorial checks.
 - Per-student local schedules, an 11-credit ceiling for GPA below 2 (18 otherwise), printable summaries, and calendar exports using SIS dates and Riyadh times.

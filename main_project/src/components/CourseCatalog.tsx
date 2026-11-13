@@ -4,10 +4,11 @@ import React, { useState, useMemo, useEffect } from 'react';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import { checkCoupledSectionConflict, getPairedSection } from '../utils/conflictDetector';
 import { StudyPlanView } from './StudyPlanView';
-import { studyPlans, getDefaultPlanId } from '../data/studyPlansData';
+import { studyPlans } from '../data/studyPlansData';
+import type { StudyPlan } from '../types/studyPlan';
 import type { Transcript } from '../types/transcript';
 import { getCourseEligibility, sectionAvailability } from '../utils/eligibility';
-import { getPlanPeriods, getRequirementCodes, normalizeCourseCode, resolveStudyPlanIdentities } from '../utils/studyPlan';
+import { getPlanPeriods, getRequirementCodes, normalizeCourseCode } from '../utils/studyPlan';
 import {
   Search,
   X,
@@ -44,6 +45,8 @@ interface CourseCatalogProps {
   onSelectPlan: (id: string) => void;
   planRoute: 'standard' | 'coop';
   onSelectRoute: (route: 'standard' | 'coop') => void;
+  academicPlan?: StudyPlan;
+  academicRoute: 'standard' | 'coop';
 }
 
 export type CreditSortOption = 'DEFAULT' | 'LOW_TO_HIGH' | 'HIGH_TO_LOW';
@@ -78,14 +81,10 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   pairedHoveredSectionCrn,
   activeDept: requestedDept,
   onSelectDept,
-  transcript, planId, onSelectPlan, planRoute, onSelectRoute, studentDepartment,
+  transcript, planId, onSelectPlan, planRoute, onSelectRoute, studentDepartment, academicPlan: plan, academicRoute,
 }) => {
   const [catalogMode, setCatalogMode] = useState<'catalog' | 'plan'>('plan');
   useEffect(() => { onModeChange?.(catalogMode); }, [catalogMode, onModeChange]);
-  const resolvedPlans = resolveStudyPlanIdentities(studyPlans, courses);
-  const plan = resolvedPlans.find(item => item.id === planId && (!studentDepartment || item.majorCode === studentDepartment))
-    ?? resolvedPlans.find(item => item.id === getDefaultPlanId(studentDepartment ?? ''));
-  const academicRoute = plan?.id === planId ? planRoute : 'standard';
   const [compatibleOnly, setCompatibleOnly] = useState(false);
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -179,7 +178,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
 
   if (catalogMode === 'plan') return <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
     {modeTabs}
-    <StudyPlanView transcript={transcript} planId={planId} onSelectPlan={onSelectPlan} route={planRoute} onSelectRoute={onSelectRoute} courses={courses} enrolledSections={enrolledSections} onBrowseCourse={code => {
+    <StudyPlanView academicPlan={plan} studentMajorCode={studentDepartment} academicRoute={academicRoute} transcript={transcript} planId={planId} onSelectPlan={onSelectPlan} route={planRoute} onSelectRoute={onSelectRoute} courses={courses} enrolledSections={enrolledSections} onBrowseCourse={code => {
       onSelectDept(code.split(' ')[0]);
       setFocusedCourse(code);
       setSearchQuery('');
@@ -439,7 +438,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
         ) : (
           /* 3. Cascading Display: Courses of selected department */
           filteredCourses.map((course) => {
-            const eligibility = getCourseEligibility(course, transcript, plan, academicRoute, enrolledSections);
+            const eligibility = getCourseEligibility(course, transcript, plan, academicRoute, enrolledSections, undefined, studentDepartment ?? plan?.majorCode);
             const isExpanded = !!expandedCourses[course.courseCode];
 
             // Check if any section of this course is already enrolled
@@ -517,7 +516,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     {course.sections.length === 0 && <p className="text-xs text-slate-500 p-2">Study-plan course. No sections in the current offering data.</p>}
                     {[...course.sections].sort((a, b) => Number(checkCoupledSectionConflict(a, course, enrolledSections).hasConflict || sectionAvailability(a).state !== 'eligible') - Number(checkCoupledSectionConflict(b, course, enrolledSections).hasConflict || sectionAvailability(b).state !== 'eligible')).filter(section => !compatibleOnly || enrolledSections.some(item => item.crn === section.crn) || (eligibility.state === 'eligible' && sectionAvailability(section).state === 'eligible' && !checkCoupledSectionConflict(section, course, enrolledSections).hasConflict)).map((section) => {
                       const availability = sectionAvailability(section);
-                      const sectionEligibility = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites, prerequisiteKind: section.prerequisiteKind ?? course.prerequisiteKind, enrollmentRequirements: section.enrollmentRequirements ?? course.enrollmentRequirements }, transcript, plan, academicRoute, enrolledSections);
+                      const sectionEligibility = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites, prerequisiteKind: section.prerequisiteKind ?? course.prerequisiteKind, enrollmentRequirements: section.enrollmentRequirements ?? course.enrollmentRequirements }, transcript, plan, academicRoute, enrolledSections, undefined, studentDepartment ?? plan?.majorCode);
                       const academicBlocked = sectionEligibility.state !== 'eligible';
                       const unavailable = availability.state !== 'eligible';
                       const paired = getPairedSection(section, course);

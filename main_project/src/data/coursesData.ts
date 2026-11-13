@@ -1,5 +1,6 @@
 import type { Course, CourseSection, DepartmentCode } from '../types/course';
 import { validateOfferingCatalog } from '../utils/catalogIntegrity';
+import { academicTermFromLabel } from '../utils/majorTerm';
 import { studyPlans } from './studyPlansData';
 import { mergeStudyPlanCourses, normalizeCourseCode } from '../utils/studyPlan';
 
@@ -79,6 +80,7 @@ function normalizeCourse(raw: RawCourse, fallbackDept: DepartmentCode): Course {
 const liveModules = import.meta.glob<RawCourse[]>('../../../data_Schedule/live/2621/*.json', { eager: true, import: 'default' });
 const manifests = import.meta.glob<{ complete: boolean; termLabel: string; collectedAt: string; scope: string; subjects: {code: string; courses: number; sections: number}[] }>('../../../data_Schedule/live/2621/manifest.json', { eager: true, import: 'default' });
 export const offeringSnapshot = Object.values(manifests)[0];
+export const offeringTerm = academicTermFromLabel(offeringSnapshot?.termLabel ?? '');
 const selectedModules = Object.fromEntries(Object.entries(liveModules).filter(([file]) => !file.endsWith('/manifest.json')));
 const normalizedSnapshot = Object.entries(selectedModules).flatMap(([file, list]) => Array.isArray(list) ? list.map(raw => normalizeCourse(raw, file.split('/').pop()!.replace('.json', ''))) : []);
 export const catalogIssues = validateOfferingCatalog(normalizedSnapshot, offeringSnapshot?.subjects ?? [], offeringSnapshot?.complete === true);
@@ -124,7 +126,8 @@ for (const [path, rawData] of moduleEntries) {
   }
 }
 
-const allCourses: Course[] = mergeStudyPlanCourses(Array.from(courseMap.values()), studyPlans, offeringSnapshot?.complete === true);
+const allCourses: Course[] = mergeStudyPlanCourses(Array.from(courseMap.values()), studyPlans, offeringSnapshot?.complete === true)
+  .map(course => ({ ...course, academicTerm: offeringTerm }));
 
 /**
  * Returns all normalized courses from all departments.

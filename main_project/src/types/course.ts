@@ -1,3 +1,5 @@
+import type { AcademicTerm } from './academicTerm';
+
 export type DepartmentCode =
   | 'MATH'
   | 'AI'
@@ -47,6 +49,7 @@ export interface CourseSection {
 }
 
 export interface Course {
+  academicTerm?: AcademicTerm | null;
   department: DepartmentCode | string;
   courseCode: string; // e.g. "AI 305"
   courseName: string;

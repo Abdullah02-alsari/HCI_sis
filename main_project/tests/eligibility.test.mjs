@@ -243,3 +243,61 @@ test('a saved lab becomes invalid when its required concurrent course is absent'
  assert.equal(validateSchedule(['main','lab'],context).credits,4);
  assert.ok(validateSchedule(['lab'],context).issues.some(issue=>issue.includes('EE 201')));
 });
+
+
+const {majorTermEligibility,academicTermFromLabel,periodAcademicTerm}=(await moduleFrom('utils/majorTerm')).exports;
+const realPlan=id=>JSON.parse(readFileSync(new URL(`../src/data/studyPlans/${id}.json`,import.meta.url),'utf8'));
+
+test('major courses follow first/second plan semesters for all nine supplied majors',()=>{
+ const cases=[['ee-6','EE 201','EE 202'],['ai-v2','AI 305','AI 306'],['fc-7','FC 281','FC 112'],['se-1','SE 311','SE 262'],['ae-2','AE 211','AE 212'],['ce-3','CE 201','CE 303'],['intd-4','INTD 101','INTD 102'],['bsa-5','BSA 330','BSA 201'],['ihm','HOSP 101','HOSP 192']];
+ for(const [id,first,second] of cases){
+  const plan=realPlan(id);
+  assert.equal(majorTermEligibility(first,plan,'standard','fall').state,'eligible',id+' first/fall');
+  assert.equal(majorTermEligibility(first,plan,'standard','spring').state,'blocked',id+' first/spring');
+  assert.equal(majorTermEligibility(second,plan,'standard','spring').state,'eligible',id+' second/spring');
+  assert.equal(majorTermEligibility(second,plan,'standard','fall').state,'blocked',id+' second/fall');
+ }
+});
+
+test('shared subjects and foreign-prefix courses are exempt for the actual student major',()=>{
+ const plan=realPlan('ai-v2');
+ for(const code of ['SE 262','FC 313','MATH 102','ENGL 102','CS 112','PHYS 102']) {
+  assert.equal(majorTermEligibility(code,plan,'standard','fall','AI').state,'eligible');
+  assert.equal(majorTermEligibility(code,plan,'standard','spring','AI').state,'eligible');
+ }
+ assert.equal(majorTermEligibility('SE 262',realPlan('se-1'),'standard','fall','SE').state,'blocked');
+});
+
+test('selected plan version, summer periods, co-op routes and unknown placements are respected',()=>{
+ assert.equal(majorTermEligibility('AI 407',realPlan('ai-v2'),'standard','fall').state,'blocked');
+ assert.equal(majorTermEligibility('AI 407',realPlan('ai-normal'),'standard','fall').state,'eligible');
+ assert.equal(majorTermEligibility('EE 394',realPlan('ee-6'),'standard','summer').state,'eligible');
+ assert.equal(majorTermEligibility('EE 394',realPlan('ee-6'),'standard','spring').state,'blocked');
+ assert.equal(majorTermEligibility('AI 493',realPlan('ai-v2'),'coop','spring').state,'eligible');
+ assert.equal(majorTermEligibility('AI 493',realPlan('ai-v2'),'coop','fall').state,'blocked');
+ assert.equal(majorTermEligibility('EE 404',realPlan('ee-6'),'standard','fall').state,'review');
+ assert.equal(majorTermEligibility('CS 112',undefined,'standard','fall','CS').state,'review');
+ assert.equal(majorTermEligibility('EE 201',realPlan('ee-6'),'standard',null).state,'review');
+ assert.equal(academicTermFromLabel('Acad Year 2026 - 2027 Fall'),'fall');
+ assert.equal(academicTermFromLabel('Spring Semester'),'spring');
+ assert.equal(academicTermFromLabel('Summer'),'summer');
+ assert.equal(academicTermFromLabel('unknown'),null);
+ assert.equal(academicTermFromLabel('Fall / Spring'),null);
+ assert.equal(periodAcademicTerm({id:'early-exit',label:'High diploma exit',level:6}),null);
+ assert.equal(periodAcademicTerm({id:'level-4',label:'Year 2, semester 1',level:4}),null);
+});
+
+test('term restrictions block canonical selection and saved schedules while passed courses remain completed',()=>{
+ const requirement={id:'season',code:'AI 305',title:'Machine Learning',credits:4,kind:'course',prerequisites:'MATH 204',corequisites:''};
+ const plan={majorCode:'AI',periods:[{id:'level-6',label:'Year 3, semester 2',level:6,requirements:[requirement]}]};
+ const offered={...course,academicTerm:'fall'};
+ const data={...transcript,cumulativeGpa:3};
+ const context={courses:[offered],transcript:data,plan,route:'standard',majorCode:'AI'};
+ assert.equal(getCourseEligibility(offered,data,plan).state,'blocked');
+ assert.ok(selectCanonicalSection([],'AI 305','1',context).issues.length);
+ assert.ok(validateSchedule(['1'],context).issues.length);
+ assert.equal(getCourseEligibility({...offered,academicTerm:'spring'},data,plan).state,'eligible');
+ const passed={...data,entries:[...data.entries,{courseCode:'AI 305',title:'Machine Learning',grade:'A',credits:4,outcome:'passed'}]};
+ assert.equal(getCourseEligibility(offered,passed,plan).state,'completed');
+ assert.equal(getCourseEligibility(offered,data,plan,'standard',[],undefined,'SE').state,'eligible');
+});

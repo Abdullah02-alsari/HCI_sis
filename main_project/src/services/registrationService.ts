@@ -27,7 +27,7 @@ export function validateSchedule(crns: string[], context: RegistrationContext, c
   if (limitIssue) issues.push(limitIssue);
   for (const selected of sections) {
     const { course, section } = index.get(selected.crn)!;
-    const eligibility = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites, prerequisiteKind: section.prerequisiteKind ?? course.prerequisiteKind, enrollmentRequirements: section.enrollmentRequirements ?? course.enrollmentRequirements }, context.transcript, context.plan, context.route, sections);
+    const eligibility = getCourseEligibility({ ...course, prerequisites: section.prerequisites ?? course.prerequisites, prerequisiteKind: section.prerequisiteKind ?? course.prerequisiteKind, enrollmentRequirements: section.enrollmentRequirements ?? course.enrollmentRequirements }, context.transcript, context.plan, context.route, sections, undefined, context.majorCode ?? context.plan?.majorCode);
     if (eligibility.state !== 'eligible') issues.push(`${course.courseCode}: ${eligibility.reason}`);
     const available = sectionAvailability(section);
     if (available.state !== 'eligible') issues.push(`${course.courseCode}: ${available.reason}`);

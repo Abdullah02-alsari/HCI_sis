@@ -4,6 +4,7 @@ import type { Course, EnrolledSection } from '../types/course';
 import { studyPlans } from '../data/studyPlansData';
 import { majorPrograms } from '../data/majorPrograms';
 import { getPlanPeriods, getRequiredCredits, getRequirementCodes, normalizeCourseCode, resolveStudyPlanIdentities } from '../utils/studyPlan';
+import type { StudyPlan } from '../types/studyPlan';
 import type { Transcript } from '../types/transcript';
 import { getCourseEligibility, sectionAvailability } from '../utils/eligibility';
 
@@ -16,9 +17,12 @@ interface StudyPlanViewProps {
   route: 'standard' | 'coop';
   onSelectRoute: (route: 'standard' | 'coop') => void;
   transcript: Transcript | null;
+  academicPlan?: StudyPlan;
+  academicRoute?: 'standard' | 'coop';
+  studentMajorCode?: string;
 }
 
-export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections, onBrowseCourse, route, onSelectRoute, transcript }: StudyPlanViewProps) {
+export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections, onBrowseCourse, route, onSelectRoute, transcript, academicPlan, academicRoute, studentMajorCode }: StudyPlanViewProps) {
   const [level, setLevel] = useState('all');
   const [query, setQuery] = useState('');
   const [readyOnly, setReadyOnly] = useState(false);
@@ -39,7 +43,6 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
     onSelectPlan(id);
     setLevel('all');
     setQuery('');
-    onSelectRoute('standard');
     setReadyOnly(false);
   };
 
@@ -114,7 +117,7 @@ export function StudyPlanView({ planId, onSelectPlan, courses, enrolledSections,
           const offered = codes.map(code => courseMap.get(normalizeCourseCode(code))).filter((course): course is Course => !!course && course.sections.length > 0);
           const registered = codes.some(code => enrolledCodes.has(normalizeCourseCode(code)));
           const choices = codes.map(code => courseMap.get(normalizeCourseCode(code))).filter((course): course is Course => !!course);
-          const states = choices.map(course => getCourseEligibility(course, transcript, plan, route, enrolledSections, requirement));
+          const states = choices.map(course => getCourseEligibility(course, transcript, academicPlan ?? plan, academicRoute ?? route, enrolledSections, !academicPlan || academicPlan.id === plan.id ? requirement : undefined, studentMajorCode ?? plan.majorCode));
           const status = states.find(item => item.state === 'completed') ?? states.find(item => item.state === 'eligible') ?? states[0];
           const allClosed = offered.length > 0 && offered.every(course => course.sections.every(section => sectionAvailability(section).state !== 'eligible'));
           const completed = status?.state === 'completed';

@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import type { Course, CourseSection, EnrolledSection, ConflictResult, CalendarPreviewState } from './types/course';
 import type { StudentUser } from './types/auth';
-import { getAllCourses, offeringSnapshot, catalogIssues } from './data/coursesData';
+import { getAllCourses, offeringSnapshot, offeringTerm, catalogIssues } from './data/coursesData';
 import {
   checkSectionConflict,
   getPairedSection,
@@ -16,6 +16,7 @@ import { LoginPage } from './components/LoginPage';
 import type { Transcript } from './types/transcript';
 import { isUsableTranscript } from './utils/transcript';
 import { studyPlans, getDefaultPlanId } from './data/studyPlansData';
+import { TERM_LABELS } from './utils/majorTerm';
 import { creditPolicy } from './utils/creditPolicy';
 import { selectCanonicalSection, validateSchedule } from './services/registrationService';
 import { resolveStudyPlanIdentities } from './utils/studyPlan';
@@ -52,12 +53,29 @@ export function App() {
   });
   const [planId, setPlanId] = useState(() => getDefaultPlanId(currentUser?.department ?? 'AI'));
   const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
+  const [academicSelection, setAcademicSelection] = useState(() => ({ id: getDefaultPlanId(currentUser?.department ?? 'AI'), route: 'standard' as 'standard' | 'coop' }));
   const transcript = currentUser ? transcripts[currentUser.id] ?? null : null;
   const resolvedPlans = resolveStudyPlanIdentities(studyPlans, getAllCourses());
-  const browsedPlan = resolvedPlans.find(plan => plan.id === planId);
-  const selectedPlan = browsedPlan?.majorCode === currentUser?.department ? browsedPlan
-    : resolvedPlans.find(plan => plan.id === getDefaultPlanId(currentUser?.department ?? ''));
-  const academicRoute = selectedPlan?.id === planId ? planRoute : 'standard';
+  const selectedPlan = resolvedPlans.find(plan => plan.id === academicSelection.id && plan.majorCode === currentUser?.department);
+  const academicRoute = academicSelection.route;
+  const selectPlan = (id: string) => {
+    const next = resolvedPlans.find(plan => plan.id === id);
+    const previous = resolvedPlans.find(plan => plan.id === planId);
+    if (next?.majorCode === currentUser?.department) {
+      if (previous?.majorCode !== currentUser?.department) {
+        setPlanId(academicSelection.id);
+        setPlanRoute(academicSelection.route);
+        return;
+      }
+      setAcademicSelection({ id, route: 'standard' });
+    }
+    setPlanId(id);
+    setPlanRoute('standard');
+  };
+  const selectRoute = (route: 'standard' | 'coop') => {
+    setPlanRoute(route);
+    if (planId === academicSelection.id) setAcademicSelection({ id: planId, route });
+  };
   const policy = creditPolicy(transcript);
   const MAX_CREDITS = policy.maxCredits ?? 0;
   const [loadIssues, setLoadIssues] = useState<string[]>([]);
@@ -118,6 +136,7 @@ export function App() {
     if (uploaded) updateTranscript(uploaded, user.id);
     setPlanId(getDefaultPlanId(user.department));
     setPlanRoute('standard');
+    setAcademicSelection({ id: getDefaultPlanId(user.department), route: 'standard' });
     setCurrentUser(user);
     setEnrolledSections([]);
     setPreview(null);
@@ -290,6 +309,7 @@ export function App() {
       <div className="max-w-[1720px] w-full mx-auto px-4 pt-3 space-y-3">
         <p className="text-[11px] text-slate-500">{!catalogIssues.length && offeringSnapshot?.complete ? `${offeringSnapshot.termLabel} · SIS snapshot ${new Date(offeringSnapshot.collectedAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Riyadh' })} · ${offeringSnapshot.scope}. Seat counts may change.` : 'Verified semester offerings unavailable; only study-plan requirements are shown.'}</p>
         <div className="flex flex-wrap gap-3 items-center text-xs"><span className="text-emerald-800">● Passed</span><span className="text-red-700">● Unavailable / requirements missing</span><span className="border rounded px-2 py-1 bg-white">Eligible</span></div>
+        {offeringTerm && <p dir="rtl" className="text-xs text-slate-600">الفصل الحالي: {TERM_LABELS[offeringTerm]}. مواد تخصصك متاحة فقط في فصلها المحدد بالخطة؛ المواد المشتركة حسب الشعب المعروضة.</p>}
         {transcript?.cumulativeGpa !== undefined && <p className="text-xs text-slate-600">GPA: {transcript.cumulativeGpa} · {transcript.gpaSource === 'transcript' ? 'Read from transcript' : 'Student-provided'}</p>}
         {policy.maxCredits === 11 && <p dir="rtl" className="text-sm text-amber-900 font-semibold">{policy.reason}</p>}
         {!transcript?.confirmed && <p className="text-xs text-slate-600">Browsing without a transcript. Sign out and upload on the sign-in page to check your eligibility.</p>}
@@ -326,9 +346,11 @@ export function App() {
             studentDepartment={currentUser.department}
             transcript={transcript}
             planId={planId}
-            onSelectPlan={setPlanId}
+            onSelectPlan={selectPlan}
             planRoute={planRoute}
-            onSelectRoute={setPlanRoute}
+            onSelectRoute={selectRoute}
+            academicPlan={selectedPlan}
+            academicRoute={academicRoute}
             courses={courses}
             enrolledSections={enrolledSections}
             onSelectSection={handleSelectSection}
