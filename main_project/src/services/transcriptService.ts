@@ -1,4 +1,4 @@
-import type { StudentTranscript, TranscriptCourse, CoursePlanStatus } from '../types/transcript';
+import type { StudentTranscript, TranscriptCourse, TranscriptTerm, CoursePlanStatus, Transcript } from '../types/transcript';
 import type { Course, EnrolledSection } from '../types/course';
 import { normalizeCourseCode } from '../utils/studyPlan';
 
@@ -855,6 +855,61 @@ export const transcriptService = {
     } catch (e) {
       console.warn('Failed saving transcript to storage', e);
     }
+  },
+
+  /**
+   * Converts an uploaded official Transcript (PDF/CSV) into a full StudentTranscript record.
+   */
+  applyUploadedTranscript(
+    uploaded: Transcript,
+    studentId?: string,
+    department?: string,
+    studentName?: string
+  ): StudentTranscript {
+    const passedEntries = uploaded.entries.filter(e => e.outcome === 'passed');
+    const totalCredits = passedEntries.reduce((sum, e) => sum + (e.credits || 3), 0);
+    const finalId = uploaded.studentId || studentId || '4211780';
+    const finalDept = (uploaded.majorCode || department || 'AI').toUpperCase();
+    const finalName = studentName || `Student ${finalId}`;
+
+    const courses: TranscriptCourse[] = uploaded.entries.map(e => ({
+      courseCode: e.courseCode,
+      courseTitle: e.title || e.courseCode,
+      credits: e.credits || 3,
+      grade: (e.grade as any) || (e.outcome === 'passed' ? 'A' : 'F'),
+      points: e.outcome === 'passed' ? 4.0 : 0.0,
+      term: 'Official Academic History',
+      status: e.outcome === 'passed' ? 'Passed' : e.outcome === 'in-progress' ? 'In Progress' : 'Failed',
+    }));
+
+    const term: TranscriptTerm = {
+      termId: 'official-term-1',
+      termName: 'Official Academic Records (UPM SIS)',
+      academicYear: 'Prior Academic Terms',
+      level: 1,
+      termGpa: uploaded.cumulativeGpa ?? 3.5,
+      termCreditsEarned: totalCredits,
+      courses,
+    };
+
+    const gpa = uploaded.cumulativeGpa ?? 3.5;
+
+    const studentTrans: StudentTranscript = {
+      studentId: finalId,
+      studentName: finalName,
+      major: uploaded.programName || `B.S. in ${finalDept}`,
+      department: finalDept,
+      college: 'College of Computer and Cyber Sciences',
+      degree: uploaded.programName || `B.S. in ${finalDept}`,
+      admitTerm: 'Fall 2023-2024',
+      academicStanding: gpa < 2.0 ? 'Academic Probation' : 'Good Standing',
+      cumulativeGpa: gpa,
+      totalCreditsEarned: totalCredits,
+      terms: [term],
+    };
+
+    this.saveTranscript(studentTrans);
+    return studentTrans;
   },
 
   /**

@@ -45,6 +45,22 @@ export interface TranscriptEntry {
   outcome: CourseOutcome;
 }
 
+export interface Transcript {
+  entries: TranscriptEntry[];
+  sourceName: string;
+  confirmed: boolean;
+  cumulativeGpa?: number;
+  gpaSource?: 'transcript' | 'student';
+  studentId?: string;
+  studentIdConflict?: boolean;
+  metadataWarning?: string;
+  programName?: string;
+  majorCode?: string;
+  majorConflict?: boolean;
+  importWarnings?: string[];
+  parserVersion?: number;
+}
+
 export interface Eligibility {
   state: 'completed' | 'eligible' | 'blocked' | 'review';
   reason: string;
