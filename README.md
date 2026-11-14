@@ -82,9 +82,15 @@ npm run dev
 
 # Or start with network access enabled
 npm run dev -- --host
+
+# Run unit tests
+npm test
+
+# Build for production
+npm run build
 ```
 
-Open [http://localhost:5173/](http://localhost:5173/) in your browser.
+Open [http://localhost:5000/](http://localhost:5000/) in your browser.
 
 ---
 
