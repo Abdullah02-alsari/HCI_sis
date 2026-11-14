@@ -109,4 +109,5 @@ scripts/inspect_other_team.py
 scripts/other_team_bundle.js
 scripts/sanitize_codebase.py
 scripts/update_login_page.py
+assimnts/
 
