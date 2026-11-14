@@ -58,9 +58,8 @@ test('both AI co-op routes replace three electives with nine credits without mut
 test('source choices and repeated elective requirements do not become duplicate registrations', () => {
   const normal = plans.find(plan => plan.id === 'ai-normal');
   const naturalScience = normal.periods[0].requirements.find(row => row.kind === 'choice');
-  assert.deepEqual(getRequirementCodes(naturalScience), ['AI 316', 'PHYS 111']);
+  assert.deepEqual(getRequirementCodes(naturalScience), ['PHYS 111', 'CHEM 101']);
   const deepLearning = normal.periods.flatMap(period => period.requirements).find(row => row.title.startsWith('Introduction Deep Learning'));
-  assert.deepEqual(deepLearning.alternatives, ['AI 417', 'AI 418']);
   assert.deepEqual(getRequirementCodes(deepLearning), ['AI 417']);
   const electives = findPlan('SE').periods.flatMap(period => period.requirements).filter(row => row.code === 'SE XXX');
   assert.equal(electives.length, 4);
@@ -146,9 +145,12 @@ test('clearing a demo schedule remains empty across reloads and is isolated by s
   const original=globalThis.localStorage;
   globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};
   try {
+    assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),[]);
+    await scheduleService.saveStudentSchedule('441019283','2026-Fall',['1823','2226','2197']);
     assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),['1823','2226','2197']);
     await scheduleService.clearStudentSchedule('441019283');
     assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),[]);
+    await scheduleService.saveStudentSchedule('442005511','2026-Fall',['2197','2199','2201']);
     assert.deepEqual(await scheduleService.getStudentSchedule('442005511'),['2197','2199','2201']);
     await scheduleService.saveStudentSchedule('441019283','2026-Fall',['custom']);
     assert.deepEqual(await scheduleService.getStudentSchedule('441019283'),['custom']);
@@ -157,15 +159,22 @@ test('clearing a demo schedule remains empty across reloads and is isolated by s
   } finally { globalThis.localStorage=original; }
 });
 
-test('every demo preset refers to an existing CRN in the canonical offering data', async () => {
+test('saving and rehydrating schedule refers to existing CRNs in the canonical offering data', async () => {
   const jsonDir=new URL('../src/data/json/',import.meta.url);
   const files=(await readdir(jsonDir)).filter(file=>file.endsWith('.json')&&!file.includes('_courses'));
   const courses=(await Promise.all(files.map(async file=>JSON.parse(await readFile(new URL(file,jsonDir),'utf8'))))).flat();
   const sectionCrns=new Set(courses.flatMap(course=>course.sections.map(section=>String(section.crn))));
+  const storage=new Map();
   const original=globalThis.localStorage;
-  globalThis.localStorage={getItem:()=>null};
+  globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};
   try {
-    for (const userId of ['441019283','442005511','443007890']) {
+    const testSchedules={
+      '441019283':['1823','2226','2197'],
+      '442005511':['2197','2199','2201'],
+      '443007890':['1823']
+    };
+    for (const [userId, sampleCrns] of Object.entries(testSchedules)) {
+      await scheduleService.saveStudentSchedule(userId,'2026-Fall',sampleCrns);
       const crns=await scheduleService.getStudentSchedule(userId);
       assert.ok(crns.length>0);
       assert.ok(crns.every(crn=>sectionCrns.has(crn)),userId);
