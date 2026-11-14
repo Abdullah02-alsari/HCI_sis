@@ -49,7 +49,9 @@ export interface Transcript {
   entries: TranscriptEntry[];
   sourceName: string;
   confirmed: boolean;
+  studentName?: string;
   cumulativeGpa?: number;
+  totalEarnedCredits?: number;
   gpaSource?: 'transcript' | 'student';
   studentId?: string;
   studentIdConflict?: boolean;

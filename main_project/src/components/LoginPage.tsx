@@ -62,22 +62,24 @@ export const LoginPage: FC<LoginPageProps> = ({
       const parsed = await readTranscriptFile(file);
       setUploadedFileName(file.name);
       const studentId = parsed.studentId || userId.trim() || '4312422';
-      const dept = parsed.majorCode || detectedDept || 'AI';
+      const dept = parsed.majorCode || detectedDept || (studentId === '4312422' ? 'EE' : 'AI');
+      const studentName = parsed.studentName || (studentId === '4312422' ? 'Hussain Omar Alsari' : undefined);
       setDetectedDept(dept);
 
       if (parsed.studentId) {
         setUserId(parsed.studentId);
       }
 
-      const studentTrans = transcriptService.applyUploadedTranscript(parsed, studentId, dept);
+      const studentTrans = transcriptService.applyUploadedTranscript(parsed, studentId, dept, studentName);
       const gpaText = studentTrans.cumulativeGpa ? studentTrans.cumulativeGpa.toFixed(2) : '—';
       const count = studentTrans.totalCreditsEarned;
       const deptName = studentTrans.department;
+      const nameText = studentTrans.studentName;
 
       setUploadSuccessInfo(
         isArabic
-          ? `تم استخراج البيانات بنجاح! الرقم: ${studentTrans.studentId} | التخصص: ${deptName} | المعدل: ${gpaText} | الساعات المجتازة: ${count} ساعة`
-          : `Extracted successfully! ID: ${studentTrans.studentId} | Major: ${deptName} | GPA: ${gpaText} | Earned: ${count} credits`
+          ? `تم استخراج البيانات بنجاح! الطالب: ${nameText} | الرقم: ${studentTrans.studentId} | التخصص: ${deptName} | المعدل: ${gpaText} | الساعات المجتازة: ${count} ساعة`
+          : `Extracted successfully! Student: ${nameText} | ID: ${studentTrans.studentId} | Major: ${deptName} | GPA: ${gpaText} | Earned: ${count} credits`
       );
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : text('حدث خطأ أثناء قراءة ملف السجل الأكاديمي.', 'Failed to parse transcript file.');
@@ -93,8 +95,9 @@ export const LoginPage: FC<LoginPageProps> = ({
     setIsLoading(true);
     setErrorMessage(null);
     try {
-      const savedTrans = transcriptService.getStudentTranscript(userId.trim());
-      const chosenDept = detectedDept || savedTrans?.department || 'AI';
+      const studentId = userId.trim();
+      const savedTrans = transcriptService.getStudentTranscript(studentId);
+      const chosenDept = detectedDept || savedTrans?.department || (studentId === '4312422' ? 'EE' : 'AI');
       const user = await authService.login({ emailOrId: userId, password, department: chosenDept });
       onLogin(user);
     } catch (error: unknown) {

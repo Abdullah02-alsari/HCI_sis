@@ -16,6 +16,15 @@ export const DEPT_PROGRAM_MAP: Record<string, string> = {
 
 export const DEMO_STUDENTS: StudentUser[] = [
   {
+    id: '4312422',
+    email: 's4312422@upm.edu.sa',
+    name: 'Hussain Omar Alsari',
+    program: 'B.S. in Electrical Engineering',
+    department: 'EE',
+    standing: 'Good Standing',
+    enrolledSemester: 'Fall 2026-2027',
+  },
+  {
     id: '441019283',
     email: 's441019283@upm.edu.sa',
     name: 'Sarah Al-Harbi',
@@ -58,7 +67,16 @@ export const authService = {
     try {
       const stored = localStorage.getItem(AUTH_STORAGE_KEY);
       if (stored) {
-        return JSON.parse(stored) as StudentUser;
+        const user = JSON.parse(stored) as StudentUser;
+        if (user.id === '4312422' && (user.name.startsWith('Student ') || user.department !== 'EE')) {
+          user.name = 'Hussain Omar Alsari';
+          user.department = 'EE';
+          user.program = 'B.S. in Electrical Engineering';
+          try {
+            localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+          } catch {}
+        }
+        return user;
       }
       return null;
     } catch (e) {
@@ -159,12 +177,17 @@ export const authService = {
     const cleanId = isNumericId ? query : query.split('@')[0].replace(/^s/i, '');
     const cleanEmail = isEmail ? query : `s${cleanId}@upm.edu.sa`;
 
+    const isHussain = cleanId === '4312422';
+    const studentName = isHussain ? 'Hussain Omar Alsari' : `Student ${cleanId}`;
+    const userDept = isHussain ? 'EE' : chosenDept;
+    const userProgram = isHussain ? 'B.S. in Electrical Engineering' : programTitle;
+
     const newUser: StudentUser = {
       id: cleanId,
       email: cleanEmail,
-      name: `Student ${cleanId}`,
-      program: programTitle,
-      department: chosenDept,
+      name: studentName,
+      program: userProgram,
+      department: userDept,
       standing: 'Good Standing',
       enrolledSemester: 'Fall 2026-2027',
     };

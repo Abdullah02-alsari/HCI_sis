@@ -53,12 +53,41 @@ function result(grade: string): TranscriptEntry['outcome'] {
 /** Read known columns in either order. Unsupported rows stay unknown instead of becoming passed. */
 export function parseTranscriptRows(raw: string): { entries: TranscriptEntry[]; warnings: string[] } {
   const text = normalizeTranscriptText(raw);
-  const lines = text.split('\n');
+  const rawLines = text.split('\n');
+
+  // Pre-process lines: merge multi-line course rows where course title wrapped into subsequent lines before credits and grade
+  const codeStartPattern = /^\s*([A-Z]{2,6}\s*[- ]?\s*\d{3}[A-Z]?)(?=[\s,;|]|$)/i;
+  const lines: string[] = [];
+  let lineIdx = 0;
+  while (lineIdx < rawLines.length) {
+    let line = rawLines[lineIdx].trim();
+    if (codeStartPattern.test(line)) {
+      while (lineIdx + 1 < rawLines.length) {
+        const next = rawLines[lineIdx + 1].trim();
+        if (
+          !next ||
+          codeStartPattern.test(next) ||
+          /^(?:Sem GPA|Cum GPA|Acad Year|End of|Beginning of|College:|Degree:|Major:|Total Credits|Total Earned|Cumulative GPA)/i.test(next)
+        ) {
+          break;
+        }
+        line += ' ' + next;
+        lineIdx++;
+        const tokens = line.split(/\s+/);
+        if (tokens.some(t => gradePattern.test(t))) {
+          break;
+        }
+      }
+    }
+    lines.push(line);
+    lineIdx++;
+  }
+
   const delimiter = ['\t', ',', ';', '|'].find(separator => lines.some(line => {
     const roles = line.split(separator).map(headerRole);
     return roles.includes('grade') && (roles.includes('code') || roles.includes('subject'));
   })) ?? (text.includes('\t') ? '\t' : text.includes(',') ? ',' : null);
-  const rows = delimiter ? delimitedRows(text, delimiter) : lines.map(line => line.trim().split(/\s{2,}/));
+  const rows = delimiter ? delimitedRows(lines.join('\n'), delimiter) : lines.map(line => line.trim().split(/\s{2,}/));
   let columns: string[] | null = null;
   const entries: TranscriptEntry[] = []; const warnings: string[] = [];
   for (const cells of rows) {
@@ -96,10 +125,24 @@ export function parseTranscriptRows(raw: string): { entries: TranscriptEntry[]; 
     const suffix = gradeIndex >= 0 ? tokens.slice(gradeIndex + 1) : [];
     const clear = gradeIndex >= 0 && suffix.length <= 1 && suffix.every(value => /^\d+(?:\.\d+)?$/.test(value))
       && !/[A-Z]{2,6}\s*\d{3}/i.test(tokens.join(' '));
-    const grade = clear ? tokens[gradeIndex].toUpperCase() : '';
-    const creditIndex = clear ? gradeIndex - 1 : -1;
-    entries.push({ courseCode: code, title: tokens.slice(0, creditIndex >= 0 ? creditIndex : tokens.length).join(' '), grade,
-      credits: creditIndex >= 0 && Number(tokens[creditIndex]) <= 30 ? Number(tokens[creditIndex]) : null, outcome: result(grade) });
+    let grade = clear ? tokens[gradeIndex].toUpperCase() : '';
+    let creditIndex = clear ? gradeIndex - 1 : -1;
+    let outcome = result(grade);
+
+    // Support in-progress courses with zero points/no grade (e.g. current semester offerings)
+    if (!clear && tokens.length >= 2 && numeric.test(tokens[tokens.length - 2]) && tokens[tokens.length - 1] === '0.00') {
+      grade = 'IP';
+      creditIndex = tokens.length - 2;
+      outcome = 'in-progress';
+    }
+
+    entries.push({
+      courseCode: code,
+      title: tokens.slice(0, creditIndex >= 0 ? creditIndex : tokens.length).join(' '),
+      grade,
+      credits: creditIndex >= 0 && Number(tokens[creditIndex]) <= 30 ? Number(tokens[creditIndex]) : null,
+      outcome,
+    });
   }
   const unknown = entries.filter(entry => entry.outcome === 'unknown').length;
   if (unknown) warnings.push(`${unknown} course result(s) could not be read confidently and do not count as passed.`);
