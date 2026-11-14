@@ -35,3 +35,17 @@ export interface StudentTranscript {
 }
 
 export type CoursePlanStatus = 'completed' | 'enrolled' | 'available' | 'not-offered';
+
+export type CourseOutcome = 'passed' | 'failed' | 'in-progress' | 'withdrawn' | 'unknown';
+export interface TranscriptEntry {
+  courseCode: string;
+  title: string;
+  grade: string;
+  credits: number | null;
+  outcome: CourseOutcome;
+}
+
+export interface Eligibility {
+  state: 'completed' | 'eligible' | 'blocked' | 'review';
+  reason: string;
+}

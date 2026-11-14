@@ -20,7 +20,8 @@ import { TranscriptModal } from './components/TranscriptModal';
 import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
 import { OverridePetitionModal } from './components/OverridePetitionModal';
 import { transcriptService } from './services/transcriptService';
-import { getDefaultPlanId } from './data/studyPlansData';
+import { studyPlans, getDefaultPlanId } from './data/studyPlansData';
+import { loadPlanSelection, savePlanSelection } from './services/planPreference';
 import type { StudentTranscript } from './types/transcript';
 import { creditPolicy, creditLimitIssue } from './utils/creditPolicy';
 import {
@@ -76,8 +77,24 @@ export function App() {
     courseTitle: 'Human-Computer Interaction',
     crn: '10842',
   });
-  const [planId, setPlanId] = useState<string>(() => getDefaultPlanId(currentUser?.department || 'AI'));
-  const [planRoute, setPlanRoute] = useState<'standard' | 'coop'>('standard');
+  const [academicSelection, setAcademicSelection] = useState(() =>
+    loadPlanSelection(currentUser, studyPlans, getDefaultPlanId(currentUser?.department || 'AI'))
+  );
+  const planId = academicSelection.id;
+  const planRoute = academicSelection.route;
+
+  const handleSelectPlan = (id: string) => {
+    const updated = { ...academicSelection, id };
+    setAcademicSelection(updated);
+    if (currentUser) savePlanSelection(currentUser, updated);
+  };
+
+  const handleSelectRoute = (route: 'standard' | 'coop') => {
+    const updated = { ...academicSelection, route };
+    setAcademicSelection(updated);
+    if (currentUser) savePlanSelection(currentUser, updated);
+  };
+
   const [studentTranscript, setStudentTranscript] = useState<StudentTranscript | null>(() => {
     return currentUser
       ? transcriptService.getStudentTranscript(currentUser.id, currentUser.department, currentUser.name)
@@ -190,7 +207,8 @@ export function App() {
     const trans = transcriptService.getStudentTranscript(user.id, user.department, user.name);
     setStudentTranscript(trans);
     setActiveDept(user.department || 'AI');
-    setPlanId(getDefaultPlanId(user.department));
+    const selection = loadPlanSelection(user, studyPlans, getDefaultPlanId(user.department));
+    setAcademicSelection(selection);
     setPreview(null);
     showToast(`Signed in as ${user.name} (${user.id}) · ${user.program}`, 'success');
 
@@ -547,9 +565,9 @@ export function App() {
           <FullStudyPlanView
             language={language}
             planId={planId}
-            onSelectPlan={setPlanId}
+            onSelectPlan={handleSelectPlan}
             route={planRoute}
-            onSelectRoute={setPlanRoute}
+            onSelectRoute={handleSelectRoute}
             courses={courses}
             enrolledSections={enrolledSections}
             transcript={studentTranscript}
