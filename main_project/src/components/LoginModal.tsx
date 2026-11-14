@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { StudentUser } from '../types/auth';
-import { authService, DEMO_STUDENTS } from '../services/authService';
+import { authService } from '../services/authService';
 import {
   X,
   Lock,
@@ -11,7 +11,6 @@ import {
   AlertCircle,
   UserCheck,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 
 interface LoginModalProps {
@@ -56,25 +55,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         setErrorMessage(err.message);
       } else {
         setErrorMessage('Failed to sign in. Please verify your credentials.');
-      }
-    }
-  };
-
-  const handleSelectDemo = async (demo: StudentUser) => {
-    setEmailOrId(demo.email);
-    setPassword('demopass123');
-    setIsLoading(true);
-    setErrorMessage(null);
-
-    try {
-      const user = await authService.login({ emailOrId: demo.email, password: 'demopass123', department: demo.department });
-      setIsLoading(false);
-      onLoginSuccess(user);
-      onClose();
-    } catch (err: unknown) {
-      setIsLoading(false);
-      if (err instanceof Error) {
-        setErrorMessage(err.message);
       }
     }
   };
@@ -157,9 +137,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 <label className="block text-xs font-bold text-slate-700 tracking-wide">
                   Password
                 </label>
-                <span className="text-[10px] text-slate-400 italic">
-                  (Demo accepts any password)
-                </span>
               </div>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -204,69 +181,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               )}
             </button>
           </form>
-
-          {/* Quick 1-Click Demo Profiles */}
-          <div className="pt-2 border-t border-slate-200">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>1-Click Demo Profiles (Testing):</span>
-            </div>
-
-            <div className="space-y-1.5">
-              {DEMO_STUDENTS.map((demo) => {
-                const isCurrent = currentUser?.id === demo.id;
-                const transcriptDetails = demo.id === '441019283'
-                  ? { credits: 67, gpa: 3.84, level: 5 }
-                  : demo.id === '442005511'
-                  ? { credits: 52, gpa: 3.91, level: 4 }
-                  : { credits: 35, gpa: 3.68, level: 3 };
-
-                return (
-                  <button
-                    key={demo.id}
-                    type="button"
-                    onClick={() => handleSelectDemo(demo)}
-                    disabled={isLoading}
-                    className={`w-full text-left p-2.5 rounded-lg border transition-all flex items-center justify-between gap-3 text-xs cursor-pointer ${
-                      isCurrent
-                        ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold'
-                        : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="font-bold text-slate-900 truncate">
-                        {demo.name}{' '}
-                        <span className="text-[10px] font-mono text-slate-500 font-normal">
-                          ({demo.id})
-                        </span>
-                      </div>
-                      <div className="text-[10px] text-slate-500 truncate flex items-center gap-1.5 mt-0.5">
-                        <span>{demo.department} Major</span>
-                        <span>•</span>
-                        <span className="font-mono text-amber-800 font-bold bg-amber-100/80 px-1 rounded">
-                          GPA {transcriptDetails.gpa.toFixed(2)}
-                        </span>
-                        <span>•</span>
-                        <span className="text-emerald-700 font-semibold">
-                          {transcriptDetails.credits} Cr Completed
-                        </span>
-                      </div>
-                    </div>
-
-                    {isCurrent ? (
-                      <span className="text-[10px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded-full shrink-0">
-                        Active
-                      </span>
-                    ) : (
-                      <span className="text-[10px] text-slate-500 hover:text-emerald-700 font-semibold underline shrink-0">
-                        Switch
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
 
         {/* Modal Footer */}

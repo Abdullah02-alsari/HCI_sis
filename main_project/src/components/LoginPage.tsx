@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FC } from 'react';
 import type { StudentUser } from '../types/auth';
-import { authService, DEMO_STUDENTS } from '../services/authService';
+import { authService } from '../services/authService';
 import { transcriptService } from '../services/transcriptService';
 import { readTranscriptFile } from '../services/transcriptFile';
 import {
@@ -99,19 +99,6 @@ export const LoginPage: FC<LoginPageProps> = ({
       onLogin(user);
     } catch (error: unknown) {
       setErrorMessage(error instanceof Error ? error.message : text('تعذر تسجيل الدخول. تحقق من بياناتك.', 'Sign in failed. Check your credentials.'));
-    } finally { setIsLoading(false); }
-  };
-
-  const signInDemo = async (demo = DEMO_STUDENTS[0]) => {
-    setUserId(demo.id);
-    setPassword('demopass123');
-    setIsLoading(true);
-    setErrorMessage(null);
-    try {
-      const user = await authService.login({ emailOrId: demo.id, password: 'demopass123', department: demo.department });
-      onLogin(user);
-    } catch (error: unknown) {
-      setErrorMessage(error instanceof Error ? error.message : text('تعذر تسجيل الدخول.', 'Sign in failed.'));
     } finally { setIsLoading(false); }
   };
 
@@ -233,16 +220,6 @@ export const LoginPage: FC<LoginPageProps> = ({
               <div className="upm-login-input"><Lock size={18} aria-hidden="true" /><input id="upm-password" type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder={text('أدخل كلمة المرور', 'Enter your password')} autoComplete="current-password" aria-label={text('كلمة المرور', 'Password')} disabled={isLoading} required /><button type="button" aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'} title={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(v => !v)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>
               <button className="upm-login-submit" type="submit" disabled={isLoading}>{isLoading ? <><Loader2 size={17} className="animate-spin" /> {text('جارٍ تسجيل الدخول', 'Signing in')}</> : <>{text('دخول إلى بوابة الطالب', 'Sign in to student portal')} <ArrowLeft size={17} /></>}</button>
             </form>
-            <div className="upm-demo-title"><i /><span>{text('أو جرّب الدخول بحساب تجريبي', 'Or use a demo student account')}</span><i /></div>
-            <div className="upm-demo-list">
-              {DEMO_STUDENTS.map((demo, index) => (
-                <button type="button" key={demo.id} onClick={() => signInDemo(demo)} disabled={isLoading} className="upm-demo-row" aria-label={index === 0 ? `Quick Demo Sign In (${demo.id})` : undefined}>
-                  <span className="upm-demo-avatar">{demo.name.split(' ').map(part => part[0]).slice(0, 2).join('')}</span>
-                  <span className="upm-demo-info"><b>{demo.name}</b><small>{demo.department} · {demo.id}</small></span>
-                  <span className="upm-demo-enter">{text('اختيار الحساب', 'Use account')} <ArrowLeft size={15} /></span>
-                </button>
-              ))}
-            </div>
             <p className="upm-login-help">{text('هل نسيت كلمة المرور؟', 'Forgot your password?')} <button type="button" onClick={() => window.alert(text('لإعادة تعيين كلمة المرور، يرجى التواصل مع الدعم الفني على helpdesk@upm.edu.sa.', 'To reset your password, contact the IT helpdesk at helpdesk@upm.edu.sa.'))}>{text('تواصل مع الدعم الفني', 'Contact IT support')}</button></p>
           </div>
           <p className="upm-login-footer">{text('© جامعة الأمير مقرن بن عبد العزيز', '© University of Prince Mugrin')} · 2026–2027</p>

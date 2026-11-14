@@ -29,7 +29,6 @@ import {
   AlertCircle,
   CheckCircle,
   CheckCircle2,
-  RotateCcw,
   Sparkles,
   Users,
   BookOpen,
@@ -115,54 +114,6 @@ export function App() {
   // All courses loaded from centralized data layer for catalog
   const courses = useMemo(() => {
     return getAllCourses();
-  }, []);
-
-  // Initial demo schedule to showcase visual parity immediately
-  const initialEnrolled: EnrolledSection[] = useMemo(() => {
-    const all = getAllCourses();
-    const enrolled: EnrolledSection[] = [];
-
-    // Add AI 305 (Lecture + Lab)
-    const ai305 = all.find(c => c.courseCode === 'AI 305');
-    if (ai305) {
-      const lec = ai305.sections.find(s => s.section.startsWith('L01'));
-      if (lec) {
-        enrolled.push({
-          ...lec,
-          courseCode: ai305.courseCode,
-          courseName: ai305.courseName,
-          credits: ai305.credits,
-          department: ai305.department,
-        });
-      }
-      const lab = ai305.sections.find(s => s.section.startsWith('LB01'));
-      if (lab) {
-        enrolled.push({
-          ...lab,
-          courseCode: ai305.courseCode,
-          courseName: ai305.courseName,
-          credits: ai305.credits,
-          department: ai305.department,
-        });
-      }
-    }
-
-    // Add SE 311 (Lecture)
-    const se311 = all.find(c => c.courseCode === 'SE 311');
-    if (se311) {
-      const lec = se311.sections[0];
-      if (lec) {
-        enrolled.push({
-          ...lec,
-          courseCode: se311.courseCode,
-          courseName: se311.courseName,
-          credits: se311.credits,
-          department: se311.department,
-        });
-      }
-    }
-
-    return enrolled;
   }, []);
 
   const [enrolledSections, setEnrolledSections] = useState<EnrolledSection[]>([]);
@@ -359,16 +310,6 @@ export function App() {
     }
   };
 
-  // Reset to initial demo schedule
-  const handleResetDemo = () => {
-    setEnrolledSections(initialEnrolled);
-    if (currentUser) {
-      scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', initialEnrolled.map(s => s.crn))
-        .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
-    }
-    showToast('Reset to demo schedule', 'info');
-  };
-
   // Handle successful schedule confirmation submission
   const handleConfirmSuccess = () => {
     showToast(
@@ -445,8 +386,7 @@ export function App() {
               )}
             </div>
             <div className="flex items-center gap-1.5">
-              <button type="button" onClick={handleResetDemo} className="rounded border border-slate-200 px-2 py-1 text-[9px] text-slate-600"><RotateCcw className="inline h-3 w-3" /> {language === 'ar' ? 'إعادة' : 'Reset'}</button>
-              <button type="button" onClick={handleClearAll} className="rounded border border-slate-200 px-2 py-1 text-[9px] text-slate-600">{language === 'ar' ? 'مسح الكل' : 'Clear all'}</button>
+              <button type="button" onClick={handleClearAll} className="rounded border border-slate-200 px-2 py-1 text-[9px] text-slate-600 cursor-pointer hover:bg-slate-50">{language === 'ar' ? 'مسح الكل' : 'Clear all'}</button>
               <button type="button" onClick={() => setIsConfirmModalOpen(true)} disabled={!enrolledSections.length} className="rounded bg-[#00a69c] px-2.5 py-1 text-[9px] font-bold text-white disabled:opacity-50"><CheckCircle2 className="inline h-3 w-3" /> {language === 'ar' ? 'تأكيد التسجيل' : 'Confirm registration'}</button>
             </div>
           </div>
