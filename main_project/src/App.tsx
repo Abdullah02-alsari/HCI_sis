@@ -19,6 +19,9 @@ import { FullStudyPlanView } from './components/FullStudyPlanView';
 import { TranscriptModal } from './components/TranscriptModal';
 import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
 import { OverridePetitionModal } from './components/OverridePetitionModal';
+import { VoiceControlTrigger } from './components/VoiceControlTrigger';
+import { AiCharacterStudio } from './components/AiCharacterStudio';
+import type { VoiceAgentAppContext } from './services/voiceAgentEngine';
 import { transcriptService } from './services/transcriptService';
 import { studyPlans, getDefaultPlanId } from './data/studyPlansData';
 import { loadPlanSelection, savePlanSelection } from './services/planPreference';
@@ -39,6 +42,7 @@ import {
   ChevronRight,
   Moon,
   Sun,
+  Bot,
 } from 'lucide-react';
 
 export function App() {
@@ -63,7 +67,8 @@ export function App() {
   // Application view mode: 'schedule' (timetable + catalog) or 'plan' (full degree study plan)
   const [activeTab, setActiveTab] = useState<'schedule' | 'plan'>('schedule');
   const [isTranscriptModalOpen, setIsTranscriptModalOpen] = useState(false);
-    const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState(false);
+  const [isAiAdvisorOpen, setIsAiAdvisorOpen] = useState(false);
+  const [isVoiceAgentOpen, setIsVoiceAgentOpen] = useState(false);
   const [mobileScheduleTab, setMobileScheduleTab] = useState<'catalog' | 'schedule'>('catalog');
   const [overridePetitionData, setOverridePetitionData] = useState<{
     isOpen: boolean;
@@ -110,6 +115,18 @@ export function App() {
       // The theme still applies for this session when browser storage is unavailable.
     }
   }, [darkTheme]);
+
+  // Global Keyboard Shortcuts: Alt+V toggles Voice AI Agent Studio
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && (e.key === 'v' || e.key === 'V')) {
+        e.preventDefault();
+        setIsVoiceAgentOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // All courses loaded from centralized data layer for catalog
   const courses = useMemo(() => {
@@ -211,92 +228,98 @@ export function App() {
   }, []);
 
   // Handle Enroll / Select Section (Simultaneous paired registration & paired conflict prevention)
-  const handleSelectSection = (section: CourseSection, course: Course) => {
-    // 1. Paired Conflict check (checks primary and paired co-requisite)
-    const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
-    if (conflict.hasConflict) {
-      showToast(conflict.conflictReason || 'Time conflict detected!', 'error');
-      return;
-    }
-
-    const paired = getPairedSection(section, course);
-
-    // 2. Credit hour limit check (Enforcing GPA Policy: 11 cr for GPA < 2.0, 18 otherwise)
-    const isNewCourse = !enrolledSections.some(s => s.courseCode === course.courseCode);
-    const prospectiveCredits = isNewCourse ? totalCredits + course.credits : totalCredits;
-    const creditIssue = creditLimitIssue(prospectiveCredits, studentTranscript, language);
-    if (creditIssue) {
-      showToast(creditIssue, 'error');
-      return;
-    }
-
-    // 3. Simultaneous Registration: Add primary + paired (if present)
-    const newItems: EnrolledSection[] = [
-      {
-        ...section,
-        courseCode: course.courseCode,
-        courseName: course.courseName,
-        credits: course.credits,
-        department: course.department,
-        enrolledAt: Date.now(),
-      },
-    ];
-
-    if (paired) {
-      newItems.push({
-        ...paired,
-        courseCode: course.courseCode,
-        courseName: course.courseName,
-        credits: course.credits,
-        department: course.department,
-        enrolledAt: Date.now(),
-      });
-    }
-
-    setEnrolledSections(prev => {
-      const updated = [...prev, ...newItems];
-      if (currentUser) {
-        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn))
-          .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
+  const handleSelectSection = useCallback(
+    (section: CourseSection, course: Course) => {
+      // 1. Paired Conflict check (checks primary and paired co-requisite)
+      const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
+      if (conflict.hasConflict) {
+        showToast(conflict.conflictReason || 'Time conflict detected!', 'error');
+        return;
       }
-      return updated;
-    });
-    if (paired) {
-      showToast(`Successfully added ${course.courseCode} (${section.section} & paired ${paired.section})`, 'success');
-    } else {
-      showToast(`Successfully added ${course.courseCode} (${section.section})`, 'success');
-    }
-  };
+
+      const paired = getPairedSection(section, course);
+
+      // 2. Credit hour limit check (Enforcing GPA Policy: 11 cr for GPA < 2.0, 18 otherwise)
+      const isNewCourse = !enrolledSections.some(s => s.courseCode === course.courseCode);
+      const prospectiveCredits = isNewCourse ? totalCredits + course.credits : totalCredits;
+      const creditIssue = creditLimitIssue(prospectiveCredits, studentTranscript, language);
+      if (creditIssue) {
+        showToast(creditIssue, 'error');
+        return;
+      }
+
+      // 3. Simultaneous Registration: Add primary + paired (if present)
+      const newItems: EnrolledSection[] = [
+        {
+          ...section,
+          courseCode: course.courseCode,
+          courseName: course.courseName,
+          credits: course.credits,
+          department: course.department,
+          enrolledAt: Date.now(),
+        },
+      ];
+
+      if (paired) {
+        newItems.push({
+          ...paired,
+          courseCode: course.courseCode,
+          courseName: course.courseName,
+          credits: course.credits,
+          department: course.department,
+          enrolledAt: Date.now(),
+        });
+      }
+
+      setEnrolledSections(prev => {
+        const updated = [...prev, ...newItems];
+        if (currentUser) {
+          scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn))
+            .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
+        }
+        return updated;
+      });
+      if (paired) {
+        showToast(`Successfully added ${course.courseCode} (${section.section} & paired ${paired.section})`, 'success');
+      } else {
+        showToast(`Successfully added ${course.courseCode} (${section.section})`, 'success');
+      }
+    },
+    [enrolledSections, totalCredits, studentTranscript, language, currentUser]
+  );
 
   // Handle Drop Section (Coupled drop: drops paired tutorial or lecture together)
-  const handleDropSection = (crn: string) => {
-    const dropped = enrolledSections.find(s => s.crn === crn);
-    if (!dropped) return;
+  const handleDropSection = useCallback(
+    (crn: string) => {
+      const dropped = enrolledSections.find(s => s.crn === crn);
+      if (!dropped) return;
 
-    // Check if this dropped section belongs to a course with a paired section
-    const course = courses.find(c => c.courseCode === dropped.courseCode);
-    const paired = course ? getPairedSection(dropped, course) : undefined;
-    const pairedEnrolled = paired ? enrolledSections.find(s => s.crn === paired.crn) : undefined;
+      // Check if this dropped section belongs to a course with a paired section
+      const course = courses.find(c => c.courseCode === dropped.courseCode);
+      const paired = course ? getPairedSection(dropped, course) : undefined;
+      const pairedEnrolled = paired ? enrolledSections.find(s => s.crn === paired.crn) : undefined;
 
-    const crnsToRemove = new Set<string>([crn]);
-    if (pairedEnrolled) {
-      crnsToRemove.add(pairedEnrolled.crn);
-    }
-
-    setEnrolledSections(prev => {
-      const updated = prev.filter(s => !crnsToRemove.has(s.crn));
-      if (currentUser) {
-        scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn))
-          .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
+      const crnsToRemove = new Set<string>([crn]);
+      if (pairedEnrolled) {
+        crnsToRemove.add(pairedEnrolled.crn);
       }
-      return updated;
-    });
-    if (pairedEnrolled) {
-      showToast(`Dropped ${dropped.courseCode} (${dropped.section} & paired ${pairedEnrolled.section})`, 'info');
-    } else {
-      showToast(`Dropped ${dropped.courseCode} - ${dropped.section}`, 'info');
-    }
-  };
+
+      setEnrolledSections(prev => {
+        const updated = prev.filter(s => !crnsToRemove.has(s.crn));
+        if (currentUser) {
+          scheduleService.saveStudentSchedule(currentUser.id, '2026-Fall', updated.map(s => s.crn))
+            .catch(() => showToast('Unable to save this schedule in your browser. Changes will not survive a reload.', 'error'));
+        }
+        return updated;
+      });
+      if (pairedEnrolled) {
+        showToast(`Dropped ${dropped.courseCode} (${dropped.section} & paired ${pairedEnrolled.section})`, 'info');
+      } else {
+        showToast(`Dropped ${dropped.courseCode} - ${dropped.section}`, 'info');
+      }
+    },
+    [enrolledSections, courses, currentUser]
+  );
 
   // Clear all registered courses
   const handleClearAll = () => {
@@ -317,6 +340,68 @@ export function App() {
       'success'
     );
   };
+
+  const voiceAppContext: VoiceAgentAppContext = useMemo(
+    () => ({
+      currentUser: currentUser
+        ? { id: currentUser.id, name: currentUser.name, department: currentUser.department }
+        : null,
+      transcript: studentTranscript,
+      enrolledSections,
+      totalCredits,
+      maxCredits,
+      language,
+      darkTheme,
+      activeTab: activeTab === 'plan' ? 'plan' : 'schedule',
+      activeDept,
+      setActiveTab: (tab: 'schedule' | 'plan') => setActiveTab(tab),
+      setActiveDept: (dept: string) => setActiveDept(dept),
+      setLanguage: (lang: 'ar' | 'en') => setLanguage(lang),
+      setDarkTheme: (dark: boolean | ((v: boolean) => boolean)) => {
+        setDarkTheme(dark);
+      },
+      setIsTranscriptModalOpen: (open: boolean) => setIsTranscriptModalOpen(open),
+      setIsConfirmModalOpen: (open: boolean) => setIsConfirmModalOpen(open),
+      setIsAiAdvisorOpen: (open: boolean) => {
+        setIsAiAdvisorOpen(open);
+      },
+      onOpenOverrideModal: (courseCode?: string, title?: string, crn?: string) => {
+        setOverridePetitionData({
+          isOpen: true,
+          courseCode: courseCode || 'AI 418',
+          courseTitle: title || 'Human-Computer Interaction',
+          crn: crn || '10842',
+        });
+      },
+      onSelectSection: (section: CourseSection, course: Course) => {
+        handleSelectSection(section, course);
+      },
+      onDropSection: (crn: string) => {
+        handleDropSection(crn);
+      },
+      onClearSchedule: () => {
+        setEnrolledSections([]);
+        if (currentUser) {
+          scheduleService.clearStudentSchedule(currentUser.id, '2026-Fall').catch(() => {});
+        }
+        showToast('All registered sections cleared', 'info');
+      },
+      showToast: (text: string, type: 'success' | 'error' | 'info' = 'info') => showToast(text, type),
+    }),
+    [
+      currentUser,
+      studentTranscript,
+      enrolledSections,
+      totalCredits,
+      maxCredits,
+      language,
+      darkTheme,
+      activeTab,
+      activeDept,
+      handleSelectSection,
+      handleDropSection,
+    ]
+  );
 
   // Credit bar percentage
   const creditPercent = Math.min((totalCredits / maxCredits) * 100, 100);
@@ -363,6 +448,7 @@ export function App() {
           <button type="button" onClick={() => setActiveTab('plan')} className={`portal-side-link ${activeTab === 'plan' ? 'active' : ''}`}><BookOpen className="h-4 w-4" />{language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
           <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="portal-side-link"><FileText className="h-4 w-4" />{language === 'ar' ? 'السجل الأكاديمي' : 'Transcript'}</button>
           <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="portal-side-link"><CircleHelp className="h-4 w-4" />{language === 'ar' ? 'المساعدة' : 'Help'}</button>
+          <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="portal-side-link"><Bot className="h-4 w-4" />{language === 'ar' ? 'المساعد الصوتي زياد' : 'Voice Assistant Zaid'}</button>
           <div className="portal-sidebar-stats">
             <div className="flex justify-between"><span>{language === 'ar' ? 'السجل التراكمي' : 'Cumulative GPA'}</span><b>{studentTranscript?.cumulativeGpa.toFixed(2) ?? '—'}</b></div>
             <div className="mt-1 flex justify-between"><span>{language === 'ar' ? 'الساعات المكتسبة' : 'Credits earned'}</span><b>{studentTranscript?.totalCreditsEarned ?? 0}</b></div>
@@ -397,6 +483,7 @@ export function App() {
                 <button type="button" onClick={() => setActiveTab('plan')} className={`px-3 py-1 text-[10px] font-bold ${activeTab === 'plan' ? 'bg-[#e0f2ef] text-[#03587f]' : 'text-slate-500'}`}><BookOpen className="inline h-3 w-3" /> {language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
               </div>
               <div className="flex gap-1">
+                <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#00a69c] font-semibold hover:bg-slate-50 inline-flex items-center gap-1"><Bot className="inline h-3 w-3" /> {language === 'ar' ? 'المساعد زياد' : 'Assistant Zaid'}</button>
                 <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><Sparkles className="inline h-3 w-3" /> {language === 'ar' ? 'المرشد الأكاديمي' : 'Academic advisor'}</button>
                 <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><GraduationCap className="inline h-3 w-3" /> {language === 'ar' ? 'السجل' : 'Transcript'}</button>
               </div>
@@ -582,13 +669,28 @@ export function App() {
         />
       )}
 
-      {/* Completed Courses Study 
-
-{/* Official Student Academic Transcript Modal */}
+      {/* Official Student Academic Transcript Modal */}
       <TranscriptModal
         isOpen={isTranscriptModalOpen}
         onClose={() => setIsTranscriptModalOpen(false)}
         transcript={studentTranscript}
+      />
+
+      {/* Voice-Controlled AI Academic Agent (Side Trigger & Always Accessible Dock) */}
+      <VoiceControlTrigger
+        isListening={false}
+        isOpen={isVoiceAgentOpen}
+        onToggleOpen={() => setIsVoiceAgentOpen((v) => !v)}
+        onToggleListening={() => setIsVoiceAgentOpen(true)}
+        language={language}
+      />
+
+      {/* Interactive AI Character Studio (Avatar Rig, Real-Time Lip-Sync & Academic Voice Agent) */}
+      <AiCharacterStudio
+        isOpen={isVoiceAgentOpen}
+        onClose={() => setIsVoiceAgentOpen(false)}
+        appContext={voiceAppContext}
+        language={language}
       />
     </div>
   );
