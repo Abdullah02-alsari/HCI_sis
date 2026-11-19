@@ -15,7 +15,7 @@ import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import type { StudentTranscript } from '../types/transcript';
 import { checkCoupledSectionConflict } from '../utils/conflictDetector';
 import { creditLimitIssue } from '../utils/creditPolicy';
-import { cognitiveAgent } from './cognitiveAgent';
+import { cognitiveAgent, normalizeArabicDigits } from './cognitiveAgent';
 
 export interface VoiceAgentAppContext {
   currentUser: { id: string; name: string; department: string } | null;
@@ -68,7 +68,7 @@ export class VoiceAgentEngine {
 
     let result: VoiceActionResult;
 
-    // Handle direct schedule state mutations
+    // Handle direct schedule state mutations & hands-free SIS actions
     switch (intent.type) {
       case 'add_course':
         result = this.handleAddCourse(intent, context);
@@ -109,6 +109,125 @@ export class VoiceAgentEngine {
         result = this.handleOpenPortal(intent, context);
         result.detectedLanguage = detectedLang;
         return result;
+
+      case 'navigate_tab': {
+        const targetTab = intent.tab === 'plan' ? 'plan' : 'schedule';
+        context.setActiveTab(targetTab);
+        const tabLabels: Record<string, { en: string; ar: string }> = {
+          schedule: { en: 'Weekly Schedule', ar: 'الجدول الدراسي' },
+          plan: { en: 'Degree Study Plan', ar: 'الخطة الدراسية' },
+          transcript: { en: 'Academic Transcript', ar: 'السجل الأكاديمي' },
+          help: { en: 'Academic Advisor Assistance', ar: 'مساعدة المرشد' },
+        };
+        const tabName = tabLabels[intent.tab || 'schedule'] || { en: intent.tab || 'Schedule', ar: intent.tab || 'الجدول' };
+        result = {
+          success: true,
+          intent: 'navigate_tab',
+          messageEn: `Switched view to ${tabName.en}.`,
+          messageAr: `تم الانتقال إلى تبويب ${tabName.ar}.`,
+          actionExecuted: `Navigated to ${tabName.en}`,
+          actionBadge: { label: tabName.en, icon: 'navigate' },
+        };
+        result.detectedLanguage = detectedLang;
+        return result;
+      }
+
+      case 'filter_department': {
+        if (intent.department) {
+          context.setActiveDept(intent.department);
+        }
+        result = {
+          success: true,
+          intent: 'filter_department',
+          messageEn: `Filtered course catalog by ${intent.department || 'All'} department.`,
+          messageAr: `تمت تصفية المقررات بقسم ${intent.department || 'الكل'}.`,
+          actionExecuted: `Filtered Department: ${intent.department}`,
+          actionBadge: { label: intent.department || 'Filter', icon: 'info' },
+        };
+        result.detectedLanguage = detectedLang;
+        return result;
+      }
+
+      case 'search_catalog': {
+        if (intent.searchQuery !== undefined) {
+          context.onSetSearchQuery?.(intent.searchQuery);
+        }
+        result = {
+          success: true,
+          intent: 'search_catalog',
+          messageEn: `Searching course catalog for "${intent.searchQuery || ''}".`,
+          messageAr: `جاري البحث في دليل المقررات عن "${intent.searchQuery || ''}".`,
+          actionExecuted: `Searched: ${intent.searchQuery}`,
+          actionBadge: { label: intent.searchQuery || 'Search', icon: 'info' },
+        };
+        result.detectedLanguage = detectedLang;
+        return result;
+      }
+
+      case 'check_credits':
+        result = this.handleCheckCredits(context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'check_gpa':
+        result = this.handleCheckGpa(context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'open_override':
+        result = this.handleOpenOverride(intent, context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'download_material':
+        result = await this.handleDownloadMaterial(intent, context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'find_materials':
+        result = await this.handleFindMaterials(intent, context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'draft_academic_request':
+        result = this.handleDraftAcademicRequest(intent, context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'university_procedure_guide':
+        result = this.handleUniversityProcedureGuide(intent, context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'list_subjects':
+        result = this.handleListSubjects(context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'greeting':
+        result = this.handleGreeting(context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'identity_info':
+        result = this.handleIdentityInfo(context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'gratitude':
+        result = this.handleGratitude(context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'farewell':
+        result = this.handleFarewell(context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'help':
+        result = this.handleHelp(context);
+        result.detectedLanguage = detectedLang;
+        return result;
     }
 
     // All academic questions, RAG study plan recommendations, prerequisite checks,
@@ -123,7 +242,7 @@ export class VoiceAgentEngine {
    * Natural Language Intent Parser for English and Arabic commands
    */
   public parseIntent(input: string): ParsedVoiceIntent {
-    const text = input.trim();
+    const text = normalizeArabicDigits(input.trim());
     const lower = text.toLowerCase();
 
     // 0a. Farewell & Departure
@@ -203,7 +322,29 @@ export class VoiceAgentEngine {
     else if (/محاسبة/i.test(text)) detectedDept = 'ACCT';
     else if (/مالية/i.test(text)) detectedDept = 'FIN';
 
-    // 3. Download commands
+    // 3. Add / Register Course (Prioritize before general download to handle Saudi phrases like "نزل لي AI 418")
+    const isExplicitDownload = /syllabus|course description|outline|slides|notes|workbook|handbook|توصيف|سلايدات|مذكرات|ملخص|محاضرات/i.test(lower);
+    const isRegisterPhrase = /add|register|enroll|take|join|إضافة|سجل|تسجيل|أضف|اضف|ضيف|سجلي|سجلني|نزل لي|نزللي|انزل|أنزل|سجل لي|ضيف لي|ابي اسجل|ابغى اسجل|ودي اسجل/i.test(lower);
+
+    if (matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
+      return {
+        type: 'add_course',
+        rawText: text,
+        courseCode: matchedCourseCode,
+      };
+    }
+
+    // 4. Drop / Remove Course
+    const isDropPhrase = /drop|remove|delete|cancel|حذف|احذف|إلغاء|الغاء|اسقط|إسقاط|شيل|احذف لي|شيل لي/i.test(lower);
+    if (matchedCourseCode && isDropPhrase) {
+      return {
+        type: 'drop_course',
+        rawText: text,
+        courseCode: matchedCourseCode,
+      };
+    }
+
+    // 5. Download commands
     if (
       /download|get|save|fetch|export|تحميل|تنزيل|احفظ|حمل|نزل|أبغى|ابغى|أريد|اريد|اعطني|أعطني|هات/i.test(lower)
     ) {
@@ -232,7 +373,7 @@ export class VoiceAgentEngine {
       };
     }
 
-    // 4. Find / Show Materials
+    // 6. Find / Show Materials
     if (
       /materials|lectures|slides|handbook|workbook|notes|documents|resources|محاضرات|سلايدات|مذكرات|كراسة|ملخص|مواد|مصادر|عروض|أوراق/i.test(lower)
     ) {
@@ -241,24 +382,6 @@ export class VoiceAgentEngine {
         rawText: text,
         courseCode: matchedCourseCode,
         department: detectedDept,
-      };
-    }
-
-    // 5. Add / Register Course
-    if (/add|register|enroll|take|join|إضافة|سجل|تسجيل|أضف|اضف|ضيف|سجلي|سجلني|نزل لي/i.test(lower) && matchedCourseCode) {
-      return {
-        type: 'add_course',
-        rawText: text,
-        courseCode: matchedCourseCode,
-      };
-    }
-
-    // 6. Drop / Remove Course
-    if (/drop|remove|delete|cancel|حذف|احذف|إلغاء|الغاء|اسقط|إسقاط|شيل|احذف لي/i.test(lower) && matchedCourseCode) {
-      return {
-        type: 'drop_course',
-        rawText: text,
-        courseCode: matchedCourseCode,
       };
     }
 
@@ -278,12 +401,12 @@ export class VoiceAgentEngine {
     }
 
     // 10. Check Credits
-    if (/credits|credit hours|how many credits|ساعات|كم ساعة|الساعات المتبقية|ساعاتي|كم باقي لي ساعة|مجموع الساعات/i.test(lower)) {
+    if (/credits|credit hours|how many credits|ساعات|كم ساعة|الساعات المتبقية|ساعاتي|كم باقي لي ساعة|مجموع الساعات|ساعاتي المنجزة|كم ساعاتي/i.test(lower)) {
       return { type: 'check_credits', rawText: text };
     }
 
     // 11. Check GPA
-    if (/gpa|grades|standing|معدل|معدلي|السجل التراكمي|الدرجات|معدلي التراكمي|وضعي الأكاديمي/i.test(lower)) {
+    if (/gpa|grades|standing|معدل|معدلي|السجل التراكمي|الدرجات|معدلي التراكمي|وضعي الأكاديمي|كم معدلي|معدلي كم/i.test(lower)) {
       return { type: 'check_gpa', rawText: text };
     }
 
@@ -302,13 +425,13 @@ export class VoiceAgentEngine {
     }
 
     // 14. Navigation: Tabs and Views
-    if (/schedule|timetable|calendar|الجدول|الجدول الدراسي|جدولي|جدول المحاضرات/i.test(lower)) {
+    if (/schedule|timetable|calendar|الجدول|الجدول الدراسي|جدولي|جدول المحاضرات|افتح الجدول|ورني الجدول|روح للجدول/i.test(lower)) {
       return { type: 'navigate_tab', rawText: text, tab: 'schedule' };
     }
-    if (/study plan|curriculum|degree roadmap|الخطة الدراسية|الخطة|خطتي|شجرة المواد/i.test(lower)) {
+    if (/study plan|curriculum|degree roadmap|الخطة الدراسية|الخطة|خطتي|شجرة المواد|افتح الخطة|ورني الخطة|شيك الخطة/i.test(lower)) {
       return { type: 'navigate_tab', rawText: text, tab: 'plan' };
     }
-    if (/transcript|academic record|السجل الأكاديمي|السجل|كشف الدرجات|سجلي/i.test(lower)) {
+    if (/transcript|academic record|السجل الأكاديمي|السجل|كشف الدرجات|سجلي|افتح السجل|ورني السجل|كشف درجاتي/i.test(lower)) {
       return { type: 'navigate_tab', rawText: text, tab: 'transcript' };
     }
     if (/advisor|help|assist|مساعدة|المرشد|المرشد الأكاديمي|مرشد/i.test(lower)) {
@@ -316,7 +439,7 @@ export class VoiceAgentEngine {
     }
 
     // 15. Filter Department
-    if (/filter|show department|go to department|تصفية|عرض قسم/i.test(lower) && detectedDept) {
+    if (/filter|show department|go to department|تصفية|عرض قسم|ورني قسم|افتح قسم/i.test(lower) && detectedDept) {
       return { type: 'filter_department', rawText: text, department: detectedDept };
     }
     if (detectedDept && !matchedCourseCode) {

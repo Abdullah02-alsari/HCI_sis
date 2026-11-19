@@ -3,7 +3,12 @@ import { universityAssistanceService } from './universityAssistanceService';
 import { academicMaterialsService } from './academicMaterialsService';
 import type { VoiceActionResult } from '../types/voiceAgent';
 import type { VoiceAgentAppContext } from './voiceAgentEngine';
-import type { UpmFacultyMember } from '../types/universityServices';
+import type { UpmFacultyMember, UpmCampusLocation } from '../types/universityServices';
+
+export function normalizeArabicDigits(str: string): string {
+  const easternDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  return str.replace(/[٠-٩]/g, (w) => `${easternDigits.indexOf(w)}`);
+}
 
 export interface ConversationTurn {
   id: string;
@@ -25,8 +30,9 @@ export interface ConversationMemoryState {
   activeProfessorOffice?: string;
   activeProfessorHoursEn?: string;
   activeProfessorHoursAr?: string;
+  activeProfessorIsVerified?: boolean;
   activeMajor?: string;
-  activeTopic?: 'course' | 'professor' | 'override' | 'prerequisites' | 'recommendation' | 'sections' | 'plan' | 'download' | 'general';
+  activeTopic?: 'course' | 'professor' | 'location' | 'override' | 'prerequisites' | 'recommendation' | 'sections' | 'plan' | 'download' | 'general';
   lastIntent?: string;
   lastActionExecuted?: string;
   turns: ConversationTurn[];
@@ -160,6 +166,15 @@ export class CognitiveAgent {
       const sectionResult = this.handleSectionInquiry(raw, effectiveCourseCode, context, isArabic);
       this.recordAgentResponse(isArabic ? sectionResult.messageAr : sectionResult.messageEn, sectionResult.intent);
       return sectionResult;
+    }
+
+    // 5b. Campus Facilities & Deanship Locations (Registrar, Student Affairs, Library, Clinic, etc.)
+    const campusLoc = academicRagKnowledge.searchCampusLocation(raw);
+    if (campusLoc && !resolvedProfessor && this.isCampusLocationInquiry(raw)) {
+      this.memory.activeTopic = 'location';
+      const locResult = this.handleCampusLocation(campusLoc, isArabic);
+      this.recordAgentResponse(isArabic ? locResult.messageAr : locResult.messageEn, locResult.intent);
+      return locResult;
     }
 
     // 6. Scenario D: Professor & Faculty Information / Email Drafting
@@ -449,14 +464,39 @@ export class CognitiveAgent {
     context: VoiceAgentAppContext,
     isArabic: boolean
   ): VoiceActionResult {
-    const targetCode = courseCode || this.memory.activeCourseCode || 'AI 418';
+    const targetCode = courseCode || this.memory.activeCourseCode;
     const faculty =
       facultyParam ||
-      this.resolveProfessor(raw, targetCode) ||
-      academicRagKnowledge.searchFaculty(targetCode)[0] ||
-      academicRagKnowledge.searchFaculty('Soufan')[0];
+      this.resolveProfessor(raw, targetCode);
+
+    // 0. Handle Unlisted / Unknown Faculty
+    if (!faculty) {
+      const nameMatch = raw.match(/(?:dr\.?|doctor|prof\.?|professor|دكتور|دكتورة|أستاذ|استاذ|المهندس|مهندس)\s+([a-zA-Z\u0600-\u06FF\s]+)/i);
+      const queriedName = nameMatch ? nameMatch[1].trim() : raw.trim();
+
+      if (courseCode) {
+        return {
+          success: false,
+          intent: 'lookup_faculty',
+          messageEn: `No instructor information is currently assigned or available for **${courseCode}** in the public university schedule. Please check the department office or course syllabus on D2L.`,
+          messageAr: `لا توجد معلومات مدرس معتمدة مسجلة حالياً لمقرر **${courseCode}** في الجدول الدراسي العام. يرجى مراجعة إدارة القسم أو منصة D2L.`,
+          actionExecuted: `Faculty not found for ${courseCode}`,
+          actionBadge: { label: isArabic ? 'مدرس غير مسجل' : 'Unassigned Instructor', icon: 'info' },
+        };
+      }
+
+      return {
+        success: false,
+        intent: 'lookup_faculty',
+        messageEn: `No faculty record was found for **${queriedName}** in the Prince Mugrin University faculty directory. Please verify the professor's name or contact your academic department administration in Building B.`,
+        messageAr: `لم يتم العثور على سجل للأستاذ **${queriedName}** في دليل أعضاء هيئة التدريس بجامعة الأمير مقرن. يرجى التحقق من صحة الاسم أو مراجعة سكرتارية القسم في مبنى B.`,
+        actionExecuted: `Faculty not found: ${queriedName}`,
+        actionBadge: { label: isArabic ? 'غير مسجل بالدليل' : 'Not Listed', icon: 'info' },
+      };
+    }
 
     this.setActiveProfessor(faculty);
+    const isVerified = faculty.isOfficeVerified !== false && faculty.officeLocation !== 'UNVERIFIED';
 
     // 1. Check if user wants an email prepared
     const wantsEmail = /email|message|write to|contact|send.*email|draft.*email|إيميل|بريد|مراسلة|خطاب|ارسل|أراسله|اراسله/i.test(raw);
@@ -464,7 +504,7 @@ export class CognitiveAgent {
       const draft = universityAssistanceService.generateCustomDraft(
         {
           type: 'PROFESSOR_EMAIL',
-          courseCode: targetCode,
+          courseCode: targetCode || faculty.coursesTaught[0] || 'AI 418',
           crn: '10842',
           professorName: faculty.nameEn,
           reason: 'academic-inquiry',
@@ -472,8 +512,8 @@ export class CognitiveAgent {
         context.currentUser
       );
 
-      const messageEn = `I have drafted a formal academic email to **${faculty.nameEn}** (${faculty.email}) regarding **${targetCode}**. You can review the draft below or copy it to student Outlook.`;
-      const messageAr = `لقد قمت بصياغة بريد أكاديمي رسمي موجه إلى **${faculty.nameAr}** (${faculty.email}) بخصوص مقرر **${targetCode}**. يمكنك مراجعة نص الخطاب أو نسخه إلى البريد الجامعي.`;
+      const messageEn = `I have drafted a formal academic email to **${faculty.nameEn}** (${faculty.email}) regarding **${targetCode || faculty.coursesTaught[0] || 'your academic inquiry'}**. You can review the draft below or copy it to student Outlook.`;
+      const messageAr = `لقد قمت بصياغة بريد أكاديمي رسمي موجه إلى **${faculty.nameAr}** (${faculty.email}) بخصوص **${targetCode || faculty.coursesTaught[0] || 'استفسارك الأكاديمي'}**. يمكنك مراجعة نص الخطاب أو نسخه إلى البريد الجامعي.`;
 
       return {
         success: true,
@@ -486,14 +526,32 @@ export class CognitiveAgent {
         actionExecuted: `Drafted Email to ${faculty.nameEn}`,
         actionBadge: { label: 'Email Draft Ready', icon: 'check' },
         suggestedPrompts: isArabic
-          ? [`متى ساعاته المكتبية؟`, `أين مكتبه؟`, `تحميل توصيف ${targetCode}`]
-          : [`When are his office hours?`, `Where is his office?`, `Download ${targetCode} syllabus`],
+          ? [`متى ساعاته المكتبية؟`, `أين مكتبه؟`]
+          : [`When are his office hours?`, `Where is his office?`],
       };
     }
 
     // 2. Check if user specifically asked for Office Location
     const asksLocation = /office location|where is.*office|where can i find|office number|which building|which room|where is he located|where to find|أين.*مكتب|مقر.*مكتب|وين مكتبه|وين مكانه|وين ألقاه|وين القاه|أي مبنى|اي مبنى|رقم المكتب|مكان المكتب/i.test(raw);
     if (asksLocation) {
+      if (!isVerified) {
+        const messageEn = `**${faculty.nameEn}** is an instructor in the **${faculty.department}** Department at Prince Mugrin University. However, his private office room number and hours are currently unverified in the public directory. For his official office location, please consult the course syllabus on D2L or visit the Department administration in Building B.`;
+        const messageAr = `**${faculty.nameAr}** هو عضو هيئة تدريس في قسم **${faculty.department}** بجامعة الأمير مقرن. نود الإحاطة بأن رقم مكتبه وساعاته المكتبية غير مسجلة حالياً في الدليل العام للجامعة. يمكنك مراجعة توصيف المقرر عبر منصة D2L أو مراجعة سكرتارية القسم في مبنى B.`;
+
+        return {
+          success: true,
+          intent: 'lookup_faculty',
+          assistanceLevel: 'INTEGRATION',
+          messageEn,
+          messageAr,
+          actionExecuted: `Located: ${faculty.nameEn} (Office Unverified)`,
+          actionBadge: { label: isArabic ? 'مكتب غير معتمد' : 'Office Unverified', icon: 'info' },
+          suggestedPrompts: isArabic
+            ? [`متى ساعاته المكتبية؟`, `صيغ لي بريد إلكتروني له`]
+            : [`When are his office hours?`, `Draft an email to him`],
+        };
+      }
+
       const messageEn = `**${faculty.nameEn}**'s office is located in **${faculty.officeLocation}** (${faculty.titleEn}). His posted office hours are **${faculty.officeHoursEn}**. Official email: ${faculty.email}.`;
       const messageAr = `مقر مكتب **${faculty.nameAr}** يقع في **${faculty.officeLocation}** (${faculty.titleAr}). الساعات المكتبية المعلنة: **${faculty.officeHoursAr}**. البريد الجامعي: ${faculty.email}.`;
 
@@ -506,14 +564,32 @@ export class CognitiveAgent {
         actionExecuted: `Located Office: ${faculty.officeLocation}`,
         actionBadge: { label: faculty.officeLocation, icon: 'info' },
         suggestedPrompts: isArabic
-          ? [`متى ساعاته المكتبية؟`, `صيغ لي بريد إلكتروني له`, `تحميل توصيف ${targetCode}`]
-          : [`When are his office hours?`, `Draft an email to him`, `Download ${targetCode} syllabus`],
+          ? [`متى ساعاته المكتبية؟`, `صيغ لي بريد إلكتروني له`]
+          : [`When are his office hours?`, `Draft an email to him`],
       };
     }
 
     // 3. Check if user specifically asked for Office Hours
     const asksHours = /office hours|hours|when can i meet|when can i see|when is he available|available time|ساعات.*مكتبية|ساعاته|متى.*أقابله|متى.*اقابله|متى.*أشوفه|أوقات.*مكتب|أوقاته|متى.*موجود/i.test(raw);
     if (asksHours) {
+      if (!isVerified) {
+        const messageEn = `Official posted office hours for **${faculty.nameEn}** (${faculty.department}) are currently unverified in the public directory. Please consult the course syllabus on D2L or contact the instructor via email at ${faculty.email}.`;
+        const messageAr = `الساعات المكتبية المعتمدة لـ **${faculty.nameAr}** (قسم ${faculty.department}) غير مدرجة في الدليل العام. يرجى مراجعة توصيف المقرر في D2L أو مراسلته عبر البريد: ${faculty.email}.`;
+
+        return {
+          success: true,
+          intent: 'lookup_faculty',
+          assistanceLevel: 'INTEGRATION',
+          messageEn,
+          messageAr,
+          actionExecuted: `Office Hours Unverified: ${faculty.nameEn}`,
+          actionBadge: { label: isArabic ? 'ساعات غير مدرجة' : 'Hours Unverified', icon: 'info' },
+          suggestedPrompts: isArabic
+            ? [`أين مكتبه؟`, `صيغ لي بريد إلكتروني له`]
+            : [`Where is his office?`, `Draft an email to him`],
+        };
+      }
+
       const messageEn = `The official office hours for **${faculty.nameEn}** are **${faculty.officeHoursEn}** in **${faculty.officeLocation}**. Official email: ${faculty.email}.`;
       const messageAr = `الساعات المكتبية المعتمدة لـ **${faculty.nameAr}** هي: **${faculty.officeHoursAr}** (مقر المكتب: ${faculty.officeLocation}). البريد الجامعي: ${faculty.email}.`;
 
@@ -526,16 +602,35 @@ export class CognitiveAgent {
         actionExecuted: `Office Hours: ${faculty.officeHoursEn}`,
         actionBadge: { label: 'Office Hours', icon: 'info' },
         suggestedPrompts: isArabic
-          ? [`أين مكتبه؟`, `صيغ لي بريد إلكتروني له`, `تحميل توصيف ${targetCode}`]
-          : [`Where is his office?`, `Draft an email to him`, `Download ${targetCode} syllabus`],
+          ? [`أين مكتبه؟`, `صيغ لي بريد إلكتروني له`]
+          : [`Where is his office?`, `Draft an email to him`],
       };
     }
 
     // 4. Check if user asked Who Teaches the course
     const asksWhoTeaches = /who teaches|who is teaching|who is the instructor|who is the professor|who gives|من يدرس|مين يدرس|من المدرس|مين المدرس|من الدكتور|مين الدكتور|مين يعطيها|من يعطيها|مدرس المادة/i.test(raw);
     if (asksWhoTeaches) {
-      const messageEn = `**${faculty.nameEn}** (${faculty.titleEn}) teaches **${targetCode}**. Office: ${faculty.officeLocation}. Office hours: ${faculty.officeHoursEn}. Official email: ${faculty.email}.`;
-      const messageAr = `يتولى تدريس مقرر **${targetCode}** الأستاذ **${faculty.nameAr}** (${faculty.titleAr}). مقر المكتب: ${faculty.officeLocation}. الساعات المكتبية: ${faculty.officeHoursAr}. البريد الجامعي: ${faculty.email}.`;
+      const activeCode = targetCode || faculty.coursesTaught[0] || 'the course';
+      if (!isVerified) {
+        const messageEn = `**${faculty.nameEn}** (${faculty.titleEn}, ${faculty.department}) teaches **${activeCode}**. Official email: ${faculty.email}. Note: Specific office room number is unverified in the public directory; check syllabus on D2L.`;
+        const messageAr = `يتولى تدريس مقرر **${activeCode}** الأستاذ **${faculty.nameAr}** (${faculty.titleAr}، قسم ${faculty.department}). البريد الجامعي: ${faculty.email}. ملاحظة: رقم مكتبه غير مسجل في الدليل العام ويمكن مراجعته في D2L.`;
+
+        return {
+          success: true,
+          intent: 'lookup_faculty',
+          assistanceLevel: 'INTEGRATION',
+          messageEn,
+          messageAr,
+          actionExecuted: `Instructor: ${faculty.nameEn}`,
+          actionBadge: { label: faculty.nameEn.split(' ').slice(-1)[0] || 'Instructor', icon: 'info' },
+          suggestedPrompts: isArabic
+            ? [`صيغ لي إيميل رسمي له`, `متى ساعاته المكتبية؟`]
+            : [`Draft an email to him`, `When are his office hours?`],
+        };
+      }
+
+      const messageEn = `**${faculty.nameEn}** (${faculty.titleEn}) teaches **${activeCode}**. Office: ${faculty.officeLocation}. Office hours: ${faculty.officeHoursEn}. Official email: ${faculty.email}.`;
+      const messageAr = `يتولى تدريس مقرر **${activeCode}** الأستاذ **${faculty.nameAr}** (${faculty.titleAr}). مقر المكتب: ${faculty.officeLocation}. الساعات المكتبية: ${faculty.officeHoursAr}. البريد الجامعي: ${faculty.email}.`;
 
       return {
         success: true,
@@ -552,6 +647,26 @@ export class CognitiveAgent {
     }
 
     // 5. General Faculty Directory Card
+    if (!isVerified) {
+      const coursesStr = faculty.coursesTaught.length > 0 ? faculty.coursesTaught.join(', ') : 'N/A';
+      const coursesStrAr = faculty.coursesTaught.length > 0 ? faculty.coursesTaught.join('، ') : 'غير محدد';
+      const messageEn = `**${faculty.nameEn}** (${faculty.titleEn}) is an instructor in the **${faculty.department}** Department at Prince Mugrin University. Official email: **${faculty.email}**. Courses: ${coursesStr}. Note: Office location is unverified in public directory; please refer to D2L or the department office in Building B.`;
+      const messageAr = `**${faculty.nameAr}** (${faculty.titleAr}) - عضو هيئة تدريس في قسم **${faculty.department}** بجامعة الأمير مقرن. البريد الجامعي: **${faculty.email}**. المقررات: ${coursesStrAr}. ملاحظة: مقر المكتب غير مدرج بالدليل العام ويمكن مراجعته في D2L أو إدارة القسم بمبنى B.`;
+
+      return {
+        success: true,
+        intent: 'lookup_faculty',
+        assistanceLevel: 'INTEGRATION',
+        messageEn,
+        messageAr,
+        actionExecuted: `Faculty Lookup: ${faculty.nameEn} (Office Unverified)`,
+        actionBadge: { label: isArabic ? 'مكتب غير معتمد' : 'Office Unverified', icon: 'info' },
+        suggestedPrompts: isArabic
+          ? [`صيغ لي إيميل رسمي له`, `متى ساعاته المكتبية؟`]
+          : [`Draft an email to him`, `When are his office hours?`],
+      };
+    }
+
     const messageEn = `**${faculty.nameEn}** (${faculty.titleEn}) is located in Office **${faculty.officeLocation}**. Office hours: **${faculty.officeHoursEn}**. Official email: **${faculty.email}**. Courses taught: ${faculty.coursesTaught.join(', ')}.`;
     const messageAr = `**${faculty.nameAr}** (${faculty.titleAr}) - مقر المكتب: **${faculty.officeLocation}**. الساعات المكتبية: **${faculty.officeHoursAr}**. البريد الجامعي: **${faculty.email}**. المقررات التي يدرسها: ${faculty.coursesTaught.join('، ')}.`;
 
@@ -566,6 +681,32 @@ export class CognitiveAgent {
       suggestedPrompts: isArabic
         ? [`أين مكتبه؟`, `متى ساعاته المكتبية؟`, `صيغ لي إيميل رسمي له`]
         : [`Where is his office?`, `When are his office hours?`, `Draft an email to him`],
+    };
+  }
+
+  private handleCampusLocation(
+    loc: UpmCampusLocation,
+    isArabic: boolean
+  ): VoiceActionResult {
+    const roomStr = loc.roomNumber ? ` (Room: **${loc.roomNumber}**)` : '';
+    const roomStrAr = loc.roomNumber ? ` (مكتب/قاعة: **${loc.roomNumber}**)` : '';
+    const hoursStr = loc.hoursEn ? `\nOperating Hours: ${loc.hoursEn}` : '';
+    const hoursStrAr = loc.hoursAr ? `\nأوقات العمل: ${loc.hoursAr}` : '';
+
+    const messageEn = `**${loc.nameEn}** is located in **${loc.building}**, **${loc.floor}**${roomStr}.\nDescription: ${loc.descriptionEn}${hoursStr}`;
+    const messageAr = `مقر **${loc.nameAr}** يقع في **${loc.building}**، **${loc.floor}**${roomStrAr}.\nالوصف: ${loc.descriptionAr}${hoursStrAr}`;
+
+    return {
+      success: true,
+      intent: 'lookup_campus_location',
+      assistanceLevel: 'INTEGRATION',
+      messageEn,
+      messageAr,
+      actionExecuted: `Located: ${loc.nameEn}${loc.roomNumber ? ` (${loc.roomNumber})` : ''}`,
+      actionBadge: { label: `${loc.building} ${loc.roomNumber || ''}`.trim(), icon: 'info' },
+      suggestedPrompts: isArabic
+        ? [`أين مكتب التسجيل والقبول؟`, `أين عمادة شؤون الطلاب؟`, `أين العيادة الطبية؟`]
+        : [`Where is the registrar?`, `Where is student affairs?`, `Where is the clinic?`],
     };
   }
 
@@ -946,28 +1087,30 @@ export class CognitiveAgent {
     this.memory.activeProfessorOffice = faculty.officeLocation;
     this.memory.activeProfessorHoursEn = faculty.officeHoursEn;
     this.memory.activeProfessorHoursAr = faculty.officeHoursAr;
+    this.memory.activeProfessorIsVerified = faculty.isOfficeVerified !== false && faculty.officeLocation !== 'UNVERIFIED';
   }
 
   public detectExplicitCourseCode(text: string): string | undefined {
+    const normalized = normalizeArabicDigits(text);
     // 1. Direct code pattern e.g. "AI 418", "MATH 101", "SE311"
-    const m = text.match(/\b([A-Z]{2,4})[- ]?([0-9]{3})\b/i);
+    const m = normalized.match(/\b([A-Z]{2,4})[- ]?([0-9]{3})\b/i);
     if (m) return `${m[1].toUpperCase()} ${m[2]}`;
 
     // 2. Recognized standard course names in Arabic and English
-    if (/تفاعل الإنسان|تفاعل الانسان|\bhci\b|human[- ]computer interaction/i.test(text)) return 'AI 418';
-    if (/تعلم الآلة|تعلم الالة|\bmachine learning\b|\bml\b/i.test(text)) return 'AI 305';
-    if (/معالجة الصور|رؤية الحاسب|\bimage processing\b|\bcomputer vision\b/i.test(text)) return 'AI 361';
-    if (/تحليل عددي|طرق عددية|\bnumerical analysis\b|\bnumerical methods\b/i.test(text)) return 'MATH 303';
-    if (/متطلبات البرمجيات|\bsoftware requirements\b/i.test(text)) return 'SE 311';
-    if (/تصميم وبنيان البرمجيات|\bsoftware design\b/i.test(text)) return 'SE 322';
-    if (/نظم تشغيل|\boperating systems\b/i.test(text)) return 'CS 221';
-    if (/تراكيب البيانات|خوارزميات|\bdata structures\b/i.test(text)) return 'CS 214';
-    if (/أمن الشبكات|\bnetwork security\b/i.test(text)) return 'FC 401';
-    if (/تحقيق جنائي|\bdigital forensics\b/i.test(text)) return 'FC 301';
-    if (/تفاضل وتكامل 1|\bcalculus 1\b|\bcalculus i\b/i.test(text)) return 'MATH 101';
-    if (/تفاضل وتكامل 2|\bcalculus 2\b|\bcalculus ii\b/i.test(text)) return 'MATH 102';
-    if (/معادلات تفاضلية|\bdifferential equations\b/i.test(text)) return 'MATH 201';
-    if (/هندسة البرمجيات|\bsoftware engineering\b/i.test(text)) return 'SWE 301';
+    if (/تفاعل الإنسان|تفاعل الانسان|\bhci\b|human[- ]computer interaction/i.test(normalized)) return 'AI 418';
+    if (/تعلم الآلة|تعلم الالة|\bmachine learning\b|\bml\b/i.test(normalized)) return 'AI 305';
+    if (/معالجة الصور|رؤية الحاسب|\bimage processing\b|\bcomputer vision\b/i.test(normalized)) return 'AI 361';
+    if (/تحليل عددي|طرق عددية|\bnumerical analysis\b|\bnumerical methods\b/i.test(normalized)) return 'MATH 303';
+    if (/متطلبات البرمجيات|\bsoftware requirements\b/i.test(normalized)) return 'SE 311';
+    if (/تصميم وبنيان البرمجيات|\bsoftware design\b/i.test(normalized)) return 'SE 322';
+    if (/نظم تشغيل|\boperating systems\b/i.test(normalized)) return 'CS 221';
+    if (/تراكيب البيانات|خوارزميات|\bdata structures\b/i.test(normalized)) return 'CS 214';
+    if (/أمن الشبكات|\bnetwork security\b/i.test(normalized)) return 'FC 401';
+    if (/تحقيق جنائي|\bdigital forensics\b/i.test(normalized)) return 'FC 301';
+    if (/تفاضل وتكامل 1|\bcalculus 1\b|\bcalculus i\b/i.test(normalized)) return 'MATH 101';
+    if (/تفاضل وتكامل 2|\bcalculus 2\b|\bcalculus ii\b/i.test(normalized)) return 'MATH 102';
+    if (/معادلات تفاضلية|\bdifferential equations\b/i.test(normalized)) return 'MATH 201';
+    if (/هندسة البرمجيات|\bsoftware engineering\b/i.test(normalized)) return 'SWE 301';
 
     return undefined;
   }
@@ -994,9 +1137,13 @@ export class CognitiveAgent {
   }
 
   private isProfessorReferent(text: string): boolean {
+    const hasNewName = /(?:dr\.?|doctor|prof\.?|professor|دكتور|دكتورة|أستاذ|استاذ)\s+[a-zA-Z\u0600-\u06FF]{3,}/i.test(text);
+    if (hasNewName) return false;
+
     return (
-      /\b(he|him|his|his office|his hours|his email|the professor|the doctor|the instructor|dr|doc)\b/i.test(text) ||
-      /(الدكتور|الدكتورة|الأستاذ|الاستاذ|المدرس|مكتبه|إيميله|ايميله|ساعاته|أوقاته|عنده|معه|أقابله|اقابله)/i.test(text)
+      /\b(he|him|his|his office|his hours|his email|the professor|the doctor|the instructor)\b/i.test(text) ||
+      /(مكتبه|إيميله|ايميله|ساعاته|أوقاته|عنده|معه|أقابله|اقابله|عن الدكتور|عن الدكتورة|عن الأستاذ)/i.test(text) ||
+      /(^|\s)(الدكتور|الدكتورة|الأستاذ|الاستاذ|المدرس)($|\s|[!?.،,])/i.test(text)
     );
   }
 
@@ -1014,8 +1161,8 @@ export class CognitiveAgent {
   }
 
   private resolveProfessor(text: string, activeCourseCode?: string): UpmFacultyMember | undefined {
-    // 1. Direct name match in query
-    const list = academicRagKnowledge.searchFaculty(text, activeCourseCode);
+    // 1. Direct name match in query (without courseCode to avoid course overriding name)
+    const list = academicRagKnowledge.searchFaculty(text);
     if (list.length > 0) return list[0];
 
     // 2. Pronoun referents ("him", "his office", "الدكتور", "مكتبه")
@@ -1024,9 +1171,10 @@ export class CognitiveAgent {
       if (match.length > 0) return match[0];
     }
 
-    // 3. If there is an active course, check the primary instructor for that course
+    // 3. If query specifically asks who teaches a course, resolve from that course's instructors
+    const asksWhoTeaches = /who teaches|who is teaching|who is the instructor|who is the professor|who gives|من يدرس|مين يدرس|من المدرس|مين المدرس|من الدكتور|مين الدكتور|مين يعطيها|من يعطيها|مدرس المادة/i.test(text);
     const courseCodeToUse = activeCourseCode || this.memory.activeCourseCode;
-    if (courseCodeToUse) {
+    if (asksWhoTeaches && courseCodeToUse) {
       const course = academicRagKnowledge.getCourseByCode(courseCodeToUse);
       if (course && course.instructors && course.instructors.length > 0) {
         for (const inst of course.instructors) {
@@ -1039,6 +1187,13 @@ export class CognitiveAgent {
     }
 
     return undefined;
+  }
+
+  private isCampusLocationInquiry(text: string): boolean {
+    return (
+      /\b(where is|location|building|office|room|floor|hours|clinic|library|admissions?|registrar|student affairs|deanship|female campus)\b/i.test(text) ||
+      /(أين|اين|وين|موقع|مكان|مبنى|مكتب|عمادة|قبول|تسجيل|شؤون|شئون|مكتبة|عيادة|طالبات)/i.test(text)
+    );
   }
 
   private isRecommendationInquiry(text: string): boolean {

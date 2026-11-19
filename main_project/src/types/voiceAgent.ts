@@ -65,6 +65,7 @@ export type VoiceIntentType =
   | 'university_procedure_guide'
   | 'draft_academic_request'
   | 'lookup_faculty'
+  | 'lookup_campus_location'
   | 'open_portal'
   | 'greeting'
   | 'identity_info'

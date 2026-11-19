@@ -1,5 +1,6 @@
 // Web Speech API interfaces
 import { avatarLipSyncService } from './avatarLipSyncService';
+import { normalizeArabicDigits } from './cognitiveAgent';
 
 interface IWindow extends Window {
   SpeechRecognition?: any;
@@ -21,6 +22,8 @@ class VoiceService {
   private activeAudio: HTMLAudioElement | null = null;
   private audioQueue: string[] = [];
   private isAudioPlaying = false;
+  private speechBuffer = '';
+  private speechDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -132,14 +135,26 @@ class VoiceService {
           }
         }
 
-        if (interim && options.onInterimResult) {
-          options.onInterimResult(interim.trim());
+        const combinedInterim = (this.speechBuffer + ' ' + interim).trim();
+        if (combinedInterim && options.onInterimResult) {
+          options.onInterimResult(combinedInterim);
         }
 
-        if (final && options.onFinalResult) {
-          const trimmed = final.trim();
-          const detected = this.detectLanguage(trimmed);
-          options.onFinalResult(trimmed, detected);
+        if (final) {
+          this.speechBuffer = (this.speechBuffer + ' ' + final).trim();
+          if (this.speechDebounceTimer) {
+            clearTimeout(this.speechDebounceTimer);
+          }
+
+          // Debounce 650ms to allow natural speech pauses without truncating user thoughts
+          this.speechDebounceTimer = setTimeout(() => {
+            if (this.speechBuffer && options.onFinalResult) {
+              const consolidated = normalizeArabicDigits(this.speechBuffer.trim());
+              this.speechBuffer = '';
+              const detected = this.detectLanguage(consolidated);
+              options.onFinalResult(consolidated, detected);
+            }
+          }, 650);
         }
       };
 
@@ -167,6 +182,17 @@ class VoiceService {
       };
 
       this.recognition.onend = () => {
+        if (this.speechDebounceTimer) {
+          clearTimeout(this.speechDebounceTimer);
+          this.speechDebounceTimer = null;
+        }
+        if (this.speechBuffer && options.onFinalResult) {
+          const consolidated = normalizeArabicDigits(this.speechBuffer.trim());
+          this.speechBuffer = '';
+          const detected = this.detectLanguage(consolidated);
+          options.onFinalResult(consolidated, detected);
+        }
+
         this.isListeningActive = false;
         this.cleanAudioAnalyser();
         options.onEnd?.();
@@ -196,6 +222,11 @@ class VoiceService {
   public stopListening(): void {
     this.continuousMode = false;
     this.isListeningActive = false;
+    if (this.speechDebounceTimer) {
+      clearTimeout(this.speechDebounceTimer);
+      this.speechDebounceTimer = null;
+    }
+    this.speechBuffer = '';
     if (this.recognition) {
       try {
         this.recognition.abort();
@@ -550,13 +581,22 @@ class VoiceService {
 
   /**
    * Initializes audio analyzer to get real-time audio input volume for visualizer
+   * Safely isolated so that any audio device failure never impacts speech recognition
    */
   private async initAudioAnalyser(): Promise<void> {
     try {
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        this.mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (typeof navigator !== 'undefined' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        if (!this.mediaStream) {
+          this.mediaStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+          });
+        }
         const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-        if (AudioCtx) {
+        if (AudioCtx && !this.audioContext && this.mediaStream && this.mediaStream.active) {
           this.audioContext = new AudioCtx();
           const source = this.audioContext.createMediaStreamSource(this.mediaStream);
           this.analyser = this.audioContext.createAnalyser();
@@ -564,14 +604,21 @@ class VoiceService {
           source.connect(this.analyser);
         }
       }
-    } catch {
-      // AudioContext / Mic stream visualizer optional fallback
+    } catch (e) {
+      // AudioContext / Mic stream visualizer optional fallback without breaking SpeechRecognition
+      console.debug('Audio analyser visualizer optional fallback:', e);
     }
   }
 
   private cleanAudioAnalyser(): void {
     if (this.mediaStream) {
-      this.mediaStream.getTracks().forEach((track) => track.stop());
+      try {
+        this.mediaStream.getTracks().forEach((track) => {
+          if (track.readyState === 'live') {
+            track.stop();
+          }
+        });
+      } catch {}
       this.mediaStream = null;
     }
     if (this.audioContext && this.audioContext.state !== 'closed') {

@@ -26,6 +26,8 @@ const {
   UPM_PROCEDURE_GUIDES,
   UPM_FACULTY_DIRECTORY,
   UPM_SYSTEM_ENDPOINTS,
+  UPM_CAMPUS_LOCATIONS,
+  UPM_ALL_INSTRUCTORS,
 } = await loadTypeScript('../src/data/upmOfficialData.ts');
 
 test('University Scope: System is exclusively configured for Prince Mugrin University (UPM)', () => {
@@ -85,7 +87,7 @@ test('Level 2: ASSISTANCE generates customized, professional petitions and email
     const studentId = student.id;
     const studentDept = student.department;
     const course = params.courseCode || 'AI 418';
-    const courseTitle = params.courseTitle || 'Human-Computer Interaction';
+    const _courseTitle = params.courseTitle || 'Human-Computer Interaction';
     const crn = params.crn || '10842';
 
     if (type === 'COURSE_OVERRIDE_PETITION') {
@@ -192,4 +194,70 @@ test('Unified 3-Tier Coordination: Requesting an exception seamlessly coordinate
   };
   assert.ok(draft.courseCode === 'AI 418', 'Level 2 Assistance generates draft');
   assert.equal(draft.canDirectSubmit, true, 'Level 3 Integration is enabled for Screen S4');
+});
+
+test('University Faculty Verification: Ground truth verified professors have confirmed building & office room', () => {
+  assert.ok(UPM_FACULTY_DIRECTORY.length >= 11, 'Must have at least 11 core verified faculty');
+  for (const f of UPM_FACULTY_DIRECTORY) {
+    assert.equal(f.isOfficeVerified, true, `Faculty ${f.nameEn} must be marked isOfficeVerified: true`);
+    assert.ok(f.building, `Faculty ${f.nameEn} must have building confirmed`);
+    assert.ok(f.roomNumber, `Faculty ${f.nameEn} must have room number confirmed`);
+    assert.ok(f.officeLocation !== 'UNVERIFIED', `Faculty ${f.nameEn} cannot have UNVERIFIED office`);
+  }
+
+  // Specific doctor office room assertions
+  const soufan = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-soufan');
+  assert.equal(soufan.building, 'Building B');
+  assert.equal(soufan.roomNumber, '214');
+  assert.ok(soufan.officeHoursEn.includes('10:00 AM - 12:00 PM'));
+
+  const alghamdi = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-ghamdi');
+  assert.equal(alghamdi.building, 'Building A');
+  assert.equal(alghamdi.roomNumber, '305');
+
+  const jomaa = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-jomaa');
+  assert.equal(jomaa.building, 'Building B');
+  assert.equal(jomaa.roomNumber, '218');
+});
+
+test('University Campus Facilities: All core deanships, registrar, departments, and clinics have verified locations', () => {
+  assert.ok(UPM_CAMPUS_LOCATIONS.length >= 10, 'Must have verified campus locations');
+
+  const registrar = UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-admissions-registrar');
+  assert.ok(registrar);
+  assert.equal(registrar.building, 'Building A');
+  assert.equal(registrar.roomNumber, 'G-102');
+
+  const studentAffairs = UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-student-affairs');
+  assert.ok(studentAffairs);
+  assert.equal(studentAffairs.building, 'Building A');
+  assert.equal(studentAffairs.roomNumber, 'G-108');
+
+  const engineeringDean = UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-engineering-computing-deanship');
+  assert.ok(engineeringDean);
+  assert.equal(engineeringDean.building, 'Building B');
+  assert.equal(engineeringDean.roomNumber, 'B-101');
+
+  const femaleCampus = UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-female-campus');
+  assert.ok(femaleCampus);
+  assert.equal(femaleCampus.building, 'Building C');
+  assert.equal(femaleCampus.roomNumber, 'C-112');
+});
+
+test('Catalog Faculty Safety: Unverified catalog instructors are flagged with isOfficeVerified: false and never invent room numbers', () => {
+  const unverified = UPM_ALL_INSTRUCTORS.filter((f) => f.isOfficeVerified === false);
+  assert.ok(unverified.length >= 70, 'Catalog instructors must be preserved');
+
+  // Verify none of them has a fabricated office room
+  for (const f of unverified) {
+    assert.equal(f.officeLocation, 'UNVERIFIED', `Instructor ${f.nameEn} must have officeLocation: UNVERIFIED`);
+    assert.equal(f.isOfficeVerified, false, `Instructor ${f.nameEn} must have isOfficeVerified: false`);
+  }
+
+  // Ensure catalog instructor Dr. Tariq Al-Najjar is properly cataloged in Civil Engineering without invented room
+  const alNajjar = UPM_ALL_INSTRUCTORS.find((f) => f.nameEn.toLowerCase().includes('tariq al-najjar'));
+  assert.ok(alNajjar, 'Dr. Tariq Al-Najjar must exist in instructor directory');
+  assert.equal(alNajjar.department, 'CE');
+  assert.equal(alNajjar.isOfficeVerified, false);
+  assert.equal(alNajjar.officeLocation, 'UNVERIFIED');
 });

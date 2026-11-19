@@ -2,6 +2,7 @@ import type {
   UpmProcedureGuide,
   UpmFacultyMember,
   UniversitySystemEndpoint,
+  UpmCampusLocation,
 } from '../types/universityServices';
 
 /**
@@ -291,6 +292,9 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeHoursEn: 'Mon & Wed: 10:00 AM - 12:00 PM',
     officeHoursAr: 'الاثنين والأربعاء: 10:00 ص - 12:00 م',
     coursesTaught: ['AI 418', 'AI 361', 'AI 499'],
+    isOfficeVerified: true,
+    building: 'Building B',
+    roomNumber: '214',
   },
   {
     id: 'fac-jomaa',
@@ -304,6 +308,9 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeHoursEn: 'Sun & Tue: 11:00 AM - 1:00 PM',
     officeHoursAr: 'الأحد والثلاثاء: 11:00 ص - 1:00 م',
     coursesTaught: ['AI 305', 'AI 418', 'CS 214'],
+    isOfficeVerified: true,
+    building: 'Building B',
+    roomNumber: '218',
   },
   {
     id: 'fac-barsim',
@@ -316,7 +323,10 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeLocation: 'Building B - Faculty Office 220',
     officeHoursEn: 'Mon & Thu: 1:00 PM - 3:00 PM',
     officeHoursAr: 'الاثنين والخميس: 1:00 م - 3:00 م',
-    coursesTaught: ['SWE 301', 'SWE 211', 'SWE 420'],
+    coursesTaught: ['SWE 301', 'SWE 211', 'SWE 420', 'AI 361'],
+    isOfficeVerified: true,
+    building: 'Building B',
+    roomNumber: '220',
   },
   {
     id: 'fac-bukhari',
@@ -329,7 +339,10 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeLocation: 'Building B - Faculty Office 222',
     officeHoursEn: 'Tue & Thu: 9:00 AM - 11:00 AM',
     officeHoursAr: 'الثلاثاء والخميس: 9:00 ص - 11:00 ص',
-    coursesTaught: ['AI 361', 'AI 410', 'CS 351'],
+    coursesTaught: ['AI 361', 'AI 410', 'CS 351', 'AI 312'],
+    isOfficeVerified: true,
+    building: 'Building B',
+    roomNumber: '222',
   },
   {
     id: 'fac-alsadeq',
@@ -342,7 +355,10 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeLocation: 'Building B - Computing Lab 104',
     officeHoursEn: 'Daily: 1:00 PM - 2:30 PM',
     officeHoursAr: 'يومياً: 1:00 م - 2:30 م',
-    coursesTaught: ['AI 418', 'AI 305', 'CS 101'],
+    coursesTaught: ['AI 418', 'AI 305', 'CS 101', 'AI 361', 'AI 438'],
+    isOfficeVerified: true,
+    building: 'Building B',
+    roomNumber: 'Lab 104',
   },
   {
     id: 'fac-almiladi',
@@ -355,7 +371,10 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeLocation: 'Building B - Faculty Office 210',
     officeHoursEn: 'Sun & Wed: 12:00 PM - 2:00 PM',
     officeHoursAr: 'الأحد والأربعاء: 12:00 م - 2:00 م',
-    coursesTaught: ['CS 214', 'CS 101', 'CS 322'],
+    coursesTaught: ['CS 214', 'CS 101', 'CS 322', 'AI 381', 'SE 262'],
+    isOfficeVerified: true,
+    building: 'Building B',
+    roomNumber: '210',
   },
   {
     id: 'fac-elhayek',
@@ -368,7 +387,10 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeLocation: 'Building B - Faculty Office 216',
     officeHoursEn: 'Mon & Wed: 9:00 AM - 11:00 AM',
     officeHoursAr: 'الاثنين والأربعاء: 9:00 ص - 11:00 ص',
-    coursesTaught: ['CYS 401', 'CYS 410', 'FC 301'],
+    coursesTaught: ['CYS 401', 'CYS 410', 'FC 301', 'AI 495'],
+    isOfficeVerified: true,
+    building: 'Building B',
+    roomNumber: '216',
   },
   {
     id: 'fac-aljuhani',
@@ -381,7 +403,10 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeLocation: 'Building C - Office 112',
     officeHoursEn: 'Sun & Tue: 10:00 AM - 12:00 PM',
     officeHoursAr: 'الأحد والثلاثاء: 10:00 ص - 12:00 م',
-    coursesTaught: ['CS 101', 'PCOM 101', 'SWE 211'],
+    coursesTaught: ['CS 101', 'PCOM 101', 'SWE 211', 'AI 493'],
+    isOfficeVerified: true,
+    building: 'Building C',
+    roomNumber: '112',
   },
   {
     id: 'fac-hassan',
@@ -395,6 +420,9 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeHoursEn: 'Mon & Thu: 11:00 AM - 1:00 PM',
     officeHoursAr: 'الاثنين والخميس: 11:00 ص - 1:00 م',
     coursesTaught: ['AI 305', 'STAT 201', 'AI 418'],
+    isOfficeVerified: true,
+    building: 'Building B',
+    roomNumber: '224',
   },
   {
     id: 'fac-ghamdi',
@@ -408,6 +436,9 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeHoursEn: 'Sun & Wed: 9:00 AM - 11:00 AM',
     officeHoursAr: 'الأحد والأربعاء: 9:00 ص - 11:00 ص',
     coursesTaught: ['MATH 101', 'MATH 102', 'MATH 201', 'MATH 303'],
+    isOfficeVerified: true,
+    building: 'Building A',
+    roomNumber: '305',
   },
   {
     id: 'fac-otaibi',
@@ -421,7 +452,1458 @@ export const UPM_FACULTY_DIRECTORY: UpmFacultyMember[] = [
     officeHoursEn: 'Mon & Thu: 10:00 AM - 12:00 PM',
     officeHoursAr: 'الاثنين والخميس: 10:00 ص - 12:00 م',
     coursesTaught: ['PHYS 101', 'PHYS 102'],
+    isOfficeVerified: true,
+    building: 'Building A',
+    roomNumber: '310',
   },
+];
+
+/**
+ * Verified University Campus Facilities, Deanships, and Administrative Offices
+ */
+export const UPM_CAMPUS_LOCATIONS: UpmCampusLocation[] = [
+  {
+    id: 'loc-admissions-registrar',
+    nameEn: 'Deanship of Admissions & Registration (Registrar Office)',
+    nameAr: 'عمادة القبول والتسجيل (مكتب التسجيل والوثائق)',
+    building: 'Building A',
+    floor: 'Ground Floor',
+    roomNumber: 'G-102',
+    descriptionEn: 'Official admission services, course add/drop verification, transcript stamping, and student files.',
+    descriptionAr: 'خدمات القبول والتسجيل، استلام السجلات الأكاديمية الرسمية وتصديق الشهادات والإفادات.',
+    category: 'DEANSHIP',
+    hoursEn: 'Sun - Thu: 8:00 AM - 3:00 PM',
+    hoursAr: 'الأحد - الخميس: 8:00 ص - 3:00 م',
+  },
+  {
+    id: 'loc-student-affairs',
+    nameEn: 'Deanship of Student Affairs',
+    nameAr: 'عمادة شؤون الطلاب',
+    building: 'Building A',
+    floor: 'Ground Floor',
+    roomNumber: 'G-108',
+    descriptionEn: 'Student activities, validated medical excuses, absence appeals, and student clubs.',
+    descriptionAr: 'أنشطة الطلاب، اعتماد الأعذار الطبية، لجان التظلم، والأندية الطلابية.',
+    category: 'DEANSHIP',
+    hoursEn: 'Sun - Thu: 8:00 AM - 3:00 PM',
+    hoursAr: 'الأحد - الخميس: 8:00 ص - 3:00 م',
+  },
+  {
+    id: 'loc-engineering-computing-deanship',
+    nameEn: 'College of Engineering & Computing Deanship',
+    nameAr: 'عمادة كلية الهندسة وعلوم الحاسب',
+    building: 'Building B',
+    floor: 'First Floor',
+    roomNumber: 'B-101',
+    descriptionEn: 'Dean office for computing and engineering degree programs, academic petitions, and graduation clearance.',
+    descriptionAr: 'مكتب عميد كلية الهندسة والحاسب، التماسات التخرج ومراجعة الخطط المعتمدة.',
+    category: 'DEANSHIP',
+    hoursEn: 'Sun - Thu: 8:30 AM - 2:30 PM',
+    hoursAr: 'الأحد - الخميس: 8:30 ص - 2:30 م',
+  },
+  {
+    id: 'loc-ai-dept',
+    nameEn: 'Department of Artificial Intelligence',
+    nameAr: 'قسم الذكاء الاصطناعي',
+    building: 'Building B',
+    floor: 'Second Floor',
+    roomNumber: '214',
+    descriptionEn: 'Academic Lead Dr. Othman Soufan, faculty advisors, AI degree plan guidance, and override review.',
+    descriptionAr: 'المشرف الأكاديمي د. عثمان صوفان، الإرشاد الأكاديمي لمقررات الذكاء الاصطناعي، ومراجعة التماسات السعة.',
+    category: 'DEPARTMENT',
+    hoursEn: 'Sun - Thu: 9:00 AM - 2:00 PM',
+    hoursAr: 'الأحد - الخميس: 9:00 ص - 2:00 م',
+  },
+  {
+    id: 'loc-se-dept',
+    nameEn: 'Department of Software Engineering',
+    nameAr: 'قسم هندسة البرمجيات',
+    building: 'Building B',
+    floor: 'Second Floor',
+    roomNumber: '220',
+    descriptionEn: 'Department Lead Dr. Karim Said Barsim, software engineering curriculum advising, and senior design projects.',
+    descriptionAr: 'رئيس القسم د. كريم سعيد برسيم، إرشاد خطة هندسة البرمجيات ومشاريع التخرج.',
+    category: 'DEPARTMENT',
+    hoursEn: 'Sun - Thu: 9:00 AM - 2:00 PM',
+    hoursAr: 'الأحد - الخميس: 9:00 ص - 2:00 م',
+  },
+  {
+    id: 'loc-cs-dept',
+    nameEn: 'Department of Computer Science',
+    nameAr: 'قسم علوم الحاسب',
+    building: 'Building B',
+    floor: 'Second Floor',
+    roomNumber: '210',
+    descriptionEn: 'Associate Professor Dr. Abdurazzag Almiladi, CS foundation advising, and lab coordination.',
+    descriptionAr: 'د. عبدالرزاق الميلادي، إرشاد مقررات علوم الحاسب والتنسيق المخبري.',
+    category: 'DEPARTMENT',
+    hoursEn: 'Sun - Thu: 9:00 AM - 2:00 PM',
+    hoursAr: 'الأحد - الخميس: 9:00 ص - 2:00 م',
+  },
+  {
+    id: 'loc-fc-dept',
+    nameEn: 'Department of Forensic Computing & Cyber Security',
+    nameAr: 'قسم الأمن السيبراني والأدلة الجنائية الرقمية',
+    building: 'Building B',
+    floor: 'Second Floor',
+    roomNumber: '216',
+    descriptionEn: 'Dr. Ahmad Elhayek, cybersecurity labs, and digital forensics curriculum advising.',
+    descriptionAr: 'د. أحمد الحايك، معامل الأمن السيبراني والأدلة الرقمية.',
+    category: 'DEPARTMENT',
+    hoursEn: 'Sun - Thu: 9:00 AM - 2:00 PM',
+    hoursAr: 'الأحد - الخميس: 9:00 ص - 2:00 م',
+  },
+  {
+    id: 'loc-math-phys-dept',
+    nameEn: 'Department of Mathematics & Natural Sciences',
+    nameAr: 'قسم الرياضيات والعلوم الطبيعية',
+    building: 'Building A',
+    floor: 'Third Floor',
+    roomNumber: '305 / 310',
+    descriptionEn: 'Dr. Tareq Al-Ghamdi (Math) & Dr. Mohammed Al-Otaibi (Physics), foundational science curriculum.',
+    descriptionAr: 'د. طارق الغامدي (رياضيات) ود. محمد العتيبي (فيزياء)، مقررات العلوم الأساسية.',
+    category: 'DEPARTMENT',
+    hoursEn: 'Sun - Thu: 9:00 AM - 1:00 PM',
+    hoursAr: 'الأحد - الخميس: 9:00 ص - 1:00 م',
+  },
+  {
+    id: 'loc-female-campus',
+    nameEn: 'Female Campus Administration & Computing Section',
+    nameAr: 'إدارة شطر الطالبات وأقسام الحوسبة',
+    building: 'Building C',
+    floor: 'Ground & First Floor',
+    roomNumber: 'C-112',
+    descriptionEn: 'Female faculty offices, Ms. Reem Aljuhani office, student affairs for female campus, and labs.',
+    descriptionAr: 'مكاتب عضوات هيئة التدريس، مكتب أ. ريم الجهني (مكتب 112)، ومعامل شطر الطالبات.',
+    category: 'DEPARTMENT',
+    hoursEn: 'Sun - Thu: 8:00 AM - 3:00 PM',
+    hoursAr: 'الأحد - الخميس: 8:00 ص - 3:00 م',
+  },
+  {
+    id: 'loc-library',
+    nameEn: 'Central University Library & Learning Commons',
+    nameAr: 'المكتبة الجامعية المركزية وقاعات الاستذكار',
+    building: 'Building A',
+    floor: 'Second Floor',
+    descriptionEn: 'Digital academic journals, study carrels, printing stations, and textbook reference reserve.',
+    descriptionAr: 'المراجع الأكاديمية، قاعات المذاكرة الفردية والجماعية، وخدمات الطباعة الطلابية.',
+    category: 'FACILITY',
+    hoursEn: 'Daily: 8:00 AM - 8:00 PM',
+    hoursAr: 'يومياً: 8:00 ص - 8:00 م',
+  },
+  {
+    id: 'loc-medical-clinic',
+    nameEn: 'UPM Student Medical Health Center',
+    nameAr: 'المركز الصحي والعيادة الطبية الجامعية',
+    building: 'Building A',
+    floor: 'Ground Floor',
+    roomNumber: 'G-115',
+    descriptionEn: 'First aid, primary medical assessment, and validation of student medical excuses.',
+    descriptionAr: 'الإسعافات الأولية، الرعاية الطبية الأولية، وتصديق الإجازات المرضية.',
+    category: 'FACILITY',
+    hoursEn: 'Sun - Thu: 8:00 AM - 4:00 PM',
+    hoursAr: 'الأحد - الخميس: 8:00 ص - 4:00 م',
+  },
+  {
+    id: 'loc-computing-labs',
+    nameEn: 'AI & Advanced Computing Laboratories',
+    nameAr: 'معامل الذكاء الاصطناعي والحوسبة المتقدمة',
+    building: 'Building B',
+    floor: 'Ground Floor',
+    roomNumber: 'Lab 104 & Lab 106',
+    descriptionEn: 'Eng. Feras Alsadeq lab supervision, deep learning GPU workstations, and robotics benches.',
+    descriptionAr: 'إشراف م. فراس الصادق، محطات معالجة التعلم العميق GPU ومعامل الروبوتات.',
+    category: 'LAB',
+    hoursEn: 'Daily: 8:00 AM - 5:00 PM',
+    hoursAr: 'يومياً: 8:00 ص - 5:00 م',
+  },
+];
+
+/**
+ * Comprehensive UPM Faculty and Catalog Instructors Registry
+ * Contains both verified faculty with confirmed office rooms and catalog instructors with unverified offices.
+ */
+export const UNVERIFIED_INSTRUCTORS: UpmFacultyMember[] = [
+  {
+    "id": "inst-layan-abdulhalim-m-alghazi",
+    "nameEn": "Layan Abdulhalim M Alghazi",
+    "nameAr": "أ. ليان عبدالحليم الغازي",
+    "department": "AI",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "layan-abdulhalim-m-alghazi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "AI 312"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-abdullah-abdulrahman",
+    "nameEn": "Abdullah Abdulrahman",
+    "nameAr": "أ. عبدالله عبدالرحمن",
+    "department": "AI",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "abdullah-abdulrahman@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "AI 438"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-arch-hisham-al-khatib",
+    "nameEn": "Arch Hisham Al-Khatib",
+    "nameAr": "م. هشام الخطيب",
+    "department": "ARE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "arch-hisham-al-khatib@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ARE 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-nabil-al-zahrani",
+    "nameEn": "Dr Nabil Al-Zahrani",
+    "nameAr": "د. نبيل الزهراني",
+    "department": "ARE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-nabil-al-zahrani@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ARE 211",
+      "ARE 320"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-tariq-al-najjar",
+    "nameEn": "Dr Tariq Al-Najjar",
+    "nameAr": "د. طارق النجار",
+    "department": "CE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-tariq-al-najjar@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CE 201",
+      "CE 311"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-youssef-al-harbi",
+    "nameEn": "Eng Youssef Al-Harbi",
+    "nameAr": "م. يوسف الحربي",
+    "department": "CE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-youssef-al-harbi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CE 201",
+      "CE 203"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-hamad-al-amri",
+    "nameEn": "Dr Hamad Al-Amri",
+    "nameAr": "د. حمد العمري",
+    "department": "CE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-hamad-al-amri@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CE 203"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-mansoor-al-qurashi",
+    "nameEn": "Dr Mansoor Al-Qurashi",
+    "nameAr": "د. منصور القرشي",
+    "department": "CHEM",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-mansoor-al-qurashi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CHEM 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-abdullah-bakr",
+    "nameEn": "Eng Abdullah Bakr",
+    "nameAr": "م. عبدالله بكر",
+    "department": "CHEM",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-abdullah-bakr@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CHEM 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-ali-hasan-hasan",
+    "nameEn": "Ali Hasan Hasan",
+    "nameAr": "أ. علي حسن حسن",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "ali-hasan-hasan@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 111",
+      "CS 112"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-albara-khalifa",
+    "nameEn": "AlBara Khalifa",
+    "nameAr": "أ. البراء خليفة",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "albara-khalifa@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 112",
+      "CS 221"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-yousef-alghamdi",
+    "nameEn": "Yousef Alghamdi",
+    "nameAr": "أ. يوسف الغامدي",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "yousef-alghamdi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 113",
+      "CS 117",
+      "CS 217"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-ali-makky-a-ibrahim",
+    "nameEn": "Ali Makky A Ibrahim",
+    "nameAr": "أ. علي مكي إبراهيم",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "ali-makky-a-ibrahim@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 113",
+      "CS 351"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-osama-mohammed",
+    "nameEn": "Osama Mohammed",
+    "nameAr": "أ. أسامة محمد",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "osama-mohammed@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 141",
+      "CS 201",
+      "CS 351"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-masud-hasan",
+    "nameEn": "Masud Hasan",
+    "nameAr": "د. مسعود حسن",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "masud-hasan@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 211"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-mohammed-alturi",
+    "nameEn": "Mohammed Alturi",
+    "nameAr": "أ. محمد التوري",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "mohammed-alturi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 217",
+      "CS 232"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-mr-mohammed-al-qadhi",
+    "nameEn": "Mr Mohammed Al-Qadhi",
+    "nameAr": "أ. محمد القاضي",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "mr-mohammed-al-qadhi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 221",
+      "CS 232"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-ashraf-hafez-badawi",
+    "nameEn": "Ashraf Hafez Badawi",
+    "nameAr": "أ. أشرف حافظ بدوي",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "ashraf-hafez-badawi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 224"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-ali-ahmed",
+    "nameEn": "Ali Ahmed",
+    "nameAr": "أ. علي أحمد",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "ali-ahmed@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 317",
+      "SE 495"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-khaled-boukesra",
+    "nameEn": "Khaled Boukesra",
+    "nameAr": "د. خالد بوكسرة",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "khaled-boukesra@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 351",
+      "SE 262",
+      "SE 464",
+      "SE 473"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-mohamed-mostafa-zayed",
+    "nameEn": "Mohamed Mostafa Zayed",
+    "nameAr": "أ. Mohamed Mostafa Zayed",
+    "department": "CS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "mohamed-mostafa-zayed@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "CS 487"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-walid-al-husseini",
+    "nameEn": "Dr Walid Al-Husseini",
+    "nameAr": "د. وليد الحسيني",
+    "department": "EE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-walid-al-husseini@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "EE 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-khalid-al-amri",
+    "nameEn": "Eng Khalid Al-Amri",
+    "nameAr": "م. خالد العمري",
+    "department": "EE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-khalid-al-amri@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "EE 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-mounir-bouziane",
+    "nameEn": "Dr Mounir Bouziane",
+    "nameAr": "د. منير بوزيان",
+    "department": "EE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-mounir-bouziane@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "EE 203"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-tariq-al-zahrani",
+    "nameEn": "Eng Tariq Al-Zahrani",
+    "nameAr": "م. طارق الزهراني",
+    "department": "EE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-tariq-al-zahrani@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "EE 203",
+      "EE 350"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-hicham-chaoui",
+    "nameEn": "Dr Hicham Chaoui",
+    "nameAr": "د. هشام شاوي",
+    "department": "EE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-hicham-chaoui@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "EE 311"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-ahmed-al-qurashi",
+    "nameEn": "Dr Ahmed Al-Qurashi",
+    "nameAr": "د. أحمد القرشي",
+    "department": "EE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-ahmed-al-qurashi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "EE 350"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-abdulkarim-abdullah-a-amin",
+    "nameEn": "Abdulkarim Abdullah A Amin",
+    "nameAr": "أ. Abdulkarim Abdullah A Amin",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "abdulkarim-abdullah-a-amin@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 112",
+      "FC 313",
+      "FC 407",
+      "FC 472"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-mr-syed-sadiq",
+    "nameEn": "Mr Syed Sadiq",
+    "nameAr": "أ. Mr Syed Sadiq",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "mr-syed-sadiq@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 254",
+      "FC 305",
+      "FC 353",
+      "FC 491"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-muhammed-noumaan-shah",
+    "nameEn": "Muhammed Noumaan Shah",
+    "nameAr": "د. محمد نعمان شاه",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "muhammed-noumaan-shah@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 254",
+      "FC 282",
+      "FC 353",
+      "FC 382"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-ahmed-riza-cheema",
+    "nameEn": "Ahmed Riza Cheema",
+    "nameAr": "د. أحمد رضا شيما",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "ahmed-riza-cheema@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 281",
+      "FC 381",
+      "FC 462",
+      "FC 491"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-mohammed-omar-basuliman",
+    "nameEn": "Mohammed Omar Basuliman",
+    "nameAr": "أ. محمد عمر باسليمان",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "mohammed-omar-basuliman@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 281",
+      "FC 305",
+      "FC 381"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-naveed-ahmed-faiz-muhammad",
+    "nameEn": "Naveed Ahmed Faiz Muhammad",
+    "nameAr": "د. نويد أحمد فايز",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "naveed-ahmed-faiz-muhammad@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 282",
+      "FC 382",
+      "FC 492"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-mohammed-alshaboti",
+    "nameEn": "Mohammed Alshaboti",
+    "nameAr": "أ. محمد الشبوطي",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "mohammed-alshaboti@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 304",
+      "FC 311",
+      "FC 312",
+      "FC 403",
+      "FC 491"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-jehad-emad-a-abutowimah",
+    "nameEn": "Jehad Emad A Abutowimah",
+    "nameAr": "أ. Jehad Emad A Abutowimah",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "jehad-emad-a-abutowimah@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 304",
+      "FC 383",
+      "FC 403"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-hammad-anjum-zubairi-zubairi",
+    "nameEn": "Hammad Anjum Zubairi Zubairi",
+    "nameAr": "د. حماد أنجم زبيري",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "hammad-anjum-zubairi-zubairi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 311",
+      "FC 312",
+      "FC 331",
+      "FC 332",
+      "FC 376"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-umara-noor",
+    "nameEn": "Umara Noor",
+    "nameAr": "أ. Umara Noor",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "umara-noor@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 315",
+      "FC 372"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-mr-ahmed-syed-kamran",
+    "nameEn": "Mr Ahmed Syed Kamran",
+    "nameAr": "أ. Mr Ahmed Syed Kamran",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "mr-ahmed-syed-kamran@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 322",
+      "FC 331",
+      "FC 332",
+      "FC 421"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-adel-ali-ahmed-abdullah",
+    "nameEn": "Adel Ali Ahmed Abdullah",
+    "nameAr": "أ. Adel Ali Ahmed Abdullah",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "adel-ali-ahmed-abdullah@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 376",
+      "FC 383",
+      "FC 411"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-mohamed-abdur-rahman",
+    "nameEn": "Dr Mohamed Abdur Rahman",
+    "nameAr": "د. محمد عبدالرحمن",
+    "department": "FC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-mohamed-abdur-rahman@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "FC 491"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-sami-al-mansoor",
+    "nameEn": "Dr Sami Al-Mansoor",
+    "nameAr": "د. سامي المنصور",
+    "department": "GE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-sami-al-mansoor@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "GE 105",
+      "GE 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-majed-al-subaie",
+    "nameEn": "Eng Majed Al-Subaie",
+    "nameAr": "م. ماجد السبيعي",
+    "department": "GE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-majed-al-subaie@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "GE 105",
+      "PHYS 101",
+      "PHYS 102"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-mona-al-shehri",
+    "nameEn": "Dr Mona Al-Shehri",
+    "nameAr": "د. منى الشهري",
+    "department": "GED",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-mona-al-shehri@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "GED 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-faisal-al-otaibi",
+    "nameEn": "Dr Faisal Al-Otaibi",
+    "nameAr": "د. فيصل العتيبي",
+    "department": "GED",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-faisal-al-otaibi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "GED 202"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-abdullah-al-ghamdi",
+    "nameEn": "Dr Abdullah Al-Ghamdi",
+    "nameAr": "د. عبدالله الغامدي",
+    "department": "HAL",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-abdullah-al-ghamdi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "HAL 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-jonathan-wright",
+    "nameEn": "Dr Jonathan Wright",
+    "nameAr": "د. جوناثان رايت",
+    "department": "HAL",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-jonathan-wright@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "HAL 102"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-tarek-mansour",
+    "nameEn": "Dr Tarek Mansour",
+    "nameAr": "د. طارق منصور",
+    "department": "IS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-tarek-mansour@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "IS 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-samer-al-ghamdi",
+    "nameEn": "Dr Samer Al-Ghamdi",
+    "nameAr": "د. سامر الغامدي",
+    "department": "IS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-samer-al-ghamdi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "IS 320"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-anas-bakr",
+    "nameEn": "Eng Anas Bakr",
+    "nameAr": "م. أنس بكر",
+    "department": "IS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-anas-bakr@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "IS 320"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-reem-al-harbi",
+    "nameEn": "Dr Reem Al-Harbi",
+    "nameAr": "د. ريم الحربي",
+    "department": "IS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-reem-al-harbi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "IS 340"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-yasser-fawzi",
+    "nameEn": "Dr Yasser Fawzi",
+    "nameAr": "د. ياسر فوزي",
+    "department": "IS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-yasser-fawzi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "IS 415"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-abdulrahman-al-matrafi",
+    "nameEn": "Dr Abdulrahman Al-Matrafi",
+    "nameAr": "د. عبدالرحمن المطرفي",
+    "department": "ISLM",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-abdulrahman-al-matrafi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ISLM 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-saleh-al-tuwaijri",
+    "nameEn": "Dr Saleh Al-Tuwaijri",
+    "nameAr": "د. صالح التويجري",
+    "department": "ISLM",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-saleh-al-tuwaijri@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ISLM 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-abdulelah-mohammed-qadiri",
+    "nameEn": "Abdulelah Mohammed Qadiri",
+    "nameAr": "أ. عبدالإله القادري",
+    "department": "MATH",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "abdulelah-mohammed-qadiri@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "MATH 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-faez-alqarni",
+    "nameEn": "Dr Faez Alqarni",
+    "nameAr": "د. فايز القرني",
+    "department": "MATH",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-faez-alqarni@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "MATH 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-mohammed-albaraddouni",
+    "nameEn": "Mohammed Albaraddouni",
+    "nameAr": "أ. محمد البردوني",
+    "department": "MATH",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "mohammed-albaraddouni@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "MATH 101",
+      "MATH 102",
+      "MATH 111"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-ahmed-saeed-m-al-fares",
+    "nameEn": "Ahmed Saeed M Al Fares",
+    "nameAr": "أ. أحمد سعيد الفارس",
+    "department": "MATH",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "ahmed-saeed-m-al-fares@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "MATH 102",
+      "MATH 201",
+      "MATH 204"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-lakhdar-ragoub",
+    "nameEn": "Lakhdar Ragoub",
+    "nameAr": "د. لخضر رقوب",
+    "department": "MATH",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "lakhdar-ragoub@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "MATH 102",
+      "MATH 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-djamila-seba",
+    "nameEn": "Djamila Seba",
+    "nameAr": "د. جميلة سبع",
+    "department": "MATH",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "djamila-seba@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "MATH 301"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-ibrahim-alsubhi",
+    "nameEn": "Ibrahim Alsubhi",
+    "nameAr": "أ. إبراهيم الصبحي",
+    "department": "MATH",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "ibrahim-alsubhi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "MATH 303"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-farhan-al-matrafi",
+    "nameEn": "Dr Farhan Al-Matrafi",
+    "nameAr": "د. فرحان المطرفي",
+    "department": "ME",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-farhan-al-matrafi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ME 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-omar-al-jabri",
+    "nameEn": "Eng Omar Al-Jabri",
+    "nameAr": "م. عمر الجابري",
+    "department": "ME",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-omar-al-jabri@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ME 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-basem-al-najjar",
+    "nameEn": "Dr Basem Al-Najjar",
+    "nameAr": "د. باسم النجار",
+    "department": "ME",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-basem-al-najjar@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ME 203"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-ziad-haddad",
+    "nameEn": "Dr Ziad Haddad",
+    "nameAr": "د. زياد حداد",
+    "department": "ME",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-ziad-haddad@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ME 210"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-salem-ba-wazir",
+    "nameEn": "Eng Salem Ba-Wazir",
+    "nameAr": "م. سالم باوزير",
+    "department": "ME",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-salem-ba-wazir@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ME 210",
+      "ME 305"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-hassan-al-garni",
+    "nameEn": "Dr Hassan Al-Garni",
+    "nameAr": "د. حسن القرني",
+    "department": "ME",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-hassan-al-garni@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "ME 305"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-rania-al-harbi",
+    "nameEn": "Eng Rania Al-Harbi",
+    "nameAr": "م. رانيا الحربي",
+    "department": "PCOM",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-rania-al-harbi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "PCOM 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-eng-hani-al-amri",
+    "nameEn": "Eng Hani Al-Amri",
+    "nameAr": "م. هاني العمري",
+    "department": "PCOM",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "eng-hani-al-amri@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "PCOM 102"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-emad-al-zahrani",
+    "nameEn": "Dr Emad Al-Zahrani",
+    "nameAr": "د. عماد الزهراني",
+    "department": "PHYS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-emad-al-zahrani@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "PHYS 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-kamal-mansoor",
+    "nameEn": "Dr Kamal Mansoor",
+    "nameAr": "د. كمال منصور",
+    "department": "PHYS",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-kamal-mansoor@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "PHYS 102"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-basit-shahzad",
+    "nameEn": "Basit Shahzad",
+    "nameAr": "د. باسط شاهزاد",
+    "department": "SE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "basit-shahzad@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "SE 311",
+      "SE 323"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-saima-shaheen",
+    "nameEn": "Saima Shaheen",
+    "nameAr": "د. صائمة شاهين",
+    "department": "SE",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "saima-shaheen@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "SE 431"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-sarah-al-harbi",
+    "nameEn": "Dr Sarah Al-Harbi",
+    "nameAr": "د. سارة الحربي",
+    "department": "SOC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-sarah-al-harbi@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "SOC 101"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-nader-al-khatib",
+    "nameEn": "Dr Nader Al-Khatib",
+    "nameAr": "د. نادر الخطيب",
+    "department": "SOC",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-nader-al-khatib@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "SOC 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-hesham-hassan",
+    "nameEn": "Dr Hesham Hassan",
+    "nameAr": "د. هشام حسن",
+    "department": "STAT",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-hesham-hassan@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "STAT 201"
+    ],
+    "isOfficeVerified": false
+  },
+  {
+    "id": "inst-dr-firas-al-husseini",
+    "nameEn": "Dr Firas Al-Husseini",
+    "nameAr": "د. فراس الحسيني",
+    "department": "STAT",
+    "titleEn": "Course Instructor",
+    "titleAr": "عضو هيئة تدريس",
+    "email": "dr-firas-al-husseini@upm.edu.sa",
+    "officeLocation": "UNVERIFIED",
+    "officeHoursEn": "Consult course syllabus on D2L or department office",
+    "officeHoursAr": "يرجى مراجعة توصيف المقرر على D2L أو سكرتارية القسم",
+    "coursesTaught": [
+      "STAT 319"
+    ],
+    "isOfficeVerified": false
+  }
+];
+
+export const UPM_ALL_INSTRUCTORS: UpmFacultyMember[] = [
+  ...UPM_FACULTY_DIRECTORY,
+  ...UNVERIFIED_INSTRUCTORS,
 ];
 
 /**

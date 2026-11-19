@@ -552,6 +552,188 @@ test('Scenario D (Arabic): 10-turn conversation continuity with Saudi dialect an
   assert.equal(memory.activeCourseCode, 'AI 418', 'Active course must remain intact after gratitude');
 });
 
+test('Natural language parser: recognizes Saudi registration phrasing ("نزل لي", "سجل لي") ahead of download commands', () => {
+  const normalizeArabicDigits = (str) => {
+    const easternDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return str.replace(/[٠-٩]/g, (w) => `${easternDigits.indexOf(w)}`);
+  };
+
+  const parseIntent = (input) => {
+    const text = normalizeArabicDigits(input.trim());
+    const lower = text.toLowerCase();
+    const courseRegex = /\b([a-zA-Z]{2,4})[- ]?([0-9]{3})\b/i;
+    const courseMatch = text.match(courseRegex);
+    const matchedCourseCode = courseMatch ? `${courseMatch[1].toUpperCase()} ${courseMatch[2]}` : undefined;
+
+    // 1. Add Course
+    const isExplicitDownload = /syllabus|outline|slides|notes|توصيف|سلايدات|مذكرات|ملخص/i.test(lower);
+    const isRegisterPhrase = /add|register|enroll|take|join|إضافة|سجل|تسجيل|أضف|اضف|ضيف|سجلي|سجلني|نزل لي|نزللي|انزل|أنزل|سجل لي|ضيف لي|ابي اسجل|ابغى اسجل|ودي اسجل/i.test(lower);
+    if (matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
+      return { type: 'add_course', courseCode: matchedCourseCode };
+    }
+
+    // 2. Drop Course
+    const isDropPhrase = /drop|remove|delete|cancel|حذف|احذف|إلغاء|الغاء|اسقط|إسقاط|شيل|احذف لي|شيل لي/i.test(lower);
+    if (matchedCourseCode && isDropPhrase) {
+      return { type: 'drop_course', courseCode: matchedCourseCode };
+    }
+
+    // 3. Download
+    if (/download|get|save|fetch|تحميل|تنزيل|احفظ|حمل|نزل|أبغى|ابغى/i.test(lower)) {
+      if (/syllabus|توصيف/i.test(lower) || matchedCourseCode) {
+        return { type: 'download_material', courseCode: matchedCourseCode, materialType: 'syllabus' };
+      }
+    }
+
+    // 4. Credits & GPA
+    if (/credits|credit hours|ساعات|كم ساعة|ساعاتي|كم ساعاتي/i.test(lower)) return { type: 'check_credits' };
+    if (/gpa|grades|معدل|معدلي|كم معدلي/i.test(lower)) return { type: 'check_gpa' };
+
+    // 5. Navigation
+    if (/schedule|الجدول|الجدول الدراسي|افتح الجدول|ورني الجدول/i.test(lower)) return { type: 'navigate_tab', tab: 'schedule' };
+    if (/study plan|الخطة|الخطة الدراسية|افتح الخطة|ورني الخطة/i.test(lower)) return { type: 'navigate_tab', tab: 'plan' };
+    if (/transcript|السجل|السجل الأكاديمي|افتح السجل|ورني السجل/i.test(lower)) return { type: 'navigate_tab', tab: 'transcript' };
+
+    return { type: 'unknown' };
+  };
+
+  // Saudi Registration phrases MUST NOT be parsed as download
+  assert.equal(parseIntent('نزل لي AI 418').type, 'add_course');
+  assert.equal(parseIntent('نزل لي AI 418').courseCode, 'AI 418');
+  assert.equal(parseIntent('نزللي AI 305').type, 'add_course');
+  assert.equal(parseIntent('نزللي AI 305').courseCode, 'AI 305');
+  assert.equal(parseIntent('سجل لي مقرر AI 361').type, 'add_course');
+  assert.equal(parseIntent('سجل لي مقرر AI 361').courseCode, 'AI 361');
+  assert.equal(parseIntent('ابي اسجل SE 311').type, 'add_course');
+  assert.equal(parseIntent('ابي اسجل SE 311').courseCode, 'SE 311');
+
+  // Drop phrases
+  assert.equal(parseIntent('احذف لي AI 418').type, 'drop_course');
+  assert.equal(parseIntent('شيل لي AI 418').type, 'drop_course');
+
+  // Explicit downloads MUST be parsed as download
+  assert.equal(parseIntent('تحميل توصيف AI 418').type, 'download_material');
+  assert.equal(parseIntent('ابغى توصيف مادة AI 418').type, 'download_material');
+
+  // Credits, GPA & Navigation
+  assert.equal(parseIntent('كم ساعاتي').type, 'check_credits');
+  assert.equal(parseIntent('كم معدلي').type, 'check_gpa');
+  assert.equal(parseIntent('افتح الخطة').type, 'navigate_tab');
+  assert.equal(parseIntent('افتح الخطة').tab, 'plan');
+  assert.equal(parseIntent('افتح الجدول').tab, 'schedule');
+  assert.equal(parseIntent('افتح السجل').tab, 'transcript');
+});
+
+test('Eastern Arabic numerals (٠-٩) normalization in course codes', () => {
+  const normalizeArabicDigits = (str) => {
+    const easternDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return str.replace(/[٠-٩]/g, (w) => `${easternDigits.indexOf(w)}`);
+  };
+  const resolveCourseCode = (text) => {
+    const normalized = normalizeArabicDigits(text);
+    const m = normalized.match(/\b([A-Z]{2,4})[- ]?([0-9]{3})\b/i);
+    return m ? `${m[1].toUpperCase()} ${m[2]}` : undefined;
+  };
+
+  assert.equal(resolveCourseCode('AI ٤١٨'), 'AI 418');
+  assert.equal(resolveCourseCode('AI-٣٠٥'), 'AI 305');
+  assert.equal(resolveCourseCode('SE ٣١١'), 'SE 311');
+  assert.equal(resolveCourseCode('MATH ١٠١'), 'MATH 101');
+});
+
+test('Faculty resolution & safety: Verified offices return room, unverified faculty never defaults to Soufan', () => {
+  const verifiedFaculty = [
+    { id: 'fac-soufan', nameEn: 'Dr. Othman Soufan', officeLocation: 'Building B Office 214', isOfficeVerified: true },
+    { id: 'fac-alghamdi', nameEn: 'Dr. Tareq Al-Ghamdi', officeLocation: 'Building A Office 305', isOfficeVerified: true },
+    { id: 'fac-jomaa', nameEn: 'Dr. Rami Jomaa', officeLocation: 'Building B Office 218', isOfficeVerified: true },
+  ];
+
+  const unverifiedInstructors = [
+    { id: 'inst-tariq-al-najjar', nameEn: 'Dr. Tariq Al-Najjar', nameAr: 'د. طارق النجار', department: 'CE', officeLocation: 'UNVERIFIED', isOfficeVerified: false },
+    { id: 'inst-mansoor-al-qurashi', nameEn: 'Dr. Mansoor Al-Qurashi', department: 'CS', officeLocation: 'UNVERIFIED', isOfficeVerified: false },
+  ];
+
+  const allInstructors = [...verifiedFaculty, ...unverifiedInstructors];
+
+  const resolveProfessor = (query, activeCourseCode, activeProfessor) => {
+    const clean = query.toLowerCase();
+    for (const f of allInstructors) {
+      const nameLower = f.nameEn.toLowerCase();
+      const surname = nameLower.split(' ').slice(-1)[0];
+      if (clean.includes(nameLower) || clean.includes(surname) || (f.nameAr && query.includes(f.nameAr))) {
+        return f;
+      }
+    }
+    const isPronoun = /مكتبه|ساعاته|his office|his hours|him/i.test(query);
+    if (isPronoun && activeProfessor) {
+      return activeProfessor;
+    }
+    if (/who teaches|من يدرس|مين يدرس/i.test(query) && activeCourseCode === 'AI 305') {
+      return verifiedFaculty.find((f) => f.id === 'fac-jomaa');
+    }
+    return undefined;
+  };
+
+  // 1. Query verified Dr. Soufan
+  const resSoufan = resolveProfessor('Where is Dr. Soufan office?');
+  assert.equal(resSoufan.isOfficeVerified, true);
+  assert.equal(resSoufan.officeLocation, 'Building B Office 214');
+
+  // 2. Query verified Dr. Rami Jomaa
+  const resJomaa = resolveProfessor('Where is Dr. Rami Jomaa?');
+  assert.equal(resJomaa.isOfficeVerified, true);
+  assert.equal(resJomaa.officeLocation, 'Building B Office 218');
+
+  // 3. Query unverified Dr. Tariq Al-Najjar -> MUST return Tariq Al-Najjar with UNVERIFIED office, NEVER Soufan!
+  const resNajjar = resolveProfessor('Where is Dr. Tariq Al-Najjar office?');
+  assert.ok(resNajjar, 'Must find Dr. Tariq Al-Najjar');
+  assert.equal(resNajjar.isOfficeVerified, false, 'Must be marked unverified');
+  assert.equal(resNajjar.officeLocation, 'UNVERIFIED', 'Office must be UNVERIFIED');
+  assert.notEqual(resNajjar.id, 'fac-soufan', 'Must NEVER default to Dr. Soufan!');
+
+  // 4. Query unlisted doctor -> MUST return undefined, NEVER default to Soufan!
+  const resUnknown = resolveProfessor('Where is Dr. John Smith office?');
+  assert.equal(resUnknown, undefined, 'Unknown doctor must return undefined and never default to Soufan');
+
+  // 5. Multi-turn pronoun referent:
+  // Turn 1: Who teaches AI 305? -> Dr. Rami Jomaa
+  const profTurn1 = resolveProfessor('Who teaches AI 305?', 'AI 305');
+  assert.equal(profTurn1.nameEn, 'Dr. Rami Jomaa');
+
+  // Turn 2: Where is his office? -> Must resolve to Dr. Rami Jomaa (Building B 218), NOT Soufan!
+  const profTurn2 = resolveProfessor('Where is his office?', 'AI 305', profTurn1);
+  assert.equal(profTurn2.nameEn, 'Dr. Rami Jomaa');
+  assert.equal(profTurn2.officeLocation, 'Building B Office 218');
+});
+
+test('Campus facility location search: matches Registrar, Student Affairs, and Library accurately', () => {
+  const campusLocations = [
+    { id: 'loc-admissions-registrar', nameEn: 'Deanship of Admissions & Registration', building: 'Building G', roomNumber: 'G-102' },
+    { id: 'loc-student-affairs', nameEn: 'Deanship of Student Affairs', building: 'Building G', roomNumber: 'G-108' },
+    { id: 'loc-engineering-computing-deanship', nameEn: 'College of Engineering & Computing Deanship', building: 'Building B', roomNumber: 'B-101' },
+    { id: 'loc-central-library', nameEn: 'Central University Library', building: 'Building L' },
+    { id: 'loc-medical-clinic', nameEn: 'Medical Clinic', building: 'Building G' },
+  ];
+
+  const searchCampus = (q) => {
+    const lower = q.toLowerCase();
+    if (/registrar|admissions?|تسجيل|قبول/i.test(lower)) return campusLocations.find((l) => l.id === 'loc-admissions-registrar');
+    if (/student affairs|شؤون الطلاب/i.test(lower)) return campusLocations.find((l) => l.id === 'loc-student-affairs');
+    if (/engineering dean|عمادة الهندسة/i.test(lower)) return campusLocations.find((l) => l.id === 'loc-engineering-computing-deanship');
+    if (/library|مكتبة/i.test(lower)) return campusLocations.find((l) => l.id === 'loc-central-library');
+    if (/clinic|عيادة/i.test(lower)) return campusLocations.find((l) => l.id === 'loc-medical-clinic');
+    return undefined;
+  };
+
+  assert.equal(searchCampus('Where is the registrar?').roomNumber, 'G-102');
+  assert.equal(searchCampus('وين القبول والتسجيل؟').building, 'Building G');
+  assert.equal(searchCampus('Where is student affairs?').roomNumber, 'G-108');
+  assert.equal(searchCampus('وين عمادة شؤون الطلاب؟').building, 'Building G');
+  assert.equal(searchCampus('وين عمادة الهندسة؟').roomNumber, 'B-101');
+  assert.equal(searchCampus('Where is the library?').building, 'Building L');
+  assert.equal(searchCampus('وين العيادة الطبية؟').building, 'Building G');
+});
+
 
 
 

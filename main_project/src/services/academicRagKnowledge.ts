@@ -2,12 +2,13 @@ import { getAllCourses } from '../data/coursesData';
 import { studyPlans } from '../data/studyPlansData';
 import {
   UPM_PROCEDURE_GUIDES,
-  UPM_FACULTY_DIRECTORY,
+  UPM_CAMPUS_LOCATIONS,
+  UPM_ALL_INSTRUCTORS,
 } from '../data/upmOfficialData';
 import type { Course, CourseSection } from '../types/course';
 import type { StudyPlan, PlanRequirement } from '../types/studyPlan';
 import type { StudentTranscript } from '../types/transcript';
-import type { UpmProcedureGuide, UpmFacultyMember } from '../types/universityServices';
+import type { UpmProcedureGuide, UpmFacultyMember, UpmCampusLocation } from '../types/universityServices';
 
 export interface KnowledgeCourseResult {
   courseCode: string;
@@ -443,52 +444,168 @@ export class AcademicRagKnowledge {
   }
 
   /**
-   * Search university faculty directory with smart name, course, and referent matching
+   * Search university faculty directory with high accuracy:
+   * 1. Specific name matches (English, Arabic, surname, title) take absolute precedence over course codes.
+   * 2. If no name is in the query, matches by course taught or department chair.
+   * 3. Prioritizes verified faculty with confirmed office locations.
+   * 4. Returns empty array if no match is found (NEVER invents or defaults to another professor).
    */
   public searchFaculty(query: string, courseCode?: string): UpmFacultyMember[] {
-    const cleanQ = query.toLowerCase().trim();
-    const targetCode = courseCode ? courseCode.toUpperCase().replace(/\s+/g, ' ') : this.extractCourseCode(query);
+    const rawQ = query.trim();
+    if (!rawQ && !courseCode) return [];
 
-    return UPM_FACULTY_DIRECTORY.filter((f) => {
-      // 1. Direct course code taught match
-      if (targetCode && f.coursesTaught.some((c) => c.toUpperCase() === targetCode)) {
-        return true;
+    // Normalize query: strip common question phrasing while retaining name tokens
+    const cleanQ = rawQ
+      .toLowerCase()
+      .replace(/\b(where is|who is|who teaches|office of|dr|doctor|prof|professor|eng|mr|ms|office|room|building|location)\b/gi, ' ')
+      .replace(/(أين|اين|مكتب|مقر|الدكتور|دكتور|الأستاذ|الاستاذ|المهندس|مهندس|أستاذة|استاذة|وين|مكان|مين|من|يدرس|ماسك)\s+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    // Check Department Chair or Dean inquiries
+    if (/chair|head of department|lead|رئيس قسم|مشرف أكاديمي|مشرف اكاديمي/i.test(rawQ)) {
+      if (/ai|artificial intelligence|ذكاء/i.test(rawQ)) {
+        return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-soufan');
       }
-
-      if (!cleanQ) return false;
-
-      // 2. Name matches (English full/last name or Arabic)
-      const nameEnLower = f.nameEn.toLowerCase();
-      if (nameEnLower.includes(cleanQ) || cleanQ.includes(nameEnLower)) return true;
-      if (f.nameAr.includes(cleanQ) || cleanQ.includes(f.nameAr)) return true;
-
-      // Check last names / surname components (e.g. Soufan, Jomaa, Barsim, Bukhari, Ghamdi, Otaibi, Hassan)
-      const nameParts = nameEnLower.replace(/^(dr|eng|ms|mr|prof)\.?\s+/i, '').split(/\s+/);
-      for (const part of nameParts) {
-        if (part.length >= 4 && cleanQ.includes(part)) return true;
+      if (/software|se|برمجيات/i.test(rawQ)) {
+        return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-barsim');
       }
-
-      // Check Arabic name components (e.g. صوفان، جمعة، برسيم، بخاري، الغامدي، العتيبي، حسن)
-      const arParts = f.nameAr.replace(/^(د|م|أ|أستاذ|دكتور)\.?\s+/i, '').split(/\s+/);
-      for (const part of arParts) {
-        if (part.length >= 4 && cleanQ.includes(part)) return true;
+      if (/computer science|cs|علوم حاسب/i.test(rawQ)) {
+        return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-almiladi');
       }
-
-      // 3. Courses taught mentioned anywhere in query
-      if (f.coursesTaught.some((c) => cleanQ.includes(c.toLowerCase()))) {
-        return true;
+      if (/cyber|forensic|fc|أمن سيبراني/i.test(rawQ)) {
+        return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-elhayek');
       }
+    }
 
-      // 4. Department matching if explicit faculty inquiry
-      if (cleanQ.includes('faculty') || cleanQ.includes('دكاترة') || cleanQ.includes('أساتذة')) {
-        if (cleanQ.includes(f.department.toLowerCase())) return true;
+    const matchedByName: { faculty: UpmFacultyMember; score: number }[] = [];
+
+    if (cleanQ.length >= 3) {
+      for (const f of UPM_ALL_INSTRUCTORS) {
+        let score = 0;
+        const nameEn = f.nameEn.toLowerCase();
+        const nameAr = f.nameAr.toLowerCase();
+
+        // Exact full name match
+        if (cleanQ === nameEn || cleanQ === nameAr) {
+          score += 100;
+        } else if (nameEn.includes(cleanQ) || cleanQ.includes(nameEn)) {
+          score += 80;
+        } else if (nameAr.includes(cleanQ) || cleanQ.includes(nameAr)) {
+          score += 80;
+        } else {
+          // Token-by-token surname / family name matching
+          const enTokens = nameEn.replace(/^(dr|eng|mr|ms|prof)\.?\s+/i, '').split(/\s+/).filter(t => t.length >= 3);
+          for (const token of enTokens) {
+            const re = new RegExp(`\\b${token}\\b`, 'i');
+            if (re.test(cleanQ) || cleanQ.includes(token)) {
+              score += token.length >= 5 ? 60 : 40;
+            }
+          }
+
+          const arTokens = nameAr.replace(/^(د|م|أ|أستاذ|دكتور)\.?\s+/i, '').split(/\s+/).filter(t => t.length >= 3);
+          for (const token of arTokens) {
+            if (cleanQ.includes(token)) {
+              score += token.length >= 4 ? 60 : 40;
+            }
+          }
+        }
+
+        if (score > 0) {
+          if (f.isOfficeVerified) score += 10;
+          matchedByName.push({ faculty: f, score });
+        }
       }
+    }
 
-      // 5. Office location match
-      if (cleanQ.length >= 3 && f.officeLocation.toLowerCase().includes(cleanQ)) return true;
+    if (matchedByName.length > 0) {
+      matchedByName.sort((a, b) => b.score - a.score);
+      return matchedByName.map((m) => m.faculty);
+    }
 
-      return false;
-    });
+    // 2. If NO person name was mentioned in query, match by course code
+    const targetCode = courseCode ? courseCode.toUpperCase().replace(/\s+/g, ' ') : this.extractCourseCode(rawQ);
+    if (targetCode) {
+      const byCourse = UPM_ALL_INSTRUCTORS.filter((f) =>
+        f.coursesTaught.some((c) => c.toUpperCase() === targetCode)
+      );
+      if (byCourse.length > 0) {
+        // Return verified faculty first, then catalog instructors
+        return byCourse.sort((a, b) => (b.isOfficeVerified ? 1 : 0) - (a.isOfficeVerified ? 1 : 0));
+      }
+    }
+
+    return [];
+  }
+
+  /**
+   * Search official UPM campus building facilities, deanships, and rooms
+   */
+  public searchCampusLocation(query: string): UpmCampusLocation | undefined {
+    const q = query.toLowerCase().trim();
+    if (!q) return undefined;
+
+    // Registrar & Admissions
+    if (/registrar|admissions?|تسجيل|قبول|مكتب التسجيل|عمادة القبول/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-admissions-registrar');
+    }
+
+    // Student Affairs & Absence Excuses
+    if (/student affairs|absence|medical excuse|excuse|شؤون الطلاب|شؤون طلاب|عذر طبي|أعذار/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-student-affairs');
+    }
+
+    // College of Engineering & Computing Deanship
+    if (/engineering dean|college of engineering|dean office|عمادة الهندسة|عميد الكلية|عميد الهندسة/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-engineering-computing-deanship');
+    }
+
+    // AI Department
+    if (/ai department|قسم الذكاء|قسم ذكاء|رئيس الذكاء/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-ai-dept');
+    }
+
+    // SE Department
+    if (/software engineering department|قسم البرمجيات|قسم هندسة البرمجيات/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-se-dept');
+    }
+
+    // CS Department
+    if (/computer science department|قسم علوم الحاسب|قسم الحاسب/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-cs-dept');
+    }
+
+    // Female Campus
+    if (/female campus|women|شطر الطالبات|مبنى الطالبات/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-female-campus');
+    }
+
+    // Library
+    if (/library|commons|مكتبة|المكتبة المركزية/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-library');
+    }
+
+    // Medical Clinic
+    if (/clinic|health center|hospital|medical|عيادة|العيادة|المركز الصحي|طبيب/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-medical-clinic');
+    }
+
+    // Computing & AI Labs
+    if (/computing lab|ai lab|معامل الحاسب|معمل الذكاء|مختبر/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-computing-labs');
+    }
+
+    // Building B
+    if (/building b|مبنى b|مبنى ب/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-engineering-computing-deanship');
+    }
+
+    // Building A
+    if (/building a|مبنى a|مبنى أ|مبنى ا/i.test(q)) {
+      return UPM_CAMPUS_LOCATIONS.find((l) => l.id === 'loc-admissions-registrar');
+    }
+
+    return undefined;
   }
 
   /**
@@ -543,12 +660,21 @@ export class AcademicRagKnowledge {
       const f = facultyMatches[0];
       lines.push(`\n[FACULTY DIRECTORY RECORD]`);
       lines.push(`Name: ${f.nameEn} (${f.nameAr}) - ${f.titleEn}`);
-      lines.push(`Department: ${f.department} | Office: ${f.officeLocation}`);
+      lines.push(`Department: ${f.department} | Office: ${f.isOfficeVerified ? f.officeLocation : 'Unverified Office Location'}`);
       lines.push(`Office Hours: ${f.officeHoursEn} | Email: ${f.email}`);
       lines.push(`Courses: ${f.coursesTaught.join(', ')}`);
     }
 
-    // 4. Student Academic Standing
+    // 4. Matching Campus Location (Admissions, Deanships, Library, Labs)
+    const locMatch = this.searchCampusLocation(query);
+    if (locMatch) {
+      lines.push(`\n[OFFICIAL CAMPUS LOCATION RECORD]`);
+      lines.push(`Facility: ${locMatch.nameEn} (${locMatch.nameAr})`);
+      lines.push(`Location: ${locMatch.building}, ${locMatch.floor}${locMatch.roomNumber ? ` (${locMatch.roomNumber})` : ''}`);
+      lines.push(`Description: ${locMatch.descriptionEn}`);
+    }
+
+    // 5. Student Academic Standing
     if (transcript) {
       lines.push(`\n[STUDENT ACTIVE CONTEXT]`);
       lines.push(`Name: ${transcript.studentName} (ID: ${transcript.studentId})`);

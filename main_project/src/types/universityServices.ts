@@ -81,6 +81,23 @@ export interface UpmFacultyMember {
   officeHoursEn: string;
   officeHoursAr: string;
   coursesTaught: string[];
+  isOfficeVerified?: boolean;
+  building?: string;
+  roomNumber?: string;
+}
+
+export interface UpmCampusLocation {
+  id: string;
+  nameEn: string;
+  nameAr: string;
+  building: string;
+  floor: string;
+  roomNumber?: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  category: 'DEANSHIP' | 'DEPARTMENT' | 'FACILITY' | 'LAB';
+  hoursEn?: string;
+  hoursAr?: string;
 }
 
 export interface UniversitySystemEndpoint {
