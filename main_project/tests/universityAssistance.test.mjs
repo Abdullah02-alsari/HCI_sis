@@ -169,7 +169,9 @@ test('Level 3: INTEGRATION accesses live transcript analysis, faculty records, a
   assert.ok(soufanResults.length >= 1);
   assert.equal(soufanResults[0].email, 'o.soufan@upm.edu.sa');
   assert.ok(soufanResults[0].coursesTaught.includes('AI 418'));
-  assert.ok(soufanResults[0].officeLocation.includes('Building B'));
+  assert.equal(soufanResults[0].officeLocation, 'UNVERIFIED');
+  assert.equal(soufanResults[0].isOfficeVerified, false);
+  assert.equal(soufanResults[0].isIdentityVerified, true);
 
   // 2. System Endpoints
   const d2l = UPM_SYSTEM_ENDPOINTS.find((e) => e.id === 'upm-d2l-lms');
@@ -196,28 +198,29 @@ test('Unified 3-Tier Coordination: Requesting an exception seamlessly coordinate
   assert.equal(draft.canDirectSubmit, true, 'Level 3 Integration is enabled for Screen S4');
 });
 
-test('University Faculty Verification: Ground truth verified professors have confirmed building & office room', () => {
+test('University Faculty Verification: Identity verified while unverified office rooms are safely flagged', () => {
   assert.ok(UPM_FACULTY_DIRECTORY.length >= 11, 'Must have at least 11 core verified faculty');
   for (const f of UPM_FACULTY_DIRECTORY) {
-    assert.equal(f.isOfficeVerified, true, `Faculty ${f.nameEn} must be marked isOfficeVerified: true`);
-    assert.ok(f.building, `Faculty ${f.nameEn} must have building confirmed`);
-    assert.ok(f.roomNumber, `Faculty ${f.nameEn} must have room number confirmed`);
-    assert.ok(f.officeLocation !== 'UNVERIFIED', `Faculty ${f.nameEn} cannot have UNVERIFIED office`);
+    assert.equal(f.isIdentityVerified, true, `Faculty ${f.nameEn} identity must be verified on official roster`);
+    assert.equal(f.isOfficeVerified, false, `Faculty ${f.nameEn} must not claim unverified physical office room`);
+    assert.equal(f.officeLocation, 'UNVERIFIED', `Faculty ${f.nameEn} office location must be marked UNVERIFIED until official blueprint is published`);
   }
 
-  // Specific doctor office room assertions
+  // Specific doctor identity assertions
   const soufan = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-soufan');
-  assert.equal(soufan.building, 'Building B');
-  assert.equal(soufan.roomNumber, '214');
-  assert.ok(soufan.officeHoursEn.includes('10:00 AM - 12:00 PM'));
+  assert.equal(soufan.nameEn, 'Dr. Othman Soufan');
+  assert.equal(soufan.department, 'AI');
+  assert.equal(soufan.email, 'o.soufan@upm.edu.sa');
+  assert.equal(soufan.isOfficeVerified, false);
 
   const alghamdi = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-ghamdi');
-  assert.equal(alghamdi.building, 'Building A');
-  assert.equal(alghamdi.roomNumber, '305');
+  assert.equal(alghamdi.department, 'MATH');
+  assert.equal(alghamdi.isOfficeVerified, false);
 
   const jomaa = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-jomaa');
-  assert.equal(jomaa.building, 'Building B');
-  assert.equal(jomaa.roomNumber, '218');
+  assert.equal(jomaa.nameEn, 'Dr. Rami Mohammed Jomaa');
+  assert.equal(jomaa.department, 'AI');
+  assert.equal(jomaa.isOfficeVerified, false);
 });
 
 test('University Campus Facilities: All core deanships, registrar, departments, and clinics have verified locations', () => {

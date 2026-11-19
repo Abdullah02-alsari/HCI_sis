@@ -91,12 +91,12 @@ test('Faculty Count Reconciliation: Catalog instructors, core directory members,
   assert.equal(UPM_ALL_INSTRUCTORS.length, 87, 'Total instructors cataloged');
   assert.equal(UPM_FACULTY_DIRECTORY.length, 11, 'Verified core directory size');
 
-  const verifiedCount = UPM_ALL_INSTRUCTORS.filter((f) => f.isOfficeVerified).length;
-  const unverifiedCount = UPM_ALL_INSTRUCTORS.filter((f) => !f.isOfficeVerified).length;
+  const verifiedIdentityCount = UPM_ALL_INSTRUCTORS.filter((f) => f.isIdentityVerified).length;
+  const unverifiedOfficeCount = UPM_ALL_INSTRUCTORS.filter((f) => !f.isOfficeVerified).length;
 
-  assert.equal(verifiedCount, 11, 'All 11 verified faculty directory members are cataloged with verified offices');
-  assert.equal(unverifiedCount, 76, '76 catalog instructors have unverified private office numbers');
-  assert.equal(verifiedCount + unverifiedCount, 87, 'Total reconciled to 87 instructors');
+  assert.equal(verifiedIdentityCount, 11, 'All 11 core faculty have verified identity and department roster standing');
+  assert.equal(unverifiedOfficeCount, 87, 'All 87 instructors have unverified private office rooms until floor plan integration');
+  assert.equal(UPM_ALL_INSTRUCTORS.filter((f) => f.officeLocation === 'UNVERIFIED').length, 87, 'All offices marked UNVERIFIED');
 });
 
 test('Deterministic GPA Calculation: What-If scenario calculates exact quality points, projected GPA, and delta', () => {

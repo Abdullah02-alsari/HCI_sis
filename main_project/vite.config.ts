@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import https from 'node:https'
 import http from 'node:http'
 
-function ttsProxyPlugin() {
+function serverGatewayPlugin() {
   return {
     name: 'tts-proxy-middleware',
     configureServer(server: any) {
@@ -63,7 +63,7 @@ function ttsProxyPlugin() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), ttsProxyPlugin()],
+  plugins: [react(), tailwindcss(), serverGatewayPlugin()],
   server: {
     host: '0.0.0.0',
     port: 5000,

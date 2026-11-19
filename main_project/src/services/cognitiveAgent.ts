@@ -1,6 +1,13 @@
 import { academicRagKnowledge } from './academicRagKnowledge';
 import { universityAssistanceService } from './universityAssistanceService';
 import { academicMaterialsService } from './academicMaterialsService';
+import { agentToolManager } from './agentToolManager';
+import type {
+  LlmGatewayResponse,
+  LlmGatewayToolCall,
+  LlmGatewayRequest,
+  LlmConversationMessage,
+} from './agentLlmGateway';
 import { getAllCourses } from '../data/coursesData';
 import { normalizeCourseCode } from '../utils/studyPlan';
 import {
@@ -141,11 +148,46 @@ export class CognitiveAgent {
     // INTENT DISPATCH PIPELINE
     // -------------------------------------------------------------
 
+    // 0. Out of Scope Check: Decline non-academic requests (parking, cafeteria, dining, personal errands)
+    const outOfScopeResult = this.handleOutOfScope(raw, isArabic);
+    if (outOfScopeResult) {
+      this.recordAgentResponse(isArabic ? outOfScopeResult.messageAr : outOfScopeResult.messageEn, outOfScopeResult.intent);
+      return outOfScopeResult;
+    }
+
+    // 0b. Clarification for Incomplete Academic Prompts (e.g. "احسبلي لو سمحت", "سجل لي مادة")
+    const clarificationResult = this.handleClarificationRequest(raw, isArabic);
+    if (clarificationResult) {
+      this.recordAgentResponse(isArabic ? clarificationResult.messageAr : clarificationResult.messageEn, clarificationResult.intent);
+      return clarificationResult;
+    }
+
+    // 0c. Course Comparison Without Action (e.g. "محتار بين AI 305 و SE 311 وش تنصحني؟")
+    const comparisonResult = this.handleCourseComparison(raw, context, studentMajor, isArabic);
+    if (comparisonResult) {
+      this.recordAgentResponse(isArabic ? comparisonResult.messageAr : comparisonResult.messageEn, comparisonResult.intent);
+      return comparisonResult;
+    }
+
+    // 0d. Sequential Multi-Tool Chaining (e.g. "افحص تعارض مادة AI 418 مع جدولي ولو مناسبة احجزها")
+    const sequentialResult = this.handleSequentialToolChain(raw, effectiveCourseCode, context, isArabic);
+    if (sequentialResult) {
+      this.recordAgentResponse(isArabic ? sequentialResult.messageAr : sequentialResult.messageEn, sequentialResult.intent);
+      return sequentialResult;
+    }
+
     // 1. Social Engagements (Greetings, Identity, Gratitude, Farewell)
     const socialResult = this.handleSocialIntent(raw, context, isArabic);
     if (socialResult) {
       this.recordAgentResponse(isArabic ? socialResult.messageAr : socialResult.messageEn, socialResult.intent);
       return socialResult;
+    }
+
+    // 1.5. Adaptive LLM Gateway (Gemini / Groq server-side if active)
+    const llmResult = await this.queryLlmGateway(raw, context, isArabic);
+    if (llmResult) {
+      this.recordAgentResponse(isArabic ? llmResult.messageAr : llmResult.messageEn, llmResult.intent);
+      return llmResult;
     }
 
     // 1b. Deterministic Academic Calculations: GPA & What-If Scenarios
@@ -270,6 +312,168 @@ export class CognitiveAgent {
   // HANDLERS
   // =========================================================================
 
+  // Helper: Out-of-Scope Rejection for Non-Academic Services
+  private handleOutOfScope(raw: string, isArabic: boolean): VoiceActionResult | null {
+    const isParking = /(مواقف السيارات|موقف سيارات|حجز موقف|parking|park car)/i.test(raw);
+    const isFood = /(كافتيريا|سعر وجبة|وجبة الغداء|مطعم الجامعة|غداء|عشاء|وجبات|cafeteria|canteen|lunch price|lunch menu)/i.test(raw);
+
+    if (isParking) {
+      return {
+        success: false,
+        intent: 'refuse_out_of_scope',
+        provenance: 'official_bylaw',
+        messageEn: 'Campus parking permits and vehicle reservations are managed directly by University General Services & Campus Security, not through the academic SIS assistant. Please visit the Campus Facilities Office in Building A for parking services.',
+        messageAr: 'خدمات تصاريح ومواقف السيارات تتبع إدارة الخدمات العامة والأمن الجامعي وليست من اختصاص نظام التسجيل الأكاديمي (SIS). يمكنك مراجعة مكتب إدارة المرافق والخدمات العامة بمبنى A للحصول على تصريح مواقف.',
+        actionExecuted: 'Declined Out-of-Scope Request',
+        actionBadge: { label: isArabic ? 'خارج الاختصاص' : 'Out of Scope', icon: 'info' },
+      };
+    }
+
+    if (isFood) {
+      return {
+        success: false,
+        intent: 'refuse_out_of_scope',
+        provenance: 'official_bylaw',
+        messageEn: 'University cafeteria menus and meal pricing are operated by external catering management and are outside the academic SIS assistant scope. Cafeteria service hours are 7:30 AM to 4:00 PM in the Student Hub.',
+        messageAr: 'قوائم وأسعار وجبات كافتيريا الجامعة تتبع إدارة التغذية والمطاعم وهي خارج نطاق المرشد الأكاديمي لنظام SIS. تفتح كافتيريا الحرم الجامعي يومياً من 7:30 ص إلى 4:00 م في مجمع الأنشطة الطلابية.',
+        actionExecuted: 'Declined Out-of-Scope Request',
+        actionBadge: { label: isArabic ? 'خارج الاختصاص' : 'Out of Scope', icon: 'info' },
+      };
+    }
+
+    return null;
+  }
+
+  // Helper: Clarification for Incomplete Prompts
+  private handleClarificationRequest(raw: string, isArabic: boolean): VoiceActionResult | null {
+    const lower = raw.toLowerCase().trim();
+    const isStandaloneCalculate = /^(احسبلي|احسب لي|احسبها|احسب|e7sebli|e7seb|calculate|calculate for me|calculate gpa)( لو سمحت| من فضلك| بالله| please)?$/i.test(lower);
+    if (isStandaloneCalculate) {
+      return {
+        success: true,
+        intent: 'ask_clarification',
+        provenance: 'general',
+        messageEn: 'I would be happy to calculate your GPA! Please specify what you would like to calculate:\n1. What-If Scenario: e.g. "What if I get an A in AI 418?"\n2. Target GPA Goal: e.g. "How can I raise my GPA to 3.50?"\n3. Current Standing: e.g. "What is my current GPA and earned credits?"',
+        messageAr: 'يسعدني مساعدتك في حساب معدلك بدقة! تفضل بتحديد رغبتك:\n1. حساب معدل افتراضي (What-If): مثلاً "احسبها لو جبت A في مادة AI 418"\n2. معرفة الدرجات المطلوبة لمعدل مستهدف: مثلاً "كيف أرفع معدلي إلى 3.50؟"\n3. مراجعة وضعك الحالي: مثلاً "كم معدلي وساعاتي الحالية؟"',
+        actionExecuted: 'Requested Clarification',
+        suggestedPrompts: isArabic
+          ? ['احسبها لو جبت A في AI 418', 'كيف أرفع معدلي إلى 3.50؟', 'كم معدلي الحالي؟']
+          : ['What if I get an A in AI 418?', 'How to reach 3.50 GPA?', 'What is my current GPA?'],
+      };
+    }
+
+    const isStandaloneRegister = /^(سجل لي مادة|سجل مادة|نزل لي مادة|ضيف لي مادة|أبي أسجل مادة|ابغى اسجل مادة|ودي اسجل مادة|register a course|add a course)$/i.test(lower);
+    if (isStandaloneRegister) {
+      return {
+        success: true,
+        intent: 'ask_clarification',
+        provenance: 'general',
+        messageEn: 'I am ready to help you register! Which course code would you like to enroll in? (e.g. "Register AI 418" or "Add SE 311").',
+        messageAr: 'أنا مستعد لمساعدتك في التسجيل فوراً! ما هو رمز أو اسم المقرر الذي تود تسجيله في جدولك؟ (مثلاً: "سجل مادة AI 418" أو "أضف SE 311").',
+        actionExecuted: 'Requested Clarification',
+        suggestedPrompts: isArabic ? ['سجل مادة AI 418', 'سجل مادة SE 311'] : ['Register AI 418', 'Register SE 311'],
+      };
+    }
+
+    return null;
+  }
+
+  // Helper: Course Comparison without direct action
+  private handleCourseComparison(
+    raw: string,
+    _context: VoiceAgentAppContext,
+    studentMajor: string,
+    isArabic: boolean
+  ): VoiceActionResult | null {
+    const codes = [...raw.matchAll(/\b([A-Z]{2,4})[- ]?([0-9]{3})\b/gi)].map(
+      (m) => `${m[1].toUpperCase()} ${m[2]}`
+    );
+
+    const isComparing = /(بين|أو|او|محتار|تنصحني|انصحني|فرق بين|أفضل|افضل|which|between|or|compare|choose between|better)/i.test(raw);
+    if (codes.length < 2 || !isComparing) return null;
+
+    const c1Code = codes[0];
+    const c2Code = codes[1];
+
+    const c1 = academicRagKnowledge.getCourseByCode(c1Code);
+    const c2 = academicRagKnowledge.getCourseByCode(c2Code);
+
+    if (!c1 || !c2) return null;
+
+    const p1 = academicRagKnowledge.getPrerequisites(c1Code, studentMajor);
+    const p2 = academicRagKnowledge.getPrerequisites(c2Code, studentMajor);
+
+    const messageEn = `Academic Comparison between **${c1.courseCode}** (${c1.courseName}) and **${c2.courseCode}** (${c2.courseName}):\n\n` +
+      `• **${c1.courseCode}** (${c1.credits} Cr): Prerequisites: ${p1.prerequisites.length > 0 ? p1.prerequisites.join(', ') : 'None'}. ${p1.explanationEn}\n` +
+      `• **${c2.courseCode}** (${c2.credits} Cr): Prerequisites: ${p2.prerequisites.length > 0 ? p2.prerequisites.join(', ') : 'None'}. ${p2.explanationEn}\n\n` +
+      `Academic Recommendation: If you are prioritizing senior AI core courses, start with **${c1.courseCode}**. If you want foundational systems engineering, take **${c2.courseCode}**.`;
+
+    const messageAr = `مقارنة أكاديمية بين مقرر **${c1.courseCode}** (${c1.courseNameAr || c1.courseName}) ومقرر **${c2.courseCode}** (${c2.courseNameAr || c2.courseName}):\n\n` +
+      `• **${c1.courseCode}** (${c1.credits} ساعات): المتطلبات: ${p1.prerequisites.length > 0 ? p1.prerequisites.join('، ') : 'بدون متطلب'}. ${p1.explanationAr}\n` +
+      `• **${c2.courseCode}** (${c2.credits} ساعات): المتطلبات: ${p2.prerequisites.length > 0 ? p2.prerequisites.join('، ') : 'بدون متطلب'}. ${p2.explanationAr}\n\n` +
+      `التوصية الأكاديمية: إذا كان هدفك التقدم في مسار تخصصك المباشر، ابدأ بـ **${c1.courseCode}**. يمكنك فحص مدى ملاءمة أي منهما لجدولك بالسؤال "هل يناسب جدولي؟".`;
+
+    return {
+      success: true,
+      intent: 'compare_courses',
+      provenance: 'verified_sis',
+      messageEn,
+      messageAr,
+      actionExecuted: `Compared ${c1Code} vs ${c2Code}`,
+      actionBadge: { label: isArabic ? 'مقارنة مقررات' : 'Course Comparison', icon: 'check' },
+      suggestedPrompts: isArabic
+        ? [`هل ${c1Code} تناسب جدولي؟`, `هل ${c2Code} تناسب جدولي؟`]
+        : [`Does ${c1Code} fit my schedule?`, `Does ${c2Code} fit my schedule?`],
+    };
+  }
+
+  // Helper: Sequential Multi-Tool Chaining (Conflict Check -> Auto-Stage Mutation)
+  private handleSequentialToolChain(
+    raw: string,
+    effectiveCourseCode: string | undefined,
+    context: VoiceAgentAppContext,
+    isArabic: boolean
+  ): VoiceActionResult | null {
+    const isConflictCheck = /(تعارض|تناسب|مناسبة|فحص|تتعارض|conflict|fit)/i.test(raw);
+    const isStageAction = /(احجزها|احجزلي|احجز لي|سجلها|ضيفها|نزلها|reserve|register it|add it|stage it)/i.test(raw);
+
+    if (!isConflictCheck || !isStageAction) return null;
+
+    const targetCode = effectiveCourseCode || this.detectExplicitCourseCode(raw) || this.memory.activeCourseCode;
+    if (!targetCode) return null;
+
+    const allCourses = getAllCourses();
+    const course = allCourses.find((c) => normalizeCourseCode(c.courseCode) === normalizeCourseCode(targetCode));
+    if (!course) return null;
+
+    // Step 1: Run Schedule Fit & Prerequisite Check
+    const candidateSection = course.sections.find((s) => s.type === 'Lecture' || s.section.startsWith('L')) || course.sections[0];
+    const fitResult = academicCalculator.checkCourseFitForSchedule(
+      course,
+      candidateSection ? candidateSection.crn : '',
+      context.enrolledSections,
+      context.transcript
+    );
+
+    // If step 1 fails (conflict or prerequisite missing), STOP and explain immediately
+    if (!fitResult.canEnroll) {
+      const msgEn = `Multi-Step Execution Stopped at Step 1 (Conflict Detection): Cannot proceed with registration for ${course.courseCode}: ${fitResult.reasonsEn.join(' ')}`;
+      const msgAr = `توقفت المعالجة عند الخطوة 1 (فحص الجدول): تعذر المضي في تسجيل ${course.courseCode} نظراً لوجود مانع: ${fitResult.reasonsAr.join(' ')}`;
+      return {
+        success: false,
+        intent: 'check_course_fit',
+        provenance: 'verified_sis',
+        messageEn: msgEn,
+        messageAr: msgAr,
+        actionExecuted: `Conflict Detected for ${course.courseCode}`,
+        actionBadge: { label: isArabic ? 'تعارض زمني' : 'Schedule Conflict', icon: 'alert' },
+      };
+    }
+
+    // Step 2: Fit check passed -> Proceed to Stage Registration for explicit user confirmation
+    return agentToolManager.proposeAddCourse(targetCode, context);
+  }
+
   private handleGpaOrWhatIf(
     raw: string,
     effectiveCourseCode: string | undefined,
@@ -321,11 +525,23 @@ export class CognitiveAgent {
         if (found) targetCredits = found.credits;
       }
 
-      const scenarios: HypotheticalCourseGrade[] = allMentionedGrades.map((grade, idx) => ({
-        courseCode: idx === 0 && targetCourse ? targetCourse : undefined,
-        credits: targetCredits,
-        targetGrade: grade,
-      }));
+      // Detect if user specifies multiple courses e.g. "في مادتين" (2 courses) or "3 مواد"
+      let courseCount = allMentionedGrades.length;
+      if (/مادتين|مقررين|two courses|2 courses/i.test(normalized)) {
+        courseCount = Math.max(courseCount, 2);
+      } else if (/ثلاث مواد|3 مواد|three courses|3 courses/i.test(normalized)) {
+        courseCount = Math.max(courseCount, 3);
+      }
+
+      const scenarios: HypotheticalCourseGrade[] = [];
+      for (let i = 0; i < courseCount; i++) {
+        const grade = allMentionedGrades[i] || allMentionedGrades[0];
+        scenarios.push({
+          courseCode: i === 0 && targetCourse ? targetCourse : undefined,
+          credits: targetCredits,
+          targetGrade: grade,
+        });
+      }
 
       const whatIfResult = academicCalculator.calculateWhatIfGpa(context.transcript, scenarios);
       this.memory.lastGpaCalculation = whatIfResult;
@@ -334,12 +550,24 @@ export class CognitiveAgent {
       const sign = whatIfResult.deltaGpa >= 0 ? `+${whatIfResult.deltaGpa.toFixed(2)}` : whatIfResult.deltaGpa.toFixed(2);
       const badgeText = `GPA: ${whatIfResult.projectedGpa.toFixed(2)} (${sign})`;
 
+      // Check if this was a multi-part query also asking about remaining hours
+      let extraProgressEn = '';
+      let extraProgressAr = '';
+      if (/ساعاتي المتبقية|كم باقي لي|المواد المتبقية|ساعات متبقية|remaining credits|credits to graduate/i.test(normalized)) {
+        const plan = academicRagKnowledge.getStudyPlanByMajor(context.currentUser?.department || 'AI');
+        if (plan) {
+          const audit = academicCalculator.auditDegreeProgress(context.transcript, plan);
+          extraProgressEn = `\n\n• **Degree Progress**: You have completed ${audit.completedCredits} of ${audit.totalRequiredCredits} credit hours (${audit.completionPercentage}% completed), with **${audit.remainingCredits} credits remaining**.`;
+          extraProgressAr = `\n\n• **المسار الدراسي**: أنجزت ${audit.completedCredits} من أصل ${audit.totalRequiredCredits} ساعة معتمدة (${audit.completionPercentage}%)، ويتبقى لك **${audit.remainingCredits} ساعة معتمدة** للتخرج.`;
+        }
+      }
+
       return {
         success: true,
         intent: 'calculate_what_if_gpa',
         provenance: 'calculated_scenario',
-        messageEn: whatIfResult.summaryEn,
-        messageAr: whatIfResult.summaryAr,
+        messageEn: whatIfResult.summaryEn + extraProgressEn,
+        messageAr: whatIfResult.summaryAr + extraProgressAr,
         actionExecuted: `Projected GPA: ${whatIfResult.projectedGpa.toFixed(2)}`,
         actionBadge: { label: badgeText, icon: 'check' },
         suggestedPrompts: isArabic
@@ -1387,6 +1615,23 @@ export class CognitiveAgent {
       };
     }
 
+    // If query is specifically asking about university regulations not in local procedure guides (e.g. external transfer, postponement)
+    const isUnfamiliarPolicy = /(تحويل خارجي|التحويل الخارجي|شروط التحويل|تأجيل الفصل|تاجيل الفصل|منحة|المنح الدراسية|external transfer|postpone semester|scholarship)/i.test(raw);
+    if (isUnfamiliarPolicy) {
+      const messageEn = `Regarding "${raw}": Detailed regulatory bylaws for this specific procedure are not currently published in the automated student assistant database. For official institutional requirements and accredited evaluation, please visit the **Deanship of Admissions & Registration** in **Building G (Room G-102)** or contact them directly at **registrar@upm.edu.sa**.`;
+      const messageAr = `بخصوص استفسارك حول "${raw}": نود الإفادة بأن اللوائح والضوابط التفصيلية لهذا الإجراء غير مدرجة حالياً في الدليل الإلكتروني المعتمد للمرشد. للحصول على الإجراء والاشتراطات الرسمية المعتمدة، يرجى مراجعة **عمادة القبول والتسجيل** في **مبنى G (مكتب G-102)** أو التواصل عبر البريد الرسمي: **registrar@upm.edu.sa**.`;
+
+      return {
+        success: true,
+        intent: 'university_procedure_guide',
+        provenance: 'official_bylaw',
+        messageEn,
+        messageAr,
+        actionExecuted: 'Referred to Deanship of Admissions & Registration',
+        actionBadge: { label: isArabic ? 'عمادة القبول والتسجيل' : 'Registrar Office', icon: 'info' },
+      };
+    }
+
     // Acknowledge ongoing context if available
     let contextHintEn = '';
     let contextHintAr = '';
@@ -1439,6 +1684,206 @@ export class CognitiveAgent {
     this.memory.activeProfessorIsVerified = faculty.isOfficeVerified !== false && faculty.officeLocation !== 'UNVERIFIED';
   }
 
+  /**
+   * Queries the Server-Side LLM Gateway (/api/agent/chat)
+   * Falls back gracefully to deterministic logic if no key is configured or on error.
+   */
+  private async queryLlmGateway(
+    raw: string,
+    context: VoiceAgentAppContext,
+    isArabic: boolean
+  ): Promise<VoiceActionResult | null> {
+    try {
+      const conversationHistory: LlmConversationMessage[] = this.memory.turns.slice(-6).map((t) => ({
+        role: t.sender === 'user' ? 'user' : 'assistant',
+        content: t.text,
+      }));
+
+      const baseMetrics = academicCalculator.getTranscriptBaseMetrics(context.transcript);
+      const enrolledCrns = context.enrolledSections?.map((s) => s.crn) || [];
+
+      const requestPayload: LlmGatewayRequest = {
+        message: raw,
+        conversationHistory,
+        context: {
+          language: isArabic ? 'ar' : 'en',
+          studentId: context.currentUser?.id,
+          studentName: context.currentUser?.name,
+          department: context.currentUser?.department || this.memory.activeMajor || 'AI',
+          cumulativeGpa: baseMetrics.cumulativeGpa,
+          totalCredits: baseMetrics.totalEarnedCredits,
+          enrolledCrns,
+          activeCourseCode: this.memory.activeCourseCode,
+          activeProfessorName: this.memory.activeProfessorName,
+        },
+      };
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      const res = await fetch('/api/agent/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(requestPayload),
+        signal: controller.signal,
+      }).catch(() => null);
+
+      clearTimeout(timeoutId);
+
+      if (!res || !res.ok) {
+        return null;
+      }
+
+      const data: LlmGatewayResponse = await res.json().catch(() => null as any);
+      if (!data || !data.success) {
+        return null;
+      }
+
+      if (data.toolCalls && data.toolCalls.length > 0) {
+        return await this.dispatchLlmToolCall(data.toolCalls[0], raw, context, isArabic);
+      }
+
+      if (data.text && data.text.trim()) {
+        const text = data.text.trim();
+        return {
+          success: true,
+          intent: 'chat',
+          provenance: 'adaptive_llm',
+          messageEn: text,
+          messageAr: text,
+          actionExecuted: `LLM Reasoning (${data.provider || 'adaptive'})`,
+          actionBadge: { label: 'Zaid AI', icon: 'info' },
+        };
+      }
+
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Deterministically dispatches and executes tool calls selected by the LLM
+   */
+  private async dispatchLlmToolCall(
+    toolCall: LlmGatewayToolCall,
+    raw: string,
+    context: VoiceAgentAppContext,
+    isArabic: boolean
+  ): Promise<VoiceActionResult | null> {
+    const args = toolCall.arguments || {};
+    switch (toolCall.name) {
+      case 'calculate_what_if_gpa': {
+        const hypothetical = Array.isArray(args.hypotheticalCourses) ? args.hypotheticalCourses : [];
+        if (hypothetical.length === 0) return null;
+        const res = academicCalculator.calculateWhatIfGpa(context.transcript, hypothetical);
+        return {
+          success: true,
+          intent: 'calculate_what_if_gpa',
+          provenance: 'calculated_scenario',
+          messageEn: res.summaryEn,
+          messageAr: res.summaryAr,
+          actionExecuted: `Projected GPA: ${res.projectedGpa.toFixed(2)}`,
+          actionBadge: { label: `Projected GPA ${res.projectedGpa.toFixed(2)}`, icon: 'check' },
+        };
+      }
+      case 'calculate_target_gpa': {
+        const target = Number(args.targetGpa) || 3.5;
+        const credits = Number(args.upcomingCredits) || 15;
+        const res = academicCalculator.calculateRequiredPointsForTarget(context.transcript, target, credits);
+        return {
+          success: true,
+          intent: 'check_gpa',
+          provenance: 'calculated_scenario',
+          messageEn: res.explanationEn,
+          messageAr: res.explanationAr,
+          actionExecuted: `Target GPA ${target}`,
+          actionBadge: { label: `Target GPA ${target}`, icon: 'check' },
+        };
+      }
+      case 'audit_degree_progress': {
+        const major = context.currentUser?.department || this.memory.activeMajor || 'AI';
+        const plan = academicRagKnowledge.getStudyPlanByMajor(major);
+        if (!plan) return null;
+        const audit = academicCalculator.auditDegreeProgress(context.transcript, plan);
+        const msgEn = `Degree Progress for ${major}: You have completed ${audit.completedCredits} of ${audit.totalRequiredCredits} credit hours (${audit.completionPercentage}%). Remaining: ${audit.remainingCredits} credits.`;
+        const msgAr = `المسار الدراسي لتخصص ${major}: أنجزت ${audit.completedCredits} من أصل ${audit.totalRequiredCredits} ساعة معتمدة (${audit.completionPercentage}%). الساعات المتبقية للتخرج: ${audit.remainingCredits} ساعة.`;
+        return {
+          success: true,
+          intent: 'audit_progress',
+          provenance: 'calculated_scenario',
+          messageEn: msgEn,
+          messageAr: msgAr,
+          actionExecuted: `Audited ${major} Progress`,
+          actionBadge: { label: `${audit.completedCredits}/${audit.totalRequiredCredits} Cr`, icon: 'info' },
+        };
+      }
+      case 'check_course_fit': {
+        const code = args.courseCode || this.memory.activeCourseCode;
+        if (!code) return null;
+        return this.handleScheduleFit(raw, code, context, isArabic);
+      }
+      case 'propose_add_course': {
+        const code = args.courseCode;
+        if (!code) return null;
+        return agentToolManager.proposeAddCourse(code, context);
+      }
+      case 'propose_drop_course': {
+        const code = args.courseCode;
+        if (!code) return null;
+        return agentToolManager.proposeDropCourse(code, context);
+      }
+      case 'lookup_faculty': {
+        const name = args.facultyName || this.memory.activeProfessorName;
+        if (!name) return null;
+        const profs = academicRagKnowledge.searchFaculty(name);
+        if (profs.length === 0) return null;
+        return this.handleFacultyInquiry(raw, profs[0], this.memory.activeCourseCode, context, isArabic);
+      }
+      case 'get_university_procedure': {
+        const query = args.procedureQuery || raw;
+        const procs = academicRagKnowledge.searchProcedures(query);
+        if (procs.length === 0) return null;
+        const proc = procs[0];
+        return {
+          success: true,
+          intent: 'university_procedure_guide',
+          procedureGuide: proc,
+          messageEn: `UPM Procedure on ${proc.titleEn}: ${proc.officialPolicyEn}. Step 1: ${proc.stepsEn[0]}`,
+          messageAr: `إجراء جامعة الأمير مقرن في ${proc.titleAr}: ${proc.officialPolicyAr}. الخطوة 1: ${proc.stepsAr[0]}`,
+          actionExecuted: `Guided on ${proc.titleEn}`,
+          actionBadge: { label: proc.category, icon: 'info' },
+        };
+      }
+      case 'ask_clarification': {
+        const msgEn = args.questionEn || 'Could you please clarify your request with more details?';
+        const msgAr = args.questionAr || 'هل يمكنك توضيح استفسارك بمزيد من التفاصيل؟';
+        return {
+          success: true,
+          intent: 'ask_clarification',
+          messageEn: msgEn,
+          messageAr: msgAr,
+          actionExecuted: 'Requested Clarification',
+          actionBadge: { label: isArabic ? 'استيضاح' : 'Clarification', icon: 'info' },
+        };
+      }
+      case 'refuse_out_of_scope': {
+        const msgEn = args.reasonEn || 'This request is outside the scope of the academic SIS assistant.';
+        const msgAr = args.reasonAr || 'هذا الطلب خارج نطاق المرشد الأكاديمي لنظام التسجيل.';
+        return {
+          success: false,
+          intent: 'refuse_out_of_scope',
+          messageEn: msgEn,
+          messageAr: msgAr,
+          actionExecuted: 'Declined Out-of-Scope Request',
+          actionBadge: { label: isArabic ? 'خارج الاختصاص' : 'Out of Scope', icon: 'info' },
+        };
+      }
+      default:
+        return null;
+    }
+  }
+
   public detectExplicitCourseCode(text: string): string | undefined {
     const normalized = normalizeArabicDigits(text);
     // 1. Direct code pattern e.g. "AI 418", "MATH 101", "SE311"
@@ -1481,7 +1926,7 @@ export class CognitiveAgent {
   private isCourseReferent(text: string): boolean {
     return (
       /\b(it|its|this|that|this course|the course|this class|the class|this subject|the subject|the same course)\b/i.test(text) ||
-      /(المادة|هذي المادة|هذه المادة|المقرر|هذا المقرر|نفس المادة|نفس المقرر|لها|فيه|فيها|إياها|اياها)/i.test(text)
+      /(المادة|هذي المادة|هذه المادة|المقرر|هذا المقرر|نفس المادة|نفس المقرر|لها|فيه|فيها|إياها|اياها|ساعاتها|كم ساعاتها|متطلباتها|توصيفها|كم ساعة|ساعاته)/i.test(text)
     );
   }
 
@@ -1537,9 +1982,17 @@ export class CognitiveAgent {
   }
 
   private resolveProfessor(text: string, activeCourseCode?: string): UpmFacultyMember | undefined {
-    // 1. Direct name match in query (without courseCode to avoid course overriding name)
+    // 0. Detect negation or correction e.g. "ما قصدت دكتور صوفان، قصدت دكتور جمعة" or "not dr soufan, but dr jomaa"
+    const negationMatch = text.match(/(?:ما قصدت|ما اقصد|مو|مو دكتور|مش|not|did not mean)\s*(?:دكتور|د\.|doctor|dr\.?)?\s*([a-zA-Z\u0600-\u06FF]+)/i);
+    const negatedToken = negationMatch ? negationMatch[1].toLowerCase() : null;
+
+    // 1. Direct name match in query, filtering out negated name
     const list = academicRagKnowledge.searchFaculty(text);
-    if (list.length > 0) return list[0];
+    const validList = negatedToken
+      ? list.filter((f) => !f.nameEn.toLowerCase().includes(negatedToken) && !f.nameAr.includes(negatedToken))
+      : list;
+
+    if (validList.length > 0) return validList[0];
 
     // 2. Pronoun referents ("him", "his office", "الدكتور", "مكتبه")
     if (this.isProfessorReferent(text) && this.memory.activeProfessorName) {

@@ -2,7 +2,9 @@ import os
 import re
 import requests
 from typing import Optional
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+import time
+from collections import defaultdict
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
@@ -29,8 +31,26 @@ def health():
         "portal": "https://sis.upm.edu.sa/"
     }
 
+
+# In-memory login rate limiter (max 5 attempts per minute per IP)
+LOGIN_ATTEMPTS = defaultdict(list)
+RATE_LIMIT_MAX_ATTEMPTS = 5
+RATE_LIMIT_WINDOW_SECONDS = 60
+
+def check_login_rate_limit(client_ip: str):
+    now = time.time()
+    LOGIN_ATTEMPTS[client_ip] = [t for t in LOGIN_ATTEMPTS[client_ip] if now - t < RATE_LIMIT_WINDOW_SECONDS]
+    if len(LOGIN_ATTEMPTS[client_ip]) >= RATE_LIMIT_MAX_ATTEMPTS:
+        raise HTTPException(
+            status_code=429,
+            detail="تجاوزت الحد المسموح لمحاولات تسجيل الدخول. يرجى الانتظار دقيقة واحدة قبل المحاولة مرة أخرى (Rate limit exceeded)."
+        )
+    LOGIN_ATTEMPTS[client_ip].append(now)
+
 @app.post("/api/sis-login")
-def sis_login(req: LoginRequest):
+def sis_login(req: LoginRequest, request: Request):
+    client_ip = request.client.host if request.client else "127.0.0.1"
+    check_login_rate_limit(client_ip)
     # Clean username: remove whitespace and any @upm.edu.sa suffix
     user_id = req.username.strip()
     if "@" in user_id:
@@ -137,6 +157,79 @@ def sis_login(req: LoginRequest):
         raise HTTPException(status_code=503, detail=f"تعذر الاتصال بموقع الجامعة: {str(e)}")
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"حدث خطأ أثناء مزامنة البيانات: {str(e)}")
+
+
+class AgentChatMessage(BaseModel):
+    role: str
+    content: str
+
+class AgentChatContext(BaseModel):
+    language: Optional[str] = "ar"
+    studentId: Optional[str] = None
+    studentName: Optional[str] = None
+    department: Optional[str] = "AI"
+    cumulativeGpa: Optional[float] = None
+    totalCredits: Optional[int] = None
+    enrolledCrns: Optional[list] = []
+    activeCourseCode: Optional[str] = None
+    activeProfessorName: Optional[str] = None
+
+class AgentChatRequest(BaseModel):
+    message: str
+    conversationHistory: Optional[list[AgentChatMessage]] = []
+    context: Optional[AgentChatContext] = None
+
+@app.post("/api/agent/chat")
+def agent_chat(req: AgentChatRequest):
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+
+    if not (gemini_key or groq_key):
+        return {
+            "success": False,
+            "code": "NO_API_KEY",
+            "provider": "deterministic-fallback",
+            "message": "No server-side LLM API key configured (set GEMINI_API_KEY or GROQ_API_KEY). Running in high-reliability deterministic mode."
+        }
+
+    # Call Gemini if key available
+    if gemini_key:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={gemini_key}"
+            payload = {
+                "contents": [{"role": "user", "parts": [{"text": req.message}]}]
+            }
+            r = requests.post(url, json=payload, timeout=12)
+            if r.status_code == 200:
+                data = r.json()
+                text = data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+                return {"success": True, "provider": "gemini", "model": "gemini-1.5-flash", "text": text}
+        except Exception as e:
+            pass
+
+    # Call Groq if key available
+    if groq_key:
+        try:
+            url = "https://api.groq.com/openai/v1/chat/completions"
+            headers = {"Authorization": f"Bearer {groq_key}"}
+            payload = {
+                "model": "llama-3.3-70b-versatile",
+                "messages": [{"role": "user", "content": req.message}]
+            }
+            r = requests.post(url, headers=headers, json=payload, timeout=12)
+            if r.status_code == 200:
+                data = r.json()
+                text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+                return {"success": True, "provider": "groq", "model": "llama-3.3-70b-versatile", "text": text}
+        except Exception as e:
+            pass
+
+    return {
+        "success": False,
+        "code": "API_ERROR",
+        "provider": "deterministic-fallback",
+        "message": "LLM API request could not be completed. Falling back to deterministic mode."
+    }
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")

@@ -200,6 +200,7 @@ export class AcademicCalculator {
     gpaCredits: number;
     qualityPoints: number;
     standing: string;
+    hasPriorFailure: boolean;
   } {
     if (!transcript) {
       return {
@@ -208,13 +209,16 @@ export class AcademicCalculator {
         gpaCredits: 0,
         qualityPoints: 0,
         standing: 'Good Standing',
+        hasPriorFailure: false,
       };
     }
 
     let calculatedQualityPoints = 0;
     let calculatedGpaCredits = 0;
 
-    // Scan undergraduate terms
+    // Scan undergraduate terms with repeated course deduplication (latest attempt replaces prior)
+    let hasPriorFailure = false;
+    const courseAttempts = new Map<string, { credits: number; points: number }>();
     if (Array.isArray(transcript.terms)) {
       for (const term of transcript.terms) {
         for (const course of term.courses) {
@@ -222,13 +226,21 @@ export class AcademicCalculator {
           const pts = course.points ?? GRADE_POINT_MAP[normGrade] ?? 0;
           const cr = course.credits ?? 0;
 
-          // Graded courses count towards GPA credits
+          if (normGrade === 'F' || normGrade === 'DN' || normGrade === 'WF') {
+            hasPriorFailure = true;
+          }
+
           if (cr > 0 && course.status !== 'In Progress' && normGrade !== 'IP') {
-            calculatedQualityPoints += cr * pts;
-            calculatedGpaCredits += cr;
+            const key = normalizeCourseCode(course.courseCode);
+            courseAttempts.set(key, { credits: cr, points: pts });
           }
         }
       }
+    }
+
+    for (const attempt of courseAttempts.values()) {
+      calculatedQualityPoints += attempt.credits * attempt.points;
+      calculatedGpaCredits += attempt.credits;
     }
 
     const officialGpa = transcript.cumulativeGpa ?? (calculatedGpaCredits > 0 ? calculatedQualityPoints / calculatedGpaCredits : 0);
@@ -241,12 +253,28 @@ export class AcademicCalculator {
       : officialGpa * officialCredits;
     const effectiveGpaCredits = isFullTerms ? calculatedGpaCredits : officialCredits;
 
+    let determinedStanding = transcript.academicStanding;
+    if (!determinedStanding) {
+      if (officialGpa >= 3.75 && !hasPriorFailure) {
+        determinedStanding = 'First Class Honors';
+      } else if (officialGpa >= 3.50 && !hasPriorFailure) {
+        determinedStanding = 'Second Class Honors';
+      } else if (officialGpa >= 2.0) {
+        determinedStanding = 'Good Standing';
+      } else {
+        determinedStanding = 'Academic Warning';
+      }
+    } else if (hasPriorFailure && (determinedStanding.includes('First') || determinedStanding.includes('Second'))) {
+      determinedStanding = 'Good Standing (لا تنطبق مرتبة الشرف لسابقة رسوب)';
+    }
+
     return {
       cumulativeGpa: Math.round(officialGpa * 100) / 100,
       totalEarnedCredits: officialCredits,
       gpaCredits: effectiveGpaCredits,
       qualityPoints: Math.round(effectiveQualityPoints * 100) / 100,
-      standing: transcript.academicStanding || (officialGpa >= 2.0 ? 'Good Standing' : 'Academic Warning'),
+      standing: determinedStanding,
+      hasPriorFailure,
     };
   }
 
@@ -260,17 +288,46 @@ export class AcademicCalculator {
   ): WhatIfGpaResult {
     const base = this.getTranscriptBaseMetrics(transcript);
 
+    // Map prior course attempts to identify repeated courses
+    const priorAttempts = new Map<string, { credits: number; points: number; grade: string }>();
+    if (transcript && Array.isArray(transcript.terms)) {
+      for (const term of transcript.terms) {
+        for (const course of term.courses) {
+          const normGrade = normalizeGrade(course.grade);
+          const pts = course.points ?? GRADE_POINT_MAP[normGrade] ?? 0;
+          const cr = course.credits ?? 0;
+          if (cr > 0 && course.status !== 'In Progress' && normGrade !== 'IP') {
+            const key = normalizeCourseCode(course.courseCode);
+            priorAttempts.set(key, { credits: cr, points: pts, grade: normGrade });
+          }
+        }
+      }
+    }
+
     let additionalQualityPoints = 0;
     let additionalCredits = 0;
+    let repeatedCoursesCount = 0;
 
     const scenarioDetails = hypotheticalCourses.map((c) => {
       const grade = normalizeGrade(c.targetGrade);
       const points = GRADE_POINT_MAP[grade] ?? 0;
       const credits = Math.max(0, c.credits);
-      const qp = credits * points;
+      const codeKey = c.courseCode ? normalizeCourseCode(c.courseCode) : '';
+      const prior = codeKey ? priorAttempts.get(codeKey) : undefined;
+      const isRepeat = !!prior;
 
-      additionalQualityPoints += qp;
-      additionalCredits += credits;
+      let qp = 0;
+      if (isRepeat && prior) {
+        repeatedCoursesCount++;
+        // Repeated course: replace quality points of previous attempt; denominator credits do not increase
+        qp = credits * (points - prior.points);
+        additionalQualityPoints += qp;
+      } else {
+        // Brand new course
+        qp = credits * points;
+        additionalQualityPoints += qp;
+        additionalCredits += credits;
+      }
 
       return {
         courseCode: c.courseCode,
@@ -310,8 +367,10 @@ export class AcademicCalculator {
     }
 
     const sign = deltaGpa >= 0 ? `+${deltaGpa.toFixed(2)}` : deltaGpa.toFixed(2);
-    const summaryEn = `Current GPA is ${base.cumulativeGpa.toFixed(2)} (${base.gpaCredits} credits). Completing ${additionalCredits} credits with the projected grades yields a new Cumulative GPA of ${projectedGpa.toFixed(2)} (${sign}), placing you in ${standingEn}.`;
-    const summaryAr = `معدلك التراكمي الحالي ${base.cumulativeGpa.toFixed(2)} (${base.gpaCredits} ساعة). إنجاز ${additionalCredits} ساعة بالدرجات المتوقعة سيرفع المعدل التراكمي إلى ${projectedGpa.toFixed(2)} (${sign})، مع تصنيف: ${standingAr}.`;
+    const repeatNoteEn = repeatedCoursesCount > 0 ? ' (Includes Repeated Course Adjustment: previous grade replaced in quality points without inflating denominator credit hours).' : '';
+    const repeatNoteAr = repeatedCoursesCount > 0 ? ' (يشمل تعديل إعادة مقرر: تم استبدال النقاط السابقة دون زيادة عدد الساعات التراكمية في المعدل).' : '';
+    const summaryEn = `Current GPA is ${base.cumulativeGpa.toFixed(2)} (${base.gpaCredits} credits). Completing ${additionalCredits} credits with the projected grades yields a new Cumulative GPA of ${projectedGpa.toFixed(2)} (${sign}), placing you in ${standingEn}.${repeatNoteEn}`;
+    const summaryAr = `معدلك التراكمي الحالي ${base.cumulativeGpa.toFixed(2)} (${base.gpaCredits} ساعة). إنجاز ${additionalCredits} ساعة بالدرجات المتوقعة سيرفع المعدل التراكمي إلى ${projectedGpa.toFixed(2)} (${sign})، مع تصنيف: ${standingAr}.${repeatNoteAr}`;
 
     return {
       currentGpa: base.cumulativeGpa,

@@ -143,17 +143,18 @@ export const authService = {
       console.info('Live SIS bridge unavailable or offline, proceeding with local student database:', e?.message || e);
     }
 
-    // Local Fallback Authentication
+    // Safe Offline / Demo Verification (Fail-Safe: Never auto-expose transcripts on failed auth)
     const queryLower = query.toLowerCase();
     const chosenDept = (credentials.department || 'AI').toUpperCase();
     const programTitle = DEPT_PROGRAM_MAP[chosenDept] || `B.S. in ${chosenDept}`;
 
-    // Look for existing demo student
+    // Only allow explicit pre-registered demo students when bridge is offline
     const matched = DEMO_STUDENTS.find(
-      s => s.id.toLowerCase() === queryLower || s.email.toLowerCase() === queryLower
+      (s) => s.id.toLowerCase() === queryLower || s.email.toLowerCase() === queryLower
     );
 
     if (matched) {
+      // Demo accounts accept any password during offline evaluation
       const updatedUser: StudentUser = credentials.department
         ? { ...matched, department: chosenDept, program: programTitle }
         : matched;
@@ -166,39 +167,10 @@ export const authService = {
       return updatedUser;
     }
 
-    // Numeric student ID or university email format
-    const isNumericId = /^\d{7,10}$/.test(query);
-    const isEmail = query.includes('@');
-
-    if (!isNumericId && !isEmail) {
-      throw new Error('Invalid credentials. Please enter a valid Student ID (e.g. 441019283) or university email.');
-    }
-
-    const cleanId = isNumericId ? query : query.split('@')[0].replace(/^s/i, '');
-    const cleanEmail = isEmail ? query : `s${cleanId}@upm.edu.sa`;
-
-    const isHussain = cleanId === '4312422';
-    const studentName = isHussain ? 'Hussain Omar Alsari' : `Student ${cleanId}`;
-    const userDept = isHussain ? 'EE' : chosenDept;
-    const userProgram = isHussain ? 'B.S. in Electrical Engineering' : programTitle;
-
-    const newUser: StudentUser = {
-      id: cleanId,
-      email: cleanEmail,
-      name: studentName,
-      program: userProgram,
-      department: userDept,
-      standing: 'Good Standing',
-      enrolledSemester: 'Fall 2026-2027',
-    };
-
-    try {
-      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(newUser));
-    } catch (e) {
-      console.error('Failed to write auth state to localStorage:', e);
-    }
-
-    return newUser;
+    // Fail safely: Reject unrecognized credentials when live portal is unreachable
+    throw new Error(
+      'تعذر التحقق من الحساب: تعذر الاتصال بموقع الجامعة (sis.upm.edu.sa)، وبيانات الدخول غير مسجلة كحساب تجريبي مصرح به.'
+    );
   },
 
   /**

@@ -362,7 +362,7 @@ export class VoiceAgentEngine {
 
     // 3. Add / Register Course (Prioritize before general download to handle Saudi phrases like "نزل لي AI 418")
     const isExplicitDownload = /syllabus|course description|outline|slides|notes|workbook|handbook|توصيف|سلايدات|مذكرات|ملخص|محاضرات/i.test(lower);
-    const isRegisterPhrase = /add|register|enroll|take|join|إضافة|سجل|تسجيل|أضف|اضف|ضيف|سجلي|سجلني|نزل لي|نزللي|انزل|أنزل|سجل لي|ضيف لي|ابي اسجل|ابغى اسجل|ودي اسجل/i.test(lower);
+    const isRegisterPhrase = /add|register|enroll|take|join|nazeli|nazzil|nazel|sawili add|إضافة|سجل|تسجيل|أضف|اضف|ضيف|سجلي|سجلني|نزل لي|نزللي|نزلي|انزل|أنزل|سجل لي|ضيف لي|ابي اسجل|ابغى اسجل|ودي اسجل|احجز لي|احجزها/i.test(lower);
 
     if (matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
       return {
@@ -373,7 +373,7 @@ export class VoiceAgentEngine {
     }
 
     // 4. Drop / Remove Course
-    const isDropPhrase = /drop|remove|delete|cancel|حذف|احذف|إلغاء|الغاء|اسقط|إسقاط|شيل|احذف لي|شيل لي/i.test(lower);
+    const isDropPhrase = /drop|remove|delete|cancel|shili|sheel|ahzif|حذف|احذف|إلغاء|الغاء|اسقط|إسقاط|شيل|احذف لي|شيل لي/i.test(lower);
     if (matchedCourseCode && isDropPhrase) {
       return {
         type: 'drop_course',

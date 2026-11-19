@@ -78,6 +78,11 @@ export type VoiceIntentType =
   | 'gratitude'
   | 'farewell'
   | 'help'
+  | 'refuse_out_of_scope'
+  | 'ask_clarification'
+  | 'compare_courses'
+  | 'degree_study_plan'
+  | 'chat'
   | 'unknown';
 
 export interface ParsedVoiceIntent {
@@ -100,6 +105,7 @@ export type KnowledgeProvenance =
   | 'calculated_scenario'
   | 'unverified_office'
   | 'user_input'
+  | 'adaptive_llm'
   | 'general';
 
 export interface VoiceActionResult {

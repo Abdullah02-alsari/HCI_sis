@@ -81,6 +81,7 @@ export interface UpmFacultyMember {
   officeHoursEn: string;
   officeHoursAr: string;
   coursesTaught: string[];
+  isIdentityVerified?: boolean;
   isOfficeVerified?: boolean;
   building?: string;
   roomNumber?: string;

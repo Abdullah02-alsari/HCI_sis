@@ -1009,15 +1009,15 @@ export const transcriptService = {
     department?: string,
     studentName?: string
   ): StudentTranscript {
-    const finalId = uploaded.studentId || studentId || '4211780';
-    const finalDept = (uploaded.majorCode || department || (finalId === '4312422' ? 'EE' : 'AI')).toUpperCase();
-    const finalName = uploaded.studentName || studentName || (finalId === '4312422' ? 'Hussain Omar Alsari' : `Student ${finalId}`);
+    const finalId = uploaded.studentId || studentId || 'student-user';
+    const finalDept = (uploaded.majorCode || department || 'AI').toUpperCase();
+    const finalName = uploaded.studentName || studentName || `Student ${finalId}`;
 
     // Exclude preparatory non-undergraduate courses from undergraduate earned credits sum
     const isUndergradNonPrep = (code: string) => !/^(ENGL|MATH|PCS)\s*00\d/i.test(code);
     const passedEntries = uploaded.entries.filter(e => e.outcome === 'passed' && isUndergradNonPrep(e.courseCode));
     const calculatedCredits = passedEntries.reduce((sum, e) => sum + (e.credits || 3), 0);
-    const totalCredits = uploaded.totalEarnedCredits ?? (finalId === '4312422' ? 86 : calculatedCredits);
+    const totalCredits = uploaded.totalEarnedCredits ?? calculatedCredits;
 
     const courses: TranscriptCourse[] = uploaded.entries.map(e => ({
       courseCode: e.courseCode,
@@ -1029,7 +1029,7 @@ export const transcriptService = {
       status: e.outcome === 'passed' ? 'Passed' : e.outcome === 'in-progress' ? 'In Progress' : 'Failed',
     }));
 
-    const gpa = uploaded.cumulativeGpa ?? (finalId === '4312422' ? 3.01 : 3.5);
+    const gpa = uploaded.cumulativeGpa ?? (totalCredits > 0 ? 3.5 : 0.0);
 
     const term: TranscriptTerm = {
       termId: 'official-term-1',
@@ -1048,11 +1048,11 @@ export const transcriptService = {
       department: finalDept,
       college: finalDept === 'EE' ? 'College of Engineering' : 'College of Computer and Cyber Sciences',
       degree: uploaded.programName || (finalDept === 'EE' ? 'Bachelor of Science in Electrical Engineering' : `B.S. in ${finalDept}`),
-      admitTerm: finalId === '4312422' ? 'Fall 2022-2023' : 'Fall 2023-2024',
+      admitTerm: 'Fall 2023-2024',
       academicStanding: gpa < 2.0 ? 'Academic Probation' : 'Good Standing',
       cumulativeGpa: gpa,
       totalCreditsEarned: totalCredits,
-      terms: finalId === '4312422' && DEMO_TRANSCRIPTS['4312422'] ? DEMO_TRANSCRIPTS['4312422'].terms : [term],
+      terms: [term],
     };
 
     this.saveTranscript(studentTrans);
