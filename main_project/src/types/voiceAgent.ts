@@ -58,6 +58,12 @@ export type VoiceIntentType =
   | 'check_prerequisites'
   | 'check_sections'
   | 'check_plan_relationship'
+  | 'audit_progress'
+  | 'calculate_what_if_gpa'
+  | 'estimate_graduation'
+  | 'check_course_fit'
+  | 'confirm_action'
+  | 'cancel_action'
   | 'list_subjects'
   | 'toggle_theme'
   | 'change_language'
@@ -88,6 +94,14 @@ export interface ParsedVoiceIntent {
   targetLanguage?: 'ar' | 'en';
 }
 
+export type KnowledgeProvenance =
+  | 'verified_sis'
+  | 'official_bylaw'
+  | 'calculated_scenario'
+  | 'unverified_office'
+  | 'user_input'
+  | 'general';
+
 export interface VoiceActionResult {
   success: boolean;
   messageEn: string;
@@ -96,9 +110,12 @@ export interface VoiceActionResult {
   detectedLanguage?: 'ar' | 'en';
   assistanceLevel?: AssistanceLevel;
   actionExecuted?: string;
+  provenance?: KnowledgeProvenance;
+  requiresConfirmation?: boolean;
+  pendingActionId?: string;
   actionBadge?: {
     label: string;
-    icon: 'download' | 'navigate' | 'enroll' | 'check' | 'theme' | 'info';
+    icon: 'download' | 'navigate' | 'enroll' | 'check' | 'theme' | 'info' | 'confirm' | 'alert';
   };
   downloadedMaterial?: AcademicMaterial;
   matchedMaterials?: AcademicMaterial[];

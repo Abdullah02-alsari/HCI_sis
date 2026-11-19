@@ -737,11 +737,23 @@ export const AiCharacterStudio: React.FC<AiCharacterStudioProps> = ({
 
                           {/* Action Badge */}
                           {msg.badge && (
-                            <div className="mt-2.5 flex items-center gap-1.5 pt-2 border-t border-slate-700/60">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                              <span className="text-xs font-semibold text-emerald-300">
-                                {msg.badge.label}
-                              </span>
+                            <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-slate-700/60">
+                              <div className="flex items-center gap-1.5">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                                <span className="text-xs font-semibold text-emerald-300">
+                                  {msg.badge.label}
+                                </span>
+                              </div>
+                              {msg.badge.icon === 'confirm' && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleExecuteCommand(isAr ? 'تأكيد' : 'Confirm')}
+                                  className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white transition-colors flex items-center gap-1"
+                                >
+                                  <CheckCircle2 className="w-3.5 h-3.5" />
+                                  <span>{isAr ? 'تأكيد العملية' : 'Confirm Action'}</span>
+                                </button>
+                              )}
                             </div>
                           )}
 

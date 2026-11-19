@@ -16,6 +16,7 @@ import type { StudentTranscript } from '../types/transcript';
 import { checkCoupledSectionConflict } from '../utils/conflictDetector';
 import { creditLimitIssue } from '../utils/creditPolicy';
 import { cognitiveAgent, normalizeArabicDigits } from './cognitiveAgent';
+import { agentToolManager } from './agentToolManager';
 
 export interface VoiceAgentAppContext {
   currentUser: { id: string; name: string; department: string } | null;
@@ -70,6 +71,25 @@ export class VoiceAgentEngine {
 
     // Handle direct schedule state mutations & hands-free SIS actions
     switch (intent.type) {
+      case 'confirm_action':
+        result = agentToolManager.confirmPendingMutation(context);
+        result.detectedLanguage = detectedLang;
+        return result;
+
+      case 'cancel_action': {
+        const cancelRes = agentToolManager.cancelPendingMutation();
+        result = {
+          success: cancelRes.success,
+          intent: 'cancel_action',
+          messageEn: cancelRes.messageEn,
+          messageAr: cancelRes.messageAr,
+          actionExecuted: 'Cancelled Action',
+          actionBadge: { label: 'Cancelled', icon: 'info' },
+          detectedLanguage: detectedLang,
+        };
+        return result;
+      }
+
       case 'add_course':
         result = this.handleAddCourse(intent, context);
         result.detectedLanguage = detectedLang;
@@ -275,6 +295,24 @@ export class VoiceAgentEngine {
       /(^|\b)(hello|hi|hey|good morning|good afternoon|good evening|how are you|hey zaid|hi zaid|hello zaid|hey robot)($|\b)/i.test(lower)
     ) {
       return { type: 'greeting', rawText: text };
+    }
+
+    // 0e. Confirmation of Pending Academic Mutation
+    if (
+      agentToolManager.getPendingMutation() &&
+      (/(^|\s)(أكد|تأكيد|نعم|أوافق|اعتمد|سجلها|احذفها|اعتمدها|تثبيت|موافق)($|\s|[!?.،,])/i.test(text) ||
+       /(^|\b)(confirm|yes|proceed|accept|confirm it)($|\b)/i.test(lower))
+    ) {
+      return { type: 'confirm_action', rawText: text };
+    }
+
+    // 0f. Cancellation of Pending Academic Mutation
+    if (
+      agentToolManager.getPendingMutation() &&
+      (/(^|\s)(إلغاء|الغاء|كنسل|لا|تراجع|ارفض)($|\s|[!?.،,])/i.test(text) ||
+       /(^|\b)(cancel|no|abort|stop|reject)($|\b)/i.test(lower))
+    ) {
+      return { type: 'cancel_action', rawText: text };
     }
 
     // 1. Detect Course Code pattern (e.g. AI 418, AI305, MATH 303, SE-311, FC 101, CS 214)
@@ -778,6 +816,18 @@ export class VoiceAgentEngine {
       };
     }
 
+    // Direct execution bypass if requested explicitly
+    if (/مباشرة|فوراً|بدون تأكيد|directly|immediately|without confirmation/i.test(intent.rawText)) {
+      return this.executeDirectAddCourse(code, context);
+    }
+
+    return agentToolManager.proposeAddCourse(code, context);
+  }
+
+  public executeDirectAddCourse(
+    code: string,
+    context: VoiceAgentAppContext
+  ): VoiceActionResult {
     const allCourses = getAllCourses();
     const course = allCourses.find((c) => c.courseCode.toUpperCase() === code.toUpperCase());
 
@@ -863,6 +913,17 @@ export class VoiceAgentEngine {
       };
     }
 
+    if (/مباشرة|فوراً|بدون تأكيد|directly|immediately|without confirmation/i.test(intent.rawText)) {
+      return this.executeDirectDropCourse(code, context);
+    }
+
+    return agentToolManager.proposeDropCourse(code, context);
+  }
+
+  public executeDirectDropCourse(
+    code: string,
+    context: VoiceAgentAppContext
+  ): VoiceActionResult {
     const enrolled = context.enrolledSections.find(
       (s) => s.courseCode.toUpperCase() === code.toUpperCase()
     );
@@ -881,23 +942,15 @@ export class VoiceAgentEngine {
     return {
       success: true,
       intent: 'drop_course',
-      messageEn: `Successfully dropped ${code} from your schedule.`,
-      messageAr: `تم حذف مقرر ${code} من جدولك بنجاح.`,
+      messageEn: `Successfully removed ${code} (${enrolled.section}) from your schedule.`,
+      messageAr: `تم حذف مقرر ${code} (الشعبة ${enrolled.section}) من جدولك بنجاح.`,
       actionExecuted: `Dropped ${code}`,
-      actionBadge: { label: `Dropped ${code}`, icon: 'enroll' },
+      actionBadge: { label: `Dropped ${code}`, icon: 'check' },
     };
   }
 
   private handleClearSchedule(context: VoiceAgentAppContext): VoiceActionResult {
-    context.onClearSchedule();
-    return {
-      success: true,
-      intent: 'clear_schedule',
-      messageEn: 'Your weekly registered schedule has been cleared.',
-      messageAr: 'تم مسح جميع المواد المسجلة في جدولك الدراسي.',
-      actionExecuted: 'Cleared Registered Schedule',
-      actionBadge: { label: 'Schedule Cleared', icon: 'enroll' },
-    };
+    return agentToolManager.proposeClearSchedule(context);
   }
 
   private handleConfirmRegistration(context: VoiceAgentAppContext): VoiceActionResult {

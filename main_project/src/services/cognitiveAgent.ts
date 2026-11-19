@@ -1,6 +1,14 @@
 import { academicRagKnowledge } from './academicRagKnowledge';
 import { universityAssistanceService } from './universityAssistanceService';
 import { academicMaterialsService } from './academicMaterialsService';
+import { getAllCourses } from '../data/coursesData';
+import { normalizeCourseCode } from '../utils/studyPlan';
+import {
+  academicCalculator,
+  type WhatIfGpaResult,
+  type DegreeAuditResult,
+  type HypotheticalCourseGrade,
+} from './academicCalculator';
 import type { VoiceActionResult } from '../types/voiceAgent';
 import type { VoiceAgentAppContext } from './voiceAgentEngine';
 import type { UpmFacultyMember, UpmCampusLocation } from '../types/universityServices';
@@ -32,7 +40,11 @@ export interface ConversationMemoryState {
   activeProfessorHoursAr?: string;
   activeProfessorIsVerified?: boolean;
   activeMajor?: string;
-  activeTopic?: 'course' | 'professor' | 'location' | 'override' | 'prerequisites' | 'recommendation' | 'sections' | 'plan' | 'download' | 'general';
+  activeTopic?: 'course' | 'professor' | 'location' | 'override' | 'prerequisites' | 'recommendation' | 'sections' | 'plan' | 'download' | 'gpa' | 'graduation' | 'schedule_fit' | 'general';
+  activeWhatIfScenario?: HypotheticalCourseGrade[];
+  lastGpaCalculation?: WhatIfGpaResult;
+  lastAuditResult?: DegreeAuditResult;
+  unresolvedQuestion?: string;
   lastIntent?: string;
   lastActionExecuted?: string;
   turns: ConversationTurn[];
@@ -136,6 +148,30 @@ export class CognitiveAgent {
       return socialResult;
     }
 
+    // 1b. Deterministic Academic Calculations: GPA & What-If Scenarios
+    if (this.isGpaOrWhatIfInquiry(raw)) {
+      this.memory.activeTopic = 'gpa';
+      const gpaResult = this.handleGpaOrWhatIf(raw, effectiveCourseCode, context, isArabic);
+      this.recordAgentResponse(isArabic ? gpaResult.messageAr : gpaResult.messageEn, gpaResult.intent);
+      return gpaResult;
+    }
+
+    // 1c. Deterministic Degree Progress, Graduation Timeline & Bottlenecks
+    if (this.isGraduationOrProgressInquiry(raw)) {
+      this.memory.activeTopic = 'graduation';
+      const gradResult = this.handleGraduationOrProgress(raw, context, studentMajor, isArabic);
+      this.recordAgentResponse(isArabic ? gradResult.messageAr : gradResult.messageEn, gradResult.intent);
+      return gradResult;
+    }
+
+    // 1d. Timetable Schedule Fit & Conflict Detection
+    if (this.isScheduleFitInquiry(raw)) {
+      this.memory.activeTopic = 'schedule_fit';
+      const fitResult = this.handleScheduleFit(raw, effectiveCourseCode, context, isArabic);
+      this.recordAgentResponse(isArabic ? fitResult.messageAr : fitResult.messageEn, fitResult.intent);
+      return fitResult;
+    }
+
     // 2. Scenario A: Course Recommendations & Academic Advice
     if (this.isRecommendationInquiry(raw)) {
       this.memory.activeTopic = 'recommendation';
@@ -233,6 +269,319 @@ export class CognitiveAgent {
   // =========================================================================
   // HANDLERS
   // =========================================================================
+
+  private handleGpaOrWhatIf(
+    raw: string,
+    effectiveCourseCode: string | undefined,
+    context: VoiceAgentAppContext,
+    isArabic: boolean
+  ): VoiceActionResult {
+    const normalized = normalizeArabicDigits(raw);
+    const lower = normalized.toLowerCase();
+
+    // 1. Target GPA Analysis (e.g. "كيف أرفع معدلي إلى 3.50؟" or "how to raise my GPA to 3.5")
+    const targetGpaMatch = normalized.match(/(?:ارفع معدلي|أرفع معدلي|رفع معدلي|raise my gpa|reach|target|إلى|الى|to)\s*([1-4](?:\.[0-9]+)?)/i);
+    const explicitGpaNumber = normalized.match(/\b([2-4]\.[0-9]{1,2})\b/);
+    const isRaisingGpa = /(?:ارفع|أرفع|raise|increase|improve|تحسين|رفع|وصلت|أوصل)/i.test(lower);
+
+    if (isRaisingGpa && (targetGpaMatch || explicitGpaNumber)) {
+      const targetGpa = targetGpaMatch ? Number(targetGpaMatch[1]) : Number(explicitGpaNumber![1]);
+      const targetAnalysis = academicCalculator.calculateRequiredPointsForTarget(
+        context.transcript,
+        targetGpa,
+        15
+      );
+
+      return {
+        success: true,
+        intent: 'calculate_what_if_gpa',
+        provenance: 'calculated_scenario',
+        messageEn: targetAnalysis.explanationEn,
+        messageAr: targetAnalysis.explanationAr,
+        actionExecuted: `Target GPA Analysis (${targetGpa.toFixed(2)})`,
+        actionBadge: { label: `Target: ${targetGpa.toFixed(2)}`, icon: 'check' },
+        suggestedPrompts: isArabic
+          ? ['احسبها لو جبت B+', 'كم معدلي الحالي؟', 'كم باقي لي عالتخرج؟']
+          : ['What if I get a B+?', 'What is my current GPA?', 'How many credits to graduate?'],
+      };
+    }
+
+    // 2. What-If Scenario with explicit letter grades
+    const letterGradeMatches = [...normalized.matchAll(/\b([A-Da-d][+]?|[Ff])\b/g)].map((m) => m[1].toUpperCase());
+    const arabicGradeMatches = [...normalized.matchAll(/(أ\+|أ|ب\+|ب|ج\+|ج|د\+|د|هـ|ه|راسب|ممتاز مرتفع|ممتاز|جيد جداً مرتفع|جيد جدا مرتفع|جيد جدا|جيد مرتفع|جيد|مقبول مرتفع|مقبول)/g)].map((m) => m[1]);
+    const allMentionedGrades = [...letterGradeMatches, ...arabicGradeMatches];
+
+    const isWhatIf = /(?:لو جبت|لو اجيب|احسبها لو|what if|if i get|what would be my gpa|تتوقع كم يصير|كم يصير معدلي|درجات متوقعة|احسبها)/i.test(lower);
+
+    if (allMentionedGrades.length > 0 && isWhatIf) {
+      const targetCourse = effectiveCourseCode || this.memory.activeCourseCode;
+      let targetCredits = 3;
+      if (targetCourse) {
+        const found = academicRagKnowledge.getCourseByCode(targetCourse);
+        if (found) targetCredits = found.credits;
+      }
+
+      const scenarios: HypotheticalCourseGrade[] = allMentionedGrades.map((grade, idx) => ({
+        courseCode: idx === 0 && targetCourse ? targetCourse : undefined,
+        credits: targetCredits,
+        targetGrade: grade,
+      }));
+
+      const whatIfResult = academicCalculator.calculateWhatIfGpa(context.transcript, scenarios);
+      this.memory.lastGpaCalculation = whatIfResult;
+      this.memory.activeWhatIfScenario = scenarios;
+
+      const sign = whatIfResult.deltaGpa >= 0 ? `+${whatIfResult.deltaGpa.toFixed(2)}` : whatIfResult.deltaGpa.toFixed(2);
+      const badgeText = `GPA: ${whatIfResult.projectedGpa.toFixed(2)} (${sign})`;
+
+      return {
+        success: true,
+        intent: 'calculate_what_if_gpa',
+        provenance: 'calculated_scenario',
+        messageEn: whatIfResult.summaryEn,
+        messageAr: whatIfResult.summaryAr,
+        actionExecuted: `Projected GPA: ${whatIfResult.projectedGpa.toFixed(2)}`,
+        actionBadge: { label: badgeText, icon: 'check' },
+        suggestedPrompts: isArabic
+          ? ['كم باقي لي عالتخرج؟', 'تناسب جدولي؟', 'كيف أرفع معدلي إلى 3.75؟']
+          : ['How many credits to graduate?', 'Does it fit my schedule?', 'How to reach 3.75 GPA?'],
+      };
+    }
+
+    // 3. Academic Warning & Probation Query
+    if (/(إنذار|انذار|تحذير|probation|warning|risk)/i.test(lower)) {
+      const base = academicCalculator.getTranscriptBaseMetrics(context.transcript);
+      const isWarned = base.cumulativeGpa < 2.0;
+
+      const msgEn = isWarned
+        ? `Academic Warning Notice: Your Cumulative GPA is ${base.cumulativeGpa.toFixed(2)} (below 2.00). Under UPM Article 32, you are on Academic Probation and your maximum course load is capped at 11 credit hours. I recommend meeting with your academic advisor to plan repeating prior courses.`
+        : `Good Standing: Your Cumulative GPA is ${base.cumulativeGpa.toFixed(2)} (above the 2.00 threshold). You are in Good Academic Standing and not at risk of academic warning. Maximum allowed course load: 18 credit hours.`;
+
+      const msgAr = isWarned
+        ? `تنبيه الإنذار الأكاديمي: معدلك التراكمي الحالي ${base.cumulativeGpa.toFixed(2)} (أقل من 2.00). بموجب المادة 32 من لوائح الجامعة، أنت في وضع الإنذار الأكاديمي والحد الأقصى للتسجيل هو 11 ساعة معتمدة. يُنصح بمراجعة المرشد الأكاديمي لإعادة المقررات لتحسين المعدل.`
+        : `الوضع الأكاديمي سليم: معدلك التراكمي الحالي ${base.cumulativeGpa.toFixed(2)} (أعلى من 2.00). أنت في وضع أكاديمي جيد ولا يوجد إنذار أكاديمي على سجلك. الحد الأقصى المسموح به للتسجيل: 18 ساعة معتمدة.`;
+
+      return {
+        success: true,
+        intent: 'check_gpa',
+        provenance: 'official_bylaw',
+        messageEn: msgEn,
+        messageAr: msgAr,
+        actionExecuted: 'Checked Academic Standing',
+        actionBadge: { label: isWarned ? 'Academic Warning' : 'Good Standing', icon: isWarned ? 'alert' : 'check' },
+      };
+    }
+
+    // 4. Honors Query
+    if (/(مرتبة الشرف|مرتبة شرف|شرف|honors)/i.test(lower)) {
+      const base = academicCalculator.getTranscriptBaseMetrics(context.transcript);
+      const isFirst = base.cumulativeGpa >= 3.75;
+      const isSecond = base.cumulativeGpa >= 3.50 && base.cumulativeGpa < 3.75;
+
+      const standingEn = isFirst ? 'First Honors (First Class)' : (isSecond ? 'Second Honors (Second Class)' : 'Good Standing');
+      const standingAr = isFirst ? 'مرتبة الشرف الأولى' : (isSecond ? 'مرتبة الشرف الثانية' : 'وضع أكاديمي اعتيادي');
+
+      const msgEn = `Honors Evaluation: Under Prince Mugrin University bylaws, First Honors requires a Cumulative GPA ≥ 3.75, and Second Honors requires 3.50 ≤ GPA < 3.75 upon graduation without prior course failures. Your current Cumulative GPA is ${base.cumulativeGpa.toFixed(2)} (${standingEn}).`;
+      const msgAr = `تقييم مرتبة الشرف: بموجب لوائح جامعة الأمير مقرن، تُمنح مرتبة الشرف الأولى للمعدل التراكمي ≥ 3.75، ومرتبة الشرف الثانية للمعدل بين 3.50 و 3.74 عند التخرج دون رسوب سابق. معدلك التراكمي الحالي هو ${base.cumulativeGpa.toFixed(2)} (${standingAr}).`;
+
+      return {
+        success: true,
+        intent: 'check_gpa',
+        provenance: 'official_bylaw',
+        messageEn: msgEn,
+        messageAr: msgAr,
+        actionExecuted: 'Checked Honors Eligibility',
+        actionBadge: { label: standingEn, icon: 'check' },
+      };
+    }
+
+    // 5. Ambiguous query with no numbers: provide clarifying guidance
+    if (raw.trim() === 'احسبلي' || raw.trim() === 'احسب' || raw.trim() === 'احسب لي' || lower === 'calculate' || lower === 'calculate gpa') {
+      const msgEn = 'I would be glad to calculate your GPA! To give you an exact mathematical projection, would you like to:\n1. Run a What-If scenario? (e.g. "What if I get a B+ in AI 418?")\n2. Calculate required grades for a target GPA? (e.g. "How to raise my GPA to 3.50?")\n3. Check your current cumulative GPA and earned credits?';
+      const msgAr = 'يسعدني مساعدتك في حساب معدلك بدقة! تفضل بتحديد رغبتك:\n1. حساب معدل افتراضي (What-If): مثلاً "احسبها لو جبت B+ في مادة AI 418"\n2. معرفة الدرجات المطلوبة لمعدل مستهدف: مثلاً "كيف أرفع معدلي إلى 3.50؟"\n3. معرفة معدلك التراكمي الحالي وساعاتك المنجزة.';
+
+      return {
+        success: true,
+        intent: 'calculate_what_if_gpa',
+        provenance: 'general',
+        messageEn: msgEn,
+        messageAr: msgAr,
+        suggestedPrompts: isArabic
+          ? ['احسبها لو جبت B+', 'كيف أرفع معدلي إلى 3.50؟', 'كم معدلي الحالي؟']
+          : ['What if I get a B+?', 'How to raise my GPA to 3.50?', 'What is my current GPA?'],
+      };
+    }
+
+    // 6. Base Cumulative GPA Inquiry
+    const base = academicCalculator.getTranscriptBaseMetrics(context.transcript);
+    if (context.setIsTranscriptModalOpen) {
+      context.setIsTranscriptModalOpen(true);
+    }
+
+    const msgEn = `Your official Cumulative GPA is **${base.cumulativeGpa.toFixed(2)}** based on **${base.totalEarnedCredits}** earned credits (**${base.standing}**). Your maximum allowed course registration load is **${base.cumulativeGpa < 2.0 ? '11' : '18'}** credit hours.`;
+    const msgAr = `معدلك التراكمي الرسمي هو **${base.cumulativeGpa.toFixed(2)}** بناءً على **${base.totalEarnedCredits}** ساعة معتمدة منجزة (**${base.standing === 'Good Standing' ? 'وضع أكاديمي جيد' : 'إنذار أكاديمي'}**). الحد الأقصى المسموح به للتسجيل: **${base.cumulativeGpa < 2.0 ? '11' : '18'}** ساعة معتمدة.`;
+
+    return {
+      success: true,
+      intent: 'check_gpa',
+      provenance: 'verified_sis',
+      messageEn: msgEn,
+      messageAr: msgAr,
+      actionExecuted: `Cumulative GPA: ${base.cumulativeGpa.toFixed(2)}`,
+      actionBadge: { label: `GPA: ${base.cumulativeGpa.toFixed(2)}`, icon: 'info' },
+      suggestedPrompts: isArabic
+        ? ['احسبها لو جبت B+', 'كم باقي لي عالتخرج؟', 'تتوقع أقدر أتخرج الترم الجاي؟']
+        : ['What if I get a B+?', 'How many credits to graduate?', 'Can I graduate next semester?'],
+    };
+  }
+
+  private handleGraduationOrProgress(
+    raw: string,
+    context: VoiceAgentAppContext,
+    studentMajor: string,
+    isArabic: boolean
+  ): VoiceActionResult {
+    const plan = academicRagKnowledge.getStudyPlanByMajor(studentMajor);
+
+    if (!plan) {
+      return {
+        success: false,
+        intent: 'audit_progress',
+        messageEn: `Could not locate official study plan for ${studentMajor}.`,
+        messageAr: `تعذر العثور على الخطة الدراسية الرسمية لتخصص ${studentMajor}.`,
+        provenance: 'general',
+      };
+    }
+
+    const audit = academicCalculator.auditDegreeProgress(context.transcript, plan);
+    const timeline = academicCalculator.estimateGraduationTimeline(context.transcript, plan);
+    this.memory.lastAuditResult = audit;
+
+    const lower = raw.toLowerCase();
+    const isAskingAboutNextTerm = /(الترم الجاي|الترم القادم|الفصل القادم|الفصل الجاي|next semester|next term)/i.test(lower);
+    const isAskingAboutBottlenecks = /(مأخرتني|معطلتني|متطلبات معطلة|bottleneck|delaying)/i.test(lower);
+
+    // Specific question: Can I graduate next semester?
+    if (isAskingAboutNextTerm) {
+      return {
+        success: true,
+        intent: 'estimate_graduation',
+        provenance: 'verified_sis',
+        messageEn: timeline.explanationEn,
+        messageAr: timeline.explanationAr,
+        actionExecuted: `Evaluated Graduation: ${timeline.canGraduateNextTerm ? 'Eligible' : 'Requires More Semesters'}`,
+        actionBadge: {
+          label: timeline.canGraduateNextTerm ? 'Next Term Grad Eligible' : `${timeline.minimumSemestersRemaining} Semesters Left`,
+          icon: timeline.canGraduateNextTerm ? 'check' : 'info',
+        },
+        suggestedPrompts: isArabic
+          ? ['وش المواد اللي مأخرتني؟', 'شيك لي على الخطة', 'احسبها لو جبت B+']
+          : ['What are my bottleneck courses?', 'Audit full degree plan', 'What if I get a B+?'],
+      };
+    }
+
+    // Specific question: Bottleneck courses
+    if (isAskingAboutBottlenecks && audit.prerequisiteBottlenecks.length > 0) {
+      const listEn = audit.prerequisiteBottlenecks
+        .map((b) => `• **${b.courseCode}** (${b.title}): Unlocks **${b.unlocksCount}** subsequent courses (${b.unlockedCourses.join(', ')})`)
+        .join('\n');
+      const listAr = audit.prerequisiteBottlenecks
+        .map((b) => `• **${b.courseCode}** (${b.title}): يفتح **${b.unlocksCount}** مقررات لاحقة (${b.unlockedCourses.join('، ')})`)
+        .join('\n');
+
+      const msgEn = `Prerequisite Bottleneck Analysis for ${plan.majorName}:\nThe following courses are critical pathways that unlock the largest number of future requirements:\n\n${listEn}\n\nPrioritizing these in your upcoming registration is strongly recommended to prevent graduation delays.`;
+      const msgAr = `تحليل المقررات الحرجة (عنق الزجاجة) لتخصص ${plan.majorName}:\nالمقررات التالية تمثل مسارات حاسمة لفتح أكبر عدد من المواد اللاحقة في خطتك:\n\n${listAr}\n\nيُنصح بشدة بإعطائها الأولوية في التسجيل لتجنب تأخير مسيرة التخرج.`;
+
+      return {
+        success: true,
+        intent: 'audit_progress',
+        provenance: 'verified_sis',
+        messageEn: msgEn,
+        messageAr: msgAr,
+        actionExecuted: `Identified ${audit.prerequisiteBottlenecks.length} Bottlenecks`,
+        actionBadge: { label: `${audit.prerequisiteBottlenecks.length} Critical Bottlenecks`, icon: 'alert' },
+        suggestedPrompts: isArabic
+          ? ['هل توجد شعب مفتوحة لها؟', 'تناسب جدولي؟', 'كم باقي لي عالتخرج؟']
+          : ['Are there open sections?', 'Does it fit my schedule?', 'How many credits left?'],
+      };
+    }
+
+    // Comprehensive Degree Audit
+    const msgEn = `${audit.summaryEn}\n\n• Minimum Academic Semesters Remaining: **${timeline.minimumSemestersRemaining}** (based on max regular load of ${timeline.maxLoadPerTerm} credits).\n• Eligibility to graduate next semester: **${timeline.canGraduateNextTerm ? 'Yes' : 'No (Remaining credits exceed semester ceiling)'}**.\n\nWould you like me to inspect specific remaining requirements or check course schedule compatibility?`;
+    const msgAr = `${audit.summaryAr}\n\n• الحد الأدنى من الفصول الدراسية المتبقية: **${timeline.minimumSemestersRemaining}** فصول (بناءً على الحد الأقصى للتسجيل ${timeline.maxLoadPerTerm} ساعة).\n• إمكانية التخرج في الترم القادم: **${timeline.canGraduateNextTerm ? 'نعم' : 'لا (الساعات المتبقية تتجاوز سقف التسجيل الفصلي)'}**.\n\nهل ترغب في استعراض المتطلبات المتبقية بالتفصيل أو فحص ملاءمة المواد لجدولك؟`;
+
+    return {
+      success: true,
+      intent: 'audit_progress',
+      provenance: 'verified_sis',
+      messageEn: msgEn,
+      messageAr: msgAr,
+      actionExecuted: `Audited ${plan.majorCode} Degree Plan`,
+      actionBadge: { label: `${audit.remainingCredits} Cr Remaining (${audit.completionPercentage}%)`, icon: 'info' },
+      suggestedPrompts: isArabic
+        ? ['تتوقع أقدر أتخرج الترم الجاي؟', 'وش المواد اللي مأخرتني؟', 'احسبها لو جبت B+']
+        : ['Can I graduate next semester?', 'What courses are delaying me?', 'What if I get a B+?'],
+    };
+  }
+
+  private handleScheduleFit(
+    _raw: string,
+    effectiveCourseCode: string | undefined,
+    context: VoiceAgentAppContext,
+    isArabic: boolean
+  ): VoiceActionResult {
+    const targetCode = effectiveCourseCode || this.memory.activeCourseCode;
+
+    if (!targetCode) {
+      return {
+        success: false,
+        intent: 'check_course_fit',
+        provenance: 'general',
+        messageEn: 'Please specify which course you would like to test against your schedule (e.g. "Does AI 418 fit my schedule?").',
+        messageAr: 'يرجى تحديد المقرر الذي ترغب في فحص ملاءمته لجدولك (مثلاً: "هل مادة AI 418 تناسب جدولي؟").',
+      };
+    }
+
+    const allCourses = getAllCourses();
+    const course = allCourses.find((c) => normalizeCourseCode(c.courseCode) === normalizeCourseCode(targetCode));
+
+    if (!course) {
+      return {
+        success: false,
+        intent: 'check_course_fit',
+        provenance: 'verified_sis',
+        messageEn: `Course ${targetCode} was not found in the course catalog.`,
+        messageAr: `لم يتم العثور على المقرر ${targetCode} في دليل المقررات.`,
+      };
+    }
+
+    const candidateSection = course.sections.find((s) => s.type === 'Lecture' || s.section.startsWith('L')) || course.sections[0];
+    const fitResult = academicCalculator.checkCourseFitForSchedule(
+      course,
+      candidateSection ? candidateSection.crn : '',
+      context.enrolledSections,
+      context.transcript
+    );
+
+    const msgEn = fitResult.reasonsEn.join(' ');
+    const msgAr = fitResult.reasonsAr.join(' ');
+
+    return {
+      success: fitResult.canEnroll,
+      intent: 'check_course_fit',
+      provenance: 'verified_sis',
+      messageEn: msgEn,
+      messageAr: msgAr,
+      actionExecuted: `Evaluated Schedule Fit for ${course.courseCode}`,
+      actionBadge: {
+        label: fitResult.canEnroll ? `${course.courseCode} Compatible` : `${course.courseCode} Conflict`,
+        icon: fitResult.canEnroll ? 'check' : 'alert',
+      },
+      suggestedPrompts: fitResult.canEnroll
+        ? (isArabic ? [`سجل لي ${course.courseCode}`, `تحميل توصيف ${course.courseCode}`] : [`Register ${course.courseCode}`, `Download ${course.courseCode} syllabus`])
+        : (isArabic ? [`وش الشعب الأخرى لـ ${course.courseCode}؟`, `طلب استثناء للمقرر`] : [`What other sections for ${course.courseCode}?`, `Request override petition`]),
+    };
+  }
 
   private handleRecommendation(
     raw: string,
@@ -1156,7 +1505,34 @@ export class CognitiveAgent {
       this.isPrerequisiteInquiry(text) ||
       this.isOverrideOrPolicyInquiry(text) ||
       this.isPlanRelationshipInquiry(text) ||
+      this.isGpaOrWhatIfInquiry(text) ||
+      this.isScheduleFitInquiry(text) ||
+      this.isGraduationOrProgressInquiry(text) ||
       this.isDownloadInquiry(text)
+    );
+  }
+
+  private isGpaOrWhatIfInquiry(text: string): boolean {
+    const lower = text.toLowerCase();
+    return (
+      /(معدل|معدلي|التراكمي|احسب.*معدل|احسبها|لو جبت|لو اجيب|ارفع معدلي|أرفع معدلي|إنذار أكاديمي|انذار اكاديمي|مرتبة الشرف|مرتبة شرف|تحسين المعدل|درجة متوقعة|e7seb|mo3adali|gpa)/i.test(text) ||
+      /\b(gpa|cumulative gpa|what-if|what if|calculate gpa|project gpa|raise my gpa|raise gpa|academic warning|academic probation|first honors|second honors|if i get)\b/i.test(lower)
+    );
+  }
+
+  private isGraduationOrProgressInquiry(text: string): boolean {
+    const lower = text.toLowerCase();
+    return (
+      /(تخرج|أتخرج|اتخرج|التخرج|متى أتخرج|متى اتخرج|كم باقي لي عالتخرج|الترم الجاي أتخرج|الترم القادم|فصول باقية|كم ترم باقي|شيك الخطة|تدقيق الخطة|المواد المتبقية|المقررات المتبقية|مقررات مأخرتني|معطلتني|كم ساعة متبقية|kam baqi|takharoj)/i.test(text) ||
+      /\b(graduate|graduation|when will i graduate|can i graduate next semester|can i graduate next term|remaining credits|semesters left|degree audit|audit progress|bottleneck courses|courses delaying me)\b/i.test(lower)
+    );
+  }
+
+  private isScheduleFitInquiry(text: string): boolean {
+    const lower = text.toLowerCase();
+    return (
+      /(تناسب جدولي|تناسبني|تتعارض|في تعارض|تتعارض مع شيء|تتعارض مع جدولي|أقدر أنزلها مع|اقدر انزلها مع|تتعارض مع مادة|توقيتها مناسب|وقتها يناسب)/i.test(text) ||
+      /\b(fits my schedule|fit in schedule|conflict with schedule|any conflict|does it clash|clash with my schedule|time conflict)\b/i.test(lower)
     );
   }
 

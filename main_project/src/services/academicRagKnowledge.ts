@@ -235,6 +235,28 @@ export class AcademicRagKnowledge {
   }
 
   /**
+   * Returns official university StudyPlan for a specific major code (e.g. AI, SE, EE, CS)
+   */
+  public getStudyPlanByMajor(majorCode: string): StudyPlan | null {
+    this.ensureInitialized();
+    const clean = majorCode.trim().toUpperCase();
+    return (
+      this.plans.find((p) => p.majorCode.toUpperCase() === clean && p.id === 'ai-v2') ||
+      this.plans.find((p) => p.majorCode.toUpperCase() === clean) ||
+      this.plans[0] ||
+      null
+    );
+  }
+
+  /**
+   * Returns all available degree study plans
+   */
+  public getAllStudyPlans(): StudyPlan[] {
+    this.ensureInitialized();
+    return this.plans;
+  }
+
+  /**
    * Find prerequisites and corequisites for a course, along with backward prerequisite chain
    */
   public getPrerequisites(
