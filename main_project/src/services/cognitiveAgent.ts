@@ -1719,7 +1719,7 @@ export class CognitiveAgent {
       };
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000);
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
 
       const res = await fetch('/api/agent/chat', {
         method: 'POST',
@@ -1739,21 +1739,39 @@ export class CognitiveAgent {
         return null;
       }
 
-      if (data.toolCalls && data.toolCalls.length > 0) {
-        return await this.dispatchLlmToolCall(data.toolCalls[0], raw, context, isArabic);
-      }
-
+      // If the LLM generated natural text reasoning (including following a multi-tool ReAct loop)
       if (data.text && data.text.trim()) {
         const text = data.text.trim();
+
+        // If a mutation was staged on the server ReAct loop, stage it in agentToolManager
+        if (data.requiresConfirmation && data.stagedAction) {
+          const action = data.stagedAction;
+          agentToolManager.setPendingMutation({
+            id: action.pendingActionId || `mut-${Date.now()}`,
+            type: action.type || 'add_course',
+            courseCode: action.courseCode,
+            sectionCrn: action.sectionCrn,
+            credits: action.credits || 3,
+            createdAt: Date.now(),
+          });
+        }
+
+        const modelLabel = data.model ? `Zaid AI (${data.model})` : `Zaid AI (${data.provider || 'adaptive'})`;
         return {
           success: true,
-          intent: 'chat',
+          intent: (data.toolsExecuted && data.toolsExecuted[0] as any) || 'chat',
           provenance: 'adaptive_llm',
           messageEn: text,
           messageAr: text,
-          actionExecuted: `LLM Reasoning (${data.provider || 'adaptive'})`,
-          actionBadge: { label: 'Zaid AI', icon: 'info' },
+          actionExecuted: `LLM Reasoning (${data.provider || 'adaptive'} - ${data.model || 'model'})`,
+          actionBadge: { label: modelLabel, icon: 'info' },
+          requiresConfirmation: data.requiresConfirmation,
+          pendingActionId: data.stagedAction?.pendingActionId,
         };
+      }
+
+      if (data.toolCalls && data.toolCalls.length > 0) {
+        return await this.dispatchLlmToolCall(data.toolCalls[0], raw, context, isArabic);
       }
 
       return null;

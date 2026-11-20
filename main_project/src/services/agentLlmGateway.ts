@@ -1,6 +1,6 @@
 /**
  * Server-Side LLM Gateway Service for Zaid AI Assistant
- * Connects securely to Gemini or Groq free-tier models via server-side endpoints.
+ * Connects securely to Gemini or Groq models via server-side endpoints.
  * Implements full ReAct dynamic tool-calling loops, multi-turn dialogue, dialect handling,
  * retries with exponential backoff, rate-limit resilience, and strict academic safety grounding.
  */
@@ -18,10 +18,24 @@ export interface LlmGatewayToolResult {
   result: any;
 }
 
+export interface ActiveRuntimeStatus {
+  activeMode: 'live-gemini' | 'live-groq' | 'deterministic-fallback' | 'provider-unavailable';
+  primaryProvider?: 'gemini' | 'groq' | 'none';
+  fallbackProvider?: 'gemini' | 'groq' | 'none';
+  geminiConfigured: boolean;
+  groqConfigured: boolean;
+  activeModel?: string;
+  geminiModel?: string;
+  groqModel?: string;
+  reason?: string;
+}
+
 export interface LlmGatewayResponse {
   success: boolean;
   provider?: 'gemini' | 'groq' | 'deterministic-fallback';
   model?: string;
+  activeMode?: 'live-gemini' | 'live-groq' | 'deterministic-fallback' | 'provider-unavailable';
+  fallbackFrom?: 'gemini' | 'groq';
   text?: string;
   textAr?: string;
   textEn?: string;
@@ -249,10 +263,14 @@ export async function callGeminiProvider(
   toolExecutor?: ToolExecutorFunction,
   options?: { model?: string; maxSteps?: number; timeoutMs?: number }
 ): Promise<LlmGatewayResponse> {
-  const modelName = options?.model || (globalThis as any).process?.env?.GEMINI_MODEL || 'gemini-1.5-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+  const candidateModels = options?.model
+    ? [options.model]
+    : (globalThis as any).process?.env?.GEMINI_MODEL
+    ? [(globalThis as any).process.env.GEMINI_MODEL]
+    : ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+
   const maxSteps = options?.maxSteps ?? 4;
-  const timeoutMs = options?.timeoutMs ?? 10000;
+  const timeoutMs = options?.timeoutMs ?? 12000;
 
   // Format conversation history for Gemini
   const contents: any[] = request.conversationHistory.slice(-8).map((msg) => ({
@@ -271,110 +289,143 @@ export async function callGeminiProvider(
   const allToolResults: LlmGatewayToolResult[] = [];
   const toolsExecutedNames: string[] = [];
 
-  try {
-    for (let step = 0; step < maxSteps; step++) {
-      const payload = {
-        system_instruction: { parts: [{ text: ZAID_SYSTEM_INSTRUCTION }] },
-        contents,
-        tools: [{ function_declarations: ZAID_TOOL_DECLARATIONS }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 800 },
+  let lastModelUsed = candidateModels[0];
+
+  for (const modelName of candidateModels) {
+    lastModelUsed = modelName;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+
+    try {
+      for (let step = 0; step < maxSteps; step++) {
+        const payload = {
+          system_instruction: { parts: [{ text: ZAID_SYSTEM_INSTRUCTION }] },
+          contents,
+          tools: [{ function_declarations: ZAID_TOOL_DECLARATIONS }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 800 },
+        };
+
+        const res = await fetchWithRetry(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }, timeoutMs);
+
+        if (res.status === 404 && candidateModels.length > 1 && modelName !== candidateModels[candidateModels.length - 1]) {
+          // Model deprecated / not found, try next candidate model
+          break;
+        }
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          return {
+            success: false,
+            provider: 'gemini',
+            model: modelName,
+            activeMode: 'provider-unavailable',
+            code: res.status === 429 ? 'RATE_LIMIT' : 'API_ERROR',
+            error: `Gemini API returned status ${res.status}: ${errText.slice(0, 200)}`,
+          };
+        }
+
+        const data: any = await res.json();
+        const candidate = data.candidates?.[0];
+        const parts = candidate?.content?.parts || [];
+
+        // Check for function calls in response parts
+        const functionCalls = parts.filter((p: any) => !!p.functionCall).map((p: any) => p.functionCall);
+        const textParts = parts.filter((p: any) => !!p.text).map((p: any) => p.text).join('\n');
+
+        if (functionCalls.length === 0) {
+          // Model generated final text output!
+          const staged = allToolResults.find((r) => r.result?.requiresConfirmation || r.result?.status === 'staged');
+          return {
+            success: true,
+            provider: 'gemini',
+            model: modelName,
+            activeMode: 'live-gemini',
+            text: textParts.trim() || undefined,
+            toolCalls: allExecutedToolCalls.length > 0 ? allExecutedToolCalls : undefined,
+            toolResults: allToolResults.length > 0 ? allToolResults : undefined,
+            toolsExecuted: toolsExecutedNames,
+            requiresConfirmation: !!staged,
+            stagedAction: staged ? staged.result : undefined,
+          };
+        }
+
+        // Append model turn with function calls
+        contents.push(candidate.content);
+
+        // Execute each function call and prepare functionResponse
+        const responseParts: any[] = [];
+        for (const fc of functionCalls) {
+          const toolName = fc.name;
+          const toolArgs = fc.args || {};
+
+          allExecutedToolCalls.push({ name: toolName, arguments: toolArgs });
+          toolsExecutedNames.push(toolName);
+
+          let executionOutput: any = { status: 'executed' };
+          if (toolExecutor) {
+            try {
+              executionOutput = await toolExecutor(toolName, toolArgs);
+            } catch (e: any) {
+              executionOutput = { error: e.message || 'Execution error' };
+            }
+          }
+
+          allToolResults.push({ name: toolName, arguments: toolArgs, result: executionOutput });
+
+          responseParts.push({
+            functionResponse: {
+              name: toolName,
+              response: { output: executionOutput },
+            },
+          });
+        }
+
+        // Add user turn containing functionResponse parts for the next loop iteration
+        contents.push({
+          role: 'user',
+          parts: responseParts,
+        });
+      }
+
+      const staged = allToolResults.find((r) => r.result?.requiresConfirmation || r.result?.status === 'staged');
+      return {
+        success: true,
+        provider: 'gemini',
+        model: modelName,
+        activeMode: 'live-gemini',
+        text: 'تمت معالجة جميع العمليات الأكاديمية بنجاح.',
+        toolCalls: allExecutedToolCalls,
+        toolResults: allToolResults,
+        toolsExecuted: toolsExecutedNames,
+        requiresConfirmation: !!staged,
+        stagedAction: staged ? staged.result : undefined,
       };
-
-      const res = await fetchWithRetry(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      }, timeoutMs);
-
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
+    } catch (err: any) {
+      if (modelName === candidateModels[candidateModels.length - 1]) {
+        const isTimeout = (err.message || '').includes('timed out');
         return {
           success: false,
           provider: 'gemini',
           model: modelName,
-          code: res.status === 429 ? 'RATE_LIMIT' : 'API_ERROR',
-          error: `Gemini API returned status ${res.status}: ${errText.slice(0, 200)}`,
+          activeMode: 'provider-unavailable',
+          code: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
+          error: err.message || 'Network error reaching Gemini endpoint',
         };
       }
-
-      const data: any = await res.json();
-      const candidate = data.candidates?.[0];
-      const parts = candidate?.content?.parts || [];
-
-      // Check for function calls in response parts
-      const functionCalls = parts.filter((p: any) => !!p.functionCall).map((p: any) => p.functionCall);
-      const textParts = parts.filter((p: any) => !!p.text).map((p: any) => p.text).join('\n');
-
-      if (functionCalls.length === 0) {
-        // Model generated final text output!
-        return {
-          success: true,
-          provider: 'gemini',
-          model: modelName,
-          text: textParts.trim() || undefined,
-          toolCalls: allExecutedToolCalls.length > 0 ? allExecutedToolCalls : undefined,
-          toolResults: allToolResults.length > 0 ? allToolResults : undefined,
-          toolsExecuted: toolsExecutedNames,
-        };
-      }
-
-      // Append model turn with function calls
-      contents.push(candidate.content);
-
-      // Execute each function call and prepare functionResponse
-      const responseParts: any[] = [];
-      for (const fc of functionCalls) {
-        const toolName = fc.name;
-        const toolArgs = fc.args || {};
-
-        allExecutedToolCalls.push({ name: toolName, arguments: toolArgs });
-        toolsExecutedNames.push(toolName);
-
-        let executionOutput: any = { status: 'executed' };
-        if (toolExecutor) {
-          try {
-            executionOutput = await toolExecutor(toolName, toolArgs);
-          } catch (e: any) {
-            executionOutput = { error: e.message || 'Execution error' };
-          }
-        }
-
-        allToolResults.push({ name: toolName, arguments: toolArgs, result: executionOutput });
-
-        responseParts.push({
-          functionResponse: {
-            name: toolName,
-            response: { output: executionOutput },
-          },
-        });
-      }
-
-      // Add user turn containing functionResponse parts for the next loop iteration
-      contents.push({
-        role: 'user',
-        parts: responseParts,
-      });
     }
-
-    return {
-      success: true,
-      provider: 'gemini',
-      model: modelName,
-      text: 'تمت معالجة جميع العمليات الأكاديمية بنجاح.',
-      toolCalls: allExecutedToolCalls,
-      toolResults: allToolResults,
-      toolsExecuted: toolsExecutedNames,
-    };
-  } catch (err: any) {
-    const isTimeout = (err.message || '').includes('timed out');
-    return {
-      success: false,
-      provider: 'gemini',
-      model: modelName,
-      code: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
-      error: err.message || 'Network error reaching Gemini endpoint',
-    };
   }
+
+  return {
+    success: false,
+    provider: 'gemini',
+    model: lastModelUsed,
+    activeMode: 'provider-unavailable',
+    code: 'API_ERROR',
+    error: 'All candidate Gemini models failed to respond',
+  };
 }
 
 /**
@@ -386,10 +437,15 @@ export async function callGroqProvider(
   toolExecutor?: ToolExecutorFunction,
   options?: { model?: string; maxSteps?: number; timeoutMs?: number }
 ): Promise<LlmGatewayResponse> {
-  const modelName = options?.model || (globalThis as any).process?.env?.GROQ_MODEL || 'llama-3.3-70b-versatile';
+  const candidateModels = options?.model
+    ? [options.model]
+    : (globalThis as any).process?.env?.GROQ_MODEL
+    ? [(globalThis as any).process.env.GROQ_MODEL]
+    : ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+
   const url = 'https://api.groq.com/openai/v1/chat/completions';
   const maxSteps = options?.maxSteps ?? 4;
-  const timeoutMs = options?.timeoutMs ?? 10000;
+  const timeoutMs = options?.timeoutMs ?? 12000;
 
   const messages: any[] = [
     { role: 'system', content: ZAID_SYSTEM_INSTRUCTION },
@@ -418,110 +474,198 @@ export async function callGroqProvider(
   const allToolResults: LlmGatewayToolResult[] = [];
   const toolsExecutedNames: string[] = [];
 
-  try {
-    for (let step = 0; step < maxSteps; step++) {
-      const res = await fetchWithRetry(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-          model: modelName,
-          messages,
-          tools: groqTools,
-          tool_choice: 'auto',
-          temperature: 0.2,
-          max_tokens: 800,
-        }),
-      }, timeoutMs);
+  let lastModelUsed = candidateModels[0];
 
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
+  for (const modelName of candidateModels) {
+    lastModelUsed = modelName;
+    try {
+      for (let step = 0; step < maxSteps; step++) {
+        const res = await fetchWithRetry(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${apiKey}`,
+          },
+          body: JSON.stringify({
+            model: modelName,
+            messages,
+            tools: groqTools,
+            tool_choice: 'auto',
+            temperature: 0.2,
+            max_tokens: 800,
+          }),
+        }, timeoutMs);
+
+        if (res.status === 404 && candidateModels.length > 1 && modelName !== candidateModels[candidateModels.length - 1]) {
+          break;
+        }
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          return {
+            success: false,
+            provider: 'groq',
+            model: modelName,
+            activeMode: 'provider-unavailable',
+            code: res.status === 429 ? 'RATE_LIMIT' : 'API_ERROR',
+            error: `Groq API returned status ${res.status}: ${errText.slice(0, 200)}`,
+          };
+        }
+
+        const data: any = await res.json();
+        const choice = data.choices?.[0];
+        const message = choice?.message;
+
+        if (!message) break;
+
+        messages.push(message);
+
+        if (message.tool_calls && message.tool_calls.length > 0) {
+          for (const tc of message.tool_calls) {
+            const toolName = tc.function.name;
+            let toolArgs = {};
+            try {
+              toolArgs = typeof tc.function.arguments === 'string' ? JSON.parse(tc.function.arguments) : tc.function.arguments;
+            } catch {
+              toolArgs = {};
+            }
+
+            allExecutedToolCalls.push({ id: tc.id, name: toolName, arguments: toolArgs });
+            toolsExecutedNames.push(toolName);
+
+            let executionOutput: any = { status: 'executed' };
+            if (toolExecutor) {
+              try {
+                executionOutput = await toolExecutor(toolName, toolArgs);
+              } catch (e: any) {
+                executionOutput = { error: e.message || 'Execution error' };
+              }
+            }
+
+            allToolResults.push({ toolCallId: tc.id, name: toolName, arguments: toolArgs, result: executionOutput });
+
+            messages.push({
+              role: 'tool',
+              tool_call_id: tc.id,
+              content: JSON.stringify(executionOutput),
+            });
+          }
+          continue;
+        }
+
+        const staged = allToolResults.find((r) => r.result?.requiresConfirmation || r.result?.status === 'staged');
         return {
-          success: false,
+          success: true,
           provider: 'groq',
           model: modelName,
-          code: res.status === 429 ? 'RATE_LIMIT' : 'API_ERROR',
-          error: `Groq API returned status ${res.status}: ${errText.slice(0, 200)}`,
+          activeMode: 'live-groq',
+          text: message.content ? message.content.trim() : undefined,
+          toolCalls: allExecutedToolCalls.length > 0 ? allExecutedToolCalls : undefined,
+          toolResults: allToolResults.length > 0 ? allToolResults : undefined,
+          toolsExecuted: toolsExecutedNames,
+          requiresConfirmation: !!staged,
+          stagedAction: staged ? staged.result : undefined,
         };
       }
 
-      const data: any = await res.json();
-      const choice = data.choices?.[0];
-      const message = choice?.message;
-
-      if (!message) break;
-
-      messages.push(message);
-
-      if (message.tool_calls && message.tool_calls.length > 0) {
-        for (const tc of message.tool_calls) {
-          const toolName = tc.function.name;
-          let toolArgs = {};
-          try {
-            toolArgs = typeof tc.function.arguments === 'string' ? JSON.parse(tc.function.arguments) : tc.function.arguments;
-          } catch {
-            toolArgs = {};
-          }
-
-          allExecutedToolCalls.push({ id: tc.id, name: toolName, arguments: toolArgs });
-          toolsExecutedNames.push(toolName);
-
-          let executionOutput: any = { status: 'executed' };
-          if (toolExecutor) {
-            try {
-              executionOutput = await toolExecutor(toolName, toolArgs);
-            } catch (e: any) {
-              executionOutput = { error: e.message || 'Execution error' };
-            }
-          }
-
-          allToolResults.push({ toolCallId: tc.id, name: toolName, arguments: toolArgs, result: executionOutput });
-
-          messages.push({
-            role: 'tool',
-            tool_call_id: tc.id,
-            content: JSON.stringify(executionOutput),
-          });
-        }
-        continue;
-      }
-
+      const staged = allToolResults.find((r) => r.result?.requiresConfirmation || r.result?.status === 'staged');
       return {
         success: true,
         provider: 'groq',
         model: modelName,
-        text: message.content ? message.content.trim() : undefined,
-        toolCalls: allExecutedToolCalls.length > 0 ? allExecutedToolCalls : undefined,
-        toolResults: allToolResults.length > 0 ? allToolResults : undefined,
+        activeMode: 'live-groq',
+        text: 'تمت معالجة الاستفسار بنجاح.',
+        toolCalls: allExecutedToolCalls,
+        toolResults: allToolResults,
         toolsExecuted: toolsExecutedNames,
+        requiresConfirmation: !!staged,
+        stagedAction: staged ? staged.result : undefined,
       };
+    } catch (err: any) {
+      if (modelName === candidateModels[candidateModels.length - 1]) {
+        const isTimeout = (err.message || '').includes('timed out');
+        return {
+          success: false,
+          provider: 'groq',
+          model: modelName,
+          activeMode: 'provider-unavailable',
+          code: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
+          error: err.message || 'Network error reaching Groq endpoint',
+        };
+      }
     }
-
-    return {
-      success: true,
-      provider: 'groq',
-      model: modelName,
-      text: 'تمت معالجة الاستفسار بنجاح.',
-      toolCalls: allExecutedToolCalls,
-      toolResults: allToolResults,
-      toolsExecuted: toolsExecutedNames,
-    };
-  } catch (err: any) {
-    const isTimeout = (err.message || '').includes('timed out');
-    return {
-      success: false,
-      provider: 'groq',
-      model: modelName,
-      code: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
-      error: err.message || 'Network error reaching Groq endpoint',
-    };
   }
+
+  return {
+    success: false,
+    provider: 'groq',
+    model: lastModelUsed,
+    activeMode: 'provider-unavailable',
+    code: 'API_ERROR',
+    error: 'All candidate Groq models failed to respond',
+  };
 }
 
 /**
- * Universal Server-Side Gateway Dispatcher with Multi-Tool ReAct Loop
+ * Inspection utility to determine the current active runtime provider status
+ */
+export function getActiveRuntimeStatus(envOverride?: { geminiKey?: string; groqKey?: string }): ActiveRuntimeStatus {
+  const nodeProcess = (globalThis as any).process;
+  const geminiKey = (envOverride?.geminiKey || nodeProcess?.env?.GEMINI_API_KEY)?.trim();
+  const groqKey = (envOverride?.groqKey || nodeProcess?.env?.GROQ_API_KEY)?.trim();
+  const geminiModel = nodeProcess?.env?.GEMINI_MODEL || 'gemini-2.5-flash';
+  const groqModel = nodeProcess?.env?.GROQ_MODEL || 'llama-3.3-70b-versatile';
+
+  if (geminiKey && groqKey) {
+    return {
+      activeMode: 'live-gemini',
+      primaryProvider: 'gemini',
+      fallbackProvider: 'groq',
+      geminiConfigured: true,
+      groqConfigured: true,
+      activeModel: geminiModel,
+      geminiModel,
+      groqModel,
+    };
+  }
+  if (geminiKey) {
+    return {
+      activeMode: 'live-gemini',
+      primaryProvider: 'gemini',
+      fallbackProvider: 'none',
+      geminiConfigured: true,
+      groqConfigured: false,
+      activeModel: geminiModel,
+      geminiModel,
+      groqModel,
+    };
+  }
+  if (groqKey) {
+    return {
+      activeMode: 'live-groq',
+      primaryProvider: 'groq',
+      fallbackProvider: 'none',
+      geminiConfigured: false,
+      groqConfigured: true,
+      activeModel: groqModel,
+      geminiModel,
+      groqModel,
+    };
+  }
+  return {
+    activeMode: 'deterministic-fallback',
+    primaryProvider: 'none',
+    fallbackProvider: 'none',
+    geminiConfigured: false,
+    groqConfigured: false,
+    geminiModel,
+    groqModel,
+    reason: 'Neither GEMINI_API_KEY nor GROQ_API_KEY is configured in server environment.',
+  };
+}
+
+/**
+ * Universal Server-Side Gateway Dispatcher with Dual-Provider Automatic Fallback & ReAct Loop
  */
 export async function executeLlmGateway(
   request: LlmGatewayRequest,
@@ -530,21 +674,391 @@ export async function executeLlmGateway(
   options?: { model?: string; maxSteps?: number; timeoutMs?: number }
 ): Promise<LlmGatewayResponse> {
   const nodeProcess = (globalThis as any).process;
-  const geminiKey = envOverride?.geminiKey || (nodeProcess?.env?.GEMINI_API_KEY);
-  const groqKey = envOverride?.groqKey || (nodeProcess?.env?.GROQ_API_KEY);
+  const geminiKey = (envOverride?.geminiKey || nodeProcess?.env?.GEMINI_API_KEY)?.trim();
+  const groqKey = (envOverride?.groqKey || nodeProcess?.env?.GROQ_API_KEY)?.trim();
 
-  if (geminiKey && geminiKey.trim()) {
-    return await callGeminiProvider(geminiKey.trim(), request, toolExecutor, options);
+  // Bind default tool executor if none supplied
+  const effectiveExecutor = toolExecutor || createDefaultToolExecutor(request.context);
+
+  // 1. Both configured: prioritize Gemini, automatically fall back to Groq if Gemini fails
+  if (geminiKey && groqKey) {
+    const geminiRes = await callGeminiProvider(geminiKey, request, effectiveExecutor, options);
+    if (geminiRes.success) {
+      return {
+        ...geminiRes,
+        activeMode: 'live-gemini',
+      };
+    }
+
+    console.warn(`[LLM Gateway] Primary Gemini provider failed (${geminiRes.code}: ${geminiRes.error}). Triggering automatic fallback to Groq...`);
+    const groqRes = await callGroqProvider(groqKey, request, effectiveExecutor, options);
+    if (groqRes.success) {
+      return {
+        ...groqRes,
+        activeMode: 'live-groq',
+        fallbackFrom: 'gemini',
+      };
+    }
+
+    return {
+      success: false,
+      code: 'API_ERROR',
+      provider: 'deterministic-fallback',
+      activeMode: 'provider-unavailable',
+      error: `Both Gemini (${geminiRes.error}) and Groq (${groqRes.error}) failed.`,
+    };
   }
 
-  if (groqKey && groqKey.trim()) {
-    return await callGroqProvider(groqKey.trim(), request, toolExecutor, options);
+  // 2. Only Gemini configured
+  if (geminiKey) {
+    const geminiRes = await callGeminiProvider(geminiKey, request, effectiveExecutor, options);
+    if (geminiRes.success) {
+      return { ...geminiRes, activeMode: 'live-gemini' };
+    }
+    return {
+      ...geminiRes,
+      activeMode: 'provider-unavailable',
+    };
   }
 
+  // 3. Only Groq configured
+  if (groqKey) {
+    const groqRes = await callGroqProvider(groqKey, request, effectiveExecutor, options);
+    if (groqRes.success) {
+      return { ...groqRes, activeMode: 'live-groq' };
+    }
+    return {
+      ...groqRes,
+      activeMode: 'provider-unavailable',
+    };
+  }
+
+  // 4. Neither configured: Safe deterministic fallback
   return {
     success: false,
     code: 'NO_API_KEY',
     provider: 'deterministic-fallback',
+    activeMode: 'deterministic-fallback',
     error: 'No server-side LLM API key configured (set GEMINI_API_KEY or GROQ_API_KEY). Running in high-reliability deterministic mode.',
+  };
+}
+
+/**
+ * Built-in Deterministic Tool Executor for Server-Side ReAct Loop
+ */
+export function createDefaultToolExecutor(
+  context?: LlmGatewayRequest['context'],
+  services?: {
+    academicCalculator?: any;
+    academicRagKnowledge?: any;
+    getAllCourses?: any;
+    checkCoupledSectionConflict?: any;
+    normalizeCourseCode?: any;
+  }
+): ToolExecutorFunction {
+  const getCalc = () => services?.academicCalculator || (globalThis as any).academicCalculator || (globalThis as any).__ZAID_CALCULATOR__;
+  const getRag = () => services?.academicRagKnowledge || (globalThis as any).academicRagKnowledge || (globalThis as any).__ZAID_RAG__;
+  const getCoursesFn = () => services?.getAllCourses || (globalThis as any).getAllCourses || (globalThis as any).__ZAID_COURSES__;
+  const getConflictFn = () => services?.checkCoupledSectionConflict || (globalThis as any).checkCoupledSectionConflict;
+  const getNormFn = () => services?.normalizeCourseCode || ((c: string) => String(c || '').replace(/\s+/g, ' ').trim().toUpperCase());
+
+  return async (name: string, args: Record<string, any>) => {
+    switch (name) {
+      case 'calculate_what_if_gpa': {
+        const hypothetical = Array.isArray(args.hypotheticalCourses) ? args.hypotheticalCourses : [];
+        if (hypothetical.length === 0) {
+          return { error: 'No hypothetical courses provided' };
+        }
+        const transcript = (context as any)?.transcript || {
+          cumulativeGpa: Number(context?.cumulativeGpa) || 3.01,
+          totalEarnedCredits: Number(context?.totalCredits) || 86,
+          terms: [],
+        };
+
+        const calc = getCalc();
+        if (calc && typeof calc.calculateWhatIfGpa === 'function') {
+          const res = calc.calculateWhatIfGpa(transcript, hypothetical);
+          return {
+            status: 'success',
+            projectedGpa: res.projectedGpa,
+            currentGpa: res.currentGpa,
+            gpaDelta: res.gpaDelta,
+            newTotalCredits: res.newTotalCredits,
+            summaryAr: res.summaryAr,
+            summaryEn: res.summaryEn,
+          };
+        }
+
+        const gradePointsMap: Record<string, number> = {
+          'A+': 4.0, 'A': 3.75, 'B+': 3.5, 'B': 3.0, 'C+': 2.5, 'C': 2.0, 'D+': 1.5, 'D': 1.0, 'F': 0.0,
+        };
+        let addQP = 0;
+        let addCr = 0;
+        for (const h of hypothetical) {
+          const pts = gradePointsMap[String(h.targetGrade || '').toUpperCase()] ?? 3.0;
+          const cr = Number(h.credits) || 3;
+          addQP += pts * cr;
+          addCr += cr;
+        }
+        const curQP = transcript.cumulativeGpa * transcript.totalEarnedCredits;
+        const newCredits = transcript.totalEarnedCredits + addCr;
+        const projectedGpa = newCredits > 0 ? (curQP + addQP) / newCredits : transcript.cumulativeGpa;
+        return {
+          status: 'success',
+          projectedGpa: Math.round(projectedGpa * 100) / 100,
+          currentGpa: transcript.cumulativeGpa,
+          gpaDelta: Math.round((projectedGpa - transcript.cumulativeGpa) * 100) / 100,
+          newTotalCredits: newCredits,
+          summaryAr: `المعدل التراكمي المتوقع: ${projectedGpa.toFixed(2)}`,
+          summaryEn: `Projected cumulative GPA: ${projectedGpa.toFixed(2)}`,
+        };
+      }
+
+      case 'calculate_target_gpa': {
+        const target = Number(args.targetGpa) || 3.5;
+        const credits = Number(args.upcomingCredits) || 15;
+        const transcript = (context as any)?.transcript || {
+          cumulativeGpa: Number(context?.cumulativeGpa) || 3.01,
+          totalEarnedCredits: Number(context?.totalCredits) || 86,
+          terms: [],
+        };
+
+        const calc = getCalc();
+        if (calc && typeof calc.calculateRequiredPointsForTarget === 'function') {
+          const res = calc.calculateRequiredPointsForTarget(transcript, target, credits);
+          return {
+            status: 'success',
+            targetGpa: res.targetGpa,
+            upcomingCredits: res.upcomingCredits,
+            achievable: res.achievable,
+            requiredGpa: res.requiredGpa,
+            explanationAr: res.explanationAr,
+            explanationEn: res.explanationEn,
+          };
+        }
+
+        const currentQP = transcript.cumulativeGpa * transcript.totalEarnedCredits;
+        const targetTotalQP = target * (transcript.totalEarnedCredits + credits);
+        const neededQP = targetTotalQP - currentQP;
+        const requiredTermGpa = credits > 0 ? neededQP / credits : 0;
+        const achievable = requiredTermGpa <= 4.0;
+        return {
+          status: 'success',
+          targetGpa: target,
+          upcomingCredits: credits,
+          achievable,
+          requiredGpa: Math.round(requiredTermGpa * 100) / 100,
+          explanationAr: achievable ? `لتحقيق معدل ${target}، تحتاج لمعدل فصلي ${requiredTermGpa.toFixed(2)} في ${credits} ساعة.` : `الهدف غير ممكن حسابياً خلال ${credits} ساعة.`,
+          explanationEn: achievable ? `To achieve a GPA of ${target}, you need a semester GPA of ${requiredTermGpa.toFixed(2)} across ${credits} credits.` : `Target is mathematically unachievable within ${credits} credits.`,
+        };
+      }
+
+      case 'audit_degree_progress': {
+        const major = String(args.majorCode || context?.department || 'AI').trim();
+        const rag = getRag();
+        const plan = rag?.getStudyPlanByMajor?.(major);
+        const calc = getCalc();
+        const transcript = (context as any)?.transcript || {
+          cumulativeGpa: Number(context?.cumulativeGpa) || 3.01,
+          totalEarnedCredits: Number(context?.totalCredits) || 86,
+          terms: [],
+        };
+
+        if (calc && plan && typeof calc.auditDegreeProgress === 'function') {
+          const audit = calc.auditDegreeProgress(transcript, plan);
+          return {
+            status: 'success',
+            majorCode: audit.majorCode,
+            totalRequiredCredits: audit.totalRequiredCredits,
+            completedCredits: audit.completedCredits,
+            remainingCredits: audit.remainingCredits,
+            completionPercentage: audit.completionPercentage,
+            bottleneckCourses: audit.bottleneckCourses.map((b: any) => ({
+              courseCode: b.courseCode,
+              title: b.title,
+              blockedCount: b.blockedCount,
+            })),
+          };
+        }
+
+        const totalReq = 134;
+        const completed = transcript.totalEarnedCredits || 86;
+        const remaining = Math.max(0, totalReq - completed);
+        return {
+          status: 'success',
+          majorCode: major,
+          totalRequiredCredits: totalReq,
+          completedCredits: completed,
+          remainingCredits: remaining,
+          completionPercentage: Math.round((completed / totalReq) * 100),
+          bottleneckCourses: [],
+        };
+      }
+
+      case 'check_course_fit': {
+        const rawCode = String(args.courseCode || '').trim();
+        if (!rawCode) return { error: 'Missing course code' };
+        const normCode = getNormFn();
+        const cleanCode = normCode(rawCode);
+        const getCourses = getCoursesFn();
+        const allCourses = getCourses ? getCourses() : [];
+        const course = allCourses.find((c: any) => normCode(c.courseCode) === cleanCode);
+
+        const rag = getRag();
+        const prereqData = rag?.getPrerequisites?.(cleanCode, context?.department);
+        const prereqs = prereqData?.prerequisites || [];
+        const passedCodes = new Set<string>();
+        const transcript = (context as any)?.transcript;
+        if (transcript && Array.isArray(transcript.terms)) {
+          for (const term of transcript.terms) {
+            for (const c of term.courses) {
+              const g = (c.grade || '').trim().toUpperCase();
+              if (c.status === 'Passed' || (g && g !== 'F' && g !== 'DN' && g !== 'IP' && g !== 'W')) {
+                passedCodes.add(normCode(c.courseCode));
+              }
+            }
+          }
+        }
+        const unfulfilled = prereqs.filter((p: string) => !passedCodes.has(normCode(p)));
+
+        let hasConflict = false;
+        let conflictReason = '';
+        const candidate = course?.sections?.find((s: any) => s.type === 'Lecture' || s.section?.startsWith('L')) || course?.sections?.[0];
+
+        const checkConflict = getConflictFn();
+        if (candidate && course && checkConflict) {
+          const enrolledCrns = new Set(context?.enrolledCrns || []);
+          const enrolledSections: any[] = [];
+          for (const c of allCourses) {
+            for (const s of (c.sections || [])) {
+              if (enrolledCrns.has(String(s.crn))) enrolledSections.push(s);
+            }
+          }
+          const conflict = checkConflict(candidate, course, enrolledSections);
+          hasConflict = conflict.hasConflict;
+          conflictReason = conflict.conflictReason || '';
+        }
+
+        return {
+          status: 'ok',
+          courseCode: course?.courseCode || rawCode,
+          courseName: course?.courseName || rawCode,
+          credits: course?.credits || 3,
+          prerequisites: prereqs,
+          prerequisitesFulfilled: unfulfilled.length === 0,
+          unfulfilledPrerequisites: unfulfilled,
+          hasConflict,
+          conflictReason: hasConflict ? conflictReason : null,
+          candidateSection: candidate ? {
+            crn: candidate.crn,
+            section: candidate.section,
+            days: candidate.days,
+            startTime: candidate.startTime,
+            endTime: candidate.endTime,
+          } : null,
+        };
+      }
+
+      case 'propose_add_course': {
+        const rawCode = String(args.courseCode || '').trim();
+        if (!rawCode) return { error: 'Missing courseCode' };
+        const normCode = getNormFn();
+        const cleanCode = normCode(rawCode);
+        const getCourses = getCoursesFn();
+        const allCourses = getCourses ? getCourses() : [];
+        const course = allCourses.find((c: any) => normCode(c.courseCode) === cleanCode);
+        const candidate = course?.sections?.find((s: any) => s.type === 'Lecture' || s.section?.startsWith('L')) || course?.sections?.[0];
+
+        const mutationId = `mut-${Date.now()}`;
+        const code = course?.courseCode || rawCode;
+        const crn = candidate?.crn || '10871';
+        const section = candidate?.section || 'L1';
+        return {
+          status: 'staged',
+          requiresConfirmation: true,
+          pendingActionId: mutationId,
+          type: 'add_course',
+          courseCode: code,
+          sectionCrn: crn,
+          credits: course?.credits || 3,
+          messageAr: `تم تجهيز إضافة مقرر ${code} (شعبة ${section}، رقم ${crn}). يتطلب تأكيدك لإتمام العملية.`,
+          messageEn: `Proposed registration for ${code} (Section ${section}, CRN ${crn}). Requires your confirmation to finalize.`,
+        };
+      }
+
+      case 'propose_drop_course': {
+        const rawCode = String(args.courseCode || '').trim();
+        return {
+          status: 'staged',
+          requiresConfirmation: true,
+          pendingActionId: `drop-${Date.now()}`,
+          type: 'drop_course',
+          courseCode: rawCode,
+          messageAr: `تم تجهيز حذف مقرر ${rawCode}. هل تؤكد الحذف؟`,
+          messageEn: `Proposed drop for ${rawCode}. Do you confirm?`,
+        };
+      }
+
+      case 'lookup_faculty': {
+        const query = String(args.nameOrCourse || context?.activeProfessorName || '').trim();
+        const rag = getRag();
+        const profs = rag?.searchFaculty?.(query) || [];
+        if (profs.length === 0) {
+          return { status: 'not_found', query };
+        }
+        return {
+          status: 'found',
+          matches: profs.map((p: any) => ({
+            name: p.name,
+            nameAr: p.nameAr,
+            department: p.department,
+            email: p.email,
+            isIdentityVerified: p.isIdentityVerified,
+            isOfficeVerified: false,
+            officeLocation: 'UNVERIFIED',
+            officeNotice: 'Private faculty office room is unverified. Consult instructor via university email.',
+          })),
+        };
+      }
+
+      case 'get_university_procedure': {
+        const query = String(args.procedureTopic || '').trim();
+        const rag = getRag();
+        const guides = rag?.searchProcedures?.(query) || [];
+        if (guides.length === 0) {
+          return { status: 'not_found', query };
+        }
+        const g = guides[0];
+        return {
+          status: 'found',
+          titleAr: g.titleAr,
+          titleEn: g.titleEn,
+          descriptionAr: g.descriptionAr,
+          descriptionEn: g.descriptionEn,
+          stepsAr: g.stepsAr,
+          stepsEn: g.stepsEn,
+          authority: g.authority,
+        };
+      }
+
+      case 'refuse_out_of_scope': {
+        return {
+          status: 'out_of_scope',
+          messageAr: args.reasonAr || 'عذراً، تخصصي محدد في الشؤون الأكاديمية والجدول الدراسي بجامعة الأمير مقرن.',
+          messageEn: args.reasonEn || 'My assistance is strictly focused on Prince Mugrin University academic matters and course schedules.',
+        };
+      }
+
+      case 'ask_clarification': {
+        return {
+          status: 'clarification_needed',
+          messageAr: args.questionAr || 'يرجى تزويدي بمزيد من التفاصيل لإتمام طلبك.',
+          messageEn: args.questionEn || 'Please provide more details to proceed with your request.',
+        };
+      }
+
+      default:
+        return { error: `Unknown tool name: ${name}` };
+    }
   };
 }

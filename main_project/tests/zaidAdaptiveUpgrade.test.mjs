@@ -24,6 +24,8 @@ const { UPM_FACULTY_DIRECTORY } = await loadTypeScript('../src/data/upmOfficialD
 const {
   ZAID_TOOL_DECLARATIONS,
   executeLlmGateway,
+  getActiveRuntimeStatus,
+  createDefaultToolExecutor,
 } = await loadTypeScript('../src/services/agentLlmGateway.ts');
 
 // Standard verified student transcript for testing (31 completed undergraduate credits)
@@ -288,7 +290,64 @@ test('LLM Gateway Fallback: Gracefully returns deterministic fallback when no AP
   assert.equal(response.success, false);
   assert.equal(response.code, 'NO_API_KEY');
   assert.equal(response.provider, 'deterministic-fallback');
+  assert.equal(response.activeMode, 'deterministic-fallback');
   assert.ok(response.error?.includes('high-reliability deterministic mode'));
+});
+
+test('LLM Gateway Active Mode Detection: Accurately reports mode based on configured keys', () => {
+  const statusNone = getActiveRuntimeStatus({ geminiKey: '', groqKey: '' });
+  assert.equal(statusNone.activeMode, 'deterministic-fallback');
+  assert.equal(statusNone.geminiConfigured, false);
+  assert.equal(statusNone.groqConfigured, false);
+
+  const statusGeminiOnly = getActiveRuntimeStatus({ geminiKey: 'gem-test-key-123', groqKey: '' });
+  assert.equal(statusGeminiOnly.activeMode, 'live-gemini');
+  assert.equal(statusGeminiOnly.primaryProvider, 'gemini');
+  assert.equal(statusGeminiOnly.fallbackProvider, 'none');
+  assert.equal(statusGeminiOnly.geminiConfigured, true);
+
+  const statusGroqOnly = getActiveRuntimeStatus({ geminiKey: '', groqKey: 'gsk-test-key-456' });
+  assert.equal(statusGroqOnly.activeMode, 'live-groq');
+  assert.equal(statusGroqOnly.primaryProvider, 'groq');
+  assert.equal(statusGroqOnly.fallbackProvider, 'none');
+  assert.equal(statusGroqOnly.groqConfigured, true);
+
+  const statusDual = getActiveRuntimeStatus({ geminiKey: 'gem-test-key-123', groqKey: 'gsk-test-key-456' });
+  assert.equal(statusDual.activeMode, 'live-gemini');
+  assert.equal(statusDual.primaryProvider, 'gemini');
+  assert.equal(statusDual.fallbackProvider, 'groq');
+  assert.equal(statusDual.geminiConfigured, true);
+  assert.equal(statusDual.groqConfigured, true);
+});
+
+test('Default Tool Executor: Deterministically executes tools with safety gating', async () => {
+  const executor = createDefaultToolExecutor({
+    studentId: '4312422',
+    studentName: 'Hussain',
+    department: 'AI',
+    cumulativeGpa: 3.01,
+    totalCredits: 86,
+  }, { academicCalculator });
+
+  // 1. GPA What-If
+  const gpaResult = await executor('calculate_what_if_gpa', {
+    hypotheticalCourses: [{ courseCode: 'AI 418', targetGrade: 'A+', credits: 3 }],
+  });
+  assert.equal(gpaResult.status, 'success');
+  assert.ok(gpaResult.projectedGpa > 3.01, 'Grade A+ in 3 credits must raise GPA');
+
+  // 2. Propose Add Course
+  const addResult = await executor('propose_add_course', { courseCode: 'AI 418' });
+  assert.equal(addResult.status, 'staged');
+  assert.equal(addResult.requiresConfirmation, true);
+  assert.ok(addResult.pendingActionId.startsWith('mut-'));
+
+  // 3. Out of Scope Rejection
+  const scopeResult = await executor('refuse_out_of_scope', {
+    reasonAr: 'خارج النطاق',
+    reasonEn: 'Out of scope',
+  });
+  assert.equal(scopeResult.status, 'out_of_scope');
 });
 
 // ---------------------------------------------------------------------------

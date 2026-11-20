@@ -9,6 +9,31 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
 
+def load_env_files():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.join(base_dir, ".env"),
+        os.path.join(base_dir, "..", ".env"),
+        os.path.join(base_dir, "..", "main_project", ".env")
+    ]
+    for env_path in candidates:
+        if os.path.exists(env_path):
+            try:
+                with open(env_path, "r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line or line.startswith("#"):
+                            continue
+                        if "=" in line:
+                            k, v = line.split("=", 1)
+                            k, v = k.strip(), v.strip().strip("'\"")
+                            if k and k not in os.environ and v:
+                                os.environ[k] = v
+            except Exception:
+                pass
+
+load_env_files()
+
 app = FastAPI(title="UPM SIS Production & Voice Gateway API", version="2.0.0")
 
 app.add_middleware(
@@ -220,41 +245,93 @@ ZAID_PYTHON_TOOLS = [
     }
 ]
 
-@app.post("/api/agent/chat")
-def agent_chat(req: AgentChatRequest):
+@app.get("/api/agent/status")
+def agent_status():
+    load_env_files()
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    groq_model = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+
+    if gemini_key and groq_key:
+        active_mode = "live-gemini"
+        primary = "gemini"
+        fallback = "groq"
+    elif gemini_key:
+        active_mode = "live-gemini"
+        primary = "gemini"
+        fallback = "none"
+    elif groq_key:
+        active_mode = "live-groq"
+        primary = "groq"
+        fallback = "none"
+    else:
+        active_mode = "deterministic-fallback"
+        primary = "none"
+        fallback = "none"
+
+    return {
+        "status": "online",
+        "service": "Zaid AI Agent Gateway",
+        "institution": "Prince Mugrin University (UPM)",
+        "activeMode": active_mode,
+        "primaryProvider": primary,
+        "fallbackProvider": fallback,
+        "geminiConfigured": bool(gemini_key),
+        "groqConfigured": bool(groq_key),
+        "geminiModel": gemini_model,
+        "groqModel": groq_model
+    }
+
+@app.post("/api/agent/chat")
+def agent_chat(req: AgentChatRequest):
+    load_env_files()
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    groq_model = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
 
     if not (gemini_key or groq_key):
         return {
             "success": False,
             "code": "NO_API_KEY",
             "provider": "deterministic-fallback",
+            "activeMode": "deterministic-fallback",
             "message": "No server-side LLM API key configured (set GEMINI_API_KEY or GROQ_API_KEY). Running in high-reliability deterministic mode."
         }
 
-    # Call Gemini if key available
+    # 1. Attempt Gemini if key is present
     if gemini_key:
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={gemini_key}"
-            payload = {
-                "contents": [{"role": "user", "parts": [{"text": req.message}]}]
-            }
-            r = requests.post(url, json=payload, timeout=12)
-            if r.status_code == 200:
-                data = r.json()
-                text = data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
-                return {"success": True, "provider": "gemini", "model": "gemini-1.5-flash", "text": text}
-        except Exception:
-            pass
+        candidate_gemini_models = [gemini_model, "gemini-2.0-flash", "gemini-1.5-flash"]
+        for g_model in candidate_gemini_models:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{g_model}:generateContent?key={gemini_key}"
+                payload = {
+                    "contents": [{"role": "user", "parts": [{"text": req.message}]}]
+                }
+                r = requests.post(url, json=payload, timeout=12)
+                if r.status_code == 200:
+                    data = r.json()
+                    text = data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+                    return {
+                        "success": True,
+                        "provider": "gemini",
+                        "model": g_model,
+                        "activeMode": "live-gemini",
+                        "text": text
+                    }
+                elif r.status_code == 404:
+                    continue
+            except Exception:
+                pass
 
-    # Call Groq if key available
+    # 2. Attempt Groq if key is present (or automatic fallback if Gemini failed)
     if groq_key:
         try:
             url = "https://api.groq.com/openai/v1/chat/completions"
             headers = {"Authorization": f"Bearer {groq_key}"}
             payload = {
-                "model": "llama-3.3-70b-versatile",
+                "model": groq_model,
                 "messages": [{"role": "user", "content": req.message}],
                 "tools": ZAID_PYTHON_TOOLS,
                 "tool_choice": "auto"
@@ -268,7 +345,9 @@ def agent_chat(req: AgentChatRequest):
                 return {
                     "success": True,
                     "provider": "groq",
-                    "model": "llama-3.3-70b-versatile",
+                    "model": groq_model,
+                    "activeMode": "live-groq",
+                    "fallbackFrom": "gemini" if gemini_key else None,
                     "text": text,
                     "toolCalls": tool_calls
                 }
@@ -278,6 +357,10 @@ def agent_chat(req: AgentChatRequest):
     return {
         "success": False,
         "code": "API_ERROR",
+        "provider": "deterministic-fallback",
+        "activeMode": "provider-unavailable",
+        "message": "LLM API request could not be completed. Falling back to deterministic mode."
+    }
         "provider": "deterministic-fallback",
         "message": "LLM API request could not be completed. Falling back to deterministic mode."
     }

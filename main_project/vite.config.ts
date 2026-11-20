@@ -3,6 +3,41 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import https from 'node:https'
 import http from 'node:http'
+import fs from 'node:fs'
+import path from 'node:path'
+
+function loadLocalEnvFiles() {
+  const envCandidates = [
+    path.resolve(process.cwd(), '.env'),
+    path.resolve(process.cwd(), '../.env'),
+    path.resolve(process.cwd(), '../server/.env'),
+    path.resolve(process.cwd(), 'server/.env'),
+  ];
+
+  for (const envPath of envCandidates) {
+    if (fs.existsSync(envPath)) {
+      try {
+        const content = fs.readFileSync(envPath, 'utf8');
+        for (const line of content.split(/\r?\n/)) {
+          const trimmed = line.trim();
+          if (!trimmed || trimmed.startsWith('#')) continue;
+          const eqIdx = trimmed.indexOf('=');
+          if (eqIdx > 0) {
+            const key = trimmed.slice(0, eqIdx).trim();
+            let val = trimmed.slice(eqIdx + 1).trim();
+            if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+              val = val.slice(1, -1);
+            }
+            if (key && !process.env[key] && val) {
+              process.env[key] = val;
+            }
+          }
+        }
+      } catch {}
+    }
+  }
+}
+loadLocalEnvFiles();
 
 function serverGatewayPlugin() {
   const loginAttempts: Record<string, number[]> = {};
@@ -117,7 +152,53 @@ function serverGatewayPlugin() {
         });
       });
 
-      // 3. Server-Side Agent Chat Gateway (/api/agent/chat)
+      // 3. Agent Gateway Status Endpoint (/api/agent/status)
+      server.middlewares.use('/api/agent/status', async (_req: any, res: any) => {
+        try {
+          loadLocalEnvFiles();
+          const geminiKey = process.env.GEMINI_API_KEY?.trim();
+          const groqKey = process.env.GROQ_API_KEY?.trim();
+          const geminiModel = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
+          const groqModel = process.env.GROQ_MODEL?.trim() || 'llama-3.3-70b-versatile';
+
+          let activeMode = 'deterministic-fallback';
+          let primary = 'none';
+          let fallback = 'none';
+
+          if (geminiKey && groqKey) {
+            activeMode = 'live-gemini';
+            primary = 'gemini';
+            fallback = 'groq';
+          } else if (geminiKey) {
+            activeMode = 'live-gemini';
+            primary = 'gemini';
+          } else if (groqKey) {
+            activeMode = 'live-groq';
+            primary = 'groq';
+          }
+
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(JSON.stringify({
+            status: 'online',
+            service: 'Zaid AI Agent Gateway',
+            institution: 'Prince Mugrin University (UPM)',
+            activeMode,
+            primaryProvider: primary,
+            fallbackProvider: fallback,
+            geminiConfigured: !!geminiKey,
+            groqConfigured: !!groqKey,
+            geminiModel,
+            groqModel,
+          }));
+        } catch (e: any) {
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(JSON.stringify({ error: e.message }));
+        }
+      });
+
+      // 4. Server-Side Agent Chat Gateway (/api/agent/chat) with ReAct Tool Loop
       server.middlewares.use('/api/agent/chat', (req: any, res: any) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
@@ -127,7 +208,8 @@ function serverGatewayPlugin() {
 
         let body = '';
         req.on('data', (chunk: any) => { body += chunk; });
-        req.on('end', () => {
+        req.on('end', async () => {
+          loadLocalEnvFiles();
           const geminiKey = process.env.GEMINI_API_KEY?.trim();
           const groqKey = process.env.GROQ_API_KEY?.trim();
 
@@ -138,19 +220,36 @@ function serverGatewayPlugin() {
               success: false,
               code: 'NO_API_KEY',
               provider: 'deterministic-fallback',
+              activeMode: 'deterministic-fallback',
               message: 'No server-side LLM API key configured (set GEMINI_API_KEY or GROQ_API_KEY). Running in high-reliability deterministic mode.'
             }));
             return;
           }
 
-          res.statusCode = 200;
-          res.setHeader('Content-Type', 'application/json; charset=utf-8');
-          res.end(JSON.stringify({
-            success: false,
-            code: 'API_ERROR',
-            provider: 'deterministic-fallback',
-            message: 'External LLM call failed or timed out. Falling back to deterministic mode.'
-          }));
+          try {
+            const requestPayload = JSON.parse(body || '{}');
+            const gatewayModule = await server.ssrLoadModule('/src/services/agentLlmGateway.ts');
+            const toolExecutor = gatewayModule.createDefaultToolExecutor(requestPayload.context);
+            const result = await gatewayModule.executeLlmGateway(
+              requestPayload,
+              { geminiKey, groqKey },
+              toolExecutor
+            );
+
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify(result));
+          } catch (err: any) {
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify({
+              success: false,
+              code: 'API_ERROR',
+              provider: 'deterministic-fallback',
+              activeMode: 'provider-unavailable',
+              error: err.message || 'Server-side LLM gateway execution error'
+            }));
+          }
         });
       });
     },

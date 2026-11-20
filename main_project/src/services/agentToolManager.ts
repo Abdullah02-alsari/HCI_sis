@@ -181,6 +181,10 @@ export class AgentToolManager {
     return this.activePendingMutation;
   }
 
+  public setPendingMutation(mutation: PendingMutation | null): void {
+    this.activePendingMutation = mutation;
+  }
+
   public cancelPendingMutation(): { success: boolean; messageEn: string; messageAr: string } {
     if (!this.activePendingMutation) {
       return {
