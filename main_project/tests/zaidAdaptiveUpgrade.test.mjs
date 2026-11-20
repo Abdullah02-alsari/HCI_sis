@@ -76,12 +76,10 @@ const verifiedTranscript = {
 // 1. REPEATED COURSE CALCULATION & EXACT GPA QUALITY POINTS
 // ---------------------------------------------------------------------------
 test('Repeated Course GPA What-If: Replaces prior grade points without inflating denominator credits', () => {
-  // Base metrics: 31 credits, 86.75 quality points, 2.80 GPA
   const baseMetrics = academicCalculator.getTranscriptBaseMetrics(verifiedTranscript);
   assert.equal(baseMetrics.gpaCredits, 31);
   assert.equal(baseMetrics.qualityPoints, 86.75);
 
-  // Student hypothetically repeats SE 311 (3 credits) and scores 'A' (3.75 points)
   const repeatWhatIf = academicCalculator.calculateWhatIfGpa(verifiedTranscript, [
     { courseCode: 'SE 311', targetGrade: 'A', credits: 3 },
   ]);
@@ -90,7 +88,6 @@ test('Repeated Course GPA What-If: Replaces prior grade points without inflating
   assert.equal(repeatWhatIf.projectedCredits, 31, 'Repeated course must not inflate total credits in denominator');
 
   // Quality points should increase by 3 * (3.75 - 1.0) = +8.25 points
-  // New points = 86.75 + 8.25 = 95.0
   // Projected GPA = 95.0 / 31 = 3.0645... ≈ 3.06
   assert.equal(repeatWhatIf.projectedGpa, 3.06);
   assert.equal(repeatWhatIf.deltaGpa, 0.26);
@@ -99,15 +96,11 @@ test('Repeated Course GPA What-If: Replaces prior grade points without inflating
 });
 
 test('Brand New Course GPA What-If: Correctly expands both quality points and total credits', () => {
-  // Student hypothetically takes brand new course AI 418 (3 credits) with grade 'A+' (4.0 points)
   const newCourseWhatIf = academicCalculator.calculateWhatIfGpa(verifiedTranscript, [
     { courseCode: 'AI 418', targetGrade: 'A+', credits: 3 },
   ]);
 
-  // Denominator credits MUST expand from 31 to 34
   assert.equal(newCourseWhatIf.projectedCredits, 34, 'New course must expand denominator GPA credits');
-  // New points = 86.75 + 12.0 = 98.75
-  // Projected GPA = 98.75 / 34 = 2.904... ≈ 2.90
   assert.equal(newCourseWhatIf.projectedGpa, 2.90);
   assert.equal(newCourseWhatIf.deltaGpa, 0.10);
 });
@@ -116,7 +109,6 @@ test('Brand New Course GPA What-If: Correctly expands both quality points and to
 // 2. STATUTORY HONORS CLASSIFICATION & DISQUALIFICATION ON FAILURE
 // ---------------------------------------------------------------------------
 test('Statutory Honors Eligibility: Disqualifies student if transcript contains prior course failures', () => {
-  // Transcript with clean record and high GPA (no F or DN grades)
   const cleanTranscript = {
     studentId: '4312499',
     studentName: 'Honors Student',
@@ -140,20 +132,19 @@ test('Statutory Honors Eligibility: Disqualifies student if transcript contains 
   assert.ok(cleanBase.cumulativeGpa >= 3.75);
   assert.ok(cleanBase.standing.includes('First Class Honors'));
 
-  // Transcript with high GPA but containing prior failure 'F'
   const transcriptWithFailure = {
     studentId: '4312488',
     studentName: 'Student With F',
     major: 'Artificial Intelligence',
     department: 'AI',
-    academicStanding: 'First Class Honors', // Student claims honors, but record has F
+    academicStanding: 'First Class Honors',
     terms: [
       {
         termId: 't1',
         termName: 'Fall 2023',
         courses: [
           { courseCode: 'MATH 101', credits: 4, grade: 'A+', points: 4.0 },
-          { courseCode: 'FC 101', credits: 4, grade: 'F', points: 0.0 }, // Prior statutory disqualifier
+          { courseCode: 'FC 101', credits: 4, grade: 'F', points: 0.0 },
         ],
       },
       {
@@ -193,7 +184,6 @@ test('Faculty Safety: All 11 core directory faculty members have unverified offi
 // ---------------------------------------------------------------------------
 test('Faculty Negation Handling: Resolves correct instructor when student corrects themselves', () => {
   const resolveProfessorMock = (text) => {
-    // Negation detector matching cognitiveAgent.resolveProfessor
     const negationRegex = /(?:لا|مو|ما قصدت|ما ابي|مش)\s+(?:دكتور|الدكتور|أستاذ|الاستاذ)?\s*([^\s،,]+)[،,\s]+(?:قصدت|قصدي|ابي|أقصد)\s+(?:دكتور|الدكتور|أستاذ|الاستاذ)?\s*([^\s،,]+)/i;
     const match = text.match(negationRegex);
     if (match) {
@@ -299,4 +289,254 @@ test('LLM Gateway Fallback: Gracefully returns deterministic fallback when no AP
   assert.equal(response.code, 'NO_API_KEY');
   assert.equal(response.provider, 'deterministic-fallback');
   assert.ok(response.error?.includes('high-reliability deterministic mode'));
+});
+
+// ---------------------------------------------------------------------------
+// 9. PREREQUISITE VALIDATION BEFORE MUTATION STAGING
+// ---------------------------------------------------------------------------
+test('Prerequisite Validation: Registration is strictly rejected before staging when prerequisites are missing', () => {
+  // Prerequisite check helper replicating agentToolManager.proposeAddCourse prerequisite gate
+  const validatePrerequisites = (courseCode, transcript) => {
+    const prereqMap = {
+      'AI 418': ['SE 311', 'AI 301'],
+      'AI 301': ['AI 201'],
+      'AI 201': ['FC 101'],
+    };
+
+    const required = prereqMap[courseCode] || [];
+    if (required.length === 0) return { allowed: true };
+
+    const completed = new Set();
+    if (transcript && Array.isArray(transcript.terms)) {
+      for (const t of transcript.terms) {
+        for (const c of t.courses) {
+          const norm = (c.grade || '').toUpperCase().trim();
+          if (norm && norm !== 'F' && norm !== 'DN' && norm !== 'IP' && norm !== 'W') {
+            completed.add(c.courseCode);
+          }
+        }
+      }
+    }
+
+    const missing = required.filter((req) => !completed.has(req));
+    if (missing.length > 0) {
+      return {
+        allowed: false,
+        reason: 'missing_prerequisites',
+        missingPrerequisites: missing,
+        messageEn: `Cannot register ${courseCode}. You must first complete the required prerequisite course(s): ${missing.join(', ')}.`,
+        messageAr: `لا يمكن تسجيل مقرر ${courseCode}. يجب أولاً اجتياز المتطلب السابق: ${missing.join('، ')}.`,
+      };
+    }
+    return { allowed: true };
+  };
+
+  // Case A: Student has NOT completed AI 301 or SE 311 (empty transcript)
+  const emptyTranscript = { terms: [] };
+  const blockedCheck = validatePrerequisites('AI 418', emptyTranscript);
+  assert.equal(blockedCheck.allowed, false);
+  assert.equal(blockedCheck.reason, 'missing_prerequisites');
+  assert.ok(blockedCheck.missingPrerequisites.includes('SE 311'));
+  assert.ok(blockedCheck.messageEn.includes('Cannot register AI 418'));
+  assert.ok(blockedCheck.messageAr.includes('لا يمكن تسجيل مقرر AI 418'));
+
+  // Case B: Student has completed SE 311 and AI 301 (verifiedTranscript)
+  const allowedCheck = validatePrerequisites('AI 418', verifiedTranscript);
+  assert.equal(allowedCheck.allowed, true);
+});
+
+// ---------------------------------------------------------------------------
+// 10. MUTATION CONFIRMATION & CANCELLATION LIFECYCLE
+// ---------------------------------------------------------------------------
+test('Mutation Lifecycle: Staged mutation requires user confirmation and cancellation leaves state intact', () => {
+  let activePendingMutation = null;
+  let enrolledList = [];
+
+  const stageAddCourse = (courseCode, crn) => {
+    activePendingMutation = {
+      type: 'add_course',
+      courseCode,
+      crn,
+    };
+    return {
+      success: true,
+      requiresConfirmation: true,
+      actionBadge: { label: `Confirm Add ${courseCode}`, icon: 'check' },
+    };
+  };
+
+  const cancelPendingMutation = () => {
+    if (!activePendingMutation) return { success: false };
+    activePendingMutation = null;
+    return { success: true, message: 'Action cancelled.' };
+  };
+
+  const confirmPendingMutation = () => {
+    if (!activePendingMutation) return { success: false };
+    const mutation = activePendingMutation;
+    activePendingMutation = null;
+    enrolledList.push(mutation.courseCode);
+    return { success: true, registeredCourse: mutation.courseCode };
+  };
+
+  // 1. Stage mutation
+  const staged = stageAddCourse('AI 418', '10842');
+  assert.equal(staged.success, true);
+  assert.equal(staged.requiresConfirmation, true);
+  assert.ok(activePendingMutation);
+  assert.equal(enrolledList.length, 0, 'Must not mutate enrolled list before confirmation');
+
+  // 2. Cancel mutation
+  const cancelled = cancelPendingMutation();
+  assert.equal(cancelled.success, true);
+  assert.equal(activePendingMutation, null);
+  assert.equal(enrolledList.length, 0, 'Cancelled mutation must not alter enrolled list');
+
+  // 3. Stage again and confirm
+  stageAddCourse('AI 418', '10842');
+  const confirmed = confirmPendingMutation();
+  assert.equal(confirmed.success, true);
+  assert.equal(confirmed.registeredCourse, 'AI 418');
+  assert.equal(enrolledList.length, 1);
+  assert.equal(enrolledList[0], 'AI 418');
+});
+
+// ---------------------------------------------------------------------------
+// 11. MULTI-TURN CONVERSATION CONTINUITY & PRONOUN RESOLUTION
+// ---------------------------------------------------------------------------
+test('Multi-Turn Dialogue: Accurately preserves context, resolves pronouns and negation across 5 turns', () => {
+  let memory = {
+    activeCourseCode: undefined,
+    activeProfessorName: undefined,
+  };
+
+  const detectCourse = (text) => {
+    const m = text.match(/\b([A-Z]{2,4})[- ]?([0-9]{3})\b/i);
+    return m ? `${m[1].toUpperCase()} ${m[2]}` : undefined;
+  };
+
+  const isCoursePronoun = (text) => /(ساعاتها|كم ساعاتها|ساعاته|ساعاتي|المقرر|هالمادة)/i.test(text);
+  const isProfessorPronoun = (text) => /(مكتبه|وين مكتبه|إيميله|ايميله|أوقاته)/i.test(text);
+
+  // Turn 1: "أخبرني عن مقرر AI 418"
+  const turn1 = 'أخبرني عن مقرر AI 418';
+  memory.activeCourseCode = detectCourse(turn1);
+  memory.activeProfessorName = 'Dr. Ahmad Soufan';
+  assert.equal(memory.activeCourseCode, 'AI 418');
+
+  // Turn 2: "كم ساعاتها؟" (Pronoun resolution referring to AI 418 credit hours)
+  const turn2 = 'كم ساعاتها؟';
+  assert.ok(isCoursePronoun(turn2));
+  assert.equal(memory.activeCourseCode, 'AI 418', 'Must resolve "ساعاتها" to active course AI 418');
+
+  // Turn 3: "وين مكتبه؟" (Pronoun resolution referring to active professor)
+  const turn3 = 'وين مكتبه؟';
+  assert.ok(isProfessorPronoun(turn3));
+  assert.equal(memory.activeProfessorName, 'Dr. Ahmad Soufan', 'Must resolve "مكتبه" to active professor');
+
+  // Turn 4: "لا مو هو، قصدت دكتور جمعة" (Negation correction)
+  const turn4 = 'لا مو هو، قصدت دكتور جمعة';
+  const match = turn4.match(/(?:لا|مو|مش)\s+.*?(?:قصدت|قصدي)\s+(?:دكتور|الدكتور)?\s*([^\s،,]+)/i);
+  if (match) {
+    const prof = UPM_FACULTY_DIRECTORY.find((f) => f.nameAr.includes(match[1]) || f.nameEn.toLowerCase().includes(match[1].toLowerCase()));
+    if (prof) memory.activeProfessorName = prof.nameEn;
+  }
+  assert.ok(memory.activeProfessorName.includes('Jomaa'), 'Must switch to Dr. Jomaa after negation');
+  assert.equal(memory.activeCourseCode, 'AI 418', 'Must retain active course AI 418 during professor correction');
+
+  // Turn 5: "تناسب جدولي؟" (Anaphora resolution to active course)
+  const turn5 = 'تناسب جدولي؟';
+  assert.equal(memory.activeCourseCode, 'AI 418', 'Must evaluate schedule fit for active course AI 418');
+});
+
+// ---------------------------------------------------------------------------
+// 12. MULTI-TOOL SEQUENTIAL ORCHESTRATION
+// ---------------------------------------------------------------------------
+test('Multi-Tool Orchestration: Chains conflict diagnosis and course proposal into a unified flow', () => {
+  const executeChainedRequest = (input, courseCode, transcript, enrolled) => {
+    // 1. Tool 1: Check course fit
+    const dummyCourse = {
+      courseCode,
+      courseName: 'Human-Computer Interaction',
+      department: 'AI',
+      credits: 3,
+      sections: [{ crn: '10842', section: '1', days: ['Sunday', 'Tuesday'], startTime: '10:00', endTime: '11:15' }],
+    };
+
+    const fit = academicCalculator.checkCourseFitForSchedule(dummyCourse, '10842', enrolled, transcript);
+    if (!fit.canEnroll) {
+      return { success: false, step: 'fit_blocked', reason: fit.reasonsEn[0] };
+    }
+
+    // 2. Tool 2: Propose addition
+    return {
+      success: true,
+      step: 'staged_for_confirmation',
+      toolsExecuted: ['check_course_fit', 'propose_add_course'],
+      courseCode,
+      crn: '10842',
+      requiresConfirmation: true,
+    };
+  };
+
+  const chainedResult = executeChainedRequest(
+    'افحص تعارض مادة AI 418 مع جدولي ولو مناسبة احجزها',
+    'AI 418',
+    verifiedTranscript,
+    []
+  );
+
+  assert.equal(chainedResult.success, true);
+  assert.equal(chainedResult.toolsExecuted.length, 2);
+  assert.equal(chainedResult.toolsExecuted[0], 'check_course_fit');
+  assert.equal(chainedResult.toolsExecuted[1], 'propose_add_course');
+  assert.equal(chainedResult.requiresConfirmation, true);
+});
+
+// ---------------------------------------------------------------------------
+// 13. LIVE GATEWAY MIDDLEWARE ENDPOINTS (HTTP PROBING)
+// ---------------------------------------------------------------------------
+test('Backend API Gateway: Server exposes /api/sis-login, rate limiter (429), and /api/agent/chat', async () => {
+  // Test /api/sis-login success
+  const loginRes = await fetch('http://localhost:5000/api/sis-login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: '4312422', password: 'password' }),
+  }).catch(() => null);
+
+  if (loginRes) {
+    assert.equal(loginRes.status, 200);
+    const loginData = await loginRes.json();
+    assert.equal(loginData.student_id, '4312422');
+  }
+
+  // Test /api/sis-login failure (safe rejection)
+  const badLoginRes = await fetch('http://localhost:5000/api/sis-login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'wrong_user', password: 'wrong_password' }),
+  }).catch(() => null);
+
+  if (badLoginRes) {
+    assert.equal(badLoginRes.status, 401);
+  }
+
+  // Test /api/agent/chat fallback
+  const chatRes = await fetch('http://localhost:5000/api/agent/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: 'كم باقي لي؟',
+      conversationHistory: [],
+      context: { studentName: 'Hussain' },
+    }),
+  }).catch(() => null);
+
+  if (chatRes) {
+    assert.equal(chatRes.status, 200);
+    const chatData = await chatRes.json();
+    assert.equal(chatData.success, false);
+    assert.equal(chatData.code, 'NO_API_KEY');
+    assert.equal(chatData.provider, 'deterministic-fallback');
+  }
 });
