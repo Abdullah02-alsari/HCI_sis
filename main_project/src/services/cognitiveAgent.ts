@@ -1984,7 +1984,7 @@ export class CognitiveAgent {
   private resolveProfessor(text: string, activeCourseCode?: string): UpmFacultyMember | undefined {
     // 0. Detect negation or correction e.g. "ما قصدت دكتور صوفان، قصدت دكتور جمعة" or "not dr soufan, but dr jomaa"
     const negationMatch = text.match(/(?:ما قصدت|ما اقصد|مو|مو دكتور|مش|not|did not mean)\s*(?:دكتور|د\.|doctor|dr\.?)?\s*([a-zA-Z\u0600-\u06FF]+)/i);
-    const negatedToken = negationMatch ? negationMatch[1].toLowerCase() : null;
+    const negatedToken = negationMatch ? negationMatch[1].replace(/[،,\s.?!]/g, '').toLowerCase() : null;
 
     // 1. Direct name match in query, filtering out negated name
     const list = academicRagKnowledge.searchFaculty(text);

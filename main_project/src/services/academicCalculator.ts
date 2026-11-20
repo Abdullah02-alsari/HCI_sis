@@ -458,7 +458,9 @@ export class AcademicCalculator {
     if (transcript && Array.isArray(transcript.terms)) {
       for (const term of transcript.terms) {
         for (const c of term.courses) {
-          if (c.status === 'Passed') {
+          const normGrade = normalizeGrade(c.grade || '');
+          const isPassingGrade = c.status === 'Passed' || (normGrade !== 'F' && normGrade !== 'DN' && normGrade !== 'WF' && normGrade !== 'IP');
+          if (isPassingGrade) {
             const norm = normalizeCourseCode(c.courseCode);
             passedCodes.add(norm);
             passedCourseMap.set(norm, c);
