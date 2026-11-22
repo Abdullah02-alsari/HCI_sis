@@ -229,7 +229,18 @@ function serverGatewayPlugin() {
           try {
             const requestPayload = JSON.parse(body || '{}');
             const gatewayModule = await server.ssrLoadModule('/src/services/agentLlmGateway.ts');
-            const toolExecutor = gatewayModule.createDefaultToolExecutor(requestPayload.context);
+            const ragModule = await server.ssrLoadModule('/src/services/academicRagKnowledge.ts');
+            const calcModule = await server.ssrLoadModule('/src/services/academicCalculator.ts');
+            const coursesModule = await server.ssrLoadModule('/src/data/coursesData.ts');
+            const conflictModule = await server.ssrLoadModule('/src/utils/conflictDetector.ts');
+
+            const toolExecutor = gatewayModule.createDefaultToolExecutor(requestPayload.context, {
+              academicCalculator: calcModule.academicCalculator,
+              academicRagKnowledge: ragModule.academicRagKnowledge,
+              getAllCourses: coursesModule.getAllCourses,
+              checkCoupledSectionConflict: conflictModule.checkCoupledSectionConflict,
+              normalizeCourseCode: calcModule.normalizeCourseCode,
+            });
             const result = await gatewayModule.executeLlmGateway(
               requestPayload,
               { geminiKey, groqKey },

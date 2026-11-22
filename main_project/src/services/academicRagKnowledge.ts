@@ -4,6 +4,9 @@ import {
   UPM_PROCEDURE_GUIDES,
   UPM_CAMPUS_LOCATIONS,
   UPM_ALL_INSTRUCTORS,
+  isDepartmentChairInquiry,
+  searchDepartmentChair,
+  type DepartmentChairResult,
 } from '../data/upmOfficialData';
 import type { Course, CourseSection } from '../types/course';
 import type { StudyPlan, PlanRequirement } from '../types/studyPlan';
@@ -40,6 +43,8 @@ export interface RecommendationResult {
   currentLevelEstimated: number;
   totalPassedCredits: number;
 }
+
+export type { DepartmentChairResult };
 
 export class AcademicRagKnowledge {
   private courseCatalog: Course[] = [];
@@ -466,6 +471,20 @@ export class AcademicRagKnowledge {
   }
 
   /**
+   * Check if query is asking for a department chair, department head, or academic lead
+   */
+  public isDepartmentChairInquiry(text: string): boolean {
+    return isDepartmentChairInquiry(text);
+  }
+
+  /**
+   * Search for official department chair grounded strictly in Prince Mugrin University sources of truth
+   */
+  public searchDepartmentChair(query: string, studentMajor?: string): DepartmentChairResult {
+    return searchDepartmentChair(query, studentMajor);
+  }
+
+  /**
    * Search university faculty directory with high accuracy:
    * 1. Specific name matches (English, Arabic, surname, title) take absolute precedence over course codes.
    * 2. If no name is in the query, matches by course taught or department chair.
@@ -484,20 +503,17 @@ export class AcademicRagKnowledge {
       .replace(/\s+/g, ' ')
       .trim();
 
-    // Check Department Chair or Dean inquiries
-    if (/chair|head of department|lead|رئيس قسم|مشرف أكاديمي|مشرف اكاديمي/i.test(rawQ)) {
+    // Check Department Chair or Dean inquiries (only returns explicitly documented leaders)
+    if (this.isDepartmentChairInquiry(rawQ)) {
       if (/ai|artificial intelligence|ذكاء/i.test(rawQ)) {
         return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-soufan');
       }
       if (/software|se|برمجيات/i.test(rawQ)) {
         return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-barsim');
       }
-      if (/computer science|cs|علوم حاسب/i.test(rawQ)) {
-        return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-almiladi');
-      }
-      if (/cyber|forensic|fc|أمن سيبراني/i.test(rawQ)) {
-        return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-elhayek');
-      }
+      // For any other department, no chair is verified in repository data:
+      // return empty array so that no false professor is hallucinated or inferred.
+      return [];
     }
 
     const matchedByName: { faculty: UpmFacultyMember; score: number }[] = [];

@@ -33,6 +33,10 @@ const {
   BASE_DEPARTMENT_OPTIONS,
   KNOWN_DEPARTMENT_NAMES,
 } = await loadTypeScript('../src/data/departments.ts');
+const {
+  searchDepartmentChair,
+  isDepartmentChairInquiry,
+} = await loadTypeScript('../src/data/upmOfficialData.ts');
 
 test('university departments structure dynamically discovers all academic disciplines', () => {
   assert.ok(BASE_DEPARTMENT_OPTIONS.length >= 20);
@@ -813,6 +817,43 @@ test('Campus facility location search: matches Registrar, Student Affairs, and L
   assert.equal(searchCampus('وين عمادة الهندسة؟').roomNumber, 'B-101');
   assert.equal(searchCampus('Where is the library?').building, 'Building L');
   assert.equal(searchCampus('وين العيادة الطبية؟').building, 'Building G');
+});
+
+test('Department Chair Grounding & Safety: Resolves SE and AI chairs with source attribution, rejects unlisted chairs without hallucinating', () => {
+  // Case A: SE department chair inquiry in Arabic
+  assert.equal(isDepartmentChairInquiry('من هو رئيس قسم هندسة البرمجيات؟'), true);
+  const seChair = searchDepartmentChair('من هو رئيس قسم هندسة البرمجيات؟');
+  assert.equal(seChair.isSupported, true);
+  assert.equal(seChair.chairNameEn, 'Dr. Karim Said Barsim');
+  assert.equal(seChair.chairNameAr, 'د. كريم سعيد برسيم');
+  assert.equal(seChair.roleEn, 'Department Lead');
+  assert.equal(seChair.roleAr, 'رئيس القسم');
+  assert.ok(seChair.sourceAr.includes('دليل المرافق والأقسام الأكاديمية'));
+
+  // Case B: AI department chair inquiry in English
+  assert.equal(isDepartmentChairInquiry('Who is the head of the artificial intelligence department?'), true);
+  const aiChair = searchDepartmentChair('Who is the head of the artificial intelligence department?');
+  assert.equal(aiChair.isSupported, true);
+  assert.equal(aiChair.chairNameEn, 'Dr. Othman Soufan');
+  assert.equal(aiChair.roleEn, 'AI Department Academic Lead');
+  assert.ok(aiChair.sourceEn.includes('Prince Mugrin University Official Campus & Department Directory'));
+
+  // Case C: Electrical Engineering inquiry (unlisted chair)
+  assert.equal(isDepartmentChairInquiry('من هو رئيس قسم الهندسة الكهربائية؟'), true);
+  const eeChair = searchDepartmentChair('من هو رئيس قسم الهندسة الكهربائية؟');
+  assert.equal(eeChair.isSupported, false);
+  assert.equal(eeChair.chairNameEn, undefined, 'Must not invent an EE chair');
+  assert.ok(eeChair.messageAr.includes('غير متوفرة أو غير مدرجة في السجلات'));
+  assert.ok(eeChair.messageEn.includes('not listed or verified'));
+
+  // Case D: CS and FC inquiries (faculty advisors exist, but NO chair is documented)
+  const csChair = searchDepartmentChair('Who is the chair of Computer Science?');
+  assert.equal(csChair.isSupported, false, 'CS advisor must not be claimed as chair without explicit documentation');
+  assert.equal(csChair.chairNameEn, undefined);
+
+  const fcChair = searchDepartmentChair('من هو رئيس قسم الأمن السيبراني؟');
+  assert.equal(fcChair.isSupported, false, 'FC faculty must not be claimed as chair without explicit documentation');
+  assert.equal(fcChair.chairNameEn, undefined);
 });
 
 

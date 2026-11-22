@@ -20,13 +20,34 @@ globalThis.window = {
 
 // Load Calculator, Official Data, and LLM Gateway
 const { academicCalculator } = await loadTypeScript('../src/services/academicCalculator.ts');
-const { UPM_FACULTY_DIRECTORY } = await loadTypeScript('../src/data/upmOfficialData.ts');
+const {
+  UPM_FACULTY_DIRECTORY,
+  isDepartmentChairInquiry,
+  searchDepartmentChair,
+} = await loadTypeScript('../src/data/upmOfficialData.ts');
 const {
   ZAID_TOOL_DECLARATIONS,
   executeLlmGateway,
   getActiveRuntimeStatus,
   createDefaultToolExecutor,
 } = await loadTypeScript('../src/services/agentLlmGateway.ts');
+
+const testRagKnowledge = {
+  isDepartmentChairInquiry,
+  searchDepartmentChair,
+  searchFaculty: (query) => {
+    if (isDepartmentChairInquiry(query)) {
+      if (/ai|artificial intelligence|ذكاء/i.test(query)) {
+        return UPM_FACULTY_DIRECTORY.filter((f) => f.id === 'fac-soufan');
+      }
+      if (/software|se|برمجيات/i.test(query)) {
+        return UPM_FACULTY_DIRECTORY.filter((f) => f.id === 'fac-barsim');
+      }
+      return [];
+    }
+    return [];
+  },
+};
 
 // Standard verified student transcript for testing (31 completed undergraduate credits)
 const verifiedTranscript = {
@@ -327,7 +348,7 @@ test('Default Tool Executor: Deterministically executes tools with safety gating
     department: 'AI',
     cumulativeGpa: 3.01,
     totalCredits: 86,
-  }, { academicCalculator });
+  }, { academicCalculator, academicRagKnowledge: testRagKnowledge });
 
   // 1. GPA What-If
   const gpaResult = await executor('calculate_what_if_gpa', {
@@ -348,6 +369,24 @@ test('Default Tool Executor: Deterministically executes tools with safety gating
     reasonEn: 'Out of scope',
   });
   assert.equal(scopeResult.status, 'out_of_scope');
+
+  // 4. Lookup Faculty: Department Chair Grounding (SE Lead Dr. Karim Barsim)
+  const seChairResult = await executor('lookup_faculty', {
+    nameOrCourse: 'من هو رئيس قسم هندسة البرمجيات؟',
+  });
+  assert.equal(seChairResult.status, 'found');
+  assert.equal(seChairResult.isSupported, true);
+  assert.equal(seChairResult.chairNameEn, 'Dr. Karim Said Barsim');
+  assert.equal(seChairResult.chairNameAr, 'د. كريم سعيد برسيم');
+  assert.ok(seChairResult.sourceEn.includes('Directory'));
+
+  // 5. Lookup Faculty: Department Chair Safety (EE Chair Unverified - No guessing)
+  const eeChairResult = await executor('lookup_faculty', {
+    nameOrCourse: 'من هو رئيس قسم الهندسة الكهربائية؟',
+  });
+  assert.equal(eeChairResult.status, 'unverified');
+  assert.equal(eeChairResult.isSupported, false);
+  assert.ok(eeChairResult.messageEn.includes('not listed or verified'));
 });
 
 // ---------------------------------------------------------------------------
@@ -598,4 +637,62 @@ test('Backend API Gateway: Server exposes /api/sis-login, rate limiter (429), an
     assert.equal(chatData.code, 'NO_API_KEY');
     assert.equal(chatData.provider, 'deterministic-fallback');
   }
+});
+
+// ---------------------------------------------------------------------------
+// 15. DEPARTMENT CHAIR GROUNDING & SOURCE ATTRIBUTION REGRESSION
+// ---------------------------------------------------------------------------
+test('Department Chair Grounding: Returns verified department lead and university source when explicitly present in sources', () => {
+  // Case 1: Software Engineering Department Lead (Dr. Karim Said Barsim)
+  const seChairAr = searchDepartmentChair('من هو رئيس قسم هندسة البرمجيات؟');
+  assert.equal(seChairAr.isSupported, true);
+  assert.equal(seChairAr.chairNameEn, 'Dr. Karim Said Barsim');
+  assert.equal(seChairAr.chairNameAr, 'د. كريم سعيد برسيم');
+  assert.equal(seChairAr.roleEn, 'Department Lead');
+  assert.ok(seChairAr.sourceEn.includes('Prince Mugrin University Official Campus & Department Directory'));
+  assert.ok(seChairAr.sourceAr.includes('دليل المرافق والأقسام الأكاديمية المعتمد بجامعة الأمير مقرن'));
+
+  const seChairEn = searchDepartmentChair('Who is the software engineering department chair?');
+  assert.equal(seChairEn.isSupported, true);
+  assert.equal(seChairEn.chairNameEn, 'Dr. Karim Said Barsim');
+
+  // Case 2: AI Department Academic Lead (Dr. Othman Soufan)
+  const aiChairAr = searchDepartmentChair('من هو المشرف الأكاديمي لقسم الذكاء الاصطناعي؟');
+  assert.equal(aiChairAr.isSupported, true);
+  assert.equal(aiChairAr.chairNameEn, 'Dr. Othman Soufan');
+  assert.equal(aiChairAr.chairNameAr, 'د. عثمان صوفان');
+  assert.equal(aiChairAr.roleEn, 'AI Department Academic Lead');
+
+  // Case 3: Inquiry using student department context ("من هو رئيس القسم؟" with student in SE)
+  const ctxChair = searchDepartmentChair('من هو رئيس القسم؟', 'SE');
+  assert.equal(ctxChair.isSupported, true);
+  assert.equal(ctxChair.chairNameEn, 'Dr. Karim Said Barsim');
+});
+
+test('Department Chair Safety: Returns unverified without guessing when department chair is not in university sources', () => {
+  // Case 1: Electrical Engineering (EE) - No chair in university sources
+  const eeChair = searchDepartmentChair('من هو رئيس قسم الهندسة الكهربائية؟');
+  assert.equal(eeChair.isSupported, false);
+  assert.ok(eeChair.messageEn.includes('not listed or verified in the available Prince Mugrin University records'));
+  assert.ok(eeChair.messageAr.includes('غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن'));
+  assert.ok(!eeChair.chairNameEn, 'Must never fabricate or guess an EE chair name');
+
+  // Case 2: Civil Engineering (CE)
+  const ceChair = searchDepartmentChair('Who is the chair of Civil Engineering?');
+  assert.equal(ceChair.isSupported, false);
+  assert.ok(!ceChair.chairNameEn, 'Must never fabricate or guess a CE chair name');
+
+  // Case 3: Mechanical Engineering (ME)
+  const meChair = searchDepartmentChair('رئيس قسم الهندسة الميكانيكية');
+  assert.equal(meChair.isSupported, false);
+  assert.ok(!meChair.chairNameEn, 'Must never fabricate or guess a ME chair name');
+
+  // Case 4: General unlisted department inquiry
+  const unknownChair = searchDepartmentChair('من هو رئيس قسم اللغة الإنجليزية؟');
+  assert.equal(unknownChair.isSupported, false);
+  assert.ok(!unknownChair.chairNameEn);
+
+  // Case 5: searchFaculty fallback never returns random instructor for EE chair
+  const facultyList = testRagKnowledge.searchFaculty('من هو رئيس قسم الهندسة الكهربائية؟');
+  assert.equal(facultyList.length, 0, 'searchFaculty must return empty array rather than inferring a chair');
 });

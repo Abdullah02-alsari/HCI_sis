@@ -85,7 +85,12 @@ YOUR CORE RESPONSIBILITIES:
 6. Safe Tool Staging: Registering or dropping courses requires explicit confirmation. Call "check_course_fit" to validate prerequisites, timetable conflicts, and credit limits, and "propose_add_course" to stage.
 7. Out-of-Scope Requests: Politely decline non-academic inquiries (such as campus parking, food cafeteria, personal tasks) using "refuse_out_of_scope".
 8. Incomplete Inquiries: If the student says "احسبلي" or "سجل لي" without enough information, call "ask_clarification".
-9. Multi-Tool Orchestration: When a user query combines steps (e.g. "check schedule fit and if suitable register it"), first call "check_course_fit", inspect the result, and if compatible, call "propose_add_course". Explain your reasoning clearly.`;
+9. Multi-Tool Orchestration: When a user query combines steps (e.g. "check schedule fit and if suitable register it"), first call "check_course_fit", inspect the result, and if compatible, call "propose_add_course". Explain your reasoning clearly.
+10. Department Chairs & Leadership Grounding:
+    - When asked for a department chair, department head, or academic lead (e.g. "من هو رئيس قسم...", "Who is the department chair?"), you must ALWAYS call "lookup_faculty".
+    - Only state a department chair or lead name if it is explicitly returned and verified as a chair/lead in the tool result.
+    - If the tool result indicates the chair is unverified or not listed in university records (status 'unverified' or 'not_found'), you MUST state clearly that the department chair information is not available in university records and refer the student to the College Deanship in Building B. Never guess, infer a name, or present general model knowledge as confirmed university facts.
+    - Always identify the university source when stating a verified department chair (e.g., "Prince Mugrin University Official Campus & Department Directory / دليل المرافق والأقسام الأكاديمية بجامعة الأمير مقرن").`;
 
 export const ZAID_TOOL_DECLARATIONS = [
   {
@@ -169,11 +174,11 @@ export const ZAID_TOOL_DECLARATIONS = [
   },
   {
     name: 'lookup_faculty',
-    description: 'Looks up faculty instructor information (name, department, email, unverified office status).',
+    description: 'Looks up faculty instructor information (name, department, email, unverified office status) or department chairs and academic leads.',
     parameters: {
       type: 'object',
       properties: {
-        nameOrCourse: { type: 'string', description: 'Professor name or course code taught' },
+        nameOrCourse: { type: 'string', description: 'Professor name, course code taught, or department name/chair inquiry (e.g. "Software Engineering", "AI", "Dr. Karim Barsim", "department chair")' },
       },
       required: ['nameOrCourse'],
     },
@@ -1002,21 +1007,72 @@ export function createDefaultToolExecutor(
       case 'lookup_faculty': {
         const query = String(args.nameOrCourse || context?.activeProfessorName || '').trim();
         const rag = getRag();
+        const studentMajor = context?.department || 'AI';
+
+        const isChairQuery = /chair|head of department|lead|رئيس قسم|رئيس القسم|رؤساء الأقسام|رئاسة القسم|مشرف أكاديمي|مشرف اكاديمي|المشرف الأكاديمي|المشرف الاكاديمي/i.test(query) ||
+          /chair|head of department|lead|رئيس قسم|رئيس القسم|رؤساء الأقسام|رئاسة القسم|مشرف أكاديمي|مشرف اكاديمي|المشرف الأكاديمي|المشرف الاكاديمي/i.test(args.nameOrCourse || '');
+
+        if (isChairQuery && rag?.searchDepartmentChair) {
+          const chairInfo = rag.searchDepartmentChair(query, studentMajor);
+          if (chairInfo.isSupported) {
+            return {
+              status: 'found',
+              type: 'department_chair',
+              isSupported: true,
+              department: chairInfo.departmentCode,
+              departmentNameEn: chairInfo.departmentNameEn,
+              departmentNameAr: chairInfo.departmentNameAr,
+              chairNameEn: chairInfo.chairNameEn,
+              chairNameAr: chairInfo.chairNameAr,
+              roleEn: chairInfo.roleEn,
+              roleAr: chairInfo.roleAr,
+              email: chairInfo.email,
+              officeLocation: chairInfo.officeLocation,
+              sourceEn: chairInfo.sourceEn,
+              sourceAr: chairInfo.sourceAr,
+            };
+          } else {
+            return {
+              status: 'unverified',
+              type: 'department_chair',
+              isSupported: false,
+              messageEn: chairInfo.messageEn,
+              messageAr: chairInfo.messageAr,
+              sourceEn: chairInfo.sourceEn,
+              sourceAr: chairInfo.sourceAr,
+            };
+          }
+        }
+
         const profs = rag?.searchFaculty?.(query) || [];
         if (profs.length === 0) {
+          if (isChairQuery) {
+            return {
+              status: 'unverified',
+              type: 'department_chair',
+              isSupported: false,
+              query,
+              messageEn: 'Department chair information for this department is not listed or verified in the available Prince Mugrin University records. Consult the College Deanship in Building B.',
+              messageAr: 'معلومات رئيس القسم لهذا التخصص غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن. يرجى مراجعة عمادة الكلية في مبنى B.',
+            };
+          }
           return { status: 'not_found', query };
         }
         return {
           status: 'found',
           matches: profs.map((p: any) => ({
-            name: p.name,
+            name: p.nameEn || p.name,
+            nameEn: p.nameEn || p.name,
             nameAr: p.nameAr,
             department: p.department,
+            titleEn: p.titleEn,
+            titleAr: p.titleAr,
             email: p.email,
             isIdentityVerified: p.isIdentityVerified,
             isOfficeVerified: false,
             officeLocation: 'UNVERIFIED',
             officeNotice: 'Private faculty office room is unverified. Consult instructor via university email.',
+            source: 'Prince Mugrin University Official Faculty Directory',
           })),
         };
       }

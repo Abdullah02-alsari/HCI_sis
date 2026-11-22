@@ -1041,6 +1041,45 @@ export class CognitiveAgent {
     context: VoiceAgentAppContext,
     isArabic: boolean
   ): VoiceActionResult {
+    // 0a. Check Department Chair & Academic Leadership Inquiries
+    if (academicRagKnowledge.isDepartmentChairInquiry(raw)) {
+      const studentMajor = context.currentUser?.department || this.memory.activeMajor || 'AI';
+      const chairInfo = academicRagKnowledge.searchDepartmentChair(raw, studentMajor);
+
+      if (chairInfo.isSupported) {
+        if (chairInfo.chairNameEn) {
+          this.memory.activeProfessorName = chairInfo.chairNameEn;
+        }
+        return {
+          success: true,
+          intent: 'lookup_faculty',
+          provenance: 'verified_sis',
+          assistanceLevel: 'INTEGRATION',
+          messageEn: chairInfo.messageEn,
+          messageAr: chairInfo.messageAr,
+          actionExecuted: `Department Chair: ${chairInfo.chairNameEn} (${chairInfo.departmentCode})`,
+          actionBadge: { label: chairInfo.chairNameEn?.split(' ').slice(-1)[0] || 'Chair', icon: 'check' },
+          suggestedPrompts: isArabic
+            ? [`صيغ لي إيميل له`, `أين يقع مكتبه؟`, `متى ساعاته المكتبية؟`]
+            : [`Draft an email to him`, `Where is his office?`, `When are his office hours?`],
+        };
+      } else {
+        return {
+          success: true,
+          intent: 'lookup_faculty',
+          provenance: 'verified_sis',
+          assistanceLevel: 'INTEGRATION',
+          messageEn: chairInfo.messageEn,
+          messageAr: chairInfo.messageAr,
+          actionExecuted: 'Department Chair: Unverified in University Records',
+          actionBadge: { label: isArabic ? 'غير مدرج بالسجلات' : 'Unverified in Records', icon: 'info' },
+          suggestedPrompts: isArabic
+            ? [`أين تقع عمادة الكلية؟`, `من هو رئيس قسم هندسة البرمجيات؟`, `من هو رئيس قسم الذكاء الاصطناعي؟`]
+            : [`Where is the deanship?`, `Who is SE department chair?`, `Who is AI department lead?`],
+        };
+      }
+    }
+
     const targetCode = courseCode || this.memory.activeCourseCode;
     const faculty =
       facultyParam ||
@@ -2072,8 +2111,9 @@ export class CognitiveAgent {
 
   private isFacultyInquiry(text: string): boolean {
     return (
-      /\b(dr|doctor|professor|instructor|office|office hours|who teaches|who is teaching|who gives|reach him|email him|contact him)\b/i.test(text) ||
-      /(دكتور|أستاذ|استاذ|دكتورة|مدرس|مكتب|ساعات مكتبية|من يدرس|مين يدرس|من المدرس|مين المدرس|من الدكتور|مين الدكتور|مين يعطيها|من يعطيها|مكتبه|ساعاته|إيميله|ايميله)/i.test(text)
+      academicRagKnowledge.isDepartmentChairInquiry(text) ||
+      /\b(dr|doctor|professor|instructor|office|office hours|who teaches|who is teaching|who gives|reach him|email him|contact him|chair|department chair|head of department|head of the department|academic lead|department lead|dept chair)\b/i.test(text) ||
+      /(دكتور|أستاذ|استاذ|دكتورة|مدرس|مكتب|ساعات مكتبية|من يدرس|مين يدرس|من المدرس|مين المدرس|من الدكتور|مين الدكتور|مين يعطيها|من يعطيها|مكتبه|ساعاته|إيميله|ايميله|رئيس قسم|رئيس القسم|رؤساء الأقسام|رئاسة القسم|مشرف أكاديمي|مشرف اكاديمي|المشرف الأكاديمي|المشرف الاكاديمي)/i.test(text)
     );
   }
 

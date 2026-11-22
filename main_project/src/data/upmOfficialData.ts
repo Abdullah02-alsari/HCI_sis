@@ -1957,3 +1957,140 @@ export const UPM_SYSTEM_ENDPOINTS: UniversitySystemEndpoint[] = [
     integrationStatus: 'DIRECT_SSO_PORTAL',
   },
 ];
+
+/**
+ * Department Chair & Leadership Result Structure
+ */
+export interface DepartmentChairResult {
+  isSupported: boolean;
+  departmentCode?: string;
+  departmentNameEn?: string;
+  departmentNameAr?: string;
+  chairNameEn?: string;
+  chairNameAr?: string;
+  roleEn?: string;
+  roleAr?: string;
+  email?: string;
+  officeLocation?: string;
+  sourceEn: string;
+  sourceAr: string;
+  messageEn: string;
+  messageAr: string;
+}
+
+/**
+ * Check if query is asking for a department chair, department head, or academic lead
+ */
+export function isDepartmentChairInquiry(text: string): boolean {
+  return (
+    /\b(chair|department chair|dept chair|head of department|head of the department|head of (?:the )?(?:[a-zA-Z\s]+ )?department|academic lead|department lead)\b/i.test(text) ||
+    /(رئيس قسم|رئيس القسم|رؤساء الأقسام|رئاسة القسم|مشرف أكاديمي|مشرف اكاديمي|المشرف الأكاديمي|المشرف الاكاديمي)/i.test(text)
+  );
+}
+
+/**
+ * Search for official department chair grounded strictly in Prince Mugrin University sources of truth:
+ * 1. UPM Official Campus & Department Directory (UPM_CAMPUS_LOCATIONS: loc-se-dept, loc-ai-dept)
+ * 2. UPM Official Faculty Directory (UPM_FACULTY_DIRECTORY)
+ *
+ * Only returns isSupported: true when explicitly supported by university sources.
+ * For departments without documented chairs (e.g. EE, ME, CE, etc.), returns isSupported: false
+ * with clear notification that chair information is not listed in available records.
+ * NEVER invents or hallucinates chair names.
+ */
+export function searchDepartmentChair(query: string, studentMajor?: string): DepartmentChairResult {
+  const rawQ = query.trim();
+
+  // 1. Detect if an explicit department was queried
+  const isSE = /(software|se\b|برمجيات|هندسة البرمجيات)/i.test(rawQ);
+  const isAI = /(ai\b|artificial intelligence|ذكاء|الذكاء الاصطناعي)/i.test(rawQ);
+  const isEE = /(electrical|ee\b|كهربائية|الكهربائية)/i.test(rawQ);
+  const isCS = /(computer science|cs\b|علوم حاسب|علوم الحاسب)/i.test(rawQ);
+  const isFC = /(cyber|forensic|fc\b|أمن سيبراني|السيبراني|الأدلة الجنائية)/i.test(rawQ);
+  const isME = /(mechanical|me\b|ميكانيكية|الميكانيكية)/i.test(rawQ);
+  const isCE = /(civil|ce\b|مدنية|المدنية)/i.test(rawQ);
+  const isARE = /(architectural|architecture|are\b|معمارية|عمارة|العمارة)/i.test(rawQ);
+  const isMATH = /(math|mathematics|رياضيات)/i.test(rawQ);
+  const isPHYS = /(physics|phys\b|فيزياء)/i.test(rawQ);
+  const isBSA = /(business|bsa\b|إدارة أعمال|ادارة اعمال)/i.test(rawQ);
+
+  const hasExplicitDept = isSE || isAI || isEE || isCS || isFC || isME || isCE || isARE || isMATH || isPHYS || isBSA;
+
+  // 2. If Software Engineering is explicitly mentioned OR (no department mentioned and student major is SE)
+  if (isSE || (!hasExplicitDept && studentMajor?.toUpperCase() === 'SE')) {
+    return {
+      isSupported: true,
+      departmentCode: 'SE',
+      departmentNameEn: 'Software Engineering',
+      departmentNameAr: 'هندسة البرمجيات',
+      chairNameEn: 'Dr. Karim Said Barsim',
+      chairNameAr: 'د. كريم سعيد برسيم',
+      roleEn: 'Department Lead',
+      roleAr: 'رئيس القسم',
+      email: 'k.barsim@upm.edu.sa',
+      officeLocation: 'Building B, Room 220',
+      sourceEn: 'Prince Mugrin University Official Campus & Department Directory (Building B, Room 220)',
+      sourceAr: 'دليل المرافق والأقسام الأكاديمية المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 220)',
+      messageEn: 'According to the Prince Mugrin University Official Campus & Department Directory (Building B, Room 220), the Department Lead for Software Engineering is **Dr. Karim Said Barsim** (email: k.barsim@upm.edu.sa).',
+      messageAr: 'وفقاً لدليل المرافق والأقسام الأكاديمية المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 220)، فإن رئيس قسم هندسة البرمجيات هو **د. كريم سعيد برسيم** (البريد الجامعي: k.barsim@upm.edu.sa).',
+    };
+  }
+
+  // 3. If Artificial Intelligence is explicitly mentioned OR (no department mentioned and student major is AI)
+  if (isAI || (!hasExplicitDept && studentMajor?.toUpperCase() === 'AI')) {
+    return {
+      isSupported: true,
+      departmentCode: 'AI',
+      departmentNameEn: 'Artificial Intelligence',
+      departmentNameAr: 'الذكاء الاصطناعي',
+      chairNameEn: 'Dr. Othman Soufan',
+      chairNameAr: 'د. عثمان صوفان',
+      roleEn: 'AI Department Academic Lead',
+      roleAr: 'المشرف الأكاديمي لقسم الذكاء الاصطناعي',
+      email: 'o.soufan@upm.edu.sa',
+      officeLocation: 'Building B, Room 214',
+      sourceEn: 'Prince Mugrin University Official Campus & Department Directory (Building B, Room 214)',
+      sourceAr: 'دليل المرافق والأقسام الأكاديمية المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 214)',
+      messageEn: 'According to the Prince Mugrin University Official Campus & Department Directory (Building B, Room 214), the Academic Lead for Artificial Intelligence is **Dr. Othman Soufan** (email: o.soufan@upm.edu.sa).',
+      messageAr: 'وفقاً لدليل المرافق والأقسام الأكاديمية المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 214)، فإن المشرف الأكاديمي لقسم الذكاء الاصطناعي هو **د. عثمان صوفان** (البريد الجامعي: o.soufan@upm.edu.sa).',
+    };
+  }
+
+  // 4. Any other department (EE, CS, FC, ME, CE, ARE, MATH, BSA, etc.) or unknown
+  let deptNameEn = 'this department';
+  let deptNameAr = 'هذا القسم';
+
+  if (isEE || (!hasExplicitDept && studentMajor?.toUpperCase() === 'EE')) {
+    deptNameEn = 'Electrical Engineering';
+    deptNameAr = 'الهندسة الكهربائية';
+  } else if (isCS || (!hasExplicitDept && studentMajor?.toUpperCase() === 'CS')) {
+    deptNameEn = 'Computer Science';
+    deptNameAr = 'علوم الحاسب';
+  } else if (isFC || (!hasExplicitDept && studentMajor?.toUpperCase() === 'FC')) {
+    deptNameEn = 'Forensic Computing & Cyber Security';
+    deptNameAr = 'الأمن السيبراني والأدلة الجنائية';
+  } else if (isME || (!hasExplicitDept && studentMajor?.toUpperCase() === 'ME')) {
+    deptNameEn = 'Mechanical Engineering';
+    deptNameAr = 'الهندسة الميكانيكية';
+  } else if (isCE || (!hasExplicitDept && studentMajor?.toUpperCase() === 'CE')) {
+    deptNameEn = 'Civil Engineering';
+    deptNameAr = 'الهندسة المدنية';
+  } else if (isARE || (!hasExplicitDept && studentMajor?.toUpperCase() === 'ARE')) {
+    deptNameEn = 'Architectural Engineering';
+    deptNameAr = 'الهندسة المعمارية';
+  } else if (isMATH || (!hasExplicitDept && studentMajor?.toUpperCase() === 'MATH')) {
+    deptNameEn = 'Mathematics & Natural Sciences';
+    deptNameAr = 'الرياضيات والعلوم الطبيعية';
+  } else if (isBSA || (!hasExplicitDept && studentMajor?.toUpperCase() === 'BSA')) {
+    deptNameEn = 'Business Administration';
+    deptNameAr = 'إدارة الأعمال';
+  }
+
+  return {
+    isSupported: false,
+    sourceEn: 'Prince Mugrin University Directory Verification',
+    sourceAr: 'سجلات ودليل جامعة الأمير مقرن',
+    messageEn: `Department chair information for ${deptNameEn} is not listed or verified in the available Prince Mugrin University records. Please consult the College Deanship in Building B (Room B-101) or check official university channels (sis.upm.edu.sa).`,
+    messageAr: `معلومات رئيس القسم لـ ${deptNameAr} غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101) أو الرجوع للبوابة الإلكترونية الرسمية (sis.upm.edu.sa).`,
+  };
+}
