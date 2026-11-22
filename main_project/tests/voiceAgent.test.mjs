@@ -624,6 +624,87 @@ test('Natural language parser: recognizes Saudi registration phrasing ("نزل �
   assert.equal(parseIntent('افتح السجل').tab, 'transcript');
 });
 
+test('Arabic What-If GPA routing regression: "نزلت" in what-if queries must not trigger download_material', () => {
+  const normalizeArabicDigits = (str) => {
+    const easternDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return str.replace(/[٠-٩]/g, (w) => `${easternDigits.indexOf(w)}`);
+  };
+
+  const parseIntent = (input) => {
+    const text = normalizeArabicDigits(input.trim());
+    const lower = text.toLowerCase();
+    const courseRegex = /\b([a-zA-Z]{2,4})[- ]?([0-9]{3})\b/i;
+    const courseMatch = text.match(courseRegex);
+    const matchedCourseCode = courseMatch ? `${courseMatch[1].toUpperCase()} ${courseMatch[2]}` : undefined;
+
+    const isWhatIfOrCalculation =
+      /(?:احسب|احسبلي|احسبها|حساب|what-if|what if|calculate|project|لو جبت|لو اجيب|لو أخذت|لو اخذت|إذا نزلت|اذا نزلت|لو نزلت|نزلت.*وجبت|وجبت|أرفع معدلي|ارفع معدلي|رفع معدلي|تحسين المعدل|درجة متوقعة|تقدير متوقع)/i.test(text) ||
+      /(?:معدل|معدلي|gpa).*(?:نزلت|أخذت|اخذت|جبت|ساعات|hours|credits)/i.test(text) ||
+      /(?:\b[A-Da-d][+]?\b|\b[Ff]\b|ممتاز|جيد جدا|جيد|مقبول|راسب).*(?:معدل|ساعات|gpa)/i.test(text);
+
+    // 1. Add Course
+    const isExplicitDownload = /syllabus|outline|slides|notes|توصيف|سلايدات|مذكرات|ملخص/i.test(lower);
+    const isRegisterPhrase = /add|register|enroll|take|join|إضافة|سجل|تسجيل|أضف|اضف|ضيف|سجلي|سجلني|نزل لي|نزللي|انزل|أنزل|سجل لي|ضيف لي|ابي اسجل|ابغى اسجل|ودي اسجل/i.test(lower);
+    if (!isWhatIfOrCalculation && matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
+      return { type: 'add_course', courseCode: matchedCourseCode };
+    }
+
+    // 2. Drop Course
+    const isDropPhrase = /drop|remove|delete|cancel|حذف|احذف|إلغاء|الغاء|اسقط|إسقاط|شيل|احذف لي|شيل لي/i.test(lower);
+    if (matchedCourseCode && isDropPhrase) {
+      return { type: 'drop_course', courseCode: matchedCourseCode };
+    }
+
+    // 3. Download commands
+    const isExplicitDownloadVerb = /(?:^|\s)(download|save|fetch|export|تحميل|تنزيل|حمل|حمّل)($|\s)/i.test(lower);
+    const isDownloadWithTarget = /(?:نزل|نزل لي|أبغى|ابغى|أريد|اريد|اعطني|أعطني|هات)\s+(?:توصيف|سيلبس|خطة|ملف|سلايدات|syllabus|outline|study plan|curriculum)/i.test(lower);
+    const isSyllabusPhrase = /syllabus|course description|outline|توصيف|خطة مقرر/i.test(lower);
+    const isStudyPlanPhrase = /study plan|curriculum|degree plan|خطة دراسية|الخطة/i.test(lower);
+
+    if (
+      !isWhatIfOrCalculation &&
+      (isExplicitDownloadVerb || isDownloadWithTarget || isSyllabusPhrase || isStudyPlanPhrase)
+    ) {
+      if (isSyllabusPhrase || (matchedCourseCode && isExplicitDownloadVerb)) {
+        return { type: 'download_material', courseCode: matchedCourseCode, materialType: 'syllabus' };
+      }
+      if (isStudyPlanPhrase) {
+        return { type: 'download_material', materialType: 'study_plan' };
+      }
+      if (matchedCourseCode) {
+        return { type: 'download_material', courseCode: matchedCourseCode };
+      }
+    }
+
+    // 4. Credits & GPA (only for status checks, not what-if)
+    if (!isWhatIfOrCalculation && /credits|credit hours|ساعات|كم ساعة|ساعاتي|كم ساعاتي/i.test(lower)) return { type: 'check_credits' };
+    if (!isWhatIfOrCalculation && /gpa|grades|معدل|معدلي|كم معدلي/i.test(lower)) return { type: 'check_gpa' };
+
+    return { type: 'unknown' };
+  };
+
+  // Case 1: What-If GPA inquiry with "نزلت" MUST NOT be classified as download_material or check_credits
+  const whatIfQuery = 'احسب لي معدلي إذا نزلت مادة AI 418 بثلاث ساعات وجبت فيها A+';
+  const whatIfIntent = parseIntent(whatIfQuery);
+  assert.notEqual(whatIfIntent.type, 'download_material', 'Must not trigger download_material');
+  assert.notEqual(whatIfIntent.type, 'check_credits', 'Must not trigger static check_credits');
+  assert.notEqual(whatIfIntent.type, 'check_gpa', 'Must not trigger static check_gpa');
+  assert.equal(whatIfIntent.type, 'unknown', 'Must fall through to cognitive agent for calculation');
+
+  // Case 2: Explicit syllabus download MUST still be classified as download_material
+  const explicitDownload1 = parseIntent('تحميل توصيف AI 418');
+  assert.equal(explicitDownload1.type, 'download_material', 'Must trigger download_material');
+  assert.equal(explicitDownload1.courseCode, 'AI 418');
+
+  const explicitDownload2 = parseIntent('نزل لي توصيف مقرر AI 418');
+  assert.equal(explicitDownload2.type, 'download_material', 'Must trigger download_material');
+  assert.equal(explicitDownload2.courseCode, 'AI 418');
+
+  const explicitDownload3 = parseIntent('Download AI 418 syllabus');
+  assert.equal(explicitDownload3.type, 'download_material', 'Must trigger download_material');
+  assert.equal(explicitDownload3.courseCode, 'AI 418');
+});
+
 test('Eastern Arabic numerals (٠-٩) normalization in course codes', () => {
   const normalizeArabicDigits = (str) => {
     const easternDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];

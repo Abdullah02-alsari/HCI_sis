@@ -515,7 +515,7 @@ export class CognitiveAgent {
     const arabicGradeMatches = [...normalized.matchAll(/(أ\+|أ|ب\+|ب|ج\+|ج|د\+|د|هـ|ه|راسب|ممتاز مرتفع|ممتاز|جيد جداً مرتفع|جيد جدا مرتفع|جيد جدا|جيد مرتفع|جيد|مقبول مرتفع|مقبول)/g)].map((m) => m[1]);
     const allMentionedGrades = [...letterGradeMatches, ...arabicGradeMatches];
 
-    const isWhatIf = /(?:لو جبت|لو اجيب|احسبها لو|what if|if i get|what would be my gpa|تتوقع كم يصير|كم يصير معدلي|درجات متوقعة|احسبها)/i.test(lower);
+    const isWhatIf = /(?:لو جبت|لو اجيب|وجبت|احسبها لو|احسب.*معدل|إذا نزلت|اذا نزلت|لو نزلت|نزلت.*وجبت|إذا أخذت|اذا اخذت|لو أخذت|لو اخذت|what if|if i get|if i take|what would be my gpa|تتوقع كم يصير|كم يصير معدلي|درجات متوقعة|احسبها)/i.test(lower);
 
     if (allMentionedGrades.length > 0 && isWhatIf) {
       const targetCourse = effectiveCourseCode || this.memory.activeCourseCode;
@@ -1978,8 +1978,8 @@ export class CognitiveAgent {
   private isGpaOrWhatIfInquiry(text: string): boolean {
     const lower = text.toLowerCase();
     return (
-      /(معدل|معدلي|التراكمي|احسب.*معدل|احسبها|لو جبت|لو اجيب|ارفع معدلي|أرفع معدلي|إنذار أكاديمي|انذار اكاديمي|مرتبة الشرف|مرتبة شرف|تحسين المعدل|درجة متوقعة|e7seb|mo3adali|gpa)/i.test(text) ||
-      /\b(gpa|cumulative gpa|what-if|what if|calculate gpa|project gpa|raise my gpa|raise gpa|academic warning|academic probation|first honors|second honors|if i get)\b/i.test(lower)
+      /(معدل|معدلي|التراكمي|احسب.*معدل|احسبها|لو جبت|لو اجيب|وجبت|إذا نزلت|اذا نزلت|لو نزلت|نزلت.*وجبت|إذا أخذت|اذا اخذت|ارفع معدلي|أرفع معدلي|إنذار أكاديمي|انذار اكاديمي|مرتبة الشرف|مرتبة شرف|تحسين المعدل|درجة متوقعة|e7seb|mo3adali|gpa)/i.test(text) ||
+      /\b(gpa|cumulative gpa|what-if|what if|calculate gpa|project gpa|raise my gpa|raise gpa|academic warning|academic probation|first honors|second honors|if i get|if i take)\b/i.test(lower)
     );
   }
 

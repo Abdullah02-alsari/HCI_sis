@@ -360,11 +360,17 @@ export class VoiceAgentEngine {
     else if (/محاسبة/i.test(text)) detectedDept = 'ACCT';
     else if (/مالية/i.test(text)) detectedDept = 'FIN';
 
+    // 2.5 Check if the query is a What-If GPA scenario or academic calculation/projection
+    const isWhatIfOrCalculation =
+      /(?:احسب|احسبلي|احسبها|حساب|what-if|what if|calculate|project|لو جبت|لو اجيب|لو أخذت|لو اخذت|إذا نزلت|اذا نزلت|لو نزلت|نزلت.*وجبت|وجبت|أرفع معدلي|ارفع معدلي|رفع معدلي|تحسين المعدل|درجة متوقعة|تقدير متوقع)/i.test(text) ||
+      /(?:معدل|معدلي|gpa).*(?:نزلت|أخذت|اخذت|جبت|ساعات|hours|credits)/i.test(text) ||
+      /(?:\b[A-Da-d][+]?\b|\b[Ff]\b|ممتاز|جيد جدا|جيد|مقبول|راسب).*(?:معدل|ساعات|gpa)/i.test(text);
+
     // 3. Add / Register Course (Prioritize before general download to handle Saudi phrases like "نزل لي AI 418")
     const isExplicitDownload = /syllabus|course description|outline|slides|notes|workbook|handbook|توصيف|سلايدات|مذكرات|ملخص|محاضرات/i.test(lower);
     const isRegisterPhrase = /add|register|enroll|take|join|nazeli|nazzil|nazel|sawili add|إضافة|سجل|تسجيل|أضف|اضف|ضيف|سجلي|سجلني|نزل لي|نزللي|نزلي|انزل|أنزل|سجل لي|ضيف لي|ابي اسجل|ابغى اسجل|ودي اسجل|احجز لي|احجزها/i.test(lower);
 
-    if (matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
+    if (!isWhatIfOrCalculation && matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
       return {
         type: 'add_course',
         rawText: text,
@@ -383,10 +389,16 @@ export class VoiceAgentEngine {
     }
 
     // 5. Download commands
+    const isExplicitDownloadVerb = /(?:^|\s)(download|save|fetch|export|تحميل|تنزيل|حمل|حمّل)($|\s)/i.test(lower);
+    const isDownloadWithTarget = /(?:نزل|نزل لي|أبغى|ابغى|أريد|اريد|اعطني|أعطني|هات)\s+(?:توصيف|سيلبس|خطة|ملف|سلايدات|syllabus|outline|study plan|curriculum)/i.test(lower);
+    const isSyllabusPhrase = /syllabus|course description|outline|توصيف|خطة مقرر/i.test(lower);
+    const isStudyPlanPhrase = /study plan|curriculum|degree plan|خطة دراسية|الخطة/i.test(lower);
+
     if (
-      /download|get|save|fetch|export|تحميل|تنزيل|احفظ|حمل|نزل|أبغى|ابغى|أريد|اريد|اعطني|أعطني|هات/i.test(lower)
+      !isWhatIfOrCalculation &&
+      (isExplicitDownloadVerb || isDownloadWithTarget || isSyllabusPhrase || isStudyPlanPhrase)
     ) {
-      if (/syllabus|course description|outline|توصيف|خطة مقرر/i.test(lower) || matchedCourseCode) {
+      if (isSyllabusPhrase || (matchedCourseCode && isExplicitDownloadVerb)) {
         return {
           type: 'download_material',
           rawText: text,
@@ -395,7 +407,7 @@ export class VoiceAgentEngine {
           materialType: 'syllabus',
         };
       }
-      if (/study plan|curriculum|degree plan|خطة دراسية|الخطة/i.test(lower)) {
+      if (isStudyPlanPhrase) {
         return {
           type: 'download_material',
           rawText: text,
@@ -403,12 +415,14 @@ export class VoiceAgentEngine {
           materialType: 'study_plan',
         };
       }
-      return {
-        type: 'download_material',
-        rawText: text,
-        courseCode: matchedCourseCode,
-        department: detectedDept,
-      };
+      if (matchedCourseCode) {
+        return {
+          type: 'download_material',
+          rawText: text,
+          courseCode: matchedCourseCode,
+          department: detectedDept,
+        };
+      }
     }
 
     // 6. Find / Show Materials
@@ -439,12 +453,12 @@ export class VoiceAgentEngine {
     }
 
     // 10. Check Credits
-    if (/credits|credit hours|how many credits|ساعات|كم ساعة|الساعات المتبقية|ساعاتي|كم باقي لي ساعة|مجموع الساعات|ساعاتي المنجزة|كم ساعاتي/i.test(lower)) {
+    if (!isWhatIfOrCalculation && /credits|credit hours|how many credits|ساعات|كم ساعة|الساعات المتبقية|ساعاتي|كم باقي لي ساعة|مجموع الساعات|ساعاتي المنجزة|كم ساعاتي/i.test(lower)) {
       return { type: 'check_credits', rawText: text };
     }
 
     // 11. Check GPA
-    if (/gpa|grades|standing|معدل|معدلي|السجل التراكمي|الدرجات|معدلي التراكمي|وضعي الأكاديمي|كم معدلي|معدلي كم/i.test(lower)) {
+    if (!isWhatIfOrCalculation && /gpa|grades|standing|معدل|معدلي|السجل التراكمي|الدرجات|معدلي التراكمي|وضعي الأكاديمي|كم معدلي|معدلي كم/i.test(lower)) {
       return { type: 'check_gpa', rawText: text };
     }
 
