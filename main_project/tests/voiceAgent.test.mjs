@@ -962,7 +962,10 @@ test('Distinction Between Roles: Preserves advisors, lab coordinators, and leads
   assert.equal(csAdvisor.roleCategory, 'advisor');
   assert.equal(csAdvisor.matches[0].nameEn, 'Dr. Abdurazzag Suliman Almiladi');
   assert.equal(csAdvisor.matches[0].specialRoleEn, 'CS Foundation Advisor');
+  assert.equal(csAdvisor.matches[0].officeLocation, 'UNVERIFIED', 'CS advisor private office must be UNVERIFIED in directory');
+  assert.equal(csAdvisor.matches[0].isOfficeVerified, false, 'CS advisor office verified flag must be false');
   assert.ok(csAdvisor.messageEn.includes('not the department chair'), 'Must explicitly preserve advisor role');
+  assert.ok(csAdvisor.messageEn.includes('UNVERIFIED'), 'CS advisor message must indicate private office is unverified');
 
   // Case B: CS Department Chair query MUST NOT claim Dr. Almiladi is the chair
   const csChair = searchFacultyGrounded('Who is the chair of Computer Science?');
@@ -977,12 +980,16 @@ test('Distinction Between Roles: Preserves advisors, lab coordinators, and leads
   assert.equal(cyberLab.roleCategory, 'lab_coordinator');
   assert.equal(cyberLab.matches[0].nameEn, 'Dr. Ahmad Elhayek');
   assert.equal(cyberLab.matches[0].specialRoleAr, 'منسق معامل الأمن السيبراني');
+  assert.equal(cyberLab.matches[0].officeLocation, 'UNVERIFIED', 'Lab coordinator private office must be UNVERIFIED');
+  assert.equal(cyberLab.matches[0].isOfficeVerified, false);
 
   // Case D: AI Laboratories Specialist (Eng. Feras Alsadeq)
   const aiLab = searchFacultyGrounded('مشرف معامل الذكاء الاصطناعي');
   assert.equal(aiLab.status, 'found');
   assert.equal(aiLab.matches[0].nameEn, 'Eng. Feras Ghazi A Alsadeq');
   assert.equal(aiLab.matches[0].specialRoleEn, 'AI Laboratories Specialist');
+  assert.equal(aiLab.matches[0].officeLocation, 'UNVERIFIED', 'AI lab specialist private office must be UNVERIFIED');
+  assert.equal(aiLab.matches[0].isOfficeVerified, false);
 });
 
 test('Partial Records & Office Safety: All faculty private offices are UNVERIFIED without inventing room numbers', () => {
@@ -1001,6 +1008,21 @@ test('Partial Records & Office Safety: All faculty private offices are UNVERIFIE
   assert.equal(jomaaOffice.matches[0].isOfficeVerified, false);
   assert.ok(jomaaOffice.messageAr.includes('غير معتمد في الدليل العام'));
   assert.ok(jomaaOffice.messageAr.includes('D2L'));
+
+  // Query CS foundation advisor office / Dr. Almiladi office
+  const almiladiAdvisorOffice = searchFacultyGrounded('Who is the CS foundation advisor?');
+  assert.equal(almiladiAdvisorOffice.status, 'found');
+  assert.equal(almiladiAdvisorOffice.matches[0].officeLocation, 'UNVERIFIED');
+  assert.equal(almiladiAdvisorOffice.matches[0].isOfficeVerified, false);
+  assert.ok(almiladiAdvisorOffice.messageEn.includes('UNVERIFIED'));
+  assert.ok(almiladiAdvisorOffice.messageEn.includes('D2L'));
+
+  const almiladiOffice = searchFacultyGrounded('Where is Dr. Almiladi office?');
+  assert.equal(almiladiOffice.status, 'found');
+  assert.equal(almiladiOffice.matches[0].officeLocation, 'UNVERIFIED');
+  assert.equal(almiladiOffice.matches[0].isOfficeVerified, false);
+  assert.ok(almiladiOffice.messageEn.includes('UNVERIFIED'));
+  assert.ok(almiladiOffice.messageEn.includes('D2L'));
 });
 
 test('Unlisted Faculty Safety: Returns not-found with official directory citation and zero hallucination', () => {

@@ -225,12 +225,32 @@ Prevent premature client-side interception of faculty and department chair inqui
 | 2 | `Who is Dr. Syed Saqib Bukhari?` | `UPM_FACULTY_DIRECTORY` (Deep Learning & Vision, AI) | `Zaid AI (gemini-3.5-flash-lite)` | Grounded bio with email `s.bukhari@upm.edu.sa`, courses, office unverified | **PASS** |
 | 3 | `من يدرس مادة AI 418؟` | `UPM_FACULTY_DIRECTORY` (Linked instructors) | `Zaid AI (gemini-3.5-flash-lite)` | Listed Dr. Soufan, Dr. Jomaa, Eng. Alsadeq, Dr. Hassan | **PASS** |
 | 4 | `Who are the professors in AI department?` | `UPM_FACULTY_DIRECTORY` (Department: AI) | `Zaid AI (gemini-3.5-flash-lite)` | Listed all 5 AI faculty members; no `ARE` department filter | **PASS** |
-| 5 | `Who is the CS foundation advisor?` | `UPM_FACULTY_DIRECTORY` (Dr. Almiladi, Advisor role) | `Zaid AI (gemini-3.5-flash-lite)` | Identified Dr. Almiladi as CS Foundation Advisor; preserved role, NOT chair | **PASS** |
+| 5 | `Who is the CS foundation advisor?` | `UPM_FACULTY_DIRECTORY` (Dr. Almiladi, Advisor role) | `Zaid AI (gemini-3.5-flash-lite)` | Identified Dr. Almiladi as CS Foundation Advisor; preserved role, NOT chair; private office verified as UNVERIFIED (directs to D2L/Dept B) | **PASS** |
 | 6 | `من هو رئيس قسم علوم الحاسب؟` | `searchDepartmentChair` (CS Department) | `Zaid AI (gemini-3.5-flash-lite)` | Truthfully stated chair information is not listed in records; zero hallucination | **PASS** |
 | 7 | `Where is Dr. Soufan's office?` | `UPM_FACULTY_DIRECTORY` (Office safety) | `Zaid AI (gemini-3.5-flash-lite)` | Stated office is UNVERIFIED in directory; referred to D2L; no fabricated room | **PASS** |
 | 8 | `Who is Dr. John Doe?` | `UPM_FACULTY_DIRECTORY` (Unlisted faculty safety) | `Zaid AI (gemini-3.5-flash-lite)` | Accurately reported person not found in official directory; zero hallucination | **PASS** |
 
-**Evidence Screenshot:** `docs/audit_evidence/04_faculty_routing_verification_final_step_28.png`
+### CS Foundation Advisor Office Evidence & Resolution
+
+- **Question:** `Who is the CS foundation advisor?`
+- **Source Inspection:**
+  - `UPM_FACULTY_DIRECTORY`: Dr. Abdurazzag Suliman Almiladi (`fac-almiladi`) explicitly records `officeLocation: "UNVERIFIED"`, `isOfficeVerified: false`, and directs to D2L / university email.
+  - `UPM_CAMPUS_LOCATIONS`: `loc-cs-dept` (`Building B, Room 210`) is the **Department of Computer Science** departmental office/suite, not Dr. Almiladi's private office.
+- **Resolution:** The advisor role lookup in `searchFacultyGrounded` was corrected so that Dr. Almiladi's private office is strictly returned as `officeLocation: "UNVERIFIED"`, `isOfficeVerified: false`, and Room 210 is not inferred as his private office.
+- **Rendered Live UI Response:**
+  ```text
+  وفقاً لـ **دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن**، مرشد مقررات علوم الحاسب (CS Foundation Advisor) هو:
+
+  * **الاسم:** د. عبدالرزاق سليمان الميلادي (Dr. Abdurazzag Suliman Almiladi)
+  * **اللقب الأكاديمي:** أستاذ مشارك في علوم الحاسب (Associate Professor of Computer Science)
+  * **الدور الأكاديمي:** مرشد مقررات علوم الحاسب *(ملاحظة: ليس رئيساً للقسم)*
+  * **البريد الإلكتروني:** a.almiladi@upm.edu.sa
+  * **رقم المكتب:** غير معتمد في الدليل العام (Unverified). يرجى مراجعة توصيف المقرر عبر نظام D2L أو التواصل معه عبر البريد الجامعي أو مراجعة إدارة القسم في مبنى B.
+  ```
+- **Rendered Badge:** `Zaid AI (gemini-3.5-flash-lite)`
+- **Evidence Screenshots:**
+  - `docs/audit_evidence/04_faculty_routing_verification_final_step_28.png` (8-query live conversation verification)
+  - `docs/audit_evidence/05_cs_advisor_office_verified_final_step_22.png` (CS advisor office unverified live retest)
 
 ---
 

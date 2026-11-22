@@ -2254,8 +2254,8 @@ export function searchFacultyGrounded(
     /(مرشد علوم الحاسب|مرشد قسم علوم الحاسب|مرشد الحوسبة)/i.test(rawQ);
   if (isCsAdvisor) {
     const almiladi = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-almiladi')!;
-    const msgEn = `According to the Prince Mugrin University Official Campus & Faculty Directory (Building B, Room 210), the CS Foundation Advisor is **Dr. Abdurazzag Suliman Almiladi** (${almiladi.titleEn}, email: ${almiladi.email}). Please note he serves as the academic advisor for computer science foundation courses, not the department chair.`;
-    const msgAr = `وفقاً لدليل المرافق وأعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 210)، فإن مرشد مقررات علوم الحاسب هو **د. عبدالرزاق سليمان الميلادي** (${almiladi.titleAr}، البريد الجامعي: ${almiladi.email}). ونحيطكم علماً بأنه يتولى الإرشاد الأكاديمي لمقررات الأساسيات وليس رئيساً للقسم.`;
+    const msgEn = `According to the Prince Mugrin University Official Faculty Directory, the CS Foundation Advisor is **Dr. Abdurazzag Suliman Almiladi** (${almiladi.titleEn}, email: ${almiladi.email}). Please note he serves as the academic advisor for computer science foundation courses, not the department chair. His private office location is UNVERIFIED in the general directory; students should consult the course syllabus on D2L or contact the Computer Science Department administration in Building B.`;
+    const msgAr = `وفقاً لدليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، فإن مرشد مقررات علوم الحاسب هو **د. عبدالرزاق سليمان الميلادي** (${almiladi.titleAr}، البريد الجامعي: ${almiladi.email}). ونحيطكم علماً بأنه يتولى الإرشاد الأكاديمي لمقررات الأساسيات في علوم الحاسب وليس رئيساً للقسم. مقر مكتبه الخاص غير معتمد في الدليل العام، ويمكن مراجعة توصيف المقرر عبر D2L أو إدارة قسم علوم الحاسب في مبنى B.`;
     return {
       status: 'found',
       isListed: true,
@@ -2270,16 +2270,16 @@ export function searchFacultyGrounded(
           titleEn: almiladi.titleEn,
           titleAr: almiladi.titleAr,
           email: almiladi.email,
-          officeLocation: 'Building B, Room 210',
-          isOfficeVerified: true,
+          officeLocation: 'UNVERIFIED',
+          isOfficeVerified: false,
           isIdentityVerified: true,
           coursesTaught: almiladi.coursesTaught,
           specialRoleEn: 'CS Foundation Advisor',
           specialRoleAr: 'مرشد مقررات علوم الحاسب',
         },
       ],
-      sourceEn: 'Prince Mugrin University Official Campus & Faculty Directory (Building B, Room 210)',
-      sourceAr: 'دليل المرافق وأعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 210)',
+      sourceEn: 'Prince Mugrin University Official Faculty Directory',
+      sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
       messageEn: msgEn,
       messageAr: msgAr,
     };
@@ -2291,8 +2291,8 @@ export function searchFacultyGrounded(
     /(معامل الأمن السيبراني|معمل الأمن السيبراني|مشرف معامل الأمن السيبراني|منسق معامل الأمن السيبراني)/i.test(rawQ);
   if (isCyberLab) {
     const elhayek = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-elhayek')!;
-    const msgEn = `According to the Prince Mugrin University Official Campus Directory (Building B, Room 216), the Cybersecurity Lab Coordinator is **Dr. Ahmad Elhayek** (${elhayek.titleEn}, email: ${elhayek.email}).`;
-    const msgAr = `وفقاً لدليل المرافق المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 216)، فإن منسق معامل الأمن السيبراني هو **د. أحمد الحايك** (${elhayek.titleAr}، البريد الجامعي: ${elhayek.email}).`;
+    const msgEn = `According to the Prince Mugrin University Official Faculty Directory, the Cybersecurity Lab Coordinator is **Dr. Ahmad Elhayek** (${elhayek.titleEn}, email: ${elhayek.email}). His private faculty office is UNVERIFIED in the general directory; students should consult the course syllabus on D2L or contact the department in Building B.`;
+    const msgAr = `وفقاً لدليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، فإن منسق معامل الأمن السيبراني هو **د. أحمد الحايك** (${elhayek.titleAr}، البريد الجامعي: ${elhayek.email}). مقر مكتبه الخاص غير معتمد في الدليل العام، ويمكن مراجعة توصيف المقرر عبر D2L أو إدارة القسم في مبنى B.`;
     return {
       status: 'found',
       isListed: true,
@@ -2307,16 +2307,16 @@ export function searchFacultyGrounded(
           titleEn: elhayek.titleEn,
           titleAr: elhayek.titleAr,
           email: elhayek.email,
-          officeLocation: 'Building B, Room 216',
-          isOfficeVerified: true,
+          officeLocation: 'UNVERIFIED',
+          isOfficeVerified: false,
           isIdentityVerified: true,
           coursesTaught: elhayek.coursesTaught,
           specialRoleEn: 'Cybersecurity Lab Coordinator',
           specialRoleAr: 'منسق معامل الأمن السيبراني',
         },
       ],
-      sourceEn: 'Prince Mugrin University Official Campus Directory (Building B, Room 216)',
-      sourceAr: 'دليل المرافق المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 216)',
+      sourceEn: 'Prince Mugrin University Official Faculty Directory',
+      sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
       messageEn: msgEn,
       messageAr: msgAr,
     };
@@ -2328,8 +2328,8 @@ export function searchFacultyGrounded(
     /(معامل الذكاء|معمل الذكاء|مشرف معامل الذكاء|أخصائي معامل الذكاء|اخصائي معامل الذكاء)/i.test(rawQ);
   if (isAiLab) {
     const alsadeq = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-alsadeq')!;
-    const msgEn = `According to the Prince Mugrin University Official Campus Directory (Building B, Lab 104 & Lab 106), the AI & Advanced Computing Laboratories are supervised by **Eng. Feras Ghazi A Alsadeq** (${alsadeq.titleEn}, email: ${alsadeq.email}).`;
-    const msgAr = `وفقاً لدليل المرافق المعتمد بجامعة الأمير مقرن (مبنى B، معمل 104 ومعمل 106)، يتولى الإشراف على معامل الذكاء الاصطناعي والحوسبة المتقدمة **م. فراس غازي الصادق** (${alsadeq.titleAr}، البريد الجامعي: ${alsadeq.email}).`;
+    const msgEn = `According to the Prince Mugrin University Official Faculty Directory, the AI & Advanced Computing Laboratories are supervised by **Eng. Feras Ghazi A Alsadeq** (${alsadeq.titleEn}, email: ${alsadeq.email}). His private office is UNVERIFIED in the general directory; students should consult course syllabi on D2L or visit the department in Building B.`;
+    const msgAr = `وفقاً لدليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، يتولى الإشراف على معامل الذكاء الاصطناعي والحوسبة المتقدمة **م. فراس غازي الصادق** (${alsadeq.titleAr}، البريد الجامعي: ${alsadeq.email}). مقر مكتبه الخاص غير معتمد في الدليل العام، ويمكن مراجعة توصيف المقرر عبر D2L أو إدارة القسم في مبنى B.`;
     return {
       status: 'found',
       isListed: true,
@@ -2344,16 +2344,16 @@ export function searchFacultyGrounded(
           titleEn: alsadeq.titleEn,
           titleAr: alsadeq.titleAr,
           email: alsadeq.email,
-          officeLocation: 'Building B, Lab 104 & Lab 106',
-          isOfficeVerified: true,
+          officeLocation: 'UNVERIFIED',
+          isOfficeVerified: false,
           isIdentityVerified: true,
           coursesTaught: alsadeq.coursesTaught,
           specialRoleEn: 'AI Laboratories Specialist',
           specialRoleAr: 'أخصائي معامل الذكاء الاصطناعي',
         },
       ],
-      sourceEn: 'Prince Mugrin University Official Campus Directory (Building B, Lab 104/106)',
-      sourceAr: 'دليل المرافق المعتمد بجامعة الأمير مقرن (مبنى B، معمل 104/106)',
+      sourceEn: 'Prince Mugrin University Official Faculty Directory',
+      sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
       messageEn: msgEn,
       messageAr: msgAr,
     };
