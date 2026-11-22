@@ -11,6 +11,10 @@ import {
   BASE_DEPARTMENT_OPTIONS,
   KNOWN_DEPARTMENT_NAMES,
 } from '../data/departments';
+import {
+  isFacultyInquiry,
+  isDepartmentChairInquiry,
+} from '../data/upmOfficialData';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import type { StudentTranscript } from '../types/transcript';
 import { checkCoupledSectionConflict } from '../utils/conflictDetector';
@@ -333,8 +337,12 @@ export class VoiceAgentEngine {
 
     // 2. Detect Department / Subject
     let detectedDept: string | undefined = undefined;
+    const AMBIGUOUS_DEPT_CODES = new Set(['IS', 'ARE', 'ME', 'GE', 'OR', 'IT']);
     for (const opt of BASE_DEPARTMENT_OPTIONS) {
-      const codeRegex = new RegExp(`\\b${opt.code}\\b`, 'i');
+      const isAmbiguous = AMBIGUOUS_DEPT_CODES.has(opt.code.toUpperCase());
+      const codeRegex = isAmbiguous
+        ? new RegExp(`\\b(?:department(?: of)?|dept(?: of)?|major(?: in)?|filter(?: by)?|تصفية(?: بقسم)?|عرض(?: قسم)?|قسم|تخصص)\\s+${opt.code}\\b|\\b${opt.code}\\s+(?:department|dept|major|قسم|تخصص)\\b`, 'i')
+        : new RegExp(`\\b${opt.code}\\b`, 'i');
       const nameRegex = new RegExp(`\\b${opt.name.replace(/[-]/g, ' ')}\\b`, 'i');
       if (codeRegex.test(lower) || nameRegex.test(lower)) {
         detectedDept = opt.code;
@@ -360,6 +368,9 @@ export class VoiceAgentEngine {
     else if (/محاسبة/i.test(text)) detectedDept = 'ACCT';
     else if (/مالية/i.test(text)) detectedDept = 'FIN';
 
+    // 2.3 Check if query is an inquiry about faculty, instructors, or department leadership
+    const isFacultyOrChair = isFacultyInquiry(text) || isDepartmentChairInquiry(text);
+
     // 2.5 Check if the query is a What-If GPA scenario or academic calculation/projection
     const isWhatIfOrCalculation =
       /(?:احسب|احسبلي|احسبها|حساب|what-if|what if|calculate|project|لو جبت|لو اجيب|لو أخذت|لو اخذت|إذا نزلت|اذا نزلت|لو نزلت|نزلت.*وجبت|وجبت|أرفع معدلي|ارفع معدلي|رفع معدلي|تحسين المعدل|درجة متوقعة|تقدير متوقع)/i.test(text) ||
@@ -370,7 +381,7 @@ export class VoiceAgentEngine {
     const isExplicitDownload = /syllabus|course description|outline|slides|notes|workbook|handbook|توصيف|سلايدات|مذكرات|ملخص|محاضرات/i.test(lower);
     const isRegisterPhrase = /add|register|enroll|take|join|nazeli|nazzil|nazel|sawili add|إضافة|سجل|تسجيل|أضف|اضف|ضيف|سجلي|سجلني|نزل لي|نزللي|نزلي|انزل|أنزل|سجل لي|ضيف لي|ابي اسجل|ابغى اسجل|ودي اسجل|احجز لي|احجزها/i.test(lower);
 
-    if (!isWhatIfOrCalculation && matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
+    if (!isWhatIfOrCalculation && !isFacultyOrChair && matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
       return {
         type: 'add_course',
         rawText: text,
@@ -396,6 +407,7 @@ export class VoiceAgentEngine {
 
     if (
       !isWhatIfOrCalculation &&
+      !isFacultyOrChair &&
       (isExplicitDownloadVerb || isDownloadWithTarget || isSyllabusPhrase || isStudyPlanPhrase)
     ) {
       if (isSyllabusPhrase || (matchedCourseCode && isExplicitDownloadVerb)) {
@@ -486,16 +498,26 @@ export class VoiceAgentEngine {
     if (/transcript|academic record|السجل الأكاديمي|السجل|كشف الدرجات|سجلي|افتح السجل|ورني السجل|كشف درجاتي/i.test(lower)) {
       return { type: 'navigate_tab', rawText: text, tab: 'transcript' };
     }
-    if (/advisor|help|assist|مساعدة|المرشد|المرشد الأكاديمي|مرشد/i.test(lower)) {
-      return { type: 'navigate_tab', rawText: text, tab: 'help' };
+    // Explicit tab navigation to Advisor/Help tab (only on explicit navigation verbs, never on knowledge questions)
+    if (!isFacultyOrChair) {
+      if (/^(?:open|go to|show|switch to|navigate to)\s+(?:advisor|help|assistance)\b/i.test(lower)) {
+        return { type: 'navigate_tab', rawText: text, tab: 'help' };
+      }
+      if (/^(?:افتح|انتقل إلى|انتقل الى|روح إلى|روح الى)\s+(?:صفحة|تبويب|قسم)?\s*(?:المرشد|المساعدة|الدعم)/i.test(text)) {
+        return { type: 'navigate_tab', rawText: text, tab: 'help' };
+      }
     }
 
     // 15. Filter Department
-    if (/filter|show department|go to department|تصفية|عرض قسم|ورني قسم|افتح قسم/i.test(lower) && detectedDept) {
-      return { type: 'filter_department', rawText: text, department: detectedDept };
-    }
-    if (detectedDept && !matchedCourseCode) {
-      return { type: 'filter_department', rawText: text, department: detectedDept };
+    // Only execute department filter if the intent is explicitly to filter/view courses in that department
+    // and NEVER for faculty inquiries, chair inquiries, or general academic questions.
+    const isExplicitFilterVerb = /filter|show department|go to department|view department|display department|browse department|تصفية|عرض قسم|ورني قسم|افتح قسم|مقررات قسم|مواد قسم/i.test(lower);
+    const isQuestionPhrase = /^(who|where|what|which|how|why|when|tell me|من|أين|اين|ما|ماذا|كيف|لماذا|هل|كم|عطني|اعطني|هات)\b/i.test(text.trim());
+
+    if (!isFacultyOrChair && !isQuestionPhrase && detectedDept && !matchedCourseCode) {
+      if (isExplicitFilterVerb || /^(?:department|dept|major|courses in|قسم|تخصص|مقررات|مواد)?\s*[\w\u0600-\u06FF\s]+$/i.test(text.trim())) {
+        return { type: 'filter_department', rawText: text, department: detectedDept };
+      }
     }
 
     // 16. Search Catalog
@@ -590,8 +612,8 @@ export class VoiceAgentEngine {
       }
     }
 
-    // 21. Lookup Faculty Directory (Level 3: Integration)
-    if (/faculty|professor|instructor|دكتور|أستاذ|استاذ|دكتورة/i.test(lower) && /صوفان|عثمان|جمعة|رامي|برسيم|كريم|بخاري|ثاقب|صادق|فراس|حايك|soufan|jomaa|barsim|bukhari|alsadeq|elhayek|office|مكتب|email|إيميل|ايميل/i.test(lower)) {
+    // 21. Lookup Faculty Directory / Leadership (Level 3: Integration)
+    if (isFacultyOrChair) {
       return { type: 'lookup_faculty', rawText: text };
     }
 

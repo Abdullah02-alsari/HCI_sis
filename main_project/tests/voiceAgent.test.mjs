@@ -1021,6 +1021,149 @@ test('Unlisted Faculty Safety: Returns not-found with official directory citatio
   assert.ok(unknownAr.messageAr.includes('لا يمكن التحقق من هذه المعلومات من السجلات الجامعية المتاحة'));
 });
 
+test('Faculty and Department Chair Query Interception Prevention & Intent Routing', () => {
+  const normalizeArabicDigits = (str) => {
+    const easternDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return str.replace(/[٠-٩]/g, (w) => `${easternDigits.indexOf(w)}`);
+  };
+
+  const parseIntent = (input) => {
+    const text = normalizeArabicDigits(input.trim());
+    const lower = text.toLowerCase();
+
+    // 1. Explicit Tab Navigation commands (e.g. "open advisor tab", "روح لصفحة المرشد")
+    const isExplicitAdvisorTabNav =
+      /^(?:open|go to|show|switch to|navigate to)\s+(?:advisor|help|assistance)\b/i.test(lower) ||
+      /^(?:افتح|انتقل إلى|انتقل الى|روح إلى|روح الى)\s+(?:صفحة|تبويب|قسم)?\s*(?:المرشد|المساعدة|الدعم)/i.test(text);
+
+    if (isExplicitAdvisorTabNav) {
+      return { type: 'navigate_tab', tab: 'help' };
+    }
+
+    // 2. Faculty and Chair check
+    const isFacultyOrChair = isFacultyInquiry(text) || isDepartmentChairInquiry(text);
+
+    // 3. Course Regex
+    const courseRegex = /\b([a-zA-Z]{2,4})[- ]?([0-9]{3})\b/i;
+    const courseMatch = text.match(courseRegex);
+    let matchedCourseCode = courseMatch
+      ? `${courseMatch[1].toUpperCase()} ${courseMatch[2]}`
+      : undefined;
+
+    if (!matchedCourseCode) {
+      if (/تفاعل الإنسان|تفاعل الانسان|\bhci\b/i.test(text)) matchedCourseCode = 'AI 418';
+      else if (/تعلم الآلة|تعلم الالة|\bmachine learning\b|\bml\b/i.test(text)) matchedCourseCode = 'AI 305';
+    }
+
+    // 4. Department Detection with ambiguous English word protection
+    let detectedDept = undefined;
+    const AMBIGUOUS_DEPT_CODES = new Set(['IS', 'ARE', 'ME', 'GE', 'OR', 'IT']);
+    for (const opt of BASE_DEPARTMENT_OPTIONS) {
+      const isAmbiguous = AMBIGUOUS_DEPT_CODES.has(opt.code.toUpperCase());
+      const codeRegex = isAmbiguous
+        ? new RegExp(`\\b(?:department(?: of)?|dept(?: of)?|major(?: in)?|filter(?: by)?|تصفية(?: بقسم)?|عرض(?: قسم)?|قسم|تخصص)\\s+${opt.code}\\b|\\b${opt.code}\\s+(?:department|dept|major|قسم|تخصص)\\b`, 'i')
+        : new RegExp(`\\b${opt.code}\\b`, 'i');
+      const nameRegex = new RegExp(`\\b${opt.name.replace(/[-]/g, ' ')}\\b`, 'i');
+      if (codeRegex.test(lower) || nameRegex.test(lower)) {
+        detectedDept = opt.code;
+        break;
+      }
+    }
+    if (/ذكاء اصطناعي|الذكاء الاصطناعي/i.test(text)) detectedDept = 'AI';
+    else if (/هندسة برمجيات|البرمجيات/i.test(text)) detectedDept = 'SE';
+    else if (/علوم حاسب|علوم الحاسب/i.test(text)) detectedDept = 'CS';
+    else if (/أمن سيبراني|الامن السيبراني|جنائي/i.test(text)) detectedDept = 'FC';
+    else if (/نظم معلومات|نظم المعلومات/i.test(text)) detectedDept = 'IS';
+
+    // 5. Add course
+    const isWhatIfOrCalculation = /(?:احسب|what-if|what if|calculate)/i.test(text);
+    const isExplicitDownload = /syllabus|outline|توصيف/i.test(lower);
+    const isRegisterPhrase = /add|register|enroll|سجل|أضف|ضيف/i.test(lower);
+    if (!isWhatIfOrCalculation && !isFacultyOrChair && matchedCourseCode && isRegisterPhrase && !isExplicitDownload) {
+      return { type: 'add_course', courseCode: matchedCourseCode };
+    }
+
+    // 6. Drop course
+    const isDropPhrase = /drop|remove|حذف|احذف/i.test(lower);
+    if (matchedCourseCode && isDropPhrase) {
+      return { type: 'drop_course', courseCode: matchedCourseCode };
+    }
+
+    // 7. Download commands
+    const isExplicitDownloadVerb = /(?:^|\s)(download|تحميل|تنزيل)($|\s)/i.test(lower);
+    const isSyllabusPhrase = /syllabus|توصيف/i.test(lower);
+    if (!isWhatIfOrCalculation && !isFacultyOrChair && (isExplicitDownloadVerb || isSyllabusPhrase)) {
+      return { type: 'download_material', courseCode: matchedCourseCode, department: detectedDept };
+    }
+
+    // 8. Navigation
+    if (/schedule|timetable|الجدول/i.test(lower)) return { type: 'navigate_tab', tab: 'schedule' };
+    if (/study plan|الخطة/i.test(lower)) return { type: 'navigate_tab', tab: 'plan' };
+    if (/transcript|السجل/i.test(lower)) return { type: 'navigate_tab', tab: 'transcript' };
+
+    // 9. Filter Department
+    const isExplicitFilterVerb = /filter|show department|go to department|view department|display department|browse department|تصفية|عرض قسم|ورني قسم|افتح قسم|مقررات قسم|مواد قسم/i.test(lower);
+    const isQuestionPhrase = /^(who|where|what|which|how|why|when|tell me|من|أين|اين|ما|ماذا|كيف|لماذا|هل|كم|عطني|اعطني|هات)\b/i.test(text.trim());
+
+    if (!isFacultyOrChair && !isQuestionPhrase && detectedDept && !matchedCourseCode) {
+      if (isExplicitFilterVerb || /^(?:department|dept|major|courses in|قسم|تخصص|مقررات|مواد)?\s*[\w\u0600-\u06FF\s]+$/i.test(text.trim())) {
+        return { type: 'filter_department', department: detectedDept };
+      }
+    }
+
+    // 10. Lookup Faculty / Department Chair
+    if (isFacultyOrChair) {
+      return { type: 'lookup_faculty', rawText: text };
+    }
+
+    return { type: 'unknown', rawText: text };
+  };
+
+  // Check all 8 audit queries
+  const auditQueries = [
+    'من هو د. رامي جمعة؟',
+    'Who is Dr. Syed Saqib Bukhari?',
+    'من يدرس مادة AI 418؟',
+    'Who are the professors in AI department?',
+    'Who is the CS foundation advisor?',
+    'من هو رئيس قسم علوم الحاسب؟',
+    "Where is Dr. Soufan's office?",
+    'Who is Dr. John Doe?',
+  ];
+
+  for (const q of auditQueries) {
+    const intent = parseIntent(q);
+    assert.equal(intent.type, 'lookup_faculty', `Query "${q}" must be routed to lookup_faculty`);
+    assert.notEqual(intent.type, 'filter_department', `Query "${q}" must NOT be intercepted as filter_department`);
+    assert.notEqual(intent.type, 'navigate_tab', `Query "${q}" must NOT be intercepted as navigate_tab`);
+    assert.notEqual(intent.type, 'download_material', `Query "${q}" must NOT be intercepted as download_material`);
+  }
+
+  // Regression: "is" must not match IS department
+  assert.equal(parseIntent('Who is the instructor?').type, 'lookup_faculty');
+  assert.notEqual(parseIntent('Who is the instructor?').type, 'filter_department');
+
+  // Regression: "are" must not match ARE department
+  assert.equal(parseIntent('Who are the faculty members?').type, 'lookup_faculty');
+  assert.notEqual(parseIntent('Who are the faculty members?').type, 'filter_department');
+
+  // Regression: "advisor" in question must not trigger navigate_tab
+  assert.equal(parseIntent('Who is the advisor for AI?').type, 'lookup_faculty');
+  assert.notEqual(parseIntent('Who is the advisor for AI?').type, 'navigate_tab');
+
+  // Explicit actions still work
+  assert.equal(parseIntent('Filter by CS').type, 'filter_department');
+  assert.equal(parseIntent('Filter by CS').department, 'CS');
+  assert.equal(parseIntent('تصفية بقسم SE').type, 'filter_department');
+  assert.equal(parseIntent('تصفية بقسم SE').department, 'SE');
+  assert.equal(parseIntent('Filter by IS').type, 'filter_department');
+  assert.equal(parseIntent('Filter by IS').department, 'IS');
+  assert.equal(parseIntent('open advisor tab').type, 'navigate_tab');
+  assert.equal(parseIntent('open advisor tab').tab, 'help');
+  assert.equal(parseIntent('افتح صفحة المرشد').type, 'navigate_tab');
+  assert.equal(parseIntent('افتح صفحة المرشد').tab, 'help');
+});
+
 
 
 

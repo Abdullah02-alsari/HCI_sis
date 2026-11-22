@@ -206,7 +206,35 @@ Open your browser to: `http://localhost:5000/`
 
 ---
 
-## 7. Git Audit & Commit Traceability
+## 7. Faculty Query Routing & Live Verification Audit
+
+### Objective
+Prevent premature client-side interception of faculty and department chair inquiries in `voiceAgentEngine.ts` and verify that all faculty queries reach grounded university sources with zero hallucination.
+
+### Root Causes Fixed
+1. **Auxiliary Verbs (`is` / `are` / `me`):** Protected ambiguous 2-3 letter department codes (`IS`, `ARE`, `ME`) from matching standard English verbs and pronouns unless accompanied by department keywords (`dept`, `department`, `major`, `filter by`, `قسم`, `تخصص`).
+2. **Advisor Queries vs UI Navigation:** Distinguished knowledge inquiries (e.g., "Who is the CS foundation advisor?", "من هو المرشد الأكاديمي") from explicit tab navigation commands (`open advisor tab`, `افتح صفحة المرشد`).
+3. **Department Catalog Filter:** Prevented department names in questions (e.g., "Who are the professors in AI department?", "من هو رئيس قسم علوم الحاسب؟") from triggering UI catalog filters (`filter_department`).
+4. **Faculty Detection Regex:** Added plural variants (`professors?`, `instructors?`, `advisors?`, `chairs?`) to `isFacultyInquiry` in `upmOfficialData.ts`.
+
+### Live Verification Audit Scorecard (All 8 Queries)
+
+| # | Submitted Query | Expected Grounded Source | Rendered Badge | Live Outcome | Scorecard |
+|---|-----------------|--------------------------|----------------|--------------|:---------:|
+| 1 | `من هو د. رامي جمعة؟` | `UPM_FACULTY_DIRECTORY` (Assistant Professor, AI) | `مكتب غير معتمد` | Grounded faculty bio returned with email `r.jomaa@upm.edu.sa` and D2L referral | **PASS** |
+| 2 | `Who is Dr. Syed Saqib Bukhari?` | `UPM_FACULTY_DIRECTORY` (Deep Learning & Vision, AI) | `Zaid AI (gemini-3.5-flash-lite)` | Grounded bio with email `s.bukhari@upm.edu.sa`, courses, office unverified | **PASS** |
+| 3 | `من يدرس مادة AI 418؟` | `UPM_FACULTY_DIRECTORY` (Linked instructors) | `Zaid AI (gemini-3.5-flash-lite)` | Listed Dr. Soufan, Dr. Jomaa, Eng. Alsadeq, Dr. Hassan | **PASS** |
+| 4 | `Who are the professors in AI department?` | `UPM_FACULTY_DIRECTORY` (Department: AI) | `Zaid AI (gemini-3.5-flash-lite)` | Listed all 5 AI faculty members; no `ARE` department filter | **PASS** |
+| 5 | `Who is the CS foundation advisor?` | `UPM_FACULTY_DIRECTORY` (Dr. Almiladi, Advisor role) | `Zaid AI (gemini-3.5-flash-lite)` | Identified Dr. Almiladi as CS Foundation Advisor; preserved role, NOT chair | **PASS** |
+| 6 | `من هو رئيس قسم علوم الحاسب؟` | `searchDepartmentChair` (CS Department) | `Zaid AI (gemini-3.5-flash-lite)` | Truthfully stated chair information is not listed in records; zero hallucination | **PASS** |
+| 7 | `Where is Dr. Soufan's office?` | `UPM_FACULTY_DIRECTORY` (Office safety) | `Zaid AI (gemini-3.5-flash-lite)` | Stated office is UNVERIFIED in directory; referred to D2L; no fabricated room | **PASS** |
+| 8 | `Who is Dr. John Doe?` | `UPM_FACULTY_DIRECTORY` (Unlisted faculty safety) | `Zaid AI (gemini-3.5-flash-lite)` | Accurately reported person not found in official directory; zero hallucination | **PASS** |
+
+**Evidence Screenshot:** `docs/audit_evidence/04_faculty_routing_verification_final_step_28.png`
+
+---
+
+## 8. Git Audit & Commit Traceability
 
 - **Working Branch:** `Voice-Control`
 - **Clean State:** Zero modified or untracked temporary files outside authorized audit documentation.

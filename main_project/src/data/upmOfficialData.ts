@@ -2150,7 +2150,7 @@ export function isFacultyInquiry(text: string): boolean {
 
   // General faculty keywords in English and Arabic
   if (
-    /\b(faculty|professor|prof|doctor|dr|instructor|advisor|lead|chair|who teaches|who is teaching|who gives|office of|office hours|email of|contact.*professor|reach.*professor)\b/i.test(text) ||
+    /\b(faculty|professors?|profs?|doctors?|drs?|instructors?|advisors?|leads?|chairs?|who teaches|who is teaching|who gives|office of|office hours|email of|contact.*professor|reach.*professor)\b/i.test(text) ||
     /(دكتور|دكتورة|د\.|أستاذ|أستاذة|استاذ|استاذة|مدرس|معلم|مرشد|مشرف|رئيس قسم|رؤساء الأقسام|أعضاء هيئة التدريس|اعضاء هيئة التدريس|دكاترة|أساتذة|من يدرس|مين يدرس|من المدرس|مين المدرس|مين يعطيها|من يعطيها|مدرس المادة|دكتور المادة|إيميل|ايميل|مكتب|ساعات مكتبية)/i.test(text)
   ) {
     return true;
