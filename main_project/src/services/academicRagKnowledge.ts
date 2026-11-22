@@ -7,6 +7,10 @@ import {
   isDepartmentChairInquiry,
   searchDepartmentChair,
   type DepartmentChairResult,
+  isFacultyInquiry,
+  searchFacultyGrounded,
+  type FacultySearchResult,
+  type GroundedFacultyMatch,
 } from '../data/upmOfficialData';
 import type { Course, CourseSection } from '../types/course';
 import type { StudyPlan, PlanRequirement } from '../types/studyPlan';
@@ -491,89 +495,57 @@ export class AcademicRagKnowledge {
    * 3. Prioritizes verified faculty with confirmed office locations.
    * 4. Returns empty array if no match is found (NEVER invents or defaults to another professor).
    */
+  /**
+   * Search official faculty directory grounded strictly in Prince Mugrin University records
+   * 1. Resolves faculty by name, department, course code, role, or campus position.
+   * 2. Returns structured, grounded matches with verified emails and UNVERIFIED office flags.
+   * 3. Returns empty array if no match is found (NEVER invents or defaults to another professor).
+   */
   public searchFaculty(query: string, courseCode?: string): UpmFacultyMember[] {
     const rawQ = query.trim();
     if (!rawQ && !courseCode) return [];
 
-    // Normalize query: strip common question phrasing while retaining name tokens
-    const cleanQ = rawQ
-      .toLowerCase()
-      .replace(/\b(where is|who is|who teaches|office of|dr|doctor|prof|professor|eng|mr|ms|office|room|building|location)\b/gi, ' ')
-      .replace(/(أين|اين|مكتب|مقر|الدكتور|دكتور|الأستاذ|الاستاذ|المهندس|مهندس|أستاذة|استاذة|وين|مكان|مين|من|يدرس|ماسك)\s+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-    // Check Department Chair or Dean inquiries (only returns explicitly documented leaders)
-    if (this.isDepartmentChairInquiry(rawQ)) {
-      if (/ai|artificial intelligence|ذكاء/i.test(rawQ)) {
-        return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-soufan');
-      }
-      if (/software|se|برمجيات/i.test(rawQ)) {
-        return UPM_ALL_INSTRUCTORS.filter((f) => f.id === 'fac-barsim');
-      }
-      // For any other department, no chair is verified in repository data:
-      // return empty array so that no false professor is hallucinated or inferred.
-      return [];
-    }
-
-    const matchedByName: { faculty: UpmFacultyMember; score: number }[] = [];
-
-    if (cleanQ.length >= 3) {
-      for (const f of UPM_ALL_INSTRUCTORS) {
-        let score = 0;
-        const nameEn = f.nameEn.toLowerCase();
-        const nameAr = f.nameAr.toLowerCase();
-
-        // Exact full name match
-        if (cleanQ === nameEn || cleanQ === nameAr) {
-          score += 100;
-        } else if (nameEn.includes(cleanQ) || cleanQ.includes(nameEn)) {
-          score += 80;
-        } else if (nameAr.includes(cleanQ) || cleanQ.includes(nameAr)) {
-          score += 80;
-        } else {
-          // Token-by-token surname / family name matching
-          const enTokens = nameEn.replace(/^(dr|eng|mr|ms|prof)\.?\s+/i, '').split(/\s+/).filter(t => t.length >= 3);
-          for (const token of enTokens) {
-            const re = new RegExp(`\\b${token}\\b`, 'i');
-            if (re.test(cleanQ) || cleanQ.includes(token)) {
-              score += token.length >= 5 ? 60 : 40;
-            }
-          }
-
-          const arTokens = nameAr.replace(/^(د|م|أ|أستاذ|دكتور)\.?\s+/i, '').split(/\s+/).filter(t => t.length >= 3);
-          for (const token of arTokens) {
-            if (cleanQ.includes(token)) {
-              score += token.length >= 4 ? 60 : 40;
-            }
-          }
-        }
-
-        if (score > 0) {
-          if (f.isOfficeVerified) score += 10;
-          matchedByName.push({ faculty: f, score });
-        }
-      }
-    }
-
-    if (matchedByName.length > 0) {
-      matchedByName.sort((a, b) => b.score - a.score);
-      return matchedByName.map((m) => m.faculty);
-    }
-
-    // 2. If NO person name was mentioned in query, match by course code
-    const targetCode = courseCode ? courseCode.toUpperCase().replace(/\s+/g, ' ') : this.extractCourseCode(rawQ);
-    if (targetCode) {
-      const byCourse = UPM_ALL_INSTRUCTORS.filter((f) =>
-        f.coursesTaught.some((c) => c.toUpperCase() === targetCode)
-      );
-      if (byCourse.length > 0) {
-        // Return verified faculty first, then catalog instructors
-        return byCourse.sort((a, b) => (b.isOfficeVerified ? 1 : 0) - (a.isOfficeVerified ? 1 : 0));
-      }
+    const grounded = searchFacultyGrounded(rawQ, { courseCode });
+    if (grounded.status === 'found' && grounded.matches.length > 0) {
+      return grounded.matches.map((m) => {
+        const found = UPM_ALL_INSTRUCTORS.find((f) => f.id === m.id || f.nameEn.toLowerCase() === m.nameEn.toLowerCase());
+        if (found) return found;
+        return {
+          id: m.id || `fac-${m.nameEn.toLowerCase().replace(/[^a-z0-9]/g, '-')}`,
+          nameEn: m.nameEn,
+          nameAr: m.nameAr,
+          department: m.department,
+          titleEn: m.titleEn,
+          titleAr: m.titleAr,
+          email: m.email,
+          officeLocation: m.officeLocation,
+          officeHoursEn: m.officeHoursEn || 'Consult course syllabus on D2L',
+          officeHoursAr: m.officeHoursAr || 'يرجى مراجعة توصيف المقرر عبر D2L',
+          coursesTaught: m.coursesTaught,
+          isIdentityVerified: m.isIdentityVerified,
+          isOfficeVerified: m.isOfficeVerified,
+        };
+      });
     }
 
     return [];
+  }
+
+  /**
+   * Comprehensive Grounded Faculty Search returning structured status, source attribution, and bilingual messages
+   */
+  public searchFacultyGrounded(
+    query: string,
+    options?: { department?: string; courseCode?: string; studentMajor?: string }
+  ): FacultySearchResult {
+    return searchFacultyGrounded(query, options);
+  }
+
+  /**
+   * Check if query is an inquiry about faculty, instructors, or leadership
+   */
+  public isFacultyInquiry(text: string): boolean {
+    return isFacultyInquiry(text);
   }
 
   /**
@@ -877,3 +849,4 @@ export class AcademicRagKnowledge {
 }
 
 export const academicRagKnowledge = new AcademicRagKnowledge();
+export type { FacultySearchResult, GroundedFacultyMatch };

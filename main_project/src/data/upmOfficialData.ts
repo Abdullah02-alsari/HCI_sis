@@ -2094,3 +2094,578 @@ export function searchDepartmentChair(query: string, studentMajor?: string): Dep
     messageAr: `معلومات رئيس القسم لـ ${deptNameAr} غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101) أو الرجوع للبوابة الإلكترونية الرسمية (sis.upm.edu.sa).`,
   };
 }
+
+/**
+ * Structured Grounded Faculty Match
+ */
+export interface GroundedFacultyMatch {
+  id?: string;
+  nameEn: string;
+  nameAr: string;
+  department: string;
+  titleEn: string;
+  titleAr: string;
+  email: string;
+  officeLocation: string;
+  isOfficeVerified: boolean;
+  isIdentityVerified: boolean;
+  officeHoursEn?: string;
+  officeHoursAr?: string;
+  coursesTaught: string[];
+  specialRoleEn?: string;
+  specialRoleAr?: string;
+}
+
+/**
+ * Grounded Faculty Search Result Structure
+ */
+export interface FacultySearchResult {
+  status: 'found' | 'unverified' | 'not_found';
+  isListed: boolean;
+  matchType?: 'person' | 'course' | 'department' | 'role';
+  roleCategory?: 'chair' | 'lead' | 'advisor' | 'lab_coordinator' | 'instructor';
+  matches: GroundedFacultyMatch[];
+  sourceEn: string;
+  sourceAr: string;
+  messageEn: string;
+  messageAr: string;
+  // Compatibility with department chair callers
+  chairNameEn?: string;
+  chairNameAr?: string;
+  roleEn?: string;
+  roleAr?: string;
+  departmentCode?: string;
+  departmentNameEn?: string;
+  departmentNameAr?: string;
+  email?: string;
+  officeLocation?: string;
+  isSupported?: boolean;
+}
+
+/**
+ * Check if query is an inquiry about faculty, instructors, professors, advisors, or leadership
+ */
+export function isFacultyInquiry(text: string): boolean {
+  if (isDepartmentChairInquiry(text)) return true;
+
+  // General faculty keywords in English and Arabic
+  if (
+    /\b(faculty|professor|prof|doctor|dr|instructor|advisor|lead|chair|who teaches|who is teaching|who gives|office of|office hours|email of|contact.*professor|reach.*professor)\b/i.test(text) ||
+    /(دكتور|دكتورة|د\.|أستاذ|أستاذة|استاذ|استاذة|مدرس|معلم|مرشد|مشرف|رئيس قسم|رؤساء الأقسام|أعضاء هيئة التدريس|اعضاء هيئة التدريس|دكاترة|أساتذة|من يدرس|مين يدرس|من المدرس|مين المدرس|مين يعطيها|من يعطيها|مدرس المادة|دكتور المادة|إيميل|ايميل|مكتب|ساعات مكتبية)/i.test(text)
+  ) {
+    return true;
+  }
+
+  // Specific faculty surnames or full names
+  if (
+    /\b(soufan|jomaa|barsim|bukhari|alsadeq|almiladi|elhayek|aljuhani|al-ghamdi|ghamdi|al-otaibi|otaibi|al-najjar|al-amri|al-qurashi)\b/i.test(text) ||
+    /(صوفان|جمعة|برسيم|بخاري|الصادق|الميلادي|الحايك|الجهني|الغامدي|العتيبي|النجار|العمري|القرشي)/i.test(text)
+  ) {
+    return true;
+  }
+
+  // Course code combined with teaching inquiry
+  const hasCourse = /\b([A-Za-z]{2,4})[- ]?([0-9]{3})\b/i.test(text) || /[A-Za-z]{2,4}[- ]?[٠-٩]{3}/.test(text);
+  if (hasCourse && /(يدرس|مدرس|يعطيها|مين|من|teach|who|instructor)/i.test(text)) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Searches the official Prince Mugrin University directory for faculty, instructors, advisors, and leads.
+ * Grounded strictly in UPM_FACULTY_DIRECTORY, UPM_ALL_INSTRUCTORS, and UPM_CAMPUS_LOCATIONS.
+ * NEVER invents or hallucinates unlisted faculty, office numbers, or roles.
+ */
+export function searchFacultyGrounded(
+  query: string,
+  options?: { department?: string; courseCode?: string; studentMajor?: string }
+): FacultySearchResult {
+  const rawQ = (query || '').trim();
+  const studentMajor = options?.studentMajor || options?.department;
+
+  // 1. Check Department Chair & Academic Leadership
+  if (isDepartmentChairInquiry(rawQ)) {
+    const chairInfo = searchDepartmentChair(rawQ, studentMajor);
+    if (chairInfo.isSupported) {
+      return {
+        status: 'found',
+        isListed: true,
+        matchType: 'role',
+        roleCategory: chairInfo.departmentCode === 'SE' ? 'chair' : 'lead',
+        matches: [
+          {
+            id: chairInfo.departmentCode === 'SE' ? 'fac-barsim' : 'fac-soufan',
+            nameEn: chairInfo.chairNameEn!,
+            nameAr: chairInfo.chairNameAr!,
+            department: chairInfo.departmentCode!,
+            titleEn: chairInfo.roleEn!,
+            titleAr: chairInfo.roleAr!,
+            email: chairInfo.email!,
+            officeLocation: chairInfo.officeLocation!,
+            isOfficeVerified: true,
+            isIdentityVerified: true,
+            coursesTaught:
+              chairInfo.departmentCode === 'SE'
+                ? ['SWE 301', 'SWE 211', 'SWE 420', 'AI 361']
+                : ['AI 418', 'AI 361', 'AI 499'],
+            specialRoleEn: chairInfo.roleEn,
+            specialRoleAr: chairInfo.roleAr,
+          },
+        ],
+        sourceEn: chairInfo.sourceEn,
+        sourceAr: chairInfo.sourceAr,
+        messageEn: chairInfo.messageEn,
+        messageAr: chairInfo.messageAr,
+        chairNameEn: chairInfo.chairNameEn,
+        chairNameAr: chairInfo.chairNameAr,
+        roleEn: chairInfo.roleEn,
+        roleAr: chairInfo.roleAr,
+        departmentCode: chairInfo.departmentCode,
+        departmentNameEn: chairInfo.departmentNameEn,
+        departmentNameAr: chairInfo.departmentNameAr,
+        email: chairInfo.email,
+        officeLocation: chairInfo.officeLocation,
+        isSupported: true,
+      };
+    } else {
+      return {
+        status: 'unverified',
+        isListed: false,
+        matchType: 'role',
+        roleCategory: 'chair',
+        matches: [],
+        sourceEn: chairInfo.sourceEn,
+        sourceAr: chairInfo.sourceAr,
+        messageEn: chairInfo.messageEn,
+        messageAr: chairInfo.messageAr,
+        chairNameEn: undefined,
+        chairNameAr: undefined,
+        isSupported: false,
+      };
+    }
+  }
+
+  // 2. Check Specific Campus/Academic Roles from UPM_CAMPUS_LOCATIONS
+  // 2a. CS Foundation Advisor
+  const isCsAdvisor =
+    /\b(cs advisor|computer science advisor|cs foundation advisor|advisor for cs)\b/i.test(rawQ) ||
+    /(مرشد علوم الحاسب|مرشد قسم علوم الحاسب|مرشد الحوسبة)/i.test(rawQ);
+  if (isCsAdvisor) {
+    const almiladi = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-almiladi')!;
+    const msgEn = `According to the Prince Mugrin University Official Campus & Faculty Directory (Building B, Room 210), the CS Foundation Advisor is **Dr. Abdurazzag Suliman Almiladi** (${almiladi.titleEn}, email: ${almiladi.email}). Please note he serves as the academic advisor for computer science foundation courses, not the department chair.`;
+    const msgAr = `وفقاً لدليل المرافق وأعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 210)، فإن مرشد مقررات علوم الحاسب هو **د. عبدالرزاق سليمان الميلادي** (${almiladi.titleAr}، البريد الجامعي: ${almiladi.email}). ونحيطكم علماً بأنه يتولى الإرشاد الأكاديمي لمقررات الأساسيات وليس رئيساً للقسم.`;
+    return {
+      status: 'found',
+      isListed: true,
+      matchType: 'role',
+      roleCategory: 'advisor',
+      matches: [
+        {
+          id: almiladi.id,
+          nameEn: almiladi.nameEn,
+          nameAr: almiladi.nameAr,
+          department: almiladi.department,
+          titleEn: almiladi.titleEn,
+          titleAr: almiladi.titleAr,
+          email: almiladi.email,
+          officeLocation: 'Building B, Room 210',
+          isOfficeVerified: true,
+          isIdentityVerified: true,
+          coursesTaught: almiladi.coursesTaught,
+          specialRoleEn: 'CS Foundation Advisor',
+          specialRoleAr: 'مرشد مقررات علوم الحاسب',
+        },
+      ],
+      sourceEn: 'Prince Mugrin University Official Campus & Faculty Directory (Building B, Room 210)',
+      sourceAr: 'دليل المرافق وأعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 210)',
+      messageEn: msgEn,
+      messageAr: msgAr,
+    };
+  }
+
+  // 2b. Cybersecurity Lab Coordinator
+  const isCyberLab =
+    /\b(cybersecurity lab|forensics lab|security lab coordinator)\b/i.test(rawQ) ||
+    /(معامل الأمن السيبراني|معمل الأمن السيبراني|مشرف معامل الأمن السيبراني|منسق معامل الأمن السيبراني)/i.test(rawQ);
+  if (isCyberLab) {
+    const elhayek = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-elhayek')!;
+    const msgEn = `According to the Prince Mugrin University Official Campus Directory (Building B, Room 216), the Cybersecurity Lab Coordinator is **Dr. Ahmad Elhayek** (${elhayek.titleEn}, email: ${elhayek.email}).`;
+    const msgAr = `وفقاً لدليل المرافق المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 216)، فإن منسق معامل الأمن السيبراني هو **د. أحمد الحايك** (${elhayek.titleAr}، البريد الجامعي: ${elhayek.email}).`;
+    return {
+      status: 'found',
+      isListed: true,
+      matchType: 'role',
+      roleCategory: 'lab_coordinator',
+      matches: [
+        {
+          id: elhayek.id,
+          nameEn: elhayek.nameEn,
+          nameAr: elhayek.nameAr,
+          department: elhayek.department,
+          titleEn: elhayek.titleEn,
+          titleAr: elhayek.titleAr,
+          email: elhayek.email,
+          officeLocation: 'Building B, Room 216',
+          isOfficeVerified: true,
+          isIdentityVerified: true,
+          coursesTaught: elhayek.coursesTaught,
+          specialRoleEn: 'Cybersecurity Lab Coordinator',
+          specialRoleAr: 'منسق معامل الأمن السيبراني',
+        },
+      ],
+      sourceEn: 'Prince Mugrin University Official Campus Directory (Building B, Room 216)',
+      sourceAr: 'دليل المرافق المعتمد بجامعة الأمير مقرن (مبنى B، مكتب 216)',
+      messageEn: msgEn,
+      messageAr: msgAr,
+    };
+  }
+
+  // 2c. AI & Advanced Computing Laboratories Specialist
+  const isAiLab =
+    /\b(ai lab|computing lab|robotics lab|deep learning lab)\b/i.test(rawQ) ||
+    /(معامل الذكاء|معمل الذكاء|مشرف معامل الذكاء|أخصائي معامل الذكاء|اخصائي معامل الذكاء)/i.test(rawQ);
+  if (isAiLab) {
+    const alsadeq = UPM_FACULTY_DIRECTORY.find((f) => f.id === 'fac-alsadeq')!;
+    const msgEn = `According to the Prince Mugrin University Official Campus Directory (Building B, Lab 104 & Lab 106), the AI & Advanced Computing Laboratories are supervised by **Eng. Feras Ghazi A Alsadeq** (${alsadeq.titleEn}, email: ${alsadeq.email}).`;
+    const msgAr = `وفقاً لدليل المرافق المعتمد بجامعة الأمير مقرن (مبنى B، معمل 104 ومعمل 106)، يتولى الإشراف على معامل الذكاء الاصطناعي والحوسبة المتقدمة **م. فراس غازي الصادق** (${alsadeq.titleAr}، البريد الجامعي: ${alsadeq.email}).`;
+    return {
+      status: 'found',
+      isListed: true,
+      matchType: 'role',
+      roleCategory: 'lab_coordinator',
+      matches: [
+        {
+          id: alsadeq.id,
+          nameEn: alsadeq.nameEn,
+          nameAr: alsadeq.nameAr,
+          department: alsadeq.department,
+          titleEn: alsadeq.titleEn,
+          titleAr: alsadeq.titleAr,
+          email: alsadeq.email,
+          officeLocation: 'Building B, Lab 104 & Lab 106',
+          isOfficeVerified: true,
+          isIdentityVerified: true,
+          coursesTaught: alsadeq.coursesTaught,
+          specialRoleEn: 'AI Laboratories Specialist',
+          specialRoleAr: 'أخصائي معامل الذكاء الاصطناعي',
+        },
+      ],
+      sourceEn: 'Prince Mugrin University Official Campus Directory (Building B, Lab 104/106)',
+      sourceAr: 'دليل المرافق المعتمد بجامعة الأمير مقرن (مبنى B، معمل 104/106)',
+      messageEn: msgEn,
+      messageAr: msgAr,
+    };
+  }
+
+  // 3. Inquiry by Course Code (Who teaches [Course]?)
+  const extractedCourse = options?.courseCode || (() => {
+    const normalized = rawQ.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d).toString());
+    const m = normalized.match(/\b([A-Za-z]{2,4})[- ]?([0-9]{3})\b/);
+    return m ? `${m[1].toUpperCase()} ${m[2]}` : null;
+  })();
+
+  const asksWhoTeaches =
+    /\b(who teaches|who is teaching|who gives|instructor|professor|faculty|teaches|taught by)\b/i.test(rawQ) ||
+    /(من يدرس|مين يدرس|من المدرس|مين المدرس|من الدكتور|مين الدكتور|مين يعطيها|من يعطيها|مدرس المادة|دكتور المادة|استاذ المادة|أستاذ المادة)/i.test(rawQ);
+
+  if (extractedCourse && (asksWhoTeaches || rawQ.toUpperCase().trim() === extractedCourse)) {
+    const courseFaculty = UPM_ALL_INSTRUCTORS.filter((f) =>
+      f.coursesTaught.some((c) => c.toUpperCase() === extractedCourse)
+    ).sort((a, b) => (b.isIdentityVerified ? 1 : 0) - (a.isIdentityVerified ? 1 : 0));
+
+    if (courseFaculty.length > 0) {
+      const formattedEn = courseFaculty
+        .map(
+          (f) =>
+            `- **${f.nameEn}** (${f.titleEn}, ${f.department}) | Email: ${f.email} | Office: UNVERIFIED in public directory (consult course syllabus on D2L)`
+        )
+        .join('\n');
+      const formattedAr = courseFaculty
+        .map(
+          (f) =>
+            `- **${f.nameAr}** (${f.titleAr}، قسم ${f.department}) | البريد الجامعي: ${f.email} | مقر المكتب: غير معتمد في الدليل العام (يرجى مراجعة توصيف المقرر عبر D2L)`
+        )
+        .join('\n');
+
+      return {
+        status: 'found',
+        isListed: true,
+        matchType: 'course',
+        matches: courseFaculty.map((f) => ({
+          id: f.id,
+          nameEn: f.nameEn,
+          nameAr: f.nameAr,
+          department: f.department,
+          titleEn: f.titleEn,
+          titleAr: f.titleAr,
+          email: f.email,
+          officeLocation: 'UNVERIFIED',
+          isOfficeVerified: false,
+          isIdentityVerified: !!f.isIdentityVerified,
+          officeHoursEn: f.officeHoursEn,
+          officeHoursAr: f.officeHoursAr,
+          coursesTaught: f.coursesTaught,
+        })),
+        sourceEn: 'Prince Mugrin University Official Faculty Directory',
+        sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
+        messageEn: `According to the Prince Mugrin University Official Faculty Directory, instructor(s) for **${extractedCourse}** are:\n${formattedEn}`,
+        messageAr: `وفقاً لدليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، فإن مدرسي مقرر **${extractedCourse}** هم:\n${formattedAr}`,
+      };
+    } else {
+      return {
+        status: 'not_found',
+        isListed: false,
+        matchType: 'course',
+        matches: [],
+        sourceEn: 'Prince Mugrin University Official Faculty Directory',
+        sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
+        messageEn: `No instructor information is currently assigned or listed for course **${extractedCourse}** in the Prince Mugrin University Official Faculty Directory. Please check the course syllabus on D2L or contact the department administration in Building B.`,
+        messageAr: `لا توجد معلومات مدرس معتمدة مسجلة حالياً لمقرر **${extractedCourse}** في دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن. يرجى مراجعة توصيف المقرر عبر D2L أو مراجعة إدارة القسم في مبنى B.`,
+      };
+    }
+  }
+
+  // 4. Inquiry by Department or Specialization (Faculty list in Department)
+  const isDeptInquiry =
+    /\b(professors?|faculty|instructors?|teachers?|doctors?|who teaches)\s+(in|of|for|at)\s+(the\s+)?(ai|artificial intelligence|software engineering|se|computer science|cs|cybersecurity|forensics?|cys|fc|mathematics?|math|physics?|phys|civil|ce|mechanical|me|electrical|ee|chemistry|chem|statistics|stat|business|business administration|bsa|law|legal|finance|accounting)\b/i.test(rawQ) ||
+    /(أعضاء هيئة التدريس|اعضاء هيئة التدريس|أساتذة|اساتذة|دكاترة|مدرسي|مدرسين|من يدرس)\s+(في\s+)?(قسم\s+)?(الذكاء الاصطناعي|الذكاء|هندسة البرمجيات|البرمجيات|علوم الحاسب|الحاسب|الأمن السيبراني|الامن السيبراني|الأدلة الجنائية|الرياضيات|الفيزياء|الكيمياء|الإحصاء|الهندسة الكهربائية|الهندسة المدنية|الهندسة الميكانيكية|إدارة الأعمال|ادارة الاعمال|القانون|المحاسبة|المالية)/i.test(rawQ);
+
+  if (isDeptInquiry) {
+    let targetDept = '';
+    let deptNameEn = '';
+    let deptNameAr = '';
+
+    if (/ai|artificial intelligence|ذكاء/i.test(rawQ)) {
+      targetDept = 'AI';
+      deptNameEn = 'Artificial Intelligence';
+      deptNameAr = 'الذكاء الاصطناعي';
+    } else if (/software|se\b|برمجيات/i.test(rawQ)) {
+      targetDept = 'SE';
+      deptNameEn = 'Software Engineering';
+      deptNameAr = 'هندسة البرمجيات';
+    } else if (/computer science|cs\b|علوم حاسب|علوم الحاسب|الحاسب/i.test(rawQ)) {
+      targetDept = 'CS';
+      deptNameEn = 'Computer Science';
+      deptNameAr = 'علوم الحاسب';
+    } else if (/cyber|forensic|fc\b|cys\b|أمن سيبراني|السيبراني|الأدلة الجنائية/i.test(rawQ)) {
+      targetDept = 'FC';
+      deptNameEn = 'Forensic Computing & Cyber Security';
+      deptNameAr = 'الأمن السيبراني والأدلة الجنائية';
+    } else if (/math|mathematics|رياضيات/i.test(rawQ)) {
+      targetDept = 'MATH';
+      deptNameEn = 'Mathematics';
+      deptNameAr = 'الرياضيات';
+    } else if (/physics|phys\b|فيزياء/i.test(rawQ)) {
+      targetDept = 'PHYS';
+      deptNameEn = 'Physics';
+      deptNameAr = 'الفيزياء';
+    } else if (/civil|ce\b|مدنية|المدنية/i.test(rawQ)) {
+      targetDept = 'CE';
+      deptNameEn = 'Civil Engineering';
+      deptNameAr = 'الهندسة المدنية';
+    } else if (/electrical|ee\b|كهربائية|الكهربائية/i.test(rawQ)) {
+      targetDept = 'EE';
+      deptNameEn = 'Electrical Engineering';
+      deptNameAr = 'الهندسة الكهربائية';
+    } else if (/mechanical|me\b|ميكانيكية|الميكانيكية/i.test(rawQ)) {
+      targetDept = 'ME';
+      deptNameEn = 'Mechanical Engineering';
+      deptNameAr = 'الهندسة الميكانيكية';
+    } else if (/chem|كيمياء/i.test(rawQ)) {
+      targetDept = 'CHEM';
+      deptNameEn = 'Chemistry';
+      deptNameAr = 'الكيمياء';
+    } else if (/stat|إحصاء|احصاء/i.test(rawQ)) {
+      targetDept = 'STAT';
+      deptNameEn = 'Statistics';
+      deptNameAr = 'الإحصاء';
+    } else if (/business|bsa\b|إدارة أعمال|ادارة اعمال/i.test(rawQ)) {
+      targetDept = 'BSA';
+      deptNameEn = 'Business Administration';
+      deptNameAr = 'إدارة الأعمال';
+    } else if (/law|legal|قانون/i.test(rawQ)) {
+      targetDept = 'LAW';
+      deptNameEn = 'Law';
+      deptNameAr = 'القانون';
+    }
+
+    if (targetDept) {
+      const deptFaculty = UPM_ALL_INSTRUCTORS.filter((f) => f.department === targetDept).sort(
+        (a, b) => (b.isIdentityVerified ? 1 : 0) - (a.isIdentityVerified ? 1 : 0)
+      );
+
+      if (deptFaculty.length > 0) {
+        const formattedEn = deptFaculty
+          .map(
+            (f) =>
+              `- **${f.nameEn}** (${f.titleEn}) | Email: ${f.email} | Courses: ${f.coursesTaught.join(', ')} | Office: UNVERIFIED`
+          )
+          .join('\n');
+        const formattedAr = deptFaculty
+          .map(
+            (f) =>
+              `- **${f.nameAr}** (${f.titleAr}) | البريد الجامعي: ${f.email} | المقررات: ${f.coursesTaught.join('، ')} | مقر المكتب: غير معتمد بالدليل العام`
+          )
+          .join('\n');
+
+        return {
+          status: 'found',
+          isListed: true,
+          matchType: 'department',
+          matches: deptFaculty.map((f) => ({
+            id: f.id,
+            nameEn: f.nameEn,
+            nameAr: f.nameAr,
+            department: f.department,
+            titleEn: f.titleEn,
+            titleAr: f.titleAr,
+            email: f.email,
+            officeLocation: 'UNVERIFIED',
+            isOfficeVerified: false,
+            isIdentityVerified: !!f.isIdentityVerified,
+            officeHoursEn: f.officeHoursEn,
+            officeHoursAr: f.officeHoursAr,
+            coursesTaught: f.coursesTaught,
+          })),
+          sourceEn: 'Prince Mugrin University Official Faculty Directory',
+          sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
+          messageEn: `According to the Prince Mugrin University Official Faculty Directory, faculty members in **${deptNameEn}** include:\n${formattedEn}\n\nNote: Individual office room numbers are unverified in the public directory; consult course syllabi on D2L or visit Building B.`,
+          messageAr: `وفقاً لدليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، فإن أعضاء هيئة التدريس في قسم **${deptNameAr}** هم:\n${formattedAr}\n\nملاحظة: أرقام المكاتب الخاصة غير معتمدة في الدليل العام؛ يرجى مراجعة توصيف المقرر عبر D2L أو إدارة القسم بمبنى B.`,
+        };
+      } else {
+        return {
+          status: 'not_found',
+          isListed: false,
+          matchType: 'department',
+          matches: [],
+          sourceEn: 'Prince Mugrin University Official Faculty Directory',
+          sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
+          messageEn: `No faculty members are currently listed or verified for the **${deptNameEn}** department in the available Prince Mugrin University Official Faculty Directory. Please consult the College Deanship in Building B (Room B-101).`,
+          messageAr: `لا يوجد أعضاء هيئة تدريس مسجلين أو معتمدين حالياً لقسم **${deptNameAr}** في دليل أعضاء هيئة التدريس المتاح بجامعة الأمير مقرن. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101).`,
+        };
+      }
+    }
+  }
+
+  // 5. Inquiry by Professor Name (Arabic and English)
+  const cleanQ = rawQ
+    .toLowerCase()
+    .replace(/\b(who is|where is|office of|office hours of|email of|contact|reach|tell me about|information about|dr|doctor|prof|professor|eng|mr|ms|office|room|building|location)\b/gi, ' ')
+    .replace(/(أين|اين|مكتب|مقر|الدكتور|دكتور|الأستاذ|الاستاذ|المهندس|مهندس|أستاذة|استاذة|وين|مكان|مين|من|إيميل|ايميل|ساعات|أوقات|معلومات عن|عن)\s+/g, ' ')
+    .replace(/[؟?.,!]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (cleanQ.length >= 2) {
+    const scoredMatches: { faculty: UpmFacultyMember; score: number }[] = [];
+
+    for (const f of UPM_ALL_INSTRUCTORS) {
+      let score = 0;
+      const nameEn = f.nameEn.toLowerCase();
+      const nameAr = f.nameAr.toLowerCase();
+
+      // Cleaned names without prefixes
+      const cleanEn = nameEn.replace(/^(dr|eng|mr|ms|prof)\.?\s+/i, '').trim();
+      const cleanAr = nameAr.replace(/^(د|م|أ|أستاذ|دكتور)\.?\s+/i, '').trim();
+
+      // Exact matches
+      if (cleanQ === cleanEn || cleanQ === cleanAr || cleanQ === nameEn || cleanQ === nameAr) {
+        score += 100;
+      } else if (cleanEn.includes(cleanQ) || cleanQ.includes(cleanEn)) {
+        score += 85;
+      } else if (cleanAr.includes(cleanQ) || cleanQ.includes(cleanAr)) {
+        score += 85;
+      } else {
+        // Token and surname matching
+        const enTokens = cleanEn.split(/\s+/).filter((t) => t.length >= 3);
+        for (const token of enTokens) {
+          if (new RegExp(`\\b${token}\\b`, 'i').test(cleanQ) || cleanQ.includes(token)) {
+            score += token.length >= 5 ? 65 : 45;
+          }
+        }
+
+        const arTokens = cleanAr.split(/\s+/).filter((t) => t.length >= 3);
+        for (const token of arTokens) {
+          if (cleanQ.includes(token)) {
+            score += token.length >= 4 ? 65 : 45;
+          }
+        }
+      }
+
+      if (score > 0) {
+        if (f.isIdentityVerified) score += 10;
+        scoredMatches.push({ faculty: f, score });
+      }
+    }
+
+    if (scoredMatches.length > 0) {
+      scoredMatches.sort((a, b) => b.score - a.score);
+      const topScore = scoredMatches[0].score;
+      if (topScore >= 40) {
+        const topMatches = scoredMatches
+          .filter((m) => m.score >= topScore - 20)
+          .slice(0, 3)
+          .map((m) => m.faculty);
+
+        const primary = topMatches[0];
+        const isVerifiedOffice = primary.isOfficeVerified && primary.officeLocation !== 'UNVERIFIED';
+
+        const coursesStrEn = primary.coursesTaught.length > 0 ? primary.coursesTaught.join(', ') : 'None listed';
+        const coursesStrAr = primary.coursesTaught.length > 0 ? primary.coursesTaught.join('، ') : 'لا توجد مقررات مدرجة';
+
+        const officeNoteEn = isVerifiedOffice
+          ? `Office: ${primary.officeLocation} | Hours: ${primary.officeHoursEn}`
+          : `Office: UNVERIFIED in public directory (consult course syllabus on D2L or visit Department in Building B)`;
+        const officeNoteAr = isVerifiedOffice
+          ? `مقر المكتب: ${primary.officeLocation} | الساعات المكتبية: ${primary.officeHoursAr}`
+          : `مقر المكتب: غير معتمد في الدليل العام (يرجى مراجعة توصيف المقرر عبر D2L أو مراجعة إدارة القسم بمبنى B)`;
+
+        const msgEn = `According to the Prince Mugrin University Official Faculty Directory:\n- **Name:** ${primary.nameEn} (${primary.nameAr})\n- **Department:** ${primary.department}\n- **Title / Role:** ${primary.titleEn}\n- **Official Email:** ${primary.email}\n- **Courses Taught:** ${coursesStrEn}\n- **${officeNoteEn}**`;
+        const msgAr = `وفقاً لدليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن:\n- **الاسم:** ${primary.nameAr} (${primary.nameEn})\n- **القسم:** ${primary.department}\n- **الرتبة / الدور الأكاديمي:** ${primary.titleAr}\n- **البريد الجامعي:** ${primary.email}\n- **المقررات:** ${coursesStrAr}\n- **${officeNoteAr}**`;
+
+        return {
+          status: 'found',
+          isListed: true,
+          matchType: 'person',
+          matches: topMatches.map((f) => ({
+            id: f.id,
+            nameEn: f.nameEn,
+            nameAr: f.nameAr,
+            department: f.department,
+            titleEn: f.titleEn,
+            titleAr: f.titleAr,
+            email: f.email,
+            officeLocation: f.isOfficeVerified ? f.officeLocation : 'UNVERIFIED',
+            isOfficeVerified: !!f.isOfficeVerified,
+            isIdentityVerified: !!f.isIdentityVerified,
+            officeHoursEn: f.officeHoursEn,
+            officeHoursAr: f.officeHoursAr,
+            coursesTaught: f.coursesTaught,
+          })),
+          sourceEn: 'Prince Mugrin University Official Faculty Directory',
+          sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
+          messageEn: msgEn,
+          messageAr: msgAr,
+        };
+      }
+    }
+  }
+
+  // 6. Unlisted / Not Found Person
+  const nameMatch = rawQ.match(/(?:dr\.?|doctor|prof\.?|professor|eng\.?|mr\.?|ms\.?|دكتور|دكتورة|د\.|أستاذ|استاذ|المهندس|مهندس|م\.)\s+([a-zA-Z\u0600-\u06FF\s]+)/i);
+  const queriedTarget = (nameMatch ? nameMatch[1] : (cleanQ || rawQ)).replace(/[؟?.,!]/g, '').trim();
+
+  return {
+    status: 'not_found',
+    isListed: false,
+    matchType: 'person',
+    matches: [],
+    sourceEn: 'Prince Mugrin University Official Faculty Directory',
+    sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
+    messageEn: `No faculty record was found for **${queriedTarget}** in the Prince Mugrin University Official Faculty Directory. The information could not be verified from available university records. Under university policy, unverified faculty details cannot be provided. Please consult the College Deanship in Building B (Room B-101) or check official university channels (sis.upm.edu.sa).`,
+    messageAr: `لم يتم العثور على سجل للأستاذ **${queriedTarget}** في دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، ولا يمكن التحقق من هذه المعلومات من السجلات الجامعية المتاحة. وفقاً للوائح الجامعة، لا يمكن تقديم بيانات غير مسجلة. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101) أو الرجوع للبوابة الأكاديمية (sis.upm.edu.sa).`,
+  };
+}
+

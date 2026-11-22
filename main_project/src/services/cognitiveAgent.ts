@@ -16,6 +16,7 @@ import {
   type DegreeAuditResult,
   type HypotheticalCourseGrade,
 } from './academicCalculator';
+import { UPM_ALL_INSTRUCTORS } from '../data/upmOfficialData';
 import type { VoiceActionResult } from '../types/voiceAgent';
 import type { VoiceAgentAppContext } from './voiceAgentEngine';
 import type { UpmFacultyMember, UpmCampusLocation } from '../types/universityServices';
@@ -1041,24 +1042,29 @@ export class CognitiveAgent {
     context: VoiceAgentAppContext,
     isArabic: boolean
   ): VoiceActionResult {
-    // 0a. Check Department Chair & Academic Leadership Inquiries
-    if (academicRagKnowledge.isDepartmentChairInquiry(raw)) {
-      const studentMajor = context.currentUser?.department || this.memory.activeMajor || 'AI';
-      const chairInfo = academicRagKnowledge.searchDepartmentChair(raw, studentMajor);
+    const studentMajor = context.currentUser?.department || this.memory.activeMajor || 'AI';
+    const targetCode = courseCode || this.memory.activeCourseCode;
+    const grounded = academicRagKnowledge.searchFacultyGrounded(raw, {
+      department: context.currentUser?.department,
+      courseCode: targetCode,
+      studentMajor,
+    });
 
-      if (chairInfo.isSupported) {
-        if (chairInfo.chairNameEn) {
-          this.memory.activeProfessorName = chairInfo.chairNameEn;
+    // 0a. Handle Department Chair & Leadership Roles
+    if (grounded.matchType === 'role' && grounded.roleCategory === 'chair') {
+      if (grounded.status === 'found') {
+        if (grounded.chairNameEn) {
+          this.memory.activeProfessorName = grounded.chairNameEn;
         }
         return {
           success: true,
           intent: 'lookup_faculty',
           provenance: 'verified_sis',
           assistanceLevel: 'INTEGRATION',
-          messageEn: chairInfo.messageEn,
-          messageAr: chairInfo.messageAr,
-          actionExecuted: `Department Chair: ${chairInfo.chairNameEn} (${chairInfo.departmentCode})`,
-          actionBadge: { label: chairInfo.chairNameEn?.split(' ').slice(-1)[0] || 'Chair', icon: 'check' },
+          messageEn: grounded.messageEn,
+          messageAr: grounded.messageAr,
+          actionExecuted: `Department Chair: ${grounded.chairNameEn} (${grounded.departmentCode})`,
+          actionBadge: { label: grounded.chairNameEn?.split(' ').slice(-1)[0] || 'Chair', icon: 'check' },
           suggestedPrompts: isArabic
             ? [`صيغ لي إيميل له`, `أين يقع مكتبه؟`, `متى ساعاته المكتبية؟`]
             : [`Draft an email to him`, `Where is his office?`, `When are his office hours?`],
@@ -1069,44 +1075,127 @@ export class CognitiveAgent {
           intent: 'lookup_faculty',
           provenance: 'verified_sis',
           assistanceLevel: 'INTEGRATION',
-          messageEn: chairInfo.messageEn,
-          messageAr: chairInfo.messageAr,
+          messageEn: grounded.messageEn,
+          messageAr: grounded.messageAr,
           actionExecuted: 'Department Chair: Unverified in University Records',
           actionBadge: { label: isArabic ? 'غير مدرج بالسجلات' : 'Unverified in Records', icon: 'info' },
           suggestedPrompts: isArabic
-            ? [`أين تقع عمادة الكلية؟`, `من هو رئيس قسم هندسة البرمجيات؟`, `من هو رئيس قسم الذكاء الاصطناعي؟`]
+            ? [`أين تقع عمادة الكلية؟`, `من هو رئيس قسم هندسة البرمجيات؟`, `من هو المشرف الأكاديمي لقسم الذكاء الاصطناعي؟`]
             : [`Where is the deanship?`, `Who is SE department chair?`, `Who is AI department lead?`],
         };
       }
     }
 
-    const targetCode = courseCode || this.memory.activeCourseCode;
-    const faculty =
-      facultyParam ||
-      this.resolveProfessor(raw, targetCode);
+    // 0b. Handle Campus Roles (Advisors, Lab Coordinators, Specialists)
+    if (grounded.matchType === 'role' && (grounded.roleCategory === 'advisor' || grounded.roleCategory === 'lab_coordinator')) {
+      const first = grounded.matches[0];
+      if (first) {
+        this.memory.activeProfessorName = first.nameEn;
+      }
+      return {
+        success: true,
+        intent: 'lookup_faculty',
+        provenance: 'verified_sis',
+        assistanceLevel: 'INTEGRATION',
+        messageEn: grounded.messageEn,
+        messageAr: grounded.messageAr,
+        actionExecuted: first?.specialRoleEn || 'Campus Role',
+        actionBadge: { label: isArabic ? 'دور معتمد' : 'Verified Role', icon: 'check' },
+        suggestedPrompts: isArabic
+          ? [`صيغ لي إيميل له`, `أين يقع مكتبه؟`]
+          : [`Draft an email to him`, `Where is his office?`],
+      };
+    }
 
-    // 0. Handle Unlisted / Unknown Faculty
-    if (!faculty) {
-      const nameMatch = raw.match(/(?:dr\.?|doctor|prof\.?|professor|دكتور|دكتورة|أستاذ|استاذ|المهندس|مهندس)\s+([a-zA-Z\u0600-\u06FF\s]+)/i);
-      const queriedName = nameMatch ? nameMatch[1].trim() : raw.trim();
-
-      if (courseCode) {
+    // 0c. Handle Course Faculty Inquiry
+    if (grounded.matchType === 'course') {
+      if (grounded.status === 'found') {
+        const top = grounded.matches[0];
+        if (top) this.memory.activeProfessorName = top.nameEn;
+        return {
+          success: true,
+          intent: 'lookup_faculty',
+          provenance: 'verified_sis',
+          assistanceLevel: 'INTEGRATION',
+          messageEn: grounded.messageEn,
+          messageAr: grounded.messageAr,
+          actionExecuted: `Instructors for ${targetCode || 'Course'}`,
+          actionBadge: { label: isArabic ? 'مدرس المادة' : 'Course Faculty', icon: 'info' },
+          suggestedPrompts: isArabic
+            ? [`صيغ لي إيميل رسمي له`, `متى ساعاته المكتبية؟`]
+            : [`Draft an email to him`, `When are his office hours?`],
+        };
+      } else {
         return {
           success: false,
           intent: 'lookup_faculty',
-          messageEn: `No instructor information is currently assigned or available for **${courseCode}** in the public university schedule. Please check the department office or course syllabus on D2L.`,
-          messageAr: `لا توجد معلومات مدرس معتمدة مسجلة حالياً لمقرر **${courseCode}** في الجدول الدراسي العام. يرجى مراجعة إدارة القسم أو منصة D2L.`,
-          actionExecuted: `Faculty not found for ${courseCode}`,
+          provenance: 'verified_sis',
+          assistanceLevel: 'INTEGRATION',
+          messageEn: grounded.messageEn,
+          messageAr: grounded.messageAr,
+          actionExecuted: `Faculty not found for ${targetCode || 'course'}`,
           actionBadge: { label: isArabic ? 'مدرس غير مسجل' : 'Unassigned Instructor', icon: 'info' },
         };
       }
+    }
 
+    // 0d. Handle Department Faculty List Inquiry
+    if (grounded.matchType === 'department') {
+      if (grounded.status === 'found') {
+        return {
+          success: true,
+          intent: 'lookup_faculty',
+          provenance: 'verified_sis',
+          assistanceLevel: 'INTEGRATION',
+          messageEn: grounded.messageEn,
+          messageAr: grounded.messageAr,
+          actionExecuted: 'Department Faculty Lookup',
+          actionBadge: { label: isArabic ? 'أعضاء القسم' : 'Dept Faculty', icon: 'info' },
+        };
+      } else {
+        return {
+          success: false,
+          intent: 'lookup_faculty',
+          provenance: 'verified_sis',
+          assistanceLevel: 'INTEGRATION',
+          messageEn: grounded.messageEn,
+          messageAr: grounded.messageAr,
+          actionExecuted: 'Department Faculty: Unlisted',
+          actionBadge: { label: isArabic ? 'غير مسجل' : 'Not Listed', icon: 'info' },
+        };
+      }
+    }
+
+    // 0e. Person Inquiry: Handle Not Found / Unlisted
+    if (grounded.status === 'not_found' && !facultyParam) {
       return {
         success: false,
         intent: 'lookup_faculty',
-        messageEn: `No faculty record was found for **${queriedName}** in the Prince Mugrin University faculty directory. Please verify the professor's name or contact your academic department administration in Building B.`,
-        messageAr: `لم يتم العثور على سجل للأستاذ **${queriedName}** في دليل أعضاء هيئة التدريس بجامعة الأمير مقرن. يرجى التحقق من صحة الاسم أو مراجعة سكرتارية القسم في مبنى B.`,
-        actionExecuted: `Faculty not found: ${queriedName}`,
+        provenance: 'verified_sis',
+        assistanceLevel: 'INTEGRATION',
+        messageEn: grounded.messageEn,
+        messageAr: grounded.messageAr,
+        actionExecuted: 'Faculty not found',
+        actionBadge: { label: isArabic ? 'غير مسجل بالدليل' : 'Not Listed', icon: 'info' },
+      };
+    }
+
+    const faculty =
+      facultyParam ||
+      (grounded.status === 'found' && grounded.matches.length > 0
+        ? UPM_ALL_INSTRUCTORS.find((f) => f.id === grounded.matches[0].id || f.nameEn.toLowerCase() === grounded.matches[0].nameEn.toLowerCase())
+        : undefined) ||
+      this.resolveProfessor(raw, targetCode);
+
+    if (!faculty) {
+      return {
+        success: false,
+        intent: 'lookup_faculty',
+        provenance: 'verified_sis',
+        assistanceLevel: 'INTEGRATION',
+        messageEn: grounded.messageEn,
+        messageAr: grounded.messageAr,
+        actionExecuted: 'Faculty not found',
         actionBadge: { label: isArabic ? 'غير مسجل بالدليل' : 'Not Listed', icon: 'info' },
       };
     }
@@ -2110,11 +2199,7 @@ export class CognitiveAgent {
   }
 
   private isFacultyInquiry(text: string): boolean {
-    return (
-      academicRagKnowledge.isDepartmentChairInquiry(text) ||
-      /\b(dr|doctor|professor|instructor|office|office hours|who teaches|who is teaching|who gives|reach him|email him|contact him|chair|department chair|head of department|head of the department|academic lead|department lead|dept chair)\b/i.test(text) ||
-      /(دكتور|أستاذ|استاذ|دكتورة|مدرس|مكتب|ساعات مكتبية|من يدرس|مين يدرس|من المدرس|مين المدرس|من الدكتور|مين الدكتور|مين يعطيها|من يعطيها|مكتبه|ساعاته|إيميله|ايميله|رئيس قسم|رئيس القسم|رؤساء الأقسام|رئاسة القسم|مشرف أكاديمي|مشرف اكاديمي|المشرف الأكاديمي|المشرف الاكاديمي)/i.test(text)
-    );
+    return academicRagKnowledge.isFacultyInquiry(text);
   }
 
   private isPlanRelationshipInquiry(text: string): boolean {

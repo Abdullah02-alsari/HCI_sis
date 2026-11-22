@@ -81,7 +81,13 @@ YOUR CORE RESPONSIBILITIES:
    - Call "calculate_what_if_gpa" for hypothetical grade projections.
    - Call "calculate_target_gpa" for target GPA analyses.
    - Call "audit_degree_progress" for remaining hours, level progress, and degree bottlenecks.
-5. NEVER fabricate faculty office locations: All private faculty office rooms are UNVERIFIED in the public directory until official floor plans are released. Direct students to instructor email and D2L.
+5. Ground All Faculty & Staff Inquiries in Official University Directory:
+   - For ANY inquiry about faculty members, professors, course instructors, advisors, department chairs, or academic leads (in Arabic or English, by name, department, course, role, email, or office), you must ALWAYS call "lookup_faculty".
+   - You must ALWAYS cite the trusted official source: "Prince Mugrin University Official Faculty Directory" (or in Arabic: "دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن").
+   - You may ONLY state details (name, department, title, email, courses) explicitly returned by "lookup_faculty".
+   - Preserve distinctions between roles: Never call an advisor or academic lead a department chair. If a record indicates an advisor, lecturer, or coordinator, present their exact role.
+   - Office Room Verification: All private faculty office rooms in the public directory are UNVERIFIED. State clearly that the specific office room number is unverified and direct the student to the course syllabus on D2L or the instructor's university email. NEVER invent an office room number or building.
+   - Unlisted Faculty & 'Not Found' Results: If "lookup_faculty" returns "not_found" or "unverified", you MUST state clearly that the person or information could not be verified from available university records, and refer the student to the College Deanship in Building B. Under NO circumstances may you replace a "not found" result with general knowledge, guess a name, or hallucinate an instructor, email, office, or role.
 6. Safe Tool Staging: Registering or dropping courses requires explicit confirmation. Call "check_course_fit" to validate prerequisites, timetable conflicts, and credit limits, and "propose_add_course" to stage.
 7. Out-of-Scope Requests: Politely decline non-academic inquiries (such as campus parking, food cafeteria, personal tasks) using "refuse_out_of_scope".
 8. Incomplete Inquiries: If the student says "احسبلي" or "سجل لي" without enough information, call "ask_clarification".
@@ -174,11 +180,14 @@ export const ZAID_TOOL_DECLARATIONS = [
   },
   {
     name: 'lookup_faculty',
-    description: 'Looks up faculty instructor information (name, department, email, unverified office status) or department chairs and academic leads.',
+    description: 'Looks up official faculty and instructor information from the Prince Mugrin University Faculty Directory by professor name, course code taught, department, or leadership/advisory role.',
     parameters: {
       type: 'object',
       properties: {
-        nameOrCourse: { type: 'string', description: 'Professor name, course code taught, or department name/chair inquiry (e.g. "Software Engineering", "AI", "Dr. Karim Barsim", "department chair")' },
+        nameOrCourse: {
+          type: 'string',
+          description: 'Professor name, course code (e.g. AI 418, SWE 301), department (e.g. AI, Software Engineering, Mathematics), or role/chair inquiry (e.g. "department chair", "CS advisor", "academic lead")',
+        },
       },
       required: ['nameOrCourse'],
     },
@@ -1009,6 +1018,11 @@ export function createDefaultToolExecutor(
         const rag = getRag();
         const studentMajor = context?.department || 'AI';
 
+        if (rag?.searchFacultyGrounded) {
+          const groundedResult = rag.searchFacultyGrounded(query, { studentMajor });
+          return groundedResult;
+        }
+
         const isChairQuery = /chair|head of department|lead|رئيس قسم|رئيس القسم|رؤساء الأقسام|رئاسة القسم|مشرف أكاديمي|مشرف اكاديمي|المشرف الأكاديمي|المشرف الاكاديمي/i.test(query) ||
           /chair|head of department|lead|رئيس قسم|رئيس القسم|رؤساء الأقسام|رئاسة القسم|مشرف أكاديمي|مشرف اكاديمي|المشرف الأكاديمي|المشرف الاكاديمي/i.test(args.nameOrCourse || '');
 
@@ -1056,10 +1070,21 @@ export function createDefaultToolExecutor(
               messageAr: 'معلومات رئيس القسم لهذا التخصص غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن. يرجى مراجعة عمادة الكلية في مبنى B.',
             };
           }
-          return { status: 'not_found', query };
+          return {
+            status: 'not_found',
+            isListed: false,
+            query,
+            sourceEn: 'Prince Mugrin University Official Faculty Directory',
+            sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
+            messageEn: `No faculty record was found for "${query}" in the Prince Mugrin University Official Faculty Directory. The information could not be verified from available university records. Under university policy, unverified faculty details cannot be provided. Please consult the College Deanship in Building B (Room B-101) or check official university channels (sis.upm.edu.sa).`,
+            messageAr: `لم يتم العثور على سجل للأستاذ "${query}" في دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، ولا يمكن التحقق من هذه المعلومات من السجلات الجامعية المتاحة. وفقاً للوائح الجامعة، لا يمكن تقديم بيانات غير مسجلة. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101) أو الرجوع للبوابة الأكاديمية (sis.upm.edu.sa).`,
+          };
         }
         return {
           status: 'found',
+          isListed: true,
+          sourceEn: 'Prince Mugrin University Official Faculty Directory',
+          sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
           matches: profs.map((p: any) => ({
             name: p.nameEn || p.name,
             nameEn: p.nameEn || p.name,
@@ -1071,7 +1096,7 @@ export function createDefaultToolExecutor(
             isIdentityVerified: p.isIdentityVerified,
             isOfficeVerified: false,
             officeLocation: 'UNVERIFIED',
-            officeNotice: 'Private faculty office room is unverified. Consult instructor via university email.',
+            officeNotice: 'Private faculty office room is unverified in public directory. Consult instructor via university email.',
             source: 'Prince Mugrin University Official Faculty Directory',
           })),
         };

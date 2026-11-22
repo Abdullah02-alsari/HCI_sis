@@ -24,6 +24,8 @@ const {
   UPM_FACULTY_DIRECTORY,
   isDepartmentChairInquiry,
   searchDepartmentChair,
+  searchFacultyGrounded,
+  isFacultyInquiry,
 } = await loadTypeScript('../src/data/upmOfficialData.ts');
 const {
   ZAID_TOOL_DECLARATIONS,
@@ -35,17 +37,11 @@ const {
 const testRagKnowledge = {
   isDepartmentChairInquiry,
   searchDepartmentChair,
+  isFacultyInquiry,
+  searchFacultyGrounded,
   searchFaculty: (query) => {
-    if (isDepartmentChairInquiry(query)) {
-      if (/ai|artificial intelligence|ذكاء/i.test(query)) {
-        return UPM_FACULTY_DIRECTORY.filter((f) => f.id === 'fac-soufan');
-      }
-      if (/software|se|برمجيات/i.test(query)) {
-        return UPM_FACULTY_DIRECTORY.filter((f) => f.id === 'fac-barsim');
-      }
-      return [];
-    }
-    return [];
+    const res = searchFacultyGrounded(query);
+    return res.status === 'found' ? res.matches : [];
   },
 };
 
@@ -387,6 +383,53 @@ test('Default Tool Executor: Deterministically executes tools with safety gating
   assert.equal(eeChairResult.status, 'unverified');
   assert.equal(eeChairResult.isSupported, false);
   assert.ok(eeChairResult.messageEn.includes('not listed or verified'));
+
+  // 6. Lookup Faculty by Professor Name (Dr. Rami Jomaa)
+  const profResult = await executor('lookup_faculty', {
+    nameOrCourse: 'Dr. Rami Jomaa',
+  });
+  assert.equal(profResult.status, 'found');
+  assert.equal(profResult.isListed, true);
+  assert.equal(profResult.matches[0].nameEn, 'Dr. Rami Mohammed Jomaa');
+  assert.equal(profResult.matches[0].email, 'r.jomaa@upm.edu.sa');
+  assert.equal(profResult.matches[0].officeLocation, 'UNVERIFIED');
+  assert.ok(profResult.sourceEn.includes('Prince Mugrin University Official Faculty Directory'));
+
+  // 7. Lookup Faculty by Course Code (Who teaches AI 418?)
+  const courseFacultyResult = await executor('lookup_faculty', {
+    nameOrCourse: 'Who teaches AI 418?',
+  });
+  assert.equal(courseFacultyResult.status, 'found');
+  assert.equal(courseFacultyResult.matchType, 'course');
+  assert.ok(courseFacultyResult.matches.length >= 3);
+  assert.ok(courseFacultyResult.matches.some((m) => m.nameEn === 'Dr. Othman Soufan'));
+
+  // 8. Lookup Faculty by Department (Faculty in AI)
+  const deptFacultyResult = await executor('lookup_faculty', {
+    nameOrCourse: 'Who are the professors in AI department?',
+  });
+  assert.equal(deptFacultyResult.status, 'found');
+  assert.equal(deptFacultyResult.matchType, 'department');
+  assert.ok(deptFacultyResult.matches.some((m) => m.nameEn === 'Dr. Syed Saqib Bukhari'));
+
+  // 9. Lookup Faculty by Role (CS Foundation Advisor - Preserves distinction from Chair)
+  const advisorResult = await executor('lookup_faculty', {
+    nameOrCourse: 'Who is the CS foundation advisor?',
+  });
+  assert.equal(advisorResult.status, 'found');
+  assert.equal(advisorResult.roleCategory, 'advisor');
+  assert.equal(advisorResult.matches[0].nameEn, 'Dr. Abdurazzag Suliman Almiladi');
+  assert.ok(advisorResult.messageEn.includes('not the department chair'));
+
+  // 10. Lookup Faculty Safety: Unlisted professor (Dr. John Doe - Zero Hallucination)
+  const unlistedResult = await executor('lookup_faculty', {
+    nameOrCourse: 'Who is Dr. John Doe?',
+  });
+  assert.equal(unlistedResult.status, 'not_found');
+  assert.equal(unlistedResult.isListed, false);
+  assert.equal(unlistedResult.matches.length, 0);
+  assert.ok(unlistedResult.messageEn.includes('No faculty record was found'));
+  assert.ok(unlistedResult.messageEn.includes('Prince Mugrin University Official Faculty Directory'));
 });
 
 // ---------------------------------------------------------------------------

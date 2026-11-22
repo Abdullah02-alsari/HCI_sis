@@ -36,6 +36,8 @@ const {
 const {
   searchDepartmentChair,
   isDepartmentChairInquiry,
+  searchFacultyGrounded,
+  isFacultyInquiry,
 } = await loadTypeScript('../src/data/upmOfficialData.ts');
 
 test('university departments structure dynamically discovers all academic disciplines', () => {
@@ -855,6 +857,170 @@ test('Department Chair Grounding & Safety: Resolves SE and AI chairs with source
   assert.equal(fcChair.isSupported, false, 'FC faculty must not be claimed as chair without explicit documentation');
   assert.equal(fcChair.chairNameEn, undefined);
 });
+
+// ---------------------------------------------------------------------------
+// OFFICIAL UNIVERSITY FACULTY DIRECTORY GROUNDING & SAFETY SUITE
+// ---------------------------------------------------------------------------
+
+test('Faculty Grounding: Resolves professors by Arabic and English names with directory attribution', () => {
+  // Case A: Arabic inquiry for Dr. Rami Jomaa
+  assert.equal(isFacultyInquiry('من هو د. رامي جمعة؟'), true);
+  const jomaaAr = searchFacultyGrounded('من هو د. رامي جمعة؟');
+  assert.equal(jomaaAr.status, 'found');
+  assert.equal(jomaaAr.isListed, true);
+  assert.equal(jomaaAr.matches[0].nameEn, 'Dr. Rami Mohammed Jomaa');
+  assert.equal(jomaaAr.matches[0].nameAr, 'د. رامي محمد جمعة');
+  assert.equal(jomaaAr.matches[0].email, 'r.jomaa@upm.edu.sa');
+  assert.equal(jomaaAr.matches[0].department, 'AI');
+  assert.ok(jomaaAr.sourceAr.includes('دليل أعضاء هيئة التدريس المعتمد'));
+
+  // Case B: English inquiry for Dr. Syed Saqib Bukhari
+  assert.equal(isFacultyInquiry('Who is Dr. Syed Saqib Bukhari?'), true);
+  const bukhariEn = searchFacultyGrounded('Who is Dr. Syed Saqib Bukhari?');
+  assert.equal(bukhariEn.status, 'found');
+  assert.equal(bukhariEn.matches[0].nameEn, 'Dr. Syed Saqib Bukhari');
+  assert.equal(bukhariEn.matches[0].email, 's.bukhari@upm.edu.sa');
+  assert.ok(bukhariEn.matches[0].coursesTaught.includes('AI 361'));
+  assert.ok(bukhariEn.sourceEn.includes('Prince Mugrin University Official Faculty Directory'));
+
+  // Case C: Arabic inquiry for Math professor Dr. Tareq Al-Ghamdi
+  const ghamdiAr = searchFacultyGrounded('معلومات عن دكتور طارق الغامدي');
+  assert.equal(ghamdiAr.status, 'found');
+  assert.equal(ghamdiAr.matches[0].department, 'MATH');
+  assert.equal(ghamdiAr.matches[0].email, 't.ghamdi@upm.edu.sa');
+
+  // Case D: Catalog instructor Dr. Tariq Al-Najjar (CE)
+  const najjar = searchFacultyGrounded('Where is Dr. Tariq Al-Najjar?');
+  assert.equal(najjar.status, 'found');
+  assert.equal(najjar.matches[0].nameEn, 'Dr Tariq Al-Najjar');
+  assert.equal(najjar.matches[0].department, 'CE');
+  assert.equal(najjar.matches[0].isOfficeVerified, false);
+});
+
+test('Course Instructor Grounding: Returns all linked instructors for courses from directory', () => {
+  // Case A: AI 418 (taught by Dr. Soufan, Dr. Jomaa, Eng. Alsadeq, Dr. Hassan)
+  assert.equal(isFacultyInquiry('Who teaches AI 418?'), true);
+  const ai418Instructors = searchFacultyGrounded('Who teaches AI 418?');
+  assert.equal(ai418Instructors.status, 'found');
+  assert.equal(ai418Instructors.matchType, 'course');
+  assert.ok(ai418Instructors.matches.length >= 3, 'Must list multiple instructors for AI 418');
+  const instructorNames = ai418Instructors.matches.map((m) => m.nameEn);
+  assert.ok(instructorNames.includes('Dr. Othman Soufan'));
+  assert.ok(instructorNames.includes('Dr. Rami Mohammed Jomaa'));
+  assert.ok(instructorNames.includes('Eng. Feras Ghazi A Alsadeq'));
+
+  // Case B: Arabic inquiry for SWE 301 (taught by Dr. Karim Said Barsim)
+  assert.equal(isFacultyInquiry('من يدرس مادة SWE 301؟'), true);
+  const swe301Instructors = searchFacultyGrounded('من يدرس مادة SWE 301؟');
+  assert.equal(swe301Instructors.status, 'found');
+  assert.equal(swe301Instructors.matches[0].nameEn, 'Dr. Karim Said Barsim');
+  assert.equal(swe301Instructors.matches[0].email, 'k.barsim@upm.edu.sa');
+
+  // Case C: Unlisted or non-existent course instructor inquiry
+  const unassignedCourse = searchFacultyGrounded('Who teaches HIST 999?');
+  assert.equal(unassignedCourse.status, 'not_found');
+  assert.equal(unassignedCourse.isListed, false);
+  assert.equal(unassignedCourse.matches.length, 0);
+  assert.ok(unassignedCourse.messageEn.includes('No instructor information is currently assigned'));
+  assert.ok(unassignedCourse.messageAr.includes('لا توجد معلومات مدرس معتمدة مسجلة'));
+});
+
+test('Department Faculty Directory: Lists verified faculty by department and rejects unlisted departments', () => {
+  // Case A: AI Department faculty list
+  const aiDept = searchFacultyGrounded('Who are the professors in the AI department?');
+  assert.equal(aiDept.status, 'found');
+  assert.equal(aiDept.matchType, 'department');
+  assert.ok(aiDept.matches.length >= 4);
+  assert.ok(aiDept.matches.some((f) => f.nameEn === 'Dr. Othman Soufan'));
+  assert.ok(aiDept.matches.some((f) => f.nameEn === 'Dr. Rami Mohammed Jomaa'));
+  assert.ok(aiDept.matches.some((f) => f.nameEn === 'Dr. Syed Saqib Bukhari'));
+
+  // Case B: Arabic inquiry for Software Engineering faculty
+  const seDept = searchFacultyGrounded('من هم أعضاء هيئة التدريس في قسم هندسة البرمجيات؟');
+  assert.equal(seDept.status, 'found');
+  assert.ok(seDept.matches.some((f) => f.nameEn === 'Dr. Karim Said Barsim'));
+
+  // Case C: Electrical Engineering faculty list (found catalog instructors)
+  const eeDept = searchFacultyGrounded('Who are the professors in Electrical Engineering?');
+  assert.equal(eeDept.status, 'found');
+  assert.equal(eeDept.matchType, 'department');
+  assert.ok(eeDept.matches.some((f) => f.nameEn === 'Dr Walid Al-Husseini'));
+
+  // Case D: Business Administration (department with no faculty in directory)
+  const bsaDept = searchFacultyGrounded('Who are the professors in Business Administration?');
+  assert.equal(bsaDept.status, 'not_found');
+  assert.equal(bsaDept.isListed, false);
+  assert.ok(bsaDept.messageEn.includes('No faculty members are currently listed or verified'));
+  assert.ok(bsaDept.messageAr.includes('لا يوجد أعضاء هيئة تدريس مسجلين أو معتمدين'));
+});
+
+test('Distinction Between Roles: Preserves advisors, lab coordinators, and leads without calling advisors chairs', () => {
+  // Case A: CS Foundation Advisor (Dr. Abdurazzag Almiladi)
+  assert.equal(isFacultyInquiry('Who is the CS foundation advisor?'), true);
+  const csAdvisor = searchFacultyGrounded('Who is the CS foundation advisor?');
+  assert.equal(csAdvisor.status, 'found');
+  assert.equal(csAdvisor.roleCategory, 'advisor');
+  assert.equal(csAdvisor.matches[0].nameEn, 'Dr. Abdurazzag Suliman Almiladi');
+  assert.equal(csAdvisor.matches[0].specialRoleEn, 'CS Foundation Advisor');
+  assert.ok(csAdvisor.messageEn.includes('not the department chair'), 'Must explicitly preserve advisor role');
+
+  // Case B: CS Department Chair query MUST NOT claim Dr. Almiladi is the chair
+  const csChair = searchFacultyGrounded('Who is the chair of Computer Science?');
+  assert.equal(csChair.status, 'unverified');
+  assert.equal(csChair.isSupported, false);
+  assert.equal(csChair.matches.length, 0);
+  assert.ok(!csChair.chairNameEn, 'Must never claim CS advisor is department chair');
+
+  // Case C: Cybersecurity Lab Coordinator (Dr. Ahmad Elhayek)
+  const cyberLab = searchFacultyGrounded('من هو مسؤول معامل الأمن السيبراني؟');
+  assert.equal(cyberLab.status, 'found');
+  assert.equal(cyberLab.roleCategory, 'lab_coordinator');
+  assert.equal(cyberLab.matches[0].nameEn, 'Dr. Ahmad Elhayek');
+  assert.equal(cyberLab.matches[0].specialRoleAr, 'منسق معامل الأمن السيبراني');
+
+  // Case D: AI Laboratories Specialist (Eng. Feras Alsadeq)
+  const aiLab = searchFacultyGrounded('مشرف معامل الذكاء الاصطناعي');
+  assert.equal(aiLab.status, 'found');
+  assert.equal(aiLab.matches[0].nameEn, 'Eng. Feras Ghazi A Alsadeq');
+  assert.equal(aiLab.matches[0].specialRoleEn, 'AI Laboratories Specialist');
+});
+
+test('Partial Records & Office Safety: All faculty private offices are UNVERIFIED without inventing room numbers', () => {
+  // Query office of Dr. Soufan
+  const soufanOffice = searchFacultyGrounded('Where is Dr. Soufan office?');
+  assert.equal(soufanOffice.status, 'found');
+  assert.equal(soufanOffice.matches[0].officeLocation, 'UNVERIFIED');
+  assert.equal(soufanOffice.matches[0].isOfficeVerified, false);
+  assert.ok(soufanOffice.messageEn.includes('UNVERIFIED'));
+  assert.ok(soufanOffice.messageEn.includes('D2L'));
+
+  // Query office of Dr. Jomaa
+  const jomaaOffice = searchFacultyGrounded('أين مكتب دكتور رامي جمعة؟');
+  assert.equal(jomaaOffice.status, 'found');
+  assert.equal(jomaaOffice.matches[0].officeLocation, 'UNVERIFIED');
+  assert.equal(jomaaOffice.matches[0].isOfficeVerified, false);
+  assert.ok(jomaaOffice.messageAr.includes('غير معتمد في الدليل العام'));
+  assert.ok(jomaaOffice.messageAr.includes('D2L'));
+});
+
+test('Unlisted Faculty Safety: Returns not-found with official directory citation and zero hallucination', () => {
+  // Case A: Query completely unlisted English name
+  const unknownEn = searchFacultyGrounded('Who is Dr. John Smith?');
+  assert.equal(unknownEn.status, 'not_found');
+  assert.equal(unknownEn.isListed, false);
+  assert.equal(unknownEn.matches.length, 0);
+  assert.ok(unknownEn.messageEn.includes('Prince Mugrin University Official Faculty Directory'));
+  assert.ok(unknownEn.messageEn.includes('could not be verified from available university records'));
+
+  // Case B: Query unlisted Arabic name
+  const unknownAr = searchFacultyGrounded('من هو دكتور فهد العتيق؟');
+  assert.equal(unknownAr.status, 'not_found');
+  assert.equal(unknownAr.isListed, false);
+  assert.equal(unknownAr.matches.length, 0);
+  assert.ok(unknownAr.messageAr.includes('دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن'));
+  assert.ok(unknownAr.messageAr.includes('لا يمكن التحقق من هذه المعلومات من السجلات الجامعية المتاحة'));
+});
+
 
 
 
