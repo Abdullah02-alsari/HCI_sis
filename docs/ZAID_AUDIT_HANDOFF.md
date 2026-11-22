@@ -2,7 +2,7 @@
 
 **Repository:** `https://github.com/Abdullah02-alsari/HCI_sis`  
 **Target Branch:** `Voice-Control`  
-**Base Commit:** `2663d62cbcaf1baaa8439de59ba2f1702e9e7f5f`  
+**Base Commit:** `dbab303f948d828c37c168a03bdf1e192dbf57ae`  
 **Status:** **AUDITED, FIXED & VERIFIED (PASS)**  
 **Date:** November 22, 2026  
 
@@ -37,12 +37,17 @@ During initial auditing, an Arabic intent routing issue was identified where the
 
 ## 3. The Arabic Intent-Routing Bug & Resolution
 
-### The Bug
-- **Input Query:**
-  > `احسب لي معدلي إذا نزلت مادة AI 418 بثلاث ساعات وجبت فيها A+`
-- **Observed Behavior:**
-  The frontend immediately downloaded `AI_418_Official_Syllabus.md` and responded:
-  *"تم تحميل التوصيف الأكاديمي الرسمي لمقرر AI 418 بنجاح."*
+### The Bug (Pre-Fix)
+- **Submitted Input:**
+  ```text
+  احسب لي معدلي إذا نزلت مادة AI 418 بثلاث ساعات وجبت فيها A+
+  ```
+- **Rendered Response:**
+  ```text
+  تم تحميل التوصيف الأكاديمي الرسمي لمقرر AI 418 (AI_418_Official_Syllabus.md) بنجاح.
+  ```
+- **Rendered Badge / Indicator:**
+  `AI_418_Official_Syllabus.md` (accompanied by file card with download button).
 - **Root Cause Analysis:**
   In `main_project/src/services/voiceAgentEngine.ts`, the download commands regular expression matched `نزل` inside `نزلت` (past/conditional: *"if I enroll in / take"*). Combined with `matchedCourseCode: "AI 418"`, the parser classified the intent as `type: 'download_material'`. Furthermore, Section 10 (`check_credits`) matched the word `ساعات` and Section 11 (`check_gpa`) matched `معدلي`, which would have otherwise intercepted the query as a static status check rather than allowing it to reach the What-If GPA calculation reasoning engine.
 
@@ -59,23 +64,83 @@ During initial auditing, an Arabic intent routing issue was identified where the
 
 ---
 
-## 4. Visual Evidence Artifacts
+## 4. Visual Evidence Artifacts & Exact Rendered Responses
 
-The following visual artifacts were captured directly in the live browser and committed to the repository:
+The following visual artifacts were captured directly in the live browser and committed to `docs/audit_evidence/`:
 
 ### 1. Bug Reproduction (Pre-Fix)
-- **File:** [01_bug_reproduction_final_step_18.png](audit_evidence/01_bug_reproduction_final_step_18.png)
-- **Description:** Shows `احسب لي معدلي إذا نزلت مادة AI 418 بثلاث ساعات وجبت فيها A+` erroneously triggering syllabus download card `AI_418_Official_Syllabus.md`.
+- **Artifact File:** [01_bug_reproduction_final_step_18.png](audit_evidence/01_bug_reproduction_final_step_18.png)
+- **Submitted Input:**
+  ```text
+  احسب لي معدلي إذا نزلت مادة AI 418 بثلاث ساعات وجبت فيها A+
+  ```
+- **Rendered Response:**
+  ```text
+  تم تحميل التوصيف الأكاديمي الرسمي لمقرر AI 418 (AI_418_Official_Syllabus.md) بنجاح.
+  ```
+- **Rendered Badge / Indicator:**
+  `AI_418_Official_Syllabus.md`
+- **Observed Behavior:** Erroneously triggered syllabus download attachment card instead of routing to GPA calculation.
+
+---
 
 ### 2. Live Degree Audit (Gemini ReAct Tool Verification)
-- **File:** [02_initial_degree_audit_final_step_28.png](audit_evidence/02_initial_degree_audit_final_step_28.png)
-- **Description:** Shows `قم بفحص مدى تقدمي الأكاديمي نحو التخرج والمقررات المتبقية` executing Gemini 3.5 Flash Lite with tool `audit_degree_progress`, rendering degree metrics (86 earned, 48 remaining, 64% completion) with badge `Zaid AI (gemini-3.5-flash-lite)`.
+- **Artifact File:** [02_initial_degree_audit_final_step_28.png](audit_evidence/02_initial_degree_audit_final_step_28.png)
+- **Submitted Input:**
+  ```text
+  قم بفحص مدى تقدمي الأكاديمي نحو التخرج والمقررات المتبقية
+  ```
+- **Rendered Response:**
+  ```text
+  أهلاً بك يا حسين. بناءً على سجلك الأكاديمي في تخصص الهندسة الكهربائية (EE)، قمت بفحص خطتك الدراسية ومدى تقدمك نحو التخرج:
 
-### 3. Post-Fix Verification (What-If GPA & Explicit Download)
-- **File:** [03_post_fix_verification_final_step_44.png](audit_evidence/03_post_fix_verification_final_step_44.png)
-- **Description:** Shows both verified scenarios:
-  1. What-If GPA inquiry `احسب لي معدلي إذا نزلت مادة AI 418 بثلاث ساعات وجبت فيها A+` correctly executes Gemini tool `calculate_what_if_gpa` (projected GPA **3.04**, delta **+0.03**, total hours **89**) with badge `Zaid AI (gemini-3.5-flash-lite)`.
-  2. Follow-up explicit download `تحميل توصيف AI 418` successfully downloads the official syllabus file.
+  * **المعدل التراكمي:** 3.01
+  * **الساعات المكتسبة:** 86 ساعة (بنسبة إنجاز تقارب 64%)
+  * **الساعات المتبقية للتخرج:** 48 ساعة من إجمالي 134 ساعة متطلبة للتخرج.
+
+  هل تود أن نراجع المقررات المتبقية لنحدد منها ما يناسب جدولك للفصل القادم أو نقوم بالتخطيط لتسجيل مواد معينة؟ أنا هنا لمساعدتك!
+  ```
+- **Rendered Badge / Indicator:**
+  `Zaid AI (gemini-3.5-flash-lite)`
+- **Backend Flow:** Executed tool `audit_degree_progress` with `{"majorCode": "EE"}`, returning 134 total, 86 earned, 48 remaining, 64% completion.
+
+---
+
+### 3. Post-Fix Verification — What-If GPA Scenario & Explicit Download
+- **Artifact File:** [03_post_fix_verification_final_step_44.png](audit_evidence/03_post_fix_verification_final_step_44.png)
+
+#### Scenario A: What-If GPA Calculation (Fixed Flow)
+- **Submitted Input:**
+  ```text
+  احسب لي معدلي إذا نزلت مادة AI 418 بثلاث ساعات وجبت فيها A+
+  ```
+- **Rendered Response:**
+  ```text
+  يا هلا فيك يا حسين! بناءً على طلبك، حسبت لك المعدل التراكمي المتوقع لو أخذت مادة **AI 418** (3 ساعات) وجبت فيها **A+** بإذن الله:
+
+  * **المعدل الحالي:** 3.01
+  * **الساعات الحالية:** 86 ساعة
+  * **المعدل التراكمي المتوقع:** **3.04** (بارتفاع قدره +0.03)
+  * **إجمالي الساعات المتوقع:** 89 ساعة
+
+  إذا حاب تسجل المادة أو تفحص تعارضها مع جدولك، أمرني يا بطل!
+  ```
+- **Rendered Badge / Indicator:**
+  `Zaid AI (gemini-3.5-flash-lite)`
+- **Verification:** Did NOT download syllabus. Executed `POST /api/agent/chat` (HTTP 200, `toolsExecuted: ["calculate_what_if_gpa"]`) and displayed live Gemini reasoning.
+
+#### Scenario B: Explicit Syllabus Download (Preserved Flow)
+- **Submitted Input:**
+  ```text
+  تحميل توصيف AI 418
+  ```
+- **Rendered Response:**
+  ```text
+  تم تحميل التوصيف الأكاديمي الرسمي لمقرر AI 418 (AI_418_Official_Syllabus.md) بنجاح.
+  ```
+- **Rendered Badge / Indicator:**
+  `AI_418_Official_Syllabus.md` (accompanied by file card with download button).
+- **Verification:** Successfully downloaded `AI_418_Official_Syllabus.md` (`2.9 kB`).
 
 ---
 
@@ -90,7 +155,7 @@ All 66 automated tests pass with 0 errors (`node --test tests/*.test.mjs`):
 - `✔ Conversational Scenario Benchmark (17/17 passed, 0.00% failure rate)`
 - `✔ LLM Gateway ReAct Loop (Multi-tool execution feedback)`
 - `✔ Natural language parser: Saudi registration phrasing ("نزل لي", "سجل لي")`
-- `✔ Arabic What-If GPA routing regression: "نزلت" in what-if queries must not trigger download_material` **[NEW]**
+- `✔ Arabic What-If GPA routing regression: "نزلت" in what-if queries must not trigger download_material`
 - `✔ Backend API Gateway: /api/sis-login, rate limiter (429), /api/agent/chat`
 
 ---
