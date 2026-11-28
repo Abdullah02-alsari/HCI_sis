@@ -38,7 +38,6 @@ import {
   Calendar,
   Languages,
   FileText,
-  CircleHelp,
   ChevronRight,
   Moon,
   Sun,
@@ -447,7 +446,7 @@ export function App() {
           <button type="button" onClick={() => setActiveTab('schedule')} className={`portal-side-link ${activeTab === 'schedule' ? 'active' : ''}`}><Calendar className="h-4 w-4" />{language === 'ar' ? 'التسجيل' : 'Registration'}</button>
           <button type="button" onClick={() => setActiveTab('plan')} className={`portal-side-link ${activeTab === 'plan' ? 'active' : ''}`}><BookOpen className="h-4 w-4" />{language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
           <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="portal-side-link"><FileText className="h-4 w-4" />{language === 'ar' ? 'السجل الأكاديمي' : 'Transcript'}</button>
-          <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="portal-side-link"><CircleHelp className="h-4 w-4" />{language === 'ar' ? 'المساعدة' : 'Help'}</button>
+          <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="portal-side-link"><Sparkles className="h-4 w-4" />{language === 'ar' ? 'المرشد الأكاديمي الذكي' : 'AI Academic Advisor'}</button>
           <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="portal-side-link"><Bot className="h-4 w-4" />{language === 'ar' ? 'المساعد الصوتي زياد' : 'Voice Assistant Zaid'}</button>
           <div className="portal-sidebar-stats">
             <div className="flex justify-between"><span>{language === 'ar' ? 'السجل التراكمي' : 'Cumulative GPA'}</span><b>{studentTranscript?.cumulativeGpa.toFixed(2) ?? '—'}</b></div>
@@ -484,7 +483,7 @@ export function App() {
               </div>
               <div className="flex gap-1">
                 <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#00a69c] font-semibold hover:bg-slate-50 inline-flex items-center gap-1"><Bot className="inline h-3 w-3" /> {language === 'ar' ? 'المساعد زياد' : 'Assistant Zaid'}</button>
-                <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><Sparkles className="inline h-3 w-3" /> {language === 'ar' ? 'المرشد الأكاديمي' : 'Academic advisor'}</button>
+                <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><Sparkles className="inline h-3 w-3" /> {language === 'ar' ? 'المرشد الأكاديمي الذكي' : 'AI Academic Advisor'}</button>
                 <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><GraduationCap className="inline h-3 w-3" /> {language === 'ar' ? 'السجل' : 'Transcript'}</button>
               </div>
             </div>

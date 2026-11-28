@@ -2032,7 +2032,26 @@ body:has(.portal-dark) { color-scheme:dark; background:#0d171e; color:#e7f0f2; }
 .portal-dark [class*="text-[#063b5e]"],
 .portal-dark [class*="text-[#03587f]"] { color:#b7ddf1 !important; }
 .portal-dark [class*="text-[#08766f]"] { color:#a4e5dc !important; }
-.portal-dark .sis-enrolled-block { filter:brightness(.84) saturate(.9); }
+.portal-dark .sis-enrolled-block {
+  background-color: #143b3e !important;
+  border-color: #2c7a7b !important;
+  color: #f0fdfa !important;
+  filter: none;
+}
+.portal-dark .sis-enrolled-block > div,
+.portal-dark .sis-enrolled-block > div > div {
+  color: #f0fdfa !important;
+}
+.portal-dark .sis-enrolled-block button {
+  background-color: #10242a !important;
+  border-color: #344953 !important;
+  color: #fca5a5 !important;
+}
+.portal-dark .sis-selected-courses button {
+  background-color: #153c38 !important;
+  border-color: #2e847b !important;
+  color: #a7f3d0 !important;
+}
 .portal-dark .upm-login-main { background:#0d171e !important; }
 .portal-dark .upm-login-body { background:#0d171e; }
 .portal-dark .upm-demo-title { color:#c4d3d7; }

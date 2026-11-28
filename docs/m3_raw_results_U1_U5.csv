@@ -1,0 +1,6 @@
+Participant,Major,AcademicYear,AcademicTerm,Level,Consent,T1_Outcome,T1_TimeSec,T1_Errors,T1_Notes,T2_Outcome,T2_TimeSec,T2_Errors,T2_Notes,T3_Outcome,T3_TimeSec,T3_Errors,T3_Notes,SUS_Score,SUS_Q1,SUS_Q2,SUS_Q3,SUS_Q4,SUS_Q5,SUS_Q6,SUS_Q7,SUS_Q8,SUS_Q9,SUS_Q10
+U1,EE,3,1,5,Yes,Yes,20,0,,Yes,74,0,,Yes,41,0,,87.5,4,4,4,1,5,1,5,1,5,1
+U2,AI,3,1,5,Yes,Yes,39,0,,Yes,27,0,,Yes,21,0,,95,4,1,5,1,5,1,5,1,5,2
+U3,AE,3,1,5,Yes,Yes,86,0,,Yes,64,0,,Yes,21,0,,95,5,1,5,2,5,1,5,1,5,2
+U4,CE,2,1,3,Yes,Yes,126,0,,Yes,84,0,,Yes,67,0,,92.5,5,2,4,1,5,1,5,1,4,1
+U5,CE,2,1,3,Yes,Yes,76,0,,Yes,111,0,,Yes,41,0,,90,5,5,5,1,5,1,5,1,5,1
