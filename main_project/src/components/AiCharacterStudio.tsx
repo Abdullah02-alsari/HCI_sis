@@ -364,8 +364,8 @@ export const AiCharacterStudio: React.FC<AiCharacterStudioProps> = ({
     <div
       ref={studioContainerRef}
       dir={isAr ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md animate-fade-in ${
-        isFullscreen ? 'p-0 w-screen h-screen' : 'p-2 sm:p-4 md:p-6'
+      className={`fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/80 backdrop-blur-md animate-fade-in ${
+        isFullscreen ? 'p-0 w-screen h-screen' : 'p-0 sm:p-4 md:p-6'
       }`}
     >
       {/* Main Studio Frame */}
@@ -373,11 +373,11 @@ export const AiCharacterStudio: React.FC<AiCharacterStudioProps> = ({
         className={`relative w-full bg-slate-900/95 border border-slate-700/80 shadow-2xl overflow-hidden flex flex-col transition-all duration-300 ${
           isFullscreen
             ? 'w-full h-full max-w-none max-h-none rounded-none border-0'
-            : 'max-w-6xl max-h-[820px] h-[92vh] rounded-3xl'
+            : 'max-w-6xl h-[100dvh] sm:h-[92dvh] sm:max-h-[820px] rounded-none sm:rounded-3xl'
         }`}
       >
         {/* Studio Header Bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/60 backdrop-blur-md z-20">
+        <div className="shrink-0 flex items-center justify-between px-3 sm:px-5 py-2.5 sm:py-3.5 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md z-30">
           <div className="flex items-center gap-3">
             <div className="relative">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
@@ -481,20 +481,22 @@ export const AiCharacterStudio: React.FC<AiCharacterStudioProps> = ({
                 voiceService.stopSpeaking();
                 onClose();
               }}
+              aria-label={isAr ? 'إغلاق المساعد الصوتي' : 'Close Assistant'}
               title={isAr ? 'إغلاق' : 'Close'}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 border border-slate-700 transition-colors"
+              className="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-200 border border-slate-700 transition-colors text-xs font-semibold"
             >
               <X className="w-4 h-4" />
+              <span className="sm:hidden">{isAr ? 'إغلاق' : 'Close'}</span>
             </button>
           </div>
         </div>
 
         {/* Studio Body: Split View (Avatar on Left/Right, Assistant Workspace) */}
-        <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+        <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden relative">
           {/* =========================================================
               LEFT PANEL: INTERACTIVE AVATAR STAGE
           ========================================================= */}
-          <div className="w-full md:w-5/12 lg:w-4/12 flex flex-col items-center justify-between p-4 sm:p-6 bg-gradient-to-b from-slate-950/80 via-slate-900/60 to-slate-950/90 border-b md:border-b-0 md:border-r border-slate-800/80 relative overflow-hidden">
+          <div className="shrink-0 w-full md:w-5/12 lg:w-4/12 flex flex-col items-center justify-between p-3 sm:p-6 bg-gradient-to-b from-slate-950/80 via-slate-900/60 to-slate-950/90 border-b md:border-b-0 md:border-r border-slate-800/80 relative overflow-hidden">
             {/* Studio Ambient Backlight Effect */}
             <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -630,9 +632,9 @@ export const AiCharacterStudio: React.FC<AiCharacterStudioProps> = ({
           {/* =========================================================
               RIGHT PANEL: CONVERSATION, MATERIALS & ACADEMIC HUB
           ========================================================= */}
-          <div className="flex-1 flex flex-col h-full overflow-hidden bg-slate-900/40">
+          <div className="flex-1 min-h-[420px] md:min-h-0 flex flex-col md:h-full overflow-hidden bg-slate-900/40">
             {/* Panel Tabs Navigation */}
-            <div className="flex items-center justify-between px-5 pt-3 border-b border-slate-800/80 bg-slate-950/40">
+            <div className="shrink-0 flex items-center justify-between px-3 sm:px-5 pt-2 sm:pt-3 border-b border-slate-800/80 bg-slate-950/40 overflow-x-auto">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setActiveTab('chat')}

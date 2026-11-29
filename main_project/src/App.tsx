@@ -405,6 +405,15 @@ export function App() {
   // Credit bar percentage
   const creditPercent = Math.min((totalCredits / maxCredits) * 100, 100);
 
+  const closeAllOverlays = () => {
+    setIsVoiceAgentOpen(false);
+    setIsAiAdvisorOpen(false);
+    setIsTranscriptModalOpen(false);
+    setIsConfirmModalOpen(false);
+    setIsLoginModalOpen(false);
+    setOverridePetitionData(prev => ({ ...prev, isOpen: false }));
+  };
+
   // If unauthenticated, render the authentic UPM SIS Login Page
   if (!currentUser) {
     return (
@@ -443,11 +452,11 @@ export function App() {
       <div className="portal-main">
         <aside className={`portal-sidebar ${sidebarCollapsed ? 'portal-sidebar-collapsed' : ''}`} aria-label={language === 'ar' ? 'القائمة الرئيسية' : 'Main menu'}>
           <button type="button" onClick={() => setSidebarCollapsed(value => !value)} aria-expanded={!sidebarCollapsed} className="portal-side-link"><ChevronRight className="h-4 w-4" />{language === 'ar' ? (sidebarCollapsed ? 'توسيع القائمة' : 'طي القائمة') : (sidebarCollapsed ? 'Expand menu' : 'Collapse menu')}</button>
-          <button type="button" onClick={() => setActiveTab('schedule')} className={`portal-side-link ${activeTab === 'schedule' ? 'active' : ''}`}><Calendar className="h-4 w-4" />{language === 'ar' ? 'التسجيل' : 'Registration'}</button>
-          <button type="button" onClick={() => setActiveTab('plan')} className={`portal-side-link ${activeTab === 'plan' ? 'active' : ''}`}><BookOpen className="h-4 w-4" />{language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
-          <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="portal-side-link"><FileText className="h-4 w-4" />{language === 'ar' ? 'السجل الأكاديمي' : 'Transcript'}</button>
-          <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="portal-side-link"><Sparkles className="h-4 w-4" />{language === 'ar' ? 'المرشد الأكاديمي الذكي' : 'AI Academic Advisor'}</button>
-          <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="portal-side-link"><Bot className="h-4 w-4" />{language === 'ar' ? 'المساعد الصوتي زياد' : 'Voice Assistant Zaid'}</button>
+          <button type="button" onClick={() => { closeAllOverlays(); setActiveTab('schedule'); }} className={`portal-side-link ${activeTab === 'schedule' ? 'active' : ''}`}><Calendar className="h-4 w-4" />{language === 'ar' ? 'التسجيل' : 'Registration'}</button>
+          <button type="button" onClick={() => { closeAllOverlays(); setActiveTab('plan'); }} className={`portal-side-link ${activeTab === 'plan' ? 'active' : ''}`}><BookOpen className="h-4 w-4" />{language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
+          <button type="button" onClick={() => { closeAllOverlays(); setIsTranscriptModalOpen(true); }} className="portal-side-link"><FileText className="h-4 w-4" />{language === 'ar' ? 'السجل الأكاديمي' : 'Transcript'}</button>
+          <button type="button" onClick={() => { closeAllOverlays(); setIsAiAdvisorOpen(true); }} className="portal-side-link"><Sparkles className="h-4 w-4" />{language === 'ar' ? 'المرشد الأكاديمي الذكي' : 'AI Academic Advisor'}</button>
+          <button type="button" onClick={() => { closeAllOverlays(); setIsVoiceAgentOpen(true); }} className="portal-side-link"><Bot className="h-4 w-4" />{language === 'ar' ? 'المساعد الصوتي زياد' : 'Voice Assistant Zaid'}</button>
           <div className="portal-sidebar-stats">
             <div className="flex justify-between"><span>{language === 'ar' ? 'السجل التراكمي' : 'Cumulative GPA'}</span><b>{studentTranscript?.cumulativeGpa.toFixed(2) ?? '—'}</b></div>
             <div className="mt-1 flex justify-between"><span>{language === 'ar' ? 'الساعات المكتسبة' : 'Credits earned'}</span><b>{studentTranscript?.totalCreditsEarned ?? 0}</b></div>
