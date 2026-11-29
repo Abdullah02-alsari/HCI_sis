@@ -733,7 +733,13 @@ export const AiCharacterStudio: React.FC<AiCharacterStudioProps> = ({
                               : 'bg-slate-800/90 text-slate-100 border border-slate-700/80 rounded-tl-none'
                           }`}
                         >
-                          <p className="whitespace-pre-wrap">{msg.text}</p>
+                          <p className="whitespace-pre-wrap">
+                            {msg.text.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+                              part.startsWith('**') && part.endsWith('**')
+                                ? <strong key={idx}>{part.slice(2, -2)}</strong>
+                                : <span key={idx}>{part}</span>
+                            )}
+                          </p>
 
                           {/* Action Badge */}
                           {msg.badge && (

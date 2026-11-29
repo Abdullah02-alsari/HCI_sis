@@ -513,7 +513,7 @@ export class CognitiveAgent {
 
     // 2. What-If Scenario with explicit letter grades
     const letterGradeMatches = [...normalized.matchAll(/\b([A-Da-d][+]?|[Ff])\b/g)].map((m) => m[1].toUpperCase());
-    const arabicGradeMatches = [...normalized.matchAll(/(أ\+|أ|ب\+|ب|ج\+|ج|د\+|د|هـ|ه|راسب|ممتاز مرتفع|ممتاز|جيد جداً مرتفع|جيد جدا مرتفع|جيد جدا|جيد مرتفع|جيد|مقبول مرتفع|مقبول)/g)].map((m) => m[1]);
+    const arabicGradeMatches = [...normalized.matchAll(/(?:^|[\s،,:(])(أ\+|أ|ب\+|ب|ج\+|ج|د\+|د|هـ|ه|راسب|ممتاز مرتفع|ممتاز|جيد جداً مرتفع|جيد جدا مرتفع|جيد جدا|جيد مرتفع|جيد|مقبول مرتفع|مقبول)(?=$|[\s،,.)?!؟])/g)].map((m) => m[1]);
     const allMentionedGrades = [...letterGradeMatches, ...arabicGradeMatches];
 
     const isWhatIf = /(?:لو جبت|لو اجيب|وجبت|احسبها لو|احسب.*معدل|إذا نزلت|اذا نزلت|لو نزلت|نزلت.*وجبت|إذا أخذت|اذا اخذت|لو أخذت|لو اخذت|what if|if i get|if i take|what would be my gpa|تتوقع كم يصير|كم يصير معدلي|درجات متوقعة|احسبها)/i.test(lower);

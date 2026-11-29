@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { StudentTranscript } from '../types/transcript';
 import type { StudyPlan } from '../types/studyPlan';
 import { studyPlans } from '../data/studyPlansData';
@@ -60,6 +60,11 @@ export const AiAdvisorDrawer = ({
   ]);
   const [inputVal, setInputVal] = useState('');
   const messageIdCounter = useRef(0);
+  const chatEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages.length, activeTab]);
 
   const activePlan: StudyPlan | null = useMemo(() => {
     const dept = (department || 'AI').toUpperCase();
@@ -306,6 +311,7 @@ export const AiAdvisorDrawer = ({
                   </div>
                 </article>
               ))}
+              <div ref={chatEndRef} />
             </div>
 
             <div className="advisor-prompts">
