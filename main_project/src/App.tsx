@@ -516,6 +516,15 @@ export function App() {
               )}
             </div>
             <div className="flex items-center gap-1.5">
+              {!showQuickGuide && activeTab === 'schedule' && (
+                <button
+                  type="button"
+                  onClick={() => handleToggleQuickGuide(true)}
+                  className="rounded border border-teal-500/40 bg-[#dff3ee] px-2 py-1 text-[9px] font-bold text-[#08766f] cursor-pointer hover:opacity-90"
+                >
+                  {language === 'ar' ? 'دليل سريع' : 'Quick guide'}
+                </button>
+              )}
               <button type="button" onClick={handleClearAll} className="rounded border border-slate-200 px-2 py-1 text-[9px] text-slate-600 cursor-pointer hover:bg-slate-50">{language === 'ar' ? 'مسح الكل' : 'Clear all'}</button>
               <button type="button" onClick={() => setIsConfirmModalOpen(true)} disabled={!enrolledSections.length} className="rounded bg-[#00a69c] px-2.5 py-1 text-[9px] font-bold text-white disabled:opacity-50"><CheckCircle2 className="inline h-3 w-3" /> {language === 'ar' ? 'تأكيد التسجيل' : 'Confirm registration'}</button>
             </div>
@@ -527,11 +536,6 @@ export function App() {
                 <button type="button" onClick={() => setActiveTab('plan')} className={`px-3 py-1 text-[10px] font-bold ${activeTab === 'plan' ? 'bg-[#e0f2ef] text-[#03587f]' : 'text-slate-500'}`}><BookOpen className="inline h-3 w-3" /> {language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
               </div>
               <div className="flex gap-1">
-                {!showQuickGuide && activeTab === 'schedule' && (
-                  <button type="button" onClick={() => handleToggleQuickGuide(true)} className="rounded px-2 py-1 text-[9px] text-[#08766f] bg-[#dff3ee] font-semibold hover:opacity-90 cursor-pointer">
-                    {language === 'ar' ? 'دليل سريع' : 'Quick guide'}
-                  </button>
-                )}
                 <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#00a69c] font-semibold hover:bg-slate-50 inline-flex items-center gap-1"><Bot className="inline h-3 w-3" /> {language === 'ar' ? 'المساعد زياد' : 'Assistant Zaid'}</button>
                 <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><Sparkles className="inline h-3 w-3" /> {language === 'ar' ? 'المرشد الأكاديمي الذكي' : 'AI Academic Advisor'}</button>
                 <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><GraduationCap className="inline h-3 w-3" /> {language === 'ar' ? 'السجل' : 'Transcript'}</button>
