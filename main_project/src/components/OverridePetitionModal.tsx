@@ -58,28 +58,34 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="upm-override-modal bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden text-slate-800">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
+      <div
+        role="dialog"
+        aria-modal="true"
+        className="upm-override-modal bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden text-slate-800"
+      >
         
         {/* ========================================================================= */}
         {/* HEADER                                                                    */}
         {/* ========================================================================= */}
         <div className="p-5 sm:p-6 bg-slate-900 text-white relative flex-shrink-0">
-          <button
-            onClick={onClose}
-            className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="إغلاق والعودة للسلة"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
-              Screen S4 ★ Override Petition
-            </span>
-            <span className="text-xs text-slate-300">
-              Department Chair Academic Approval
-            </span>
+          <div className="flex items-start justify-between gap-3 mb-1.5">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                Screen S4 ★ Override Petition
+              </span>
+              <span className="text-xs text-slate-300">
+                Department Chair Academic Approval
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label="إغلاق والعودة للسلة"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
           <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">

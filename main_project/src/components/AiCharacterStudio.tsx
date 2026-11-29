@@ -256,7 +256,7 @@ export const AiCharacterStudio: React.FC<AiCharacterStudioProps> = ({
       const isExplicitEnglish = !hasArabic && /^[a-zA-Z0-9\s.,?!'"_-]+$/.test(trimmed) && trimmed.replace(/[^a-zA-Z]/g, '').length >= 4;
       const responseLang: 'ar' | 'en' = hasArabic ? 'ar' : (isAr ? (isExplicitEnglish ? 'en' : 'ar') : 'en');
       const responseText = (responseLang === 'ar' ? result.messageAr : result.messageEn) || result.messageAr || result.messageEn || 'تم استلام طلبك بنجاح.';
-      setLastSubtitle(responseText);
+      setLastSubtitle(responseText.replace(/\*\*/g, ''));
 
       // Add agent response to history
       const agentMsg: MessageHistoryItem = {
