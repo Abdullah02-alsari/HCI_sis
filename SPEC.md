@@ -1,6 +1,6 @@
 # AdaptiveSIS — Project Specification (SPEC.md)
 **Course:** AI 418 · Human-Computer Interaction (Dr. Othman Soufan, UPM)  
-**Team:** Synergy (Group 1) — Abdullah Omar Alserri (4211780, Leader), Ammar Mohamed Alchalabi (4310167), Raed Al-Emsbahi (4110914)  
+**Team:** Synergy (Group 1) — Abdullah Omar Alserri (4211780, Leader), Raed Al-Emsbahi (4110914)  
 **Target Persona:** Sarah Al-Harbi (Junior AI student, high stress during registration rush, bilingual Arabic/English)
 
 ---

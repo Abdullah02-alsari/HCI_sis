@@ -42,6 +42,7 @@ import {
   Moon,
   Sun,
   Bot,
+  X,
 } from 'lucide-react';
 
 export function App() {
@@ -106,6 +107,27 @@ export function App() {
 
   const policy = creditPolicy(studentTranscript);
   const maxCredits = policy.maxCredits ?? 18;
+  const activeDegreePlan = studyPlans.find((plan) => plan.id === planId) ?? studyPlans[0];
+  const statedGraduationCredits = activeDegreePlan?.statedCredits ?? 132;
+  const earnedGraduationCredits = studentTranscript?.totalCreditsEarned ?? 0;
+  const remainingGraduationCredits = Math.max(0, statedGraduationCredits - earnedGraduationCredits);
+
+  const [showQuickGuide, setShowQuickGuide] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('upm_hide_quick_guide') !== 'true';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleToggleQuickGuide = (visible: boolean) => {
+    setShowQuickGuide(visible);
+    try {
+      localStorage.setItem('upm_hide_quick_guide', visible ? 'false' : 'true');
+    } catch {
+      // Guide visibility still updates for this session without persistent storage.
+    }
+  };
 
   useEffect(() => {
     try {
@@ -459,19 +481,33 @@ export function App() {
           <button type="button" onClick={() => { closeAllOverlays(); setIsVoiceAgentOpen(true); }} className="portal-side-link"><Bot className="h-4 w-4" />{language === 'ar' ? 'المساعد الصوتي زياد' : 'Voice Assistant Zaid'}</button>
           <div className="portal-sidebar-stats">
             <div className="flex justify-between"><span>{language === 'ar' ? 'السجل التراكمي' : 'Cumulative GPA'}</span><b>{studentTranscript?.cumulativeGpa.toFixed(2) ?? '—'}</b></div>
-            <div className="mt-1 flex justify-between"><span>{language === 'ar' ? 'الساعات المكتسبة' : 'Credits earned'}</span><b>{studentTranscript?.totalCreditsEarned ?? 0}</b></div>
+            <div className="mt-1 flex justify-between"><span>{language === 'ar' ? 'الساعات المكتسبة' : 'Credits earned'}</span><b>{earnedGraduationCredits}</b></div>
+            <div className="mt-1 flex justify-between"><span>{language === 'ar' ? 'الساعات المتبقية' : 'Credits remaining'}</span><b>{remainingGraduationCredits}</b></div>
             <button type="button" onClick={handleLogout} className="mt-2 w-full rounded bg-[#dff3ee] py-1 text-[10px] font-bold text-[#08766f]">{language === 'ar' ? 'تسجيل خروج' : 'Sign out'}</button>
           </div>
         </aside>
         <div className="portal-workspace">
           <div className="portal-summary">
             <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-              <div className="flex items-center gap-2 text-[10px]">
+              <div className="flex flex-wrap items-center gap-2 text-[10px]">
                 <strong className="text-sm text-[#063b5e]">{totalCredits}</strong>
                 <span>{language === 'ar' ? `من ${maxCredits} ساعة معتمدة` : `of ${maxCredits} credits`}</span>
                 <div className="hidden sm:block h-1.5 w-24 overflow-hidden rounded-full bg-slate-100">
                   <div className="h-full bg-[#00a69c]" style={{ width: `${creditPercent}%` }} />
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setIsTranscriptModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#dff3ee] px-2.5 py-0.5 text-[10px] font-bold text-[#08766f] hover:opacity-90 cursor-pointer"
+                  title={language === 'ar' ? 'عرض السجل الأكاديمي وساعات التخرج' : 'Open Academic Record & graduation progress'}
+                >
+                  <GraduationCap className="h-3 w-3 shrink-0" />
+                  <span>
+                    {language === 'ar'
+                      ? `المكتسب ${earnedGraduationCredits}/${statedGraduationCredits} س · المتبقي للتخرج ${remainingGraduationCredits} س`
+                      : `Earned ${earnedGraduationCredits}/${statedGraduationCredits} cr · Remaining ${remainingGraduationCredits} cr`}
+                  </span>
+                </button>
               </div>
               {maxCredits === 11 && (
                 <span dir="rtl" className="text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
@@ -491,6 +527,11 @@ export function App() {
                 <button type="button" onClick={() => setActiveTab('plan')} className={`px-3 py-1 text-[10px] font-bold ${activeTab === 'plan' ? 'bg-[#e0f2ef] text-[#03587f]' : 'text-slate-500'}`}><BookOpen className="inline h-3 w-3" /> {language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
               </div>
               <div className="flex gap-1">
+                {!showQuickGuide && activeTab === 'schedule' && (
+                  <button type="button" onClick={() => handleToggleQuickGuide(true)} className="rounded px-2 py-1 text-[9px] text-[#08766f] bg-[#dff3ee] font-semibold hover:opacity-90 cursor-pointer">
+                    {language === 'ar' ? 'دليل سريع' : 'Quick guide'}
+                  </button>
+                )}
                 <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#00a69c] font-semibold hover:bg-slate-50 inline-flex items-center gap-1"><Bot className="inline h-3 w-3" /> {language === 'ar' ? 'المساعد زياد' : 'Assistant Zaid'}</button>
                 <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><Sparkles className="inline h-3 w-3" /> {language === 'ar' ? 'المرشد الأكاديمي الذكي' : 'AI Academic Advisor'}</button>
                 <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><GraduationCap className="inline h-3 w-3" /> {language === 'ar' ? 'السجل' : 'Transcript'}</button>
@@ -522,6 +563,33 @@ export function App() {
       {/* View Switch: Schedule & Timetable vs Full Degree Study Plan */}
       {activeTab === 'schedule' ? (
         <>
+          {showQuickGuide && (
+            <div
+              role="region"
+              aria-label={language === 'ar' ? 'إرشاد البدء السريع' : 'Quick start onboarding guide'}
+              className="mx-3 sm:mx-5 mt-2 rounded-lg border border-teal-500/30 bg-[#dff3ee] px-3 py-1.5 text-[10px] text-[#063b5e] flex flex-wrap items-center justify-between gap-2 shrink-0"
+            >
+              <div className="flex flex-wrap items-center gap-2 font-medium">
+                <span className="inline-flex items-center gap-1 rounded bg-[#08766f] px-2 py-0.5 text-[9px] font-bold text-white">
+                  {language === 'ar' ? 'دليل التسجيل السريع' : 'Quick Guide'}
+                </span>
+                <span>
+                  {language === 'ar'
+                    ? '1) اختر مقرراً متاحاً من الدليل  ←  2) عاين وأضف للجدول بدون تعارض  ←  3) استشر المرشد الأكاديمي الذكي أو زياد عند الشُعب المغلقة'
+                    : '1) Filter eligible courses  →  2) Preview & add sections conflict-free  →  3) Ask AI Advisor or Zaid if a section is blocked'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleToggleQuickGuide(false)}
+                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[9px] font-bold text-[#08766f] hover:bg-teal-900/10 cursor-pointer"
+                aria-label={language === 'ar' ? 'إخفاء دليل التسجيل السريع' : 'Dismiss quick guide'}
+              >
+                <span>{language === 'ar' ? 'إخفاء' : 'Hide'}</span>
+                <X className="h-3 w-3" />
+              </button>
+            </div>
+          )}
           {/* Mobile Tab Switcher (Visible only on screens < lg) */}
           <div className="lg:hidden bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between gap-2 shrink-0">
             <button
