@@ -14,6 +14,7 @@ export interface LoginCredentials {
   emailOrId: string;
   password?: string;
   department?: string;
+  language?: 'ar' | 'en';
 }
 
 /**

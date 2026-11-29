@@ -98,7 +98,7 @@ export const LoginPage: FC<LoginPageProps> = ({
       const studentId = userId.trim();
       const savedTrans = transcriptService.getStudentTranscript(studentId);
       const chosenDept = detectedDept || savedTrans?.department || (studentId === '4312422' ? 'EE' : 'AI');
-      const user = await authService.login({ emailOrId: userId, password, department: chosenDept });
+      const user = await authService.login({ emailOrId: userId, password, department: chosenDept, language: portalLanguage });
       onLogin(user);
     } catch (error: unknown) {
       setErrorMessage(error instanceof Error ? error.message : text('تعذر تسجيل الدخول. تحقق من بياناتك.', 'Sign in failed. Check your credentials.'));
@@ -223,6 +223,9 @@ export const LoginPage: FC<LoginPageProps> = ({
               <div className="upm-login-input"><Lock size={18} aria-hidden="true" /><input id="upm-password" type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder={text('أدخل كلمة المرور', 'Enter your password')} autoComplete="current-password" aria-label={text('كلمة المرور', 'Password')} disabled={isLoading} required /><button type="button" aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'} title={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(v => !v)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>
               <button className="upm-login-submit" type="submit" disabled={isLoading}>{isLoading ? <><Loader2 size={17} className="animate-spin" /> {text('جارٍ تسجيل الدخول', 'Signing in')}</> : <>{text('دخول إلى بوابة الطالب', 'Sign in to student portal')} <ArrowLeft size={17} /></>}</button>
             </form>
+            <p className="text-[11px] text-center text-slate-500 mt-2.5">
+              {text('حساب تجريبي جاهز: 4312422 أو أي رقم جامعي صحيح (أو ارفع ملف PDF أعلاه)', 'Demo account: 4312422 or any valid UPM Student ID (or upload your PDF above)')}
+            </p>
             <p className="upm-login-help">{text('هل نسيت كلمة المرور؟', 'Forgot your password?')} <button type="button" onClick={() => window.alert(text('لإعادة تعيين كلمة المرور، يرجى التواصل مع الدعم الفني على helpdesk@upm.edu.sa.', 'To reset your password, contact the IT helpdesk at helpdesk@upm.edu.sa.'))}>{text('تواصل مع الدعم الفني', 'Contact IT support')}</button></p>
           </div>
           <p className="upm-login-footer">{text('© جامعة الأمير مقرن بن عبد العزيز', '© University of Prince Mugrin')} · 2026–2027</p>

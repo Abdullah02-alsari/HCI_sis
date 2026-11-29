@@ -148,9 +148,10 @@ export const authService = {
     const chosenDept = (credentials.department || 'AI').toUpperCase();
     const programTitle = DEPT_PROGRAM_MAP[chosenDept] || `B.S. in ${chosenDept}`;
 
-    // Only allow explicit pre-registered demo students when bridge is offline
+    // Only allow explicit pre-registered demo students or uploaded/valid UPM student IDs when bridge is offline
+    const cleanId = queryLower.replace(/^s/, '').replace(/@.*$/, '').trim();
     const matched = DEMO_STUDENTS.find(
-      (s) => s.id.toLowerCase() === queryLower || s.email.toLowerCase() === queryLower
+      (s) => s.id.toLowerCase() === queryLower || s.email.toLowerCase() === queryLower || s.id.toLowerCase() === cleanId
     );
 
     if (matched) {
@@ -167,9 +168,40 @@ export const authService = {
       return updatedUser;
     }
 
-    // Fail safely: Reject unrecognized credentials when live portal is unreachable
+    // Check if student uploaded a real transcript for this ID or entered a valid UPM Student ID / email format
+    let uploadedTranscript: { studentName?: string; department?: string; academicStanding?: string } | null = null;
+    try {
+      const savedRaw = localStorage.getItem(`upm_transcript_${cleanId}`) || localStorage.getItem(`upm_transcript_${query}`);
+      if (savedRaw) uploadedTranscript = JSON.parse(savedRaw);
+    } catch {}
+
+    const isValidUpmIdFormat = /^\d{5,12}$/.test(cleanId) || /^[a-z0-9._-]+@upm\.edu\.sa$/i.test(queryLower);
+    if (uploadedTranscript || isValidUpmIdFormat) {
+      const resolvedId = /^\d{5,12}$/.test(cleanId) ? cleanId : query;
+      const resolvedDept = (uploadedTranscript?.department || chosenDept || 'AI').toUpperCase();
+      const studentUser: StudentUser = {
+        id: resolvedId,
+        email: queryLower.includes('@') ? queryLower : `s${resolvedId}@upm.edu.sa`,
+        name: uploadedTranscript?.studentName || `Student ${resolvedId}`,
+        program: DEPT_PROGRAM_MAP[resolvedDept] || `B.S. in ${resolvedDept}`,
+        department: resolvedDept,
+        standing: uploadedTranscript?.academicStanding || 'Good Standing',
+        enrolledSemester: 'Fall 2026-2027',
+        profileMode: 'local',
+      };
+      try {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(studentUser));
+      } catch (e) {
+        console.error('Failed to write student auth state to localStorage:', e);
+      }
+      return studentUser;
+    }
+
+    // Reject malformed/non-UPM credentials with localized message
     throw new Error(
-      'تعذر التحقق من الحساب: تعذر الاتصال بموقع الجامعة (sis.upm.edu.sa)، وبيانات الدخول غير مسجلة كحساب تجريبي مصرح به.'
+      credentials.language === 'en'
+        ? 'Invalid Student ID or university email. Enter a valid UPM ID (e.g., 4312422 or 432010) or upload your UPM transcript PDF above.'
+        : 'الرقم الجامعي أو البريد غير صالح. أدخل رقمك الجامعي الصحيح (مثل 4312422 أو 432010) أو ارفع ملف السجل الأكاديمي أعلاه.'
     );
   },
 
