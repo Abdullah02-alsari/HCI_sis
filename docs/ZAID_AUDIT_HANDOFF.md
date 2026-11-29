@@ -24,7 +24,7 @@ During initial auditing, an Arabic intent routing issue was identified where the
 | # | Requirement | Status | Verification Summary & Evidence |
 |---|---|:---:|---|
 | **1** | Normal development workflow startup | **PASS** | Vite dev server runs with SSR middleware handling `/api/agent/status` and `/api/agent/chat`. |
-| **2** | Synthetic student context only | **PASS** | Evaluated exclusively using demo student **Hussain Omar Alsari** (`4312422`, EE, GPA 3.01, 86 credits). Real records were never accessed. |
+| **2** | Synthetic student context only | **PASS** | Evaluated exclusively using demo student **Tariq Al-Mansoor** (`4310001`, EE, GPA 3.01, 86 credits). Real records were never accessed. |
 | **3** | Submit academic questions through real UI | **PASS** | Submitted through the interactive Zaid AI Character Studio modal (`AiCharacterStudio.tsx`). |
 | **4** | Backend receives and processes request | **PASS** | `POST /api/agent/chat` logged HTTP 200 responses with active JSON payloads. |
 | **5** | Active model is `gemini-3.5-flash-lite` without overrides | **PASS** | Loaded from `server/.env` via `loadLocalEnvFiles()`. Payload metadata returned `model: "gemini-3.5-flash-lite"`. |
@@ -190,9 +190,9 @@ npm --prefix main_project run dev
 ```
 Open your browser to: `http://localhost:5000/`
 
-### Step 5: Test as Synthetic Student Hussain
-1. Sign in with Student ID `4312422` (Password: any password, e.g. `password`).
-2. Verify student identity in top bar / sidebar: **Hussain Omar Alsari** (Department: `EE`, GPA: `3.01`, Earned Credits: `86`).
+### Step 5: Test as Synthetic Student Tariq
+1. Sign in with Student ID `4310001` (Password: any password, e.g. `password`).
+2. Verify student identity in top bar / sidebar: **Tariq Al-Mansoor** (Department: `EE`, GPA: `3.01`, Earned Credits: `86`).
 3. Click **"المساعد الصوتي زياد"** in the sidebar or top bar to open the AI Character Studio.
 4. **Test Scenario 1 (What-If GPA with colloquial Arabic):**
    - Type: `احسب لي معدلي إذا نزلت مادة AI 418 بثلاث ساعات وجبت فيها A+`

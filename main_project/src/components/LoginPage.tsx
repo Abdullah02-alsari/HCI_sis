@@ -61,9 +61,9 @@ export const LoginPage: FC<LoginPageProps> = ({
     try {
       const parsed = await readTranscriptFile(file);
       setUploadedFileName(file.name);
-      const studentId = parsed.studentId || userId.trim() || '4312422';
-      const dept = parsed.majorCode || detectedDept || (studentId === '4312422' ? 'EE' : 'AI');
-      const studentName = parsed.studentName || (studentId === '4312422' ? 'Hussain Omar Alsari' : undefined);
+      const studentId = parsed.studentId || userId.trim() || '4310001';
+      const dept = parsed.majorCode || detectedDept || (studentId === '4310001' ? 'EE' : 'AI');
+      const studentName = parsed.studentName || (studentId === '4310001' ? 'Tariq Al-Mansoor' : undefined);
       setDetectedDept(dept);
 
       if (parsed.studentId) {
@@ -97,7 +97,7 @@ export const LoginPage: FC<LoginPageProps> = ({
     try {
       const studentId = userId.trim();
       const savedTrans = transcriptService.getStudentTranscript(studentId);
-      const chosenDept = detectedDept || savedTrans?.department || (studentId === '4312422' ? 'EE' : 'AI');
+      const chosenDept = detectedDept || savedTrans?.department || (studentId === '4310001' ? 'EE' : 'AI');
       const user = await authService.login({ emailOrId: userId, password, department: chosenDept, language: portalLanguage });
       onLogin(user);
     } catch (error: unknown) {
@@ -224,7 +224,7 @@ export const LoginPage: FC<LoginPageProps> = ({
               <button className="upm-login-submit" type="submit" disabled={isLoading}>{isLoading ? <><Loader2 size={17} className="animate-spin" /> {text('جارٍ تسجيل الدخول', 'Signing in')}</> : <>{text('دخول إلى بوابة الطالب', 'Sign in to student portal')} <ArrowLeft size={17} /></>}</button>
             </form>
             <p className="text-[11px] text-center text-slate-500 mt-2.5">
-              {text('حساب تجريبي جاهز: 4312422 أو أي رقم جامعي صحيح (أو ارفع ملف PDF أعلاه)', 'Demo account: 4312422 or any valid UPM Student ID (or upload your PDF above)')}
+              {text('حساب تجريبي جاهز: 4310001 أو أي رقم جامعي صحيح (أو ارفع ملف PDF أعلاه)', 'Demo account: 4310001 or any valid UPM Student ID (or upload your PDF above)')}
             </p>
             <p className="upm-login-help">{text('هل نسيت كلمة المرور؟', 'Forgot your password?')} <button type="button" onClick={() => window.alert(text('لإعادة تعيين كلمة المرور، يرجى التواصل مع الدعم الفني على helpdesk@upm.edu.sa.', 'To reset your password, contact the IT helpdesk at helpdesk@upm.edu.sa.'))}>{text('تواصل مع الدعم الفني', 'Contact IT support')}</button></p>
           </div>

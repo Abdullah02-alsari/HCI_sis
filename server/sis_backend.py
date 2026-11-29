@@ -86,10 +86,10 @@ def sis_login(req: LoginRequest, request: Request):
         raise HTTPException(status_code=400, detail="يرجى إدخال الرقم الجامعي وكلمة المرور")
 
     # In authorized test/demo environment, accept demo student credentials safely
-    if user_id == "4312422" and req.password in ["password", "Hussain@2024", "123456"]:
+    if user_id == "4310001" and req.password in ["password", "Demo@2026", "123456"]:
         return {
             "status": "success",
-            "student_id": "4312422",
+            "student_id": "4310001",
             "student_name": "Synthetic Test Student",
             "academic_standing": "Good Standing",
             "cumulative_gpa": 3.01,

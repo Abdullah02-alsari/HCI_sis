@@ -47,8 +47,8 @@ const testRagKnowledge = {
 
 // Standard verified student transcript for testing (31 completed undergraduate credits)
 const verifiedTranscript = {
-  studentId: '4312422',
-  studentName: 'Hussain Omar Alsari',
+  studentId: '4310001',
+  studentName: 'Tariq Al-Mansoor',
   major: 'Artificial Intelligence',
   department: 'AI',
   college: 'College of Computer and Cyber Sciences',
@@ -294,8 +294,8 @@ test('LLM Gateway Fallback: Gracefully returns deterministic fallback when no AP
     message: 'كم باقي لي على التخرج؟',
     conversationHistory: [],
     context: {
-      studentName: 'Hussain',
-      studentId: '4312422',
+      studentName: 'Tariq',
+      studentId: '4310001',
       department: 'AI',
       cumulativeGpa: 3.01,
       totalCredits: 86,
@@ -339,8 +339,8 @@ test('LLM Gateway Active Mode Detection: Accurately reports mode based on config
 
 test('Default Tool Executor: Deterministically executes tools with safety gating', async () => {
   const executor = createDefaultToolExecutor({
-    studentId: '4312422',
-    studentName: 'Hussain',
+    studentId: '4310001',
+    studentName: 'Tariq',
     department: 'AI',
     cumulativeGpa: 3.01,
     totalCredits: 86,
@@ -642,13 +642,13 @@ test('Backend API Gateway: Server exposes /api/sis-login, rate limiter (429), an
   const loginRes = await fetch('http://localhost:5000/api/sis-login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: '4312422', password: 'password' }),
+    body: JSON.stringify({ username: '4310001', password: 'password' }),
   }).catch(() => null);
 
   if (loginRes) {
     assert.equal(loginRes.status, 200);
     const loginData = await loginRes.json();
-    assert.equal(loginData.student_id, '4312422');
+    assert.equal(loginData.student_id, '4310001');
   }
 
   // Test /api/sis-login failure (safe rejection)
@@ -669,7 +669,7 @@ test('Backend API Gateway: Server exposes /api/sis-login, rate limiter (429), an
     body: JSON.stringify({
       message: 'كم باقي لي؟',
       conversationHistory: [],
-      context: { studentName: 'Hussain' },
+      context: { studentName: 'Tariq' },
     }),
   }).catch(() => null);
 

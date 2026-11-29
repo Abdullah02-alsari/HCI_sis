@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdaptiveSIS AI Advisor - Conversational Repair</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+    .phone-container { width: 100%; max-width: 380px; background: #ffffff; border-radius: 28px; box-shadow: 0 12px 35px rgba(3, 88, 127, 0.15); overflow: hidden; display: flex; flex-direction: column; height: 680px; border: 1px solid #dbe6ec; }
+    .chat-header { background: linear-gradient(135deg, #03587f, #00a69c); color: #fff; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .chat-header .title-box { display: flex; align-items: center; gap: 10px; }
+    .chat-header .avatar { width: 38px; height: 38px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; color: #03587f; font-weight: bold; font-size: 18px; }
+    .chat-header h1 { font-size: 15px; font-weight: 700; }
+    .chat-header p { font-size: 11px; opacity: 0.9; }
+    .chat-body { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; background: #f9fbfb; }
+    .msg { max-width: 82%; padding: 12px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5; }
+    .msg.user { align-self: flex-start; background: #03587f; color: #ffffff; border-bottom-right-radius: 4px; }
+    .msg.bot { align-self: flex-end; background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .repair-notice { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #d97706; font-weight: 600; margin-bottom: 6px; }
+    .repair-options { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .btn-opt { background: #f0fdf4; border: 1px solid #86efac; color: #166534; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; text-align: right; cursor: pointer; transition: 0.2s; }
+    .btn-opt:hover { background: #dcfce7; }
+    .btn-opt.secondary { background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; }
+    .human-escalation-bar { background: #fffbeb; border: 1px solid #fef3c7; border-radius: 10px; padding: 10px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; }
+    .human-escalation-bar span { font-size: 11px; color: #92400e; font-weight: 500; }
+    .btn-human { background: #d97706; color: #ffffff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .chat-footer { padding: 12px 14px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 8px; }
+    .input-box { display: flex; gap: 8px; }
+    .input-box input { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 20px; font-size: 13px; outline: none; }
+    .input-box button { background: #00a69c; color: #fff; border: none; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
+    .footer-help { font-size: 11px; text-align: center; color: #64748b; }
+    .footer-help a { color: #03587f; font-weight: 600; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="phone-container">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="title-box">
+      <div class="avatar">🤖</div>
+      <div>
+        <h1>المرشد الذكي (AdaptiveSIS)</h1>
+        <p>مساعد التسجيل والإرشاد الأكاديمي</p>
+      </div>
+    </div>
+    <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 12px;">متصل</span>
+  </div>
+
+  <!-- Messages Body -->
+  <div class="chat-body">
+    <!-- User breakdown message -->
+    <div class="msg user">
+      نزل لي الذكاء
+      <div style="font-size: 9px; opacity: 0.7; text-align: left; margin-top: 2px;">09:41 ص</div>
+    </div>
+
+    <!-- Bot repair turn -->
+    <div class="msg bot">
+      <div class="repair-notice">
+        <span>⚠️ غير متأكد من المقرر المطلوب بدقة</span>
+      </div>
+      <p>لديك مقرران يحتويان على كلمة "الذكاء" في خطتك الدراسية. أيهما تقصد؟</p>
+      
+      <!-- Offered options -->
+      <div class="repair-options">
+        <button class="btn-opt">✓ تسجيل: AI 283 (مقدمة في الذكاء الاصطناعي) · 3 ساعات</button>
+        <button class="btn-opt">✓ تسجيل: AI 418 (التفاعل بين الإنسان والحاسوب) · 3 ساعات</button>
+        <button class="btn-opt secondary">✕ لا، أقصد مقرر آخر (أدخل رمز المقرر)</button>
+      </div>
+
+      <!-- Persistent Human Fallback -->
+      <div class="human-escalation-bar">
+        <span>هل تحتاج مرشداً بشرياً؟</span>
+        <button class="btn-human">تواصل مع المرشد الأكاديمي</button>
+      </div>
+      <div style="font-size: 9px; color: #94a3b8; text-align: left; margin-top: 4px;">09:41 ص</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="chat-footer">
+    <div class="input-box">
+      <input type="text" placeholder="اكتب ردك أو رمز المقرر (مثال: AI 283)..." value="AI 283">
+      <button>➤</button>
+    </div>
+    <div class="footer-help">
+      هل واجهت مشكلة متكررة؟ <a href="#">تحويل المحادثة لمشرف الكلية</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -16,9 +16,9 @@ export const DEPT_PROGRAM_MAP: Record<string, string> = {
 
 export const DEMO_STUDENTS: StudentUser[] = [
   {
-    id: '4312422',
-    email: 's4312422@upm.edu.sa',
-    name: 'Hussain Omar Alsari',
+    id: '4310001',
+    email: 's4310001@upm.edu.sa',
+    name: 'Tariq Al-Mansoor',
     program: 'B.S. in Electrical Engineering',
     department: 'EE',
     standing: 'Good Standing',
@@ -68,8 +68,8 @@ export const authService = {
       const stored = localStorage.getItem(AUTH_STORAGE_KEY);
       if (stored) {
         const user = JSON.parse(stored) as StudentUser;
-        if (user.id === '4312422' && (user.name.startsWith('Student ') || user.department !== 'EE')) {
-          user.name = 'Hussain Omar Alsari';
+        if (user.id === '4310001' && (user.name.startsWith('Student ') || user.department !== 'EE')) {
+          user.name = 'Tariq Al-Mansoor';
           user.department = 'EE';
           user.program = 'B.S. in Electrical Engineering';
           try {
@@ -200,8 +200,8 @@ export const authService = {
     // Reject malformed/non-UPM credentials with localized message
     throw new Error(
       credentials.language === 'en'
-        ? 'Invalid Student ID or university email. Enter a valid UPM ID (e.g., 4312422 or 432010) or upload your UPM transcript PDF above.'
-        : 'الرقم الجامعي أو البريد غير صالح. أدخل رقمك الجامعي الصحيح (مثل 4312422 أو 432010) أو ارفع ملف السجل الأكاديمي أعلاه.'
+        ? 'Invalid Student ID or university email. Enter a valid UPM ID (e.g., 4310001 or 432010) or upload your UPM transcript PDF above.'
+        : 'الرقم الجامعي أو البريد غير صالح. أدخل رقمك الجامعي الصحيح (مثل 4310001 أو 432010) أو ارفع ملف السجل الأكاديمي أعلاه.'
     );
   },
 

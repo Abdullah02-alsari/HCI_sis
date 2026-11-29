@@ -5,10 +5,10 @@ import { normalizeCourseCode } from '../utils/studyPlan';
 const TRANSCRIPT_STORAGE_PREFIX = 'upm_transcript_';
 
 export const DEMO_TRANSCRIPTS: Record<string, StudentTranscript> = {
-  // Official Electrical Engineering Transcript for Hussain Omar Alsari
-  '4312422': {
-    studentId: '4312422',
-    studentName: 'Hussain Omar Alsari',
+  // Official Electrical Engineering Transcript for Tariq Al-Mansoor
+  '4310001': {
+    studentId: '4310001',
+    studentName: 'Tariq Al-Mansoor',
     major: 'Electrical Engineering',
     department: 'EE',
     college: 'College of Engineering',
@@ -1157,9 +1157,9 @@ export const transcriptService = {
       const stored = localStorage.getItem(key);
       if (stored) {
         const parsed = JSON.parse(stored) as StudentTranscript;
-        // Refresh stale or un-hydrated cache for Hussain Omar Alsari
-        if (studentId === '4312422' && (parsed.cumulativeGpa !== 3.01 || parsed.totalCreditsEarned !== 86 || parsed.studentName.startsWith('Student ') || parsed.department !== 'EE')) {
-          const fresh = DEMO_TRANSCRIPTS['4312422'];
+        // Refresh stale or un-hydrated cache for Tariq Al-Mansoor
+        if (studentId === '4310001' && (parsed.cumulativeGpa !== 3.01 || parsed.totalCreditsEarned !== 86 || parsed.studentName.startsWith('Student ') || parsed.department !== 'EE')) {
+          const fresh = DEMO_TRANSCRIPTS['4310001'];
           this.saveTranscript(fresh);
           return fresh;
         }

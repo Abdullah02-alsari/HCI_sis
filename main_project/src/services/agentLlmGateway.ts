@@ -293,7 +293,7 @@ export async function callGeminiProvider(
   }));
 
   const ctx = request.context;
-  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || '4312422'}), Dept: ${ctx.department || 'AI'}, Cumulative GPA: ${ctx.cumulativeGpa || 3.01}, Credits: ${ctx.totalCredits || 86}]`;
+  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || '4310001'}), Dept: ${ctx.department || 'AI'}, Cumulative GPA: ${ctx.cumulativeGpa || 3.01}, Credits: ${ctx.totalCredits || 86}]`;
   contents.push({
     role: 'user',
     parts: [{ text: `${contextHeader}\n\n${request.message}` }],
@@ -473,7 +473,7 @@ export async function callGroqProvider(
   }
 
   const ctx = request.context;
-  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || '4312422'}), Dept: ${ctx.department || 'AI'}, Cumulative GPA: ${ctx.cumulativeGpa || 3.01}, Credits: ${ctx.totalCredits || 86}]`;
+  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || '4310001'}), Dept: ${ctx.department || 'AI'}, Cumulative GPA: ${ctx.cumulativeGpa || 3.01}, Credits: ${ctx.totalCredits || 86}]`;
   messages.push({
     role: 'user',
     content: `${contextHeader}\n\n${request.message}`,

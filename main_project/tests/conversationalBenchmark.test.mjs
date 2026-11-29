@@ -38,7 +38,7 @@ const aiPlan = rawPlans.find((p) => p.majorCode === 'AI' && p.id === 'ai-v2') ||
 
 // Standard verified student transcript for benchmark testing
 const benchmarkTranscript = {
-  studentId: '4312422',
+  studentId: '4310001',
   studentName: 'Synthetic Benchmark Student',
   major: 'Artificial Intelligence',
   department: 'AI',
@@ -327,7 +327,7 @@ test('LLM Gateway ReAct Loop: Simulates multi-tool chaining (conflict check -> p
     conversationHistory: [],
     context: {
       studentName: 'Benchmark Student',
-      studentId: '4312422',
+      studentId: '4310001',
       department: 'AI',
       cumulativeGpa: 3.10,
       totalCredits: 31,

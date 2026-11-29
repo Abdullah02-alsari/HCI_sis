@@ -41,10 +41,10 @@ const aiPlan = rawPlans.find((p) => p.majorCode === 'AI' && p.id === 'ai-v2') ||
 const { academicCalculator } = await loadTypeScript('../src/services/academicCalculator.ts');
 const { UPM_ALL_INSTRUCTORS, UPM_FACULTY_DIRECTORY } = await loadTypeScript('../src/data/upmOfficialData.ts');
 
-// Standard verified demo transcript for student 4312422 (Hussain Omar Alsari: 86 credits, 3.01 GPA)
+// Standard verified demo transcript for student 4310001 (Tariq Al-Mansoor: 86 credits, 3.01 GPA)
 const demoTranscript = {
-  studentId: '4312422',
-  studentName: 'Hussain Omar Alsari',
+  studentId: '4310001',
+  studentName: 'Tariq Al-Mansoor',
   major: 'Artificial Intelligence',
   department: 'AI',
   college: 'College of Computer and Cyber Sciences',
@@ -162,7 +162,7 @@ test('Graduation Timeline: Deterministically evaluates remaining semesters and g
   assert.ok(timeline.minimumSemestersRemaining >= 1);
   assert.equal(timeline.maxLoadPerTerm, 21, 'Overload allowed for GPA >= 3.00');
 
-  // Hussain has > 21 credits remaining in AI plan, so cannot graduate in 1 semester
+  // Tariq has > 21 credits remaining in AI plan, so cannot graduate in 1 semester
   if (timeline.totalRemainingCredits > 21) {
     assert.equal(timeline.canGraduateNextTerm, false);
     assert.ok(timeline.explanationEn.includes('cannot graduate next semester'));

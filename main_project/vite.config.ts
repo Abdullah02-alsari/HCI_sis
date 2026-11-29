@@ -128,13 +128,13 @@ function serverGatewayPlugin() {
             const username = String(data.username || '').replace(/@.*$/, '').trim();
             const password = String(data.password || '');
 
-            if (username === '4312422' && (password === 'password' || password === 'Hussain@2024' || password === '123456')) {
+            if (username === '4310001' && (password === 'password' || password === 'Demo@2026' || password === '123456')) {
               res.statusCode = 200;
               res.setHeader('Content-Type', 'application/json; charset=utf-8');
               res.end(JSON.stringify({
                 status: 'success',
-                student_id: '4312422',
-                student_name: 'Hussain Omar Alsari',
+                student_id: '4310001',
+                student_name: 'Tariq Al-Mansoor',
                 academic_standing: 'Good Standing',
                 cumulative_gpa: 3.01,
                 total_credits_earned: 86
