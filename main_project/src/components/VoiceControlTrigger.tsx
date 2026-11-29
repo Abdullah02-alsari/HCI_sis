@@ -30,9 +30,9 @@ export const VoiceControlTrigger: React.FC<VoiceControlTriggerProps> = ({
 
   return (
     <div
-      className={`fixed z-40 transition-all duration-300 bottom-6 ${
+      className={`hidden md:flex fixed z-40 transition-all duration-300 bottom-6 ${
         isAr ? 'left-6' : 'right-6'
-      } flex items-center gap-3 group select-none`}
+      } items-center gap-3 group select-none`}
       dir={isAr ? 'rtl' : 'ltr'}
     >
       {/* Expanded status pill with Avatar Persona identity */}
