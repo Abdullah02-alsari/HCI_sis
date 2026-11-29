@@ -1019,27 +1019,64 @@ export const transcriptService = {
     const calculatedCredits = passedEntries.reduce((sum, e) => sum + (e.credits || 3), 0);
     const totalCredits = uploaded.totalEarnedCredits ?? calculatedCredits;
 
-    const courses: TranscriptCourse[] = uploaded.entries.map(e => ({
-      courseCode: e.courseCode,
-      courseTitle: e.title || e.courseCode,
-      credits: e.credits || 3,
-      grade: (e.grade as any) || (e.outcome === 'passed' ? 'A' : 'F'),
-      points: e.outcome === 'passed' ? 4.0 : 0.0,
-      term: 'Official Academic History',
-      status: e.outcome === 'passed' ? 'Passed' : e.outcome === 'in-progress' ? 'In Progress' : 'Failed',
-    }));
+    const UPM_GRADE_POINTS: Record<string, number> = {
+      'A+': 4.0,
+      'A': 3.75,
+      'B+': 3.5,
+      'B': 3.0,
+      'C+': 2.5,
+      'C': 2.0,
+      'D+': 1.5,
+      'D': 1.0,
+      'F': 0.0,
+      'W': 0.0,
+      'IP': 0.0,
+    };
+
+    const termMap = new Map<string, TranscriptCourse[]>();
+    for (const e of uploaded.entries) {
+      const termLabel = e.term || 'Official Academic Records (UPM SIS)';
+      if (!termMap.has(termLabel)) termMap.set(termLabel, []);
+      const gradeKey = (e.grade || '').toUpperCase();
+      const status: TranscriptCourse['status'] =
+        e.outcome === 'passed'
+          ? 'Passed'
+          : e.outcome === 'in-progress'
+          ? 'In Progress'
+          : e.outcome === 'withdrawn' || gradeKey === 'W'
+          ? 'Withdrawn'
+          : 'Failed';
+      const displayGrade = (gradeKey || (e.outcome === 'passed' ? 'A' : e.outcome === 'in-progress' ? 'IP' : 'F')) as any;
+      const pts = UPM_GRADE_POINTS[gradeKey] ?? (e.outcome === 'passed' ? 4.0 : 0.0);
+
+      termMap.get(termLabel)!.push({
+        courseCode: e.courseCode,
+        courseTitle: e.title || e.courseCode,
+        credits: e.credits ?? 3,
+        grade: displayGrade,
+        points: pts,
+        term: termLabel,
+        status,
+      });
+    }
 
     const gpa = uploaded.cumulativeGpa ?? (totalCredits > 0 ? 3.5 : 0.0);
-
-    const term: TranscriptTerm = {
-      termId: 'official-term-1',
-      termName: 'Official Academic Records (UPM SIS)',
-      academicYear: 'Prior Academic Terms',
-      level: 1,
-      termGpa: gpa,
-      termCreditsEarned: totalCredits,
-      courses,
-    };
+    const terms: TranscriptTerm[] = Array.from(termMap.entries()).map(([termName, courses], idx) => {
+      const graded = courses.filter(c => c.status === 'Passed' || c.status === 'Failed');
+      const crSum = graded.reduce((s, c) => s + c.credits, 0);
+      const ptsSum = graded.reduce((s, c) => s + c.points * c.credits, 0);
+      const termGpa = crSum > 0 ? Number((ptsSum / crSum).toFixed(2)) : gpa;
+      const earnedCr = courses.filter(c => c.status === 'Passed').reduce((s, c) => s + c.credits, 0);
+      return {
+        termId: `official-term-${idx + 1}`,
+        termName,
+        academicYear: /^(?:ENGL|MATH|PCS)\s*00\d/i.test(courses[0]?.courseCode || '') ? 'Preparatory Year' : 'Undergraduate',
+        level: idx + 1,
+        termGpa,
+        termCreditsEarned: earnedCr,
+        courses,
+      };
+    });
 
     const studentTrans: StudentTranscript = {
       studentId: finalId,
@@ -1048,11 +1085,11 @@ export const transcriptService = {
       department: finalDept,
       college: finalDept === 'EE' ? 'College of Engineering' : 'College of Computer and Cyber Sciences',
       degree: uploaded.programName || (finalDept === 'EE' ? 'Bachelor of Science in Electrical Engineering' : `B.S. in ${finalDept}`),
-      admitTerm: 'Fall 2023-2024',
+      admitTerm: 'Fall 2022-2023',
       academicStanding: gpa < 2.0 ? 'Academic Probation' : 'Good Standing',
       cumulativeGpa: gpa,
       totalCreditsEarned: totalCredits,
-      terms: [term],
+      terms,
     };
 
     this.saveTranscript(studentTrans);

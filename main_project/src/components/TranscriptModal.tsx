@@ -181,7 +181,15 @@ export const TranscriptModal: React.FC<TranscriptModalProps> = ({ isOpen, onClos
                           {course.points.toFixed(2)}
                         </td>
                         <td className="py-2.5 px-4 text-center">
-                          <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                          <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            course.status === 'Passed'
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : course.status === 'In Progress'
+                              ? 'bg-sky-100 text-sky-800'
+                              : course.status === 'Withdrawn'
+                              ? 'bg-amber-100 text-amber-800'
+                              : 'bg-rose-100 text-rose-800'
+                          }`}>
                             {course.status}
                           </span>
                         </td>

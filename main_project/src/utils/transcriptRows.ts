@@ -16,12 +16,12 @@ const cleanHeader = (value: string) => value.toLowerCase().replace(/[^a-z\u0600-
 
 function headerRole(value: string): string {
   const header = cleanHeader(value);
-  if (['coursecode','courseid','courseno','coursenumber','catalogno','subjectcourse','subjectcatalog','رمزالمقرر','رمزالمادة'].includes(header)) return 'code';
-  if (['subject','subjectcode','department','القسم'].includes(header)) return 'subject';
-  if (['number','catalognumber','رقمالمقرر'].includes(header)) return 'number';
-  if (['coursetitle','coursename','description','coursedescription','title','اسمالمقرر','اسمالمادة'].includes(header)) return 'title';
-  if (['grade','lettergrade','officialgrade','grd','التقدير','الدرجةالحرفية'].includes(header)) return 'grade';
-  if (['credits','credithours','credit','units','unitstaken','credithrs','hrs','attemptedunits','attemptedcredits','hours','cr','ch','الساعات','الساعاتالمعتمدة','عددالساعات'].includes(header)) return 'credits';
+  if (['coursecode', 'courseid', 'courseno', 'coursenumber', 'catalogno', 'subjectcourse', 'subjectcatalog', 'رمزالمقرر', 'رمزالمادة'].includes(header)) return 'code';
+  if (['subject', 'subjectcode', 'department', 'القسم'].includes(header)) return 'subject';
+  if (['code', 'number', 'catalognumber', 'رقمالمقرر'].includes(header)) return 'number';
+  if (['coursetitle', 'coursename', 'description', 'coursedescription', 'title', 'اسمالمقرر', 'اسمالمادة'].includes(header)) return 'title';
+  if (['grade', 'lettergrade', 'officialgrade', 'grd', 'التقدير', 'الدرجةالحرفية'].includes(header)) return 'grade';
+  if (['credits', 'credithours', 'credit', 'units', 'unitstaken', 'credithrs', 'crhr', 'hrs', 'attemptedunits', 'attemptedcredits', 'hours', 'cr', 'ch', 'الساعات', 'الساعاتالمعتمدة', 'عددالساعات'].includes(header)) return 'credits';
   if (header === 'course') return 'code';
   return '';
 }
@@ -50,111 +50,170 @@ function result(grade: string): TranscriptEntry['outcome'] {
   return 'unknown';
 }
 
+const TERM_HEADER_RE = /^(?:Acad Year\s+\d{4}\s*-\s*\d{4}\s+(?:Fall|Spring|Summer)|(?:Fall|Spring|Summer)\s+\d{4}(?:\s*-\s*\d{4})?)/i;
+const STOP_CONTINUATION_RE = /^(?:Sem GPA|Cum GPA|Acad Year|End of|Beginning of|College:|Degree:|Major:|Program:|Confer Date:|Total Credits|Total Earned|Cumulative GPA|PREP Record|Undergraduate Record|University Registrar|Dean of Students|University Of Prince|Page#|Name:|Student ID:|Admission Date:|Student Status:|Date Issued:|Study Mode:|Subject\b|Code\b|Cr\/Hr\b|Points\b|Current Total|Cumulative Total|GPA\b)/i;
+
 /** Read known columns in either order. Unsupported rows stay unknown instead of becoming passed. */
 export function parseTranscriptRows(raw: string): { entries: TranscriptEntry[]; warnings: string[] } {
   const text = normalizeTranscriptText(raw);
   const rawLines = text.split('\n');
 
-  // Pre-process lines: merge multi-line course rows where course title wrapped into subsequent lines before credits and grade
-  const codeStartPattern = /^\s*([A-Z]{2,6}\s*[- ]?\s*\d{3}[A-Z]?)(?=[\s,;|]|$)/i;
-  const lines: string[] = [];
-  let lineIdx = 0;
-  while (lineIdx < rawLines.length) {
-    let line = rawLines[lineIdx].trim();
-    if (codeStartPattern.test(line)) {
-      while (lineIdx + 1 < rawLines.length) {
-        const next = rawLines[lineIdx + 1].trim();
-        if (
-          !next ||
-          codeStartPattern.test(next) ||
-          /^(?:Sem GPA|Cum GPA|Acad Year|End of|Beginning of|College:|Degree:|Major:|Total Credits|Total Earned|Cumulative GPA)/i.test(next)
-        ) {
-          break;
-        }
-        line += ' ' + next;
-        lineIdx++;
-        const tokens = line.split(/\s+/);
-        if (tokens.some(t => gradePattern.test(t))) {
-          break;
-        }
+  // Pre-process lines: preserve term markers and append wrapped title continuations cleanly
+  const codeStartPattern = /^\s*([A-Z]{2,6}\s*[- \t]?\s*\d{3}[A-Z]?)(?=[\s,;|]|$)/i;
+  const entries: TranscriptEntry[] = [];
+  const warnings: string[] = [];
+
+  // Check if file is clean CSV/TSV with single structured header
+  const nonEmptyLines = rawLines.map(l => l.trim()).filter(Boolean);
+  const firstHeaderLine = nonEmptyLines.find(line => {
+    for (const sep of ['\t', ',', ';', '|']) {
+      if (!line.includes(sep)) continue;
+      const roles = line.split(sep).map(headerRole);
+      if (roles.includes('grade') && (roles.includes('code') || (roles.includes('subject') && roles.includes('number')))) {
+        return true;
       }
     }
-    lines.push(line);
-    lineIdx++;
+    return false;
+  });
+
+  // For standard single-table CSV/TSV without UPM two-tier split headers, parse cleanly
+  const hasUpmPdfMarkers = /Acad Year\s+\d{4}|Sem GPA|University Of Prince Mugrin/i.test(text);
+  const delimiter = !hasUpmPdfMarkers
+    ? (['\t', ',', ';', '|'].find(separator => nonEmptyLines.some(line => {
+        const roles = line.split(separator).map(headerRole);
+        return roles.includes('grade') && (roles.includes('code') || (roles.includes('subject') && roles.includes('number')));
+      })) ?? (text.includes('\t') ? '\t' : text.includes(',') ? ',' : null))
+    : (text.includes('\t') ? '\t' : null);
+
+  if (!hasUpmPdfMarkers && delimiter && firstHeaderLine) {
+    const rows = delimitedRows(nonEmptyLines.join('\n'), delimiter);
+    let columns: string[] | null = null;
+    for (const cells of rows) {
+      const roles = cells.map(headerRole);
+      if (roles.includes('subject')) roles.forEach((role, index) => {
+        if (role === 'code' && ['coursenumber', 'courseno', 'course', 'catalogno', 'code'].includes(cleanHeader(cells[index]))) roles[index] = 'number';
+      });
+      if (roles.includes('grade') && (roles.includes('code') || (roles.includes('subject') && roles.includes('number')))) { columns = roles; continue; }
+      if (!cells.some(Boolean)) continue;
+      if (columns) {
+        const starts = columns.flatMap((role, index) => role === 'code' || role === 'subject' ? [index] : []);
+        let structured = false;
+        for (let group = 0; group < starts.length; group++) {
+          const start = starts.length === 1 ? 0 : starts[group]; const end = starts[group + 1] ?? columns.length;
+          const find = (role: string) => columns!.findIndex((value, index) => index >= start && index < end && value === role);
+          const value = (role: string) => cells[find(role)] ?? '';
+          const code = courseCode(value('code') || `${value('subject')} ${value('number')}`);
+          if (!code) continue;
+          structured = true;
+          const grade = value('grade').trim().toUpperCase(); const credits = value('credits');
+          entries.push({ courseCode: code, title: value('title'), grade, outcome: result(grade), credits: numeric.test(credits) && Number(credits) <= 30 ? Number(credits) : null });
+        }
+        if (structured) continue;
+      }
+    }
+    if (entries.length > 0) {
+      const unknown = entries.filter(entry => entry.outcome === 'unknown').length;
+      if (unknown) warnings.push(`${unknown} course result(s) could not be read confidently and do not count as passed.`);
+      return { entries, warnings };
+    }
   }
 
-  const delimiter = ['\t', ',', ';', '|'].find(separator => lines.some(line => {
-    const roles = line.split(separator).map(headerRole);
-    return roles.includes('grade') && (roles.includes('code') || roles.includes('subject'));
-  })) ?? (text.includes('\t') ? '\t' : text.includes(',') ? ',' : null);
-  const rows = delimiter ? delimitedRows(lines.join('\n'), delimiter) : lines.map(line => line.trim().split(/\s{2,}/));
-  let columns: string[] | null = null;
-  const entries: TranscriptEntry[] = []; const warnings: string[] = [];
-  for (const cells of rows) {
-    const roles = cells.map(headerRole);
-    if (roles.includes('subject')) roles.forEach((role, index) => {
-      if (role === 'code' && ['coursenumber', 'courseno', 'course', 'catalogno'].includes(cleanHeader(cells[index]))) roles[index] = 'number';
-    });
-    if (roles.includes('grade') && (roles.includes('code') || (roles.includes('subject') && roles.includes('number')))) { columns = roles; continue; }
-    if (!cells.some(Boolean)) continue;
-    let structured = false;
-    if (columns) {
-      const layout = columns;
-      const starts = layout.flatMap((role, index) => role === 'code' || role === 'subject' ? [index] : []);
-      for (let group = 0; group < starts.length; group++) {
-        const start = starts.length === 1 ? 0 : starts[group]; const end = starts[group + 1] ?? layout.length;
-        const find = (role: string) => layout.findIndex((value, index) => index >= start && index < end && value === role);
-        const value = (role: string) => cells[find(role)] ?? '';
-        const code = courseCode(value('code') || `${value('subject')} ${value('number')}`);
-        if (!code) continue;
-        structured = true;
-        const grade = value('grade').trim().toUpperCase(); const credits = value('credits');
-        entries.push({ courseCode: code, title: value('title'), grade, outcome: result(grade), credits: numeric.test(credits) && Number(credits) <= 30 ? Number(credits) : null });
-      }
+  // Row-by-row parser supporting multi-line wrapped course titles and UPM PDF layout
+  let currentTerm: string | undefined;
+  let lineIdx = 0;
+
+  while (lineIdx < rawLines.length) {
+    const line = rawLines[lineIdx].trim();
+    lineIdx++;
+    if (!line) continue;
+
+    if (TERM_HEADER_RE.test(line)) {
+      currentTerm = line.replace(/\t+/g, ' ').trim();
+      continue;
     }
-    if (structured) continue;
-    // In headerless files, only code/title/credits/grade is recognized automatically.
-    // A course code must start a row; prerequisite notes are never imported as attempts.
-    const line = cells.join('\t').trim();
-    const match = /^([A-Z]{2,6}\s*[- ]?\s*\d{3}[A-Z]?)(?=[\s,;|]|$)/i.exec(line);
+
+    const match = codeStartPattern.exec(line);
     if (!match) continue;
-    const code = courseCode(match[1]); if (!code) continue;
-    const tokens = line.slice(match[0].length).replace(/^[\s,;|]+/, '').split(/[\s,;|]+/).filter(Boolean);
+
+    const code = courseCode(match[1]);
+    if (!code) continue;
+
+    let combined = line;
+    let tokens = combined.slice(match[0].length).replace(/^[\s,;|]+/, '').split(/[\s,;|]+/).filter(Boolean);
+
+    // If the grade/IP is NOT on this line yet, look ahead for wrapped title + grade line
+    const hasGradeOrIp = (toks: string[]) =>
+      toks.some((t, i) => i > 0 && numeric.test(toks[i - 1]) && gradePattern.test(t)) ||
+      (toks.length >= 2 && numeric.test(toks[toks.length - 2]) && toks[toks.length - 1] === '0.00');
+
+    while (!hasGradeOrIp(tokens) && lineIdx < rawLines.length) {
+      const next = rawLines[lineIdx].trim();
+      if (!next || codeStartPattern.test(next) || TERM_HEADER_RE.test(next) || STOP_CONTINUATION_RE.test(next)) break;
+      combined += ' ' + next;
+      lineIdx++;
+      tokens = combined.slice(match[0].length).replace(/^[\s,;|]+/, '').split(/[\s,;|]+/).filter(Boolean);
+    }
+
     const gradeIndex = tokens.findLastIndex((token, index) => index > 0 && numeric.test(tokens[index - 1]) && gradePattern.test(token));
-    // Multiple course codes or extra values after a supposed grade cannot safely be assigned.
     const suffix = gradeIndex >= 0 ? tokens.slice(gradeIndex + 1) : [];
     const clear = gradeIndex >= 0 && suffix.length <= 1 && suffix.every(value => /^\d+(?:\.\d+)?$/.test(value))
       && !/[A-Z]{2,6}\s*\d{3}/i.test(tokens.join(' '));
+
     let grade = clear ? tokens[gradeIndex].toUpperCase() : '';
     let creditIndex = clear ? gradeIndex - 1 : -1;
     let outcome = result(grade);
 
-    // Support in-progress courses with zero points/no grade (e.g. current semester offerings)
+    // Support in-progress courses with credits + zero GPA points and no grade letter
     if (!clear && tokens.length >= 2 && numeric.test(tokens[tokens.length - 2]) && tokens[tokens.length - 1] === '0.00') {
       grade = 'IP';
       creditIndex = tokens.length - 2;
       outcome = 'in-progress';
     }
 
+    let title = tokens.slice(0, creditIndex >= 0 ? creditIndex : tokens.length).join(' ');
+
+    // Capture pure text continuation lines wrapped right below a parsed row (e.g. "Mathematics I (Science )", "Laboratory")
+    while (lineIdx < rawLines.length) {
+      const next = rawLines[lineIdx].trim();
+      if (
+        !next ||
+        codeStartPattern.test(next) ||
+        TERM_HEADER_RE.test(next) ||
+        STOP_CONTINUATION_RE.test(next) ||
+        /\d+\.\d{2}/.test(next)
+      ) {
+        break;
+      }
+      // Only append short title continuations (non-numeric)
+      if (!numeric.test(next) && next.split(/\s+/).length <= 8) {
+        title = `${title} ${next.replace(/\t+/g, ' ')}`.replace(/\s+/g, ' ').trim();
+        lineIdx++;
+      } else {
+        break;
+      }
+    }
+
     entries.push({
       courseCode: code,
-      title: tokens.slice(0, creditIndex >= 0 ? creditIndex : tokens.length).join(' '),
+      title: title || code,
       grade,
       credits: creditIndex >= 0 && Number(tokens[creditIndex]) <= 30 ? Number(tokens[creditIndex]) : null,
       outcome,
+      ...(currentTerm ? { term: currentTerm } : {}),
     });
   }
+
   const unknown = entries.filter(entry => entry.outcome === 'unknown').length;
   if (unknown) warnings.push(`${unknown} course result(s) could not be read confidently and do not count as passed.`);
   return { entries, warnings };
 }
 
 export interface PdfTextItem { str: string; transform: number[]; width: number; height?: number }
-/** PDF content order is not row order: group by baseline, then sort every row by x. */
-export function extractPdfRows(items: PdfTextItem[]): string {
+
+function itemsToRows(items: PdfTextItem[]): string[] {
   const rows: { y: number; items: PdfTextItem[] }[] = [];
   for (const item of [...items].filter(item => item.str.trim()).sort((a, b) => b.transform[5] - a.transform[5] || a.transform[4] - b.transform[4])) {
-    let row = rows.find(row => Math.abs(row.y - item.transform[5]) <= 2);
+    let row = rows.find(r => Math.abs(r.y - item.transform[5]) <= 2.5);
     if (!row) { row = { y: item.transform[5], items: [] }; rows.push(row); }
     row.items.push(item);
   }
@@ -166,5 +225,32 @@ export function extractPdfRows(items: PdfTextItem[]): string {
       end = item.transform[4] + item.width;
     }
     return line;
-  }).join('\n');
+  });
+}
+
+/**
+ * PDF content order is not row order: group by baseline, sort by x,
+ * and split two-column academic tables cleanly left-then-right when detected.
+ */
+export function extractPdfRows(items: PdfTextItem[]): string {
+  const cleanItems = items.filter(item => item.str.trim());
+  // Detect side-by-side UPM transcript columns (e.g., two "Subject" headers or two "Acad Year" headers across x)
+  const colAnchors = cleanItems.filter(it => /^(?:Subject|Acad Year)/i.test(it.str.trim()));
+  const leftAnchors = colAnchors.filter(it => it.transform[4] < 240);
+  const rightAnchors = colAnchors.filter(it => it.transform[4] > 320);
+
+  if (leftAnchors.length > 0 && rightAnchors.length > 0) {
+    const splitX = Math.min(...rightAnchors.map(it => it.transform[4])) - 12;
+    const bodyTopY = Math.max(...colAnchors.map(it => it.transform[5])) + 18;
+    const headerItems = cleanItems.filter(it => it.transform[5] > bodyTopY);
+    const leftBodyItems = cleanItems.filter(it => it.transform[5] <= bodyTopY && it.transform[4] < splitX);
+    const rightBodyItems = cleanItems.filter(it => it.transform[5] <= bodyTopY && it.transform[4] >= splitX);
+    return [
+      ...itemsToRows(headerItems),
+      ...itemsToRows(leftBodyItems),
+      ...itemsToRows(rightBodyItems),
+    ].join('\n');
+  }
+
+  return itemsToRows(cleanItems).join('\n');
 }

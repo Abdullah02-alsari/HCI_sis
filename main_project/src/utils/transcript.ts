@@ -32,20 +32,20 @@ export function resolveTranscriptMajor(value: string): string | undefined {
 export function parseTranscriptMetadata(raw: string): Pick<Transcript, 'cumulativeGpa' | 'gpaSource' | 'studentId' | 'studentIdConflict' | 'metadataWarning' | 'programName' | 'majorCode' | 'majorConflict' | 'studentName' | 'totalEarnedCredits'> {
   const text = normalizeTranscriptText(raw);
 
-  // Extract student name
-  const nameMatch = /(?:Name|اسم الطالب)[\s:,=|\t]*([A-Za-z\s,]+|\b[\u0621-\u064A\s]+?)(?=\s*(?:University|جامعة|Admission|Student|Date|\n|$))/i.exec(text);
+  // Extract student name cleanly (stop before tab gaps or institutional headers)
+  const nameMatch = /(?:^|\n|\t)\s*(?:Name|اسم الطالب)\s*[:=,|\t]+\s*([A-Za-z ,.'-]+?|\b[\u0621-\u064A ]+?)(?=\s*(?:\t|University|جامعة|Admission|Student|Date|FPH5|$|\n))/i.exec(text);
   let studentName: string | undefined;
   if (nameMatch && nameMatch[1].trim()) {
-    const raw = nameMatch[1].trim().replace(/\s+/g, ' ');
-    if (raw.includes(',')) {
-      const parts = raw.split(',').map(p => p.trim());
-      if (parts.length === 2 && parts[0] && parts[1]) {
+    const cleanNameRaw = nameMatch[1].trim().replace(/\s+/g, ' ');
+    if (cleanNameRaw.includes(',')) {
+      const parts = cleanNameRaw.split(',').map(p => p.trim()).filter(Boolean);
+      if (parts.length === 2) {
         studentName = `${parts[1]} ${parts[0]}`.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
       } else {
-        studentName = raw.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+        studentName = cleanNameRaw.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
       }
     } else {
-      studentName = raw.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      studentName = cleanNameRaw.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
     }
   }
 

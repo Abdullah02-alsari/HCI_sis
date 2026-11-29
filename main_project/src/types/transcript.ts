@@ -1,4 +1,4 @@
-export type TranscriptGrade = 'A+' | 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D+' | 'D' | 'F' | 'IP';
+export type TranscriptGrade = 'A+' | 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D+' | 'D' | 'F' | 'W' | 'IP';
 
 export interface TranscriptCourse {
   courseCode: string; // e.g. "MATH 101"
@@ -7,7 +7,7 @@ export interface TranscriptCourse {
   grade: TranscriptGrade;
   points: number; // e.g. 4.0
   term: string; // e.g. "Fall 2024-2025"
-  status: 'Passed' | 'Failed' | 'In Progress';
+  status: 'Passed' | 'Failed' | 'In Progress' | 'Withdrawn';
 }
 
 export interface TranscriptTerm {
@@ -43,6 +43,7 @@ export interface TranscriptEntry {
   grade: string;
   credits: number | null;
   outcome: CourseOutcome;
+  term?: string;
 }
 
 export interface Transcript {
