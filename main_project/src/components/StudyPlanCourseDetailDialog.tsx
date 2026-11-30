@@ -34,6 +34,7 @@ interface StudyPlanCourseDetailDialogProps {
   language: 'ar' | 'en';
   detail: StudyPlanCourseDetail;
   enrolledSections: EnrolledSection[];
+  getSectionIssue: (section: CourseSection, course: Course) => string | null;
   onSelectSection: (section: CourseSection, course: Course) => void;
   onDropSection: (crn: string) => void;
   onClose: () => void;
@@ -43,6 +44,7 @@ export function StudyPlanCourseDetailDialog({
   language,
   detail,
   enrolledSections,
+  getSectionIssue,
   onSelectSection,
   onDropSection,
   onClose,
@@ -111,6 +113,7 @@ export function StudyPlanCourseDetailDialog({
             </div>
           </div>
 
+          {requirement.matchingNote && <p>{requirement.matchingNote}</p>}
           <div className="sp-detail-facts">
             <div><span>{t('المستوى والفصل', 'Level and term')}</span><strong>{period.level} · {period.label}</strong></div>
             <div><span>{t('الساعات المعتمدة', 'Credit hours')}</span><strong>{requirement.credits}</strong></div>
@@ -127,7 +130,11 @@ export function StudyPlanCourseDetailDialog({
               <div className="sp-section-list">
                 {offeringCourse.sections.map((section) => {
                   const isEnrolled = enrolledSections.some((item) => item.crn === section.crn);
-                  const isClosed = section.status.toLowerCase() === 'closed';
+                  const issue = isEnrolled ? null : getSectionIssue(section, offeringCourse);
+                  const isClosed = section.status.toLowerCase() !== 'open';
+                  const sectionStatus = section.status === 'closed' ? t('مغلقة', 'Closed')
+                    : section.status === 'waitlist' ? t('قائمة الانتظار', 'Waitlist')
+                    : isClosed ? t('غير متاحة', 'Unavailable') : t('متاحة', 'Open');
                   return (
                     <article className="sp-section-row" key={section.crn}>
                       <div className="sp-section-main">
@@ -135,7 +142,7 @@ export function StudyPlanCourseDetailDialog({
                           <strong>{t('شعبة', 'Section')} {section.section}</strong>
                           <span>CRN {section.crn}</span>
                           <span className={`sp-section-state ${isClosed ? 'is-closed' : ''}`}>
-                            {isClosed ? t('مغلقة', 'Closed') : t('مفتوحة', 'Open')}
+                            {sectionStatus}
                           </span>
                         </div>
                         <div className="sp-section-meta">
@@ -152,10 +159,11 @@ export function StudyPlanCourseDetailDialog({
                         <button
                           type="button"
                           className="sp-section-action"
-                          disabled={isClosed}
+                          disabled={Boolean(issue)}
+                          title={issue ?? undefined}
                           onClick={() => onSelectSection(section, offeringCourse)}
                         >
-                          <Plus size={14} />{t('إضافة للجدول', 'Add to schedule')}
+                          <Plus size={14} />{issue ?? t('إضافة للجدول', 'Add to schedule')}
                         </button>
                       )}
                     </article>

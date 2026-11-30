@@ -30,8 +30,7 @@ function normalizeSection(raw: RawSection): CourseSection {
     crn: String(raw.crn ?? ''),
     section: String(raw.section ?? '').trim(),
     type: String(raw.type ?? 'Lecture').trim(),
-    // Start of semester: all sections are open
-    status: 'open',
+    status: String(raw.status ?? '').trim().toLowerCase(),
     days: Array.isArray(raw.days) ? raw.days.filter(Boolean) : [],
     startTime: raw.startTime && raw.startTime !== 'TBA' ? raw.startTime.trim() : 'TBA',
     endTime: raw.endTime && raw.endTime !== 'TBA' ? raw.endTime.trim() : 'TBA',

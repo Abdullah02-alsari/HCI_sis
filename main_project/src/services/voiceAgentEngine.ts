@@ -42,7 +42,7 @@ export interface VoiceAgentAppContext {
   setIsConfirmModalOpen: (open: boolean) => void;
   setIsAiAdvisorOpen: (open: boolean) => void;
   onOpenOverrideModal?: (courseCode?: string, title?: string, crn?: string) => void;
-  onSelectSection: (section: CourseSection, course: Course) => void;
+  onSelectSection: (section: CourseSection, course: Course) => string | null | void;
   onDropSection: (crn: string) => void;
   onClearSchedule: () => void;
   onSetSearchQuery?: (query: string) => void;
@@ -923,7 +923,8 @@ export class VoiceAgentEngine {
     }
 
     // Execute registration hands-free
-    context.onSelectSection(candidateSection, course);
+    const issue = context.onSelectSection(candidateSection, course);
+    if (issue) return { success: false, intent: 'add_course', messageEn: issue, messageAr: issue };
 
     return {
       success: true,

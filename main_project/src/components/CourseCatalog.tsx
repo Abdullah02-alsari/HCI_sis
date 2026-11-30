@@ -7,7 +7,7 @@ import {
 } from '../data/departments';
 import React, { useState, useMemo, useEffect } from 'react';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
-import { checkCoupledSectionConflict, getPairedSection } from '../utils/conflictDetector';
+import { getPairedSection } from '../utils/conflictDetector';
 import { determineOfferingFrequency } from '../utils/courseOffering';
 import {
   checkCoursePrerequisites,
@@ -40,6 +40,7 @@ interface CourseCatalogProps {
   language: 'ar' | 'en';
   courses: Course[];
   enrolledSections: EnrolledSection[];
+  getSectionIssue: (section: CourseSection, course: Course) => string | null;
   onSelectSection: (section: CourseSection, course: Course) => void;
   onDropSection: (crn: string) => void;
   onHoverSection: (section: CourseSection, course: Course) => void;
@@ -48,6 +49,7 @@ interface CourseCatalogProps {
   pairedHoveredSectionCrn?: string | null;
   activeDept: string;
   onSelectDept: (dept: string) => void;
+  courseLevels: Map<string, number>;
   studentDepartment?: string;
   transcript?: StudentTranscript | null;
   onOpenFullPlan?: () => void;
@@ -74,7 +76,7 @@ const getCuratedDepartments = (studentDept: string): CuratedDept[] => {
   if (dept === 'AI') {
     return [
       { code: 'AI', name: 'Artificial Intelligence', label: 'AI (تخصصي)', isPrimary: true },
-      { code: 'CS', name: 'Computer Science', label: 'CS (حاسب)' },
+      { code: 'FC', name: KNOWN_DEPARTMENT_NAMES.FC, label: 'FC' },
       { code: 'SE', name: 'Software Engineering', label: 'SE (برمجيات)' },
       { code: 'MATH', name: 'Mathematics', label: 'MATH (رياضيات)' },
       { code: 'STAT', name: 'Statistics', label: 'STAT (إحصاء)' },
@@ -98,7 +100,7 @@ const getCuratedDepartments = (studentDept: string): CuratedDept[] => {
   if (dept === 'SE') {
     return [
       { code: 'SE', name: 'Software Engineering', label: 'SE (تخصصي)', isPrimary: true },
-      { code: 'CS', name: 'Computer Science', label: 'CS (حاسب)' },
+      { code: 'FC', name: KNOWN_DEPARTMENT_NAMES.FC, label: 'FC' },
       { code: 'AI', name: 'Artificial Intelligence', label: 'AI (ذكاء اصطناعي)' },
       { code: 'MATH', name: 'Mathematics', label: 'MATH (رياضيات)' },
       { code: 'STAT', name: 'Statistics', label: 'STAT (إحصاء)' },
@@ -151,6 +153,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   language,
   courses,
   enrolledSections,
+  getSectionIssue,
   onSelectSection,
   onDropSection,
   onHoverSection,
@@ -159,6 +162,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   pairedHoveredSectionCrn,
   activeDept,
   onSelectDept,
+  courseLevels,
   studentDepartment = 'AI',
   transcript = null,
   onOpenFullPlan,
@@ -715,7 +719,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             const matchingSlotSections = course.sections.filter((s) =>
               isSectionInTimeSlot(s, timeFilter)
             );
-            const freq = determineOfferingFrequency(course.courseCode);
+            const freq = determineOfferingFrequency(course.courseCode, courseLevels.get(course.courseCode));
 
             return (
               <div
@@ -751,15 +755,9 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                             ? 'bg-purple-100 text-purple-900 border-purple-300'
                             : 'bg-teal-50 text-teal-800 border-teal-200'
                         }`}
-                        title={
-                          freq === 'FALL_ONLY'
-                            ? t('يطرح في فصل الخريف فقط (ترم واحد سنوياً)', 'Offered in fall only')
-                            : freq === 'SPRING_ONLY'
-                            ? t('يطرح في فصل الربيع فقط (ترم واحد سنوياً)', 'Offered in spring only')
-                            : t('متاح في فصلي الخريف والربيع (ترمين)', 'Offered in fall and spring')
-                        }
+                        title={t('دورية تقديرية حسب الخطة الدراسية', 'Estimated frequency based on the study plan')}
                       >
-                        {freq === 'FALL_ONLY'
+                        {t('تقديري · ', 'Estimated · ')}{freq === 'FALL_ONLY'
                           ? t('ترم واحد (خريف)', 'Fall only')
                           : freq === 'SPRING_ONLY'
                           ? t('ترم واحد (ربيع)', 'Spring only')
@@ -831,9 +829,12 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                         const isMatchSlot = isSectionInTimeSlot(section, timeFilter);
 
                         // Conflict check
-                        const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
-                        const hasConflict = conflict.hasConflict && !isEnrolled;
-                        const isClosed = section.status.toLowerCase() === 'closed';
+                        const issue = isEnrolled ? null : getSectionIssue(section, course);
+                        const hasConflict = Boolean(issue);
+                        const isClosed = section.status.toLowerCase() !== 'open';
+                        const sectionStatus = section.status === 'closed' ? t('مغلقة', 'Closed')
+                          : section.status === 'waitlist' ? t('قائمة الانتظار', 'Waitlist')
+                          : isClosed ? t('غير متاحة', 'Unavailable') : t('متاحة', 'Open');
 
                         return (
                           <div
@@ -892,7 +893,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                     : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                                 }`}
                               >
-                                {isClosed ? t('مغلقة', 'Closed') : t('متاحة', 'Open')}
+                                {sectionStatus}
                               </span>
                             </div>
 
@@ -936,8 +937,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                               <div className="mb-3 p-2.5 rounded-lg bg-red-50 border border-red-300 flex items-start gap-2 text-xs text-red-800">
                                 <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                                 <div className="font-semibold leading-relaxed">
-                                  {conflict.conflictReason ||
-                                    t(`يوجد تعارض في الوقت مع: ${conflict.conflictingCourse} (${conflict.conflictingSection})`, `Time conflict with: ${conflict.conflictingCourse} (${conflict.conflictingSection})`)}
+                                  {issue}
                                 </div>
                               </div>
                             )}
@@ -975,7 +975,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                   }`}
                                   title={
                                     hasConflict
-                                      ? conflict.conflictReason || `تعارض زمني مع ${conflict.conflictingCourse}`
+                                      ? issue ?? undefined
                                       : isClosed
                                        ? t('الشعبة مغلقة', 'Section is closed')
                                       : paired
@@ -990,7 +990,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                                       : !isEligible
                                       ? t(`مقفلة: يجب اجتياز (${prereqResult.missingCodes.join(', ')}) أولاً`, `Locked: complete (${prereqResult.missingCodes.join(', ')}) first`)
                                       : hasConflict
-                                      ? t('لا يمكن الإضافة (يوجد تعارض زمني)', 'Cannot add (time conflict)')
+                                      ? issue
                                       : isClosed
                                       ? t('الشعبة مغلقة', 'Section is closed')
                                       : paired

@@ -441,8 +441,8 @@ export class AgentToolManager {
     this.activePendingMutation = null;
 
     if (mutation.type === 'add_course' && mutation.section && mutation.course) {
-      context.onSelectSection(mutation.section, mutation.course);
-      context.showToast(`Enrolled in ${mutation.course.courseCode}`, 'success');
+      const issue = context.onSelectSection(mutation.section, mutation.course);
+      if (issue) return { success: false, intent: 'add_course', messageEn: issue, messageAr: issue };
       return {
         success: true,
         intent: 'add_course',
@@ -459,7 +459,6 @@ export class AgentToolManager {
 
     if (mutation.type === 'drop_course' && mutation.sectionCrn) {
       context.onDropSection(mutation.sectionCrn);
-      context.showToast(`Dropped ${mutation.courseCode || mutation.sectionCrn}`, 'info');
       return {
         success: true,
         intent: 'drop_course',

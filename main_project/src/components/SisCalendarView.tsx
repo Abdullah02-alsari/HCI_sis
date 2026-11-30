@@ -85,7 +85,7 @@ export const SisCalendarView: React.FC<SisCalendarViewProps> = ({
       return endMin > 18 * 60;
     };
     if (enrolledSections.some(checkSec)) return true;
-    if (preview && checkSec(preview.section)) return true;
+    if (preview && (checkSec(preview.section) || (preview.paired && checkSec(preview.paired.section)))) return true;
     return false;
   }, [enrolledSections, preview]);
 

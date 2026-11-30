@@ -26,6 +26,8 @@ import { transcriptService } from './services/transcriptService';
 import { studyPlans, getDefaultPlanId } from './data/studyPlansData';
 import { loadPlanSelection, savePlanSelection } from './services/planPreference';
 import type { StudentTranscript } from './types/transcript';
+import { checkCoursePrerequisites, isCourseCompleted } from './utils/prerequisites';
+import { getPlanPeriods, getRequirementCodes, normalizeCourseCode } from './utils/studyPlan';
 import { creditPolicy, creditLimitIssue } from './utils/creditPolicy';
 import {
   GraduationCap,
@@ -88,7 +90,7 @@ export function App() {
   const planRoute = academicSelection.route;
 
   const handleSelectPlan = (id: string) => {
-    const updated = { ...academicSelection, id };
+    const updated = { id, route: 'standard' as const };
     setAcademicSelection(updated);
     if (currentUser) savePlanSelection(currentUser, updated);
   };
@@ -108,6 +110,17 @@ export function App() {
   const policy = creditPolicy(studentTranscript);
   const maxCredits = policy.maxCredits ?? 18;
   const activeDegreePlan = studyPlans.find((plan) => plan.id === planId) ?? studyPlans[0];
+  const selectedPeriods = useMemo(() => getPlanPeriods(activeDegreePlan, planRoute), [activeDegreePlan, planRoute]);
+  const courseLevels = useMemo(() => {
+    const levels = new Map<string, number>();
+    for (const period of selectedPeriods) {
+      if (period.level === null) continue;
+      for (const requirement of period.requirements) {
+        for (const code of getRequirementCodes(requirement)) levels.set(normalizeCourseCode(code), period.level);
+      }
+    }
+    return levels;
+  }, [selectedPeriods]);
   const statedGraduationCredits = activeDegreePlan?.statedCredits ?? 132;
   const earnedGraduationCredits = studentTranscript?.totalCreditsEarned ?? 0;
   const remainingGraduationCredits = Math.max(0, statedGraduationCredits - earnedGraduationCredits);
@@ -249,25 +262,28 @@ export function App() {
   }, []);
 
   // Handle Enroll / Select Section (Simultaneous paired registration & paired conflict prevention)
+  const getSectionIssue = useCallback((section: CourseSection, course: Course) => {
+    if (isCourseCompleted(course.courseCode, studentTranscript)) {
+      return language === 'ar' ? 'تم اجتياز هذا المقرر مسبقاً' : 'Course already completed';
+    }
+    const prerequisites = checkCoursePrerequisites(course.courseCode, studentTranscript);
+    if (!prerequisites.isMet) {
+      return (language === 'ar' ? 'المتطلبات السابقة: ' : 'Missing prerequisites: ') + prerequisites.missingCodes.join(', ');
+    }
+    const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
+    if (conflict.hasConflict) return conflict.conflictReason || (language === 'ar' ? 'تعارض في الجدول' : 'Schedule conflict');
+    const alreadyScheduled = enrolledSections.some(item => item.courseCode === course.courseCode);
+    return creditLimitIssue(totalCredits + (alreadyScheduled ? 0 : course.credits), studentTranscript, language);
+  }, [studentTranscript, enrolledSections, totalCredits, language]);
+
   const handleSelectSection = useCallback(
     (section: CourseSection, course: Course) => {
-      // 1. Paired Conflict check (checks primary and paired co-requisite)
-      const conflict = checkCoupledSectionConflict(section, course, enrolledSections);
-      if (conflict.hasConflict) {
-        showToast(conflict.conflictReason || 'Time conflict detected!', 'error');
-        return;
+      const issue = getSectionIssue(section, course);
+      if (issue) {
+        showToast(issue, 'error');
+        return issue;
       }
-
       const paired = getPairedSection(section, course);
-
-      // 2. Credit hour limit check (Enforcing GPA Policy: 11 cr for GPA < 2.0, 18 otherwise)
-      const isNewCourse = !enrolledSections.some(s => s.courseCode === course.courseCode);
-      const prospectiveCredits = isNewCourse ? totalCredits + course.credits : totalCredits;
-      const creditIssue = creditLimitIssue(prospectiveCredits, studentTranscript, language);
-      if (creditIssue) {
-        showToast(creditIssue, 'error');
-        return;
-      }
 
       // 3. Simultaneous Registration: Add primary + paired (if present)
       const newItems: EnrolledSection[] = [
@@ -305,8 +321,10 @@ export function App() {
       } else {
         showToast(`Successfully added ${course.courseCode} (${section.section})`, 'success');
       }
+      setPreview(null);
+      return null;
     },
-    [enrolledSections, totalCredits, studentTranscript, language, currentUser]
+    [getSectionIssue, currentUser]
   );
 
   // Handle Drop Section (Coupled drop: drops paired tutorial or lecture together)
@@ -333,6 +351,7 @@ export function App() {
         }
         return updated;
       });
+      setPreview(null);
       if (pairedEnrolled) {
         showToast(`Dropped ${dropped.courseCode} (${dropped.section} & paired ${pairedEnrolled.section})`, 'info');
       } else {
@@ -394,9 +413,7 @@ export function App() {
           crn: crn || '10842',
         });
       },
-      onSelectSection: (section: CourseSection, course: Course) => {
-        handleSelectSection(section, course);
-      },
+      onSelectSection: handleSelectSection,
       onDropSection: (crn: string) => {
         handleDropSection(crn);
       },
@@ -635,9 +652,11 @@ export function App() {
             <CourseCatalog
               key={currentUser.id}
               language={language}
+              courseLevels={courseLevels}
               studentDepartment={currentUser.department}
               courses={courses}
               enrolledSections={enrolledSections}
+              getSectionIssue={getSectionIssue}
               onSelectSection={handleSelectSection}
               onDropSection={handleDropSection}
               onHoverSection={handleHoverSection}
@@ -678,6 +697,7 @@ export function App() {
             courses={courses}
             enrolledSections={enrolledSections}
             transcript={studentTranscript}
+            getSectionIssue={getSectionIssue}
             onSelectSection={handleSelectSection}
             onDropSection={handleDropSection}
             onOpenTranscript={() => setIsTranscriptModalOpen(true)}
@@ -716,7 +736,9 @@ export function App() {
           isOpen={isAiAdvisorOpen}
           onClose={() => setIsAiAdvisorOpen(false)}
           transcript={studentTranscript}
-          department={currentUser.department}
+          activePlan={activeDegreePlan}
+          periods={selectedPeriods}
+          department={activeDegreePlan.majorCode}
           language={language}
           onOpenOverrideModal={() => {
             setIsAiAdvisorOpen(false);

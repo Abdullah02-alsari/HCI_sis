@@ -111,7 +111,7 @@ export function analyzeCurriculumOfferingAndBottlenecks(
         courseMap.set(normCode, {
           code: req.code,
           title: req.title,
-          credits: req.credits || 3,
+          credits: req.credits,
           level: lvl,
           prereqs: prereqList,
         });
@@ -204,12 +204,12 @@ export function analyzeCurriculumOfferingAndBottlenecks(
 
       // Reason B: Single-term offering hazard
       if (freq === 'FALL_ONLY' && currentSemester === 'Fall') {
-        reasonsAr.push('يُطرح في ترم واحد فقط (فصل الخريف) - تفويته يؤخر تخرجك سنة كاملة');
-        reasonsEn.push('Offered once a year (Fall only) - skipping causes 1-year graduation delay');
+        reasonsAr.push('تقدّر الخطة طرح المقرر في الخريف فقط؛ تحقق من جدول الشعب قبل تأجيله');
+        reasonsEn.push('Estimated Fall-only offering. Check the term catalog before postponing.');
         score += 8;
       } else if (freq === 'SPRING_ONLY' && currentSemester === 'Spring') {
-        reasonsAr.push('يُطرح في ترم واحد فقط (فصل الربيع) - تفويته يؤخر تخرجك سنة كاملة');
-        reasonsEn.push('Offered once a year (Spring only) - skipping causes 1-year graduation delay');
+        reasonsAr.push('تقدّر الخطة طرح المقرر في الربيع فقط؛ تحقق من جدول الشعب قبل تأجيله');
+        reasonsEn.push('Estimated Spring-only offering. Check the term catalog before postponing.');
         score += 8;
       }
 
@@ -236,8 +236,8 @@ export function analyzeCurriculumOfferingAndBottlenecks(
       credits: info.credits,
       level: info.level,
       frequency: freq,
-      frequencyLabelAr: freqLabelAr,
-      frequencyLabelEn: freqLabelEn,
+      frequencyLabelAr: `تقديري · ${freqLabelAr}`,
+      frequencyLabelEn: `Estimated · ${freqLabelEn}`,
       unlocksCount,
       unlocksCourses,
       isMustTake,

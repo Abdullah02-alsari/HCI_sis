@@ -1478,6 +1478,7 @@ body:has(.portal-dark) .upm-advisor [class*="text-rose-"] { color:#f1bbc2 !impor
 .portal-dark .studyplan-redesign .sp-dialog-footer { border-color:#344953; }
 .portal-dark .studyplan-redesign .sp-dialog-close { border-color:#425a64;background:#1b303a;color:#e1ecee; }
 @media (max-width:900px) {
+  .studyplan-redesign { margin-bottom:68px; }
   .sp-control-row { grid-template-columns:minmax(0,1fr) minmax(150px,.45fr); }
   .sp-course-row { grid-template-columns:minmax(100px,125px) minmax(0,1fr) auto 48px auto; }
   .sp-course-action { font-size:8px; }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { StudentTranscript } from '../types/transcript';
 import type { StudyPlan } from '../types/studyPlan';
-import { studyPlans } from '../data/studyPlansData';
+import { transcriptService } from '../services/transcriptService';
 import { normalizeCourseCode } from '../utils/studyPlan';
 import { analyzeCurriculumOfferingAndBottlenecks } from '../utils/courseOffering';
 import {
@@ -32,6 +32,8 @@ interface AiAdvisorDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   transcript: StudentTranscript | null;
+  activePlan: StudyPlan;
+  periods: StudyPlan['periods'];
   department: string;
   language: 'ar' | 'en';
   onOpenOverrideModal?: () => void;
@@ -46,6 +48,8 @@ export const AiAdvisorDrawer = ({
   isOpen,
   onClose,
   transcript,
+  activePlan,
+  periods,
   department,
   language,
   onOpenOverrideModal,
@@ -66,42 +70,13 @@ export const AiAdvisorDrawer = ({
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages.length, activeTab]);
 
-  const activePlan: StudyPlan | null = useMemo(() => {
-    const dept = (department || 'AI').toUpperCase();
-    return (
-      studyPlans.find((plan) => plan.majorCode === dept && plan.id === 'ai-v2') ??
-      studyPlans.find((plan) => plan.majorCode === dept) ??
-      studyPlans[0] ??
-      null
-    );
-  }, [department]);
+  const completedCodes = useMemo(() => new Set(transcriptService.getCompletedCoursesMap(transcript).keys()), [transcript]);
+  const curriculumAnalysis = useMemo(
+    () => analyzeCurriculumOfferingAndBottlenecks({ ...activePlan, periods }, completedCodes, 'Fall'),
+    [activePlan, periods, completedCodes],
+  );
 
-  const completedCodes = useMemo(() => {
-    const completed = new Set<string>();
-    if (!transcript) return completed;
-    for (const term of transcript.terms) {
-      for (const course of term.courses) {
-        if (course.status === 'Passed') completed.add(normalizeCourseCode(course.courseCode));
-      }
-    }
-    return completed;
-  }, [transcript]);
-
-  const curriculumAnalysis = useMemo(() => {
-    if (!activePlan) {
-      return {
-        criticalMustTakeCourses: [],
-        singleTermCourses: [],
-        bothTermsCourses: [],
-        totalStatedCredits: 132,
-        completedCredits: 0,
-        estimatedCurrentLevel: 1,
-      };
-    }
-    return analyzeCurriculumOfferingAndBottlenecks(activePlan, completedCodes, 'Fall');
-  }, [activePlan, completedCodes]);
-
-  const totalCreditsEarned = transcript?.totalCreditsEarned || curriculumAnalysis.completedCredits;
+  const totalCreditsEarned = transcript?.totalCreditsEarned ?? curriculumAnalysis.completedCredits;
   const statedCredits = activePlan?.statedCredits || curriculumAnalysis.totalStatedCredits;
   const creditsRemaining = Math.max(0, statedCredits - totalCreditsEarned);
 
@@ -431,8 +406,8 @@ export const AiAdvisorDrawer = ({
               <div>
                 <h3>{t('دورية طرح المقررات', 'Course offering frequency')}</h3>
                 <p>{t(
-                  'تحقق من موعد طرح كل مقرر عند التخطيط للفصول القادمة.',
-                  'Check when each course is offered as you plan future terms.',
+                  'دورية الطرح تقديرية وتستند إلى الخطة الدراسية. راجع جدول الفصل للتأكد من الشعب المطروحة.',
+                  'Term frequency is estimated from the study plan. Check the term catalog for confirmed sections.',
                 )}</p>
               </div>
             </div>

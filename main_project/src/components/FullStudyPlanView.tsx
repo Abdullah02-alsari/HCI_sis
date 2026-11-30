@@ -33,6 +33,7 @@ interface FullStudyPlanViewProps {
   courses: Course[];
   enrolledSections: EnrolledSection[];
   transcript: StudentTranscript | null;
+  getSectionIssue: (section: CourseSection, course: Course) => string | null;
   onSelectSection: (section: CourseSection, course: Course) => void;
   onDropSection: (crn: string) => void;
   onOpenTranscript: () => void;
@@ -47,6 +48,7 @@ export const FullStudyPlanView = ({
   courses,
   enrolledSections,
   transcript,
+  getSectionIssue,
   onSelectSection,
   onDropSection,
   onOpenTranscript,
@@ -92,7 +94,7 @@ export const FullStudyPlanView = ({
           courseMap,
           enrolledSections,
         );
-        if (resolved.status === 'completed') {
+        if (requirement.counted !== false && resolved.status === 'completed') {
           completedCredits += requirement.credits;
         }
       }
@@ -116,6 +118,10 @@ export const FullStudyPlanView = ({
               enrolledSections,
             ).status;
             if (status !== statusFilter) return false;
+            if (statusFilter === 'available' && !getRequirementCodes(requirement).some(code => {
+              const course = courseMap.get(normalizeCourseCode(code));
+              return course?.sections.some(section => !getSectionIssue(section, course));
+            })) return false;
           }
           if (!query) return true;
           return [
@@ -127,10 +133,10 @@ export const FullStudyPlanView = ({
         }),
       }))
       .filter((period) => period.requirements.length > 0);
-  }, [periods, selectedLevel, statusFilter, searchQuery, transcript, courseMap, enrolledSections]);
+  }, [periods, selectedLevel, statusFilter, searchQuery, transcript, courseMap, enrolledSections, getSectionIssue]);
 
   const isPeriodExpanded = (periodId: string) =>
-    expandedPeriods[periodId] ?? periodId === periods[0]?.id;
+    expandedPeriods[periodId] ?? periodId === filteredPeriods[0]?.id;
   const allVisibleExpanded = filteredPeriods.length > 0 &&
     filteredPeriods.every((period) => isPeriodExpanded(period.id));
   const toggleAllPeriods = () => {
@@ -161,12 +167,15 @@ export const FullStudyPlanView = ({
     const { requirement } = activeCourseRequirement;
     const codes = getRequirementCodes(requirement);
     const resolved = transcriptService.getRequirementStatus(codes, transcript, courseMap, enrolledSections);
-    const offeringCourse = codes
+    const offerings = codes
       .map((code) => courseMap.get(normalizeCourseCode(code)))
-      .find((course) => course && course.sections.length > 0);
+      .filter((course): course is Course => !!course && course.sections.length > 0);
+    const offeringCourse = offerings.find(course => normalizeCourseCode(course.courseCode) === normalizeCourseCode(resolved.enrolledSection?.courseCode ?? ''))
+      ?? offerings.find(course => course.sections.some(section => !getSectionIssue(section, course)))
+      ?? offerings[0];
 
     return { requirement, codes, resolved, offeringCourse, period: activeCourseRequirement.period };
-  }, [activeCourseRequirement, transcript, courseMap, enrolledSections]);
+  }, [activeCourseRequirement, transcript, courseMap, enrolledSections, getSectionIssue]);
 
   const statusText = (status: PlanStatus) => ({
     completed: t('مكتمل', 'Completed'),
@@ -215,7 +224,6 @@ export const FullStudyPlanView = ({
                   ?? studyPlans.find((item) => item.majorCode === targetMajor);
                 if (fallbackPlan) {
                   onSelectPlan(fallbackPlan.id);
-                  onSelectRoute('standard');
                   setExpandedPeriods({});
                 }
               }}
@@ -357,7 +365,7 @@ export const FullStudyPlanView = ({
             {filteredPeriods.map((period) => {
               const periodRequiredCredits = getRequiredCredits([period]);
               const periodCompletedCredits = period.requirements.reduce((sum, requirement) => (
-                getStatus(requirement).status === 'completed' ? sum + requirement.credits : sum
+                requirement.counted !== false && getStatus(requirement).status === 'completed' ? sum + requirement.credits : sum
               ), 0);
               const percent = periodRequiredCredits
                 ? Math.min(100, Math.round((periodCompletedCredits / periodRequiredCredits) * 100))
@@ -435,6 +443,7 @@ export const FullStudyPlanView = ({
           language={language}
           detail={activeCourseData}
           enrolledSections={enrolledSections}
+          getSectionIssue={getSectionIssue}
           onSelectSection={onSelectSection}
           onDropSection={onDropSection}
           onClose={() => setActiveCourseRequirement(null)}

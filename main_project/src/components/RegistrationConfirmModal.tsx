@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { EnrolledSection } from '../types/course';
 import type { StudentUser } from '../types/auth';
+import { checkSectionConflict } from '../utils/conflictDetector';
 import { downloadIcsFile } from '../utils/calendarExporter';
 import { scheduleService } from '../services/scheduleService';
 import {
@@ -46,8 +47,15 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
   // Calculate unique courses count
   const uniqueCourses = Array.from(new Set(enrolledSections.map(s => s.courseCode)));
 
+  const conflict = enrolledSections.map((section, index) =>
+    checkSectionConflict(section, enrolledSections.slice(0, index))
+  ).find(result => result.hasConflict);
+  const scheduleIssue = conflict?.conflictReason ||
+    (totalCredits > maxCredits ? `Credit limit exceeded: ${totalCredits} / ${maxCredits}.` : '');
+  const canConfirm = Boolean(currentUser && enrolledSections.length && !scheduleIssue);
+
   const handleConfirmSubmit = async () => {
-    if (!currentUser || isSubmitting) return;
+    if (!currentUser || !canConfirm || isSubmitting) return;
     setIsSubmitting(true);
     setSubmissionError('');
 
@@ -211,6 +219,12 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
               </div>
 
               {/* System Validation Check (HCI Conflict Prevention Assurance) */}
+              {scheduleIssue ? (
+                <div role="alert" className="bg-red-50 border border-red-200 rounded-lg p-3.5 flex items-start gap-3 text-red-900">
+                  <AlertCircle className="w-5 h-5 shrink-0" />
+                  <span>{scheduleIssue}</span>
+                </div>
+              ) : (
               <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3.5 flex items-start gap-3 text-emerald-900">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div className="text-xs">
@@ -224,6 +238,8 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                   </p>
                 </div>
               </div>
+
+              )}
 
               {/* Under 12 credits advisory warning */}
               {totalCredits < 12 && (
@@ -416,7 +432,7 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
                 <button
                   type="button"
                   onClick={handleConfirmSubmit}
-                  disabled={isSubmitting || enrolledSections.length === 0}
+                  disabled={isSubmitting || !canConfirm}
                   className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs px-5 py-2 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
