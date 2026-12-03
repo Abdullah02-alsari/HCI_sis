@@ -81,6 +81,10 @@ export type VoiceIntentType =
   | 'refuse_out_of_scope'
   | 'ask_clarification'
   | 'compare_courses'
+  | 'check_credit_limit'
+  | 'term_offerings'
+  | 'priority_courses'
+  | 'failed_course_impact'
   | 'degree_study_plan'
   | 'chat'
   | 'unknown';

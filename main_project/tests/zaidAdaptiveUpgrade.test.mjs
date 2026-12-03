@@ -1,15 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import ts from 'typescript';
+import { loadTypeScriptFrom } from './helpers/loadTypeScript.mjs';
 
 // Pure TypeScript loader for Node test runner
 async function loadTypeScript(path) {
-  const source = await readFile(new URL(path, import.meta.url), 'utf8');
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { target: ts.ScriptTarget.ES2023, module: ts.ModuleKind.ESNext },
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+  return loadTypeScriptFrom(path, import.meta.url);
 }
 
 // Global browser mocks
@@ -344,7 +339,12 @@ test('Default Tool Executor: Deterministically executes tools with safety gating
     department: 'AI',
     cumulativeGpa: 3.01,
     totalCredits: 86,
-  }, { academicCalculator, academicRagKnowledge: testRagKnowledge });
+  }, {
+    academicCalculator,
+    academicRagKnowledge: testRagKnowledge,
+    getAllCourses: () => [{ department: 'AI', courseCode: 'AI 418', courseName: 'Human Computer Interaction', credits: 3,
+      sections: [{ crn: '2163', section: 'L01-LEC', type: 'Lecture', status: 'open', days: ['Sunday'], startTime: '10:00', endTime: '11:15', room: 'B1', instructor: 'TBA' }] }],
+  });
 
   // 1. GPA What-If
   const gpaResult = await executor('calculate_what_if_gpa', {
@@ -358,6 +358,10 @@ test('Default Tool Executor: Deterministically executes tools with safety gating
   assert.equal(addResult.status, 'staged');
   assert.equal(addResult.requiresConfirmation, true);
   assert.ok(addResult.pendingActionId.startsWith('mut-'));
+  assert.equal(addResult.sectionCrn, '2163', 'Uses a CRN that exists in the catalog');
+  // A course with no sections is not staged with a made-up CRN.
+  const missing = await executor('propose_add_course', { courseCode: 'XX 999' });
+  assert.equal(missing.status, 'not_found');
 
   // 3. Out of Scope Rejection
   const scopeResult = await executor('refuse_out_of_scope', {

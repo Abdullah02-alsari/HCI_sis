@@ -68,8 +68,10 @@ test('Level 1: GUIDANCE provides step-by-step procedures for all 8 mandatory uni
 
   // Verify exception procedure contains Article 24 bylaw citation
   const exceptionGuide = UPM_PROCEDURE_GUIDES.find((p) => p.id === 'academic-exception');
-  assert.ok(exceptionGuide.officialPolicyEn.includes('Article 24'));
-  assert.ok(exceptionGuide.officialPolicyAr.includes('المادة 24'));
+  // The project has no copy of the override regulation, so the guide must not cite an article number.
+  assert.ok(!exceptionGuide.officialPolicyEn.includes('Article 24'));
+  assert.ok(exceptionGuide.officialPolicyEn.includes('Department Chair'));
+  assert.ok(!exceptionGuide.officialPolicyAr.includes('المادة 24'));
   assert.ok(exceptionGuide.stepsEn.some((s) => s.includes('CRN')));
 });
 

@@ -22,24 +22,24 @@ export const UPM_PROCEDURE_GUIDES: UpmProcedureGuide[] = [
     descriptionAr:
       'الإجراء الرسمي لتقديم التماس استثناء سعة شعبة مغلقة، أو تجاوز متطلب سابق، أو تعديل خطة تخرج طالب متوقع تخرجه في جامعة الأمير مقرن.',
     officialPolicyEn:
-      'Per UPM Academic Council Regulations Article 24: Overrides are strictly limited to graduating seniors with bottleneck courses, prerequisite co-enrollment where failure in the prerequisite was not due to attendance DN, or departmental schedule chokepoints. Approvals require Department Chair concurrence and College Dean endorsement.',
+      'This project has no copy of the university regulation on overrides. In general, the Department Chair decides capacity and prerequisite exceptions, typically for graduating students or when no other section is workable. Check the current rules with your department before relying on them.',
     officialPolicyAr:
-      'وفقاً للائحة الدراسة والاختبارات بجامعة الأمير مقرن (المادة 24): يقتصر قبول الاستثناءات على الطلبة الخريجين المتعثرين بسبب مقرر إجباري، أو التسجيل المتزامن للمتطلب السابق، أو إغلاق الشعب الوحيدة المتاحة. تتطلب الموافقة تأييد رئيس القسم واعتماد عميد الكلية.',
+      'لا يتضمن هذا المشروع نص لائحة الجامعة الخاصة بالاستثناءات. عموماً يقرر رئيس القسم استثناءات السعة والمتطلبات السابقة، وغالباً للطلبة المتوقع تخرجهم أو عند عدم وجود شعبة بديلة مناسبة. تأكد من الضوابط الحالية مع قسمك قبل الاعتماد عليها.',
     stepsEn: [
-      'Step 1: Identify the bottleneck course code and specific 5-digit CRN section.',
+      'Step 1: Identify the bottleneck course code and the CRN of the section you need.',
       'Step 2: Verify that all alternative open sections create an irreconcilable time conflict with mandatory degree courses.',
       'Step 3: Prepare formal justification (Graduating Senior, Prerequisite Co-requisite, or Accreditation Chokepoint).',
-      'Step 4: Submit formal petition through SIS Override System (Screen S4) or Department Chair formal dispatch.',
-      'Step 5: Track petition status via your 24-hour reserved cart token (OVR-2026-XXXX).',
-      'Step 6: Upon Department Chair approval, Admissions & Registration processes registration within 2 business days.',
+      'Step 4: Fill in the override petition (Screen S4). It is saved in this browser with a reference number (PET-<student ID>-001) and prepared as an email.',
+      'Step 5: Send that email to your Department Chair from your university account; saving it in the portal does not hold a seat.',
+      'Step 6: If the Department Chair approves, Admissions & Registration completes the registration.',
     ],
     stepsAr: [
-      'الخطوة 1: تحديد رمز المقرر ورقم الشعبة المرجعي (CRN) المكون من 5 أرقام بدقة.',
+      'الخطوة 1: تحديد رمز المقرر ورقم الشعبة المرجعي (CRN) للشعبة المطلوبة.',
       'الخطوة 2: التأكد من أن الشعب البديلة المفتوحة تسبب تعارضاً زمنياً لا يمكن حله مع مقررات الخطة.',
       'الخطوة 3: صياغة المبرر الأكاديمي الرسمي (طالب متوقع تخرجه، متطلب متزامن، أو انعدام البدائل).',
-      'الخطوة 4: رفع الالتماس عبر نظام الاستثناءات (الشاشة S4) أو إرساله مباشرة لرئيس القسم.',
-      'الخطوة 5: متابعة حالة الطلب برقم الحفظ المؤقت للسلة (Token: OVR-2026-XXXX) الصالح لمدة 24 ساعة.',
-      'الخطوة 6: فور موافقة رئيس القسم، تتولى عمادة القبول والتسجيل إدراج الشعبة في جدولك خلال يومي عمل.',
+      'الخطوة 4: تعبئة نموذج طلب الاستثناء (الشاشة S4)؛ يُحفظ في هذا المتصفح برقم مرجعي (PET-<الرقم الجامعي>-001) ويُجهَّز كبريد إلكتروني.',
+      'الخطوة 5: إرسال البريد لرئيس القسم من بريدك الجامعي؛ حفظ الطلب في البوابة لا يحجز مقعداً.',
+      'الخطوة 6: إذا وافق رئيس القسم، تتولى عمادة القبول والتسجيل إدراج الشعبة في جدولك.',
     ],
     deadlineNoteEn: 'Deadline: Must be submitted by Thursday 4:00 PM of Add/Drop Week.',
     deadlineNoteAr: 'الموعد النهائي: يجب تقديم الطلب قبل نهاية يوم الخميس (الساعة 4:00 عصراً) في أسبوع الحذف والإضافة.',
@@ -217,9 +217,9 @@ export const UPM_PROCEDURE_GUIDES: UpmProcedureGuide[] = [
     descriptionAr:
       'إجراءات التظلم الرسمي على درجات الاختبارات النهائية، والطعن في التصحيح، وتقديم الأعذار الطبية المعتمدة.',
     officialPolicyEn:
-      'Per UPM Academic Bylaws Article 31: Final Grade Appeals must be formally submitted within two weeks of official grade publication. Valid medical or family excuses must be stamped by a recognized health facility and submitted to Student Affairs within 5 business days of absence.',
+      'At UPM, grade appeals and medical or family excuses each have a submission deadline set by the university. This project has no copy of those regulations, so confirm the current deadlines with your department or Student Affairs before relying on them.',
     officialPolicyAr:
-      'يجب تقديم التماس إعادة تصحيح الاختبار النهائي خلال أسبوعين كحد أقصى من إعلان النتائج. وتسلم الأعذار الطبية المعتمدة لعمادة شؤون الطلاب خلال 5 أيام عمل من تاريخ التغيب لتجنب الحرمان (DN).',
+      'للتظلم من الدرجات وتقديم الأعذار الطبية أو العائلية مواعيد نهائية تحددها الجامعة. لا يتضمن هذا المشروع نص تلك اللوائح، لذا تأكد من المواعيد الحالية مع قسمك أو عمادة شؤون الطلاب قبل الاعتماد عليها.',
     stepsEn: [
       'Step 1: Discuss grading discrepancy directly with course instructor within 48 hours.',
       'Step 2: If unresolved, submit formal Grade Appeal Form to the Department Chair stating specific calculation errors.',
@@ -2090,8 +2090,8 @@ export function searchDepartmentChair(query: string, studentMajor?: string): Dep
     isSupported: false,
     sourceEn: 'Prince Mugrin University Directory Verification',
     sourceAr: 'سجلات ودليل جامعة الأمير مقرن',
-    messageEn: `Department chair information for ${deptNameEn} is not listed or verified in the available Prince Mugrin University records. Please consult the College Deanship in Building B (Room B-101) or check official university channels (sis.upm.edu.sa).`,
-    messageAr: `معلومات رئيس القسم لـ ${deptNameAr} غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101) أو الرجوع للبوابة الإلكترونية الرسمية (sis.upm.edu.sa).`,
+    messageEn: `Department chair information for ${deptNameEn} is not listed or verified in the available Prince Mugrin University records. Please consult your college deanship (Room B-101) or check official university channels (sis.upm.edu.sa).`,
+    messageAr: `معلومات رئيس القسم لـ ${deptNameAr} غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن. يرجى مراجعة عمادة كليتك (مكتب B-101) أو الرجوع للبوابة الإلكترونية الرسمية (sis.upm.edu.sa).`,
   };
 }
 
@@ -2542,8 +2542,8 @@ export function searchFacultyGrounded(
           matches: [],
           sourceEn: 'Prince Mugrin University Official Faculty Directory',
           sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
-          messageEn: `No faculty members are currently listed or verified for the **${deptNameEn}** department in the available Prince Mugrin University Official Faculty Directory. Please consult the College Deanship in Building B (Room B-101).`,
-          messageAr: `لا يوجد أعضاء هيئة تدريس مسجلين أو معتمدين حالياً لقسم **${deptNameAr}** في دليل أعضاء هيئة التدريس المتاح بجامعة الأمير مقرن. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101).`,
+          messageEn: `No faculty members are currently listed or verified for the **${deptNameEn}** department in the available Prince Mugrin University Official Faculty Directory. Please consult your college deanship (Room B-101).`,
+          messageAr: `لا يوجد أعضاء هيئة تدريس مسجلين أو معتمدين حالياً لقسم **${deptNameAr}** في دليل أعضاء هيئة التدريس المتاح بجامعة الأمير مقرن. يرجى مراجعة عمادة كليتك (مكتب B-101).`,
         };
       }
     }
@@ -2617,10 +2617,10 @@ export function searchFacultyGrounded(
 
         const officeNoteEn = isVerifiedOffice
           ? `Office: ${primary.officeLocation} | Hours: ${primary.officeHoursEn}`
-          : `Office: UNVERIFIED in public directory (consult course syllabus on D2L or visit Department in Building B)`;
+          : `Office: UNVERIFIED in public directory (consult the course syllabus on D2L or ask your department)`;
         const officeNoteAr = isVerifiedOffice
           ? `مقر المكتب: ${primary.officeLocation} | الساعات المكتبية: ${primary.officeHoursAr}`
-          : `مقر المكتب: غير معتمد في الدليل العام (يرجى مراجعة توصيف المقرر عبر D2L أو مراجعة إدارة القسم بمبنى B)`;
+          : `مقر المكتب: غير معتمد في الدليل العام (يرجى مراجعة توصيف المقرر عبر D2L أو سؤال قسمك)`;
 
         const msgEn = `According to the Prince Mugrin University Official Faculty Directory:\n- **Name:** ${primary.nameEn} (${primary.nameAr})\n- **Department:** ${primary.department}\n- **Title / Role:** ${primary.titleEn}\n- **Official Email:** ${primary.email}\n- **Courses Taught:** ${coursesStrEn}\n- **${officeNoteEn}**`;
         const msgAr = `وفقاً لدليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن:\n- **الاسم:** ${primary.nameAr} (${primary.nameEn})\n- **القسم:** ${primary.department}\n- **الرتبة / الدور الأكاديمي:** ${primary.titleAr}\n- **البريد الجامعي:** ${primary.email}\n- **المقررات:** ${coursesStrAr}\n- **${officeNoteAr}**`;
@@ -2664,8 +2664,8 @@ export function searchFacultyGrounded(
     matches: [],
     sourceEn: 'Prince Mugrin University Official Faculty Directory',
     sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
-    messageEn: `No faculty record was found for **${queriedTarget}** in the Prince Mugrin University Official Faculty Directory. The information could not be verified from available university records. Under university policy, unverified faculty details cannot be provided. Please consult the College Deanship in Building B (Room B-101) or check official university channels (sis.upm.edu.sa).`,
-    messageAr: `لم يتم العثور على سجل للأستاذ **${queriedTarget}** في دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، ولا يمكن التحقق من هذه المعلومات من السجلات الجامعية المتاحة. وفقاً للوائح الجامعة، لا يمكن تقديم بيانات غير مسجلة. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101) أو الرجوع للبوابة الأكاديمية (sis.upm.edu.sa).`,
+    messageEn: `No faculty record was found for **${queriedTarget}** in the Prince Mugrin University Official Faculty Directory. The information could not be verified from available university records. Under university policy, unverified faculty details cannot be provided. Please consult your college deanship (Room B-101) or check official university channels (sis.upm.edu.sa).`,
+    messageAr: `لم يتم العثور على سجل للأستاذ **${queriedTarget}** في دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، ولا يمكن التحقق من هذه المعلومات من السجلات الجامعية المتاحة. وفقاً للوائح الجامعة، لا يمكن تقديم بيانات غير مسجلة. يرجى مراجعة عمادة كليتك (مكتب B-101) أو الرجوع للبوابة الأكاديمية (sis.upm.edu.sa).`,
   };
 }
 

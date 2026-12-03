@@ -221,7 +221,7 @@ test('real demo sign-in restores valid defaults, clear stays cleared, and accoun
   await page.reload();
   await page.route('**/api/sis-login', route => route.fulfill({status:503,body:'offline'}));
   await page.locator('#upm-user').fill('441019283');
-  await page.locator('#upm-password').fill('demo');
+  await page.locator('#upm-password').fill('Demo@2026');
   await page.locator('.upm-login-submit').click();
   await english(page);
   await credits(page,0);
@@ -239,7 +239,7 @@ test('real demo sign-in restores valid defaults, clear stays cleared, and accoun
   for (const [id,dept,hours] of [['442005511','SE',4],['441019283','AI',0]] as const) {
     await page.getByRole('button',{name:'Switch account'}).click();
     await page.getByPlaceholder(/e.g. 441019283/).fill(id);
-    await page.getByPlaceholder('Enter password').fill('demo');
+    await page.getByPlaceholder('Enter password').fill('Demo@2026');
     await page.locator('button[type=submit]').click();
     await page.locator('.portal-side-link').filter({hasText:'Study plan'}).click();
     await expect(page.locator('#full-plan-major')).toHaveValue(dept);
@@ -248,9 +248,9 @@ test('real demo sign-in restores valid defaults, clear stays cleared, and accoun
 });
 
 test('confirmation identifies the correct student, states local saving accurately, and exports the actual schedule', async ({ page }) => {
-  await page.locator('.portal-side-link').filter({hasText:'Voice Assistant Zaid'}).click();
+  await page.locator('.portal-side-link').filter({hasText:'Voice Assistant Ziyad'}).click();
   await page.getByTitle('Mute voice').click();
-  const command = page.getByPlaceholder(/^Type your command/);
+  const command = page.getByPlaceholder('Ask Ziyad anything…');
   async function say(text: string) {
     await command.fill(text);
     await command.press('Enter');
@@ -263,13 +263,13 @@ test('confirmation identifies the correct student, states local saving accuratel
   await say('Add AI 305 directly');
   await expect(page.getByText(/already registered in AI 305/i).first()).toBeVisible();
   await credits(page,4);
-  await page.getByRole('button',{name:'Close Assistant'}).click();
+  await page.locator('.zy').getByRole('button',{name:'Close',exact:true}).click();
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Clear all',exact:true}).click();
-  await page.locator('.portal-side-link').filter({hasText:'Voice Assistant Zaid'}).click();
+  await page.locator('.portal-side-link').filter({hasText:'Voice Assistant Ziyad'}).click();
   await say('Add AI 305 directly');
   await credits(page,4);
-  await page.getByRole('button',{name:'Close Assistant'}).click();
+  await page.locator('.zy').getByRole('button',{name:'Close',exact:true}).click();
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Clear all',exact:true}).click();
   await catalog(page,'AI','AI 305');
@@ -285,8 +285,10 @@ test('confirmation identifies the correct student, states local saving accuratel
   const path=await download.path();
   const content=await readFile(path!,'utf8');
   expect(content).toContain('SUMMARY:AI 305 - L01-LEC');
+  // AI 305 numbers its lecture and lab one-to-one, so the lab LB01 is registered with the lecture.
+  expect(content).toContain('SUMMARY:AI 305 - LB01-LAB');
   expect(content).toContain('Credits: 4 Cr');
-  expect(content.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+  expect(content.match(/BEGIN:VEVENT/g)).toHaveLength(2);
   await page.getByRole('button',{name:'Done / Return to Schedule',exact:true}).click();
   await page.getByRole('button',{name:/Confirm registration/i}).click();
   await expect(page.getByRole('button',{name:'Confirm Schedule',exact:true})).toBeVisible();

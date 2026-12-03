@@ -2,6 +2,7 @@ import { studyPlans } from '../data/studyPlansData';
 import { normalizeCourseCode } from './studyPlan';
 import type { StudentTranscript } from '../types/transcript';
 import { transcriptService } from '../services/transcriptService';
+import { evaluatePrerequisiteGroups, formatPrerequisiteGroup, parsePrerequisiteGroups, prerequisiteCodes } from './prerequisiteExpression';
 
 // Global cache of courseCode -> prerequisites string
 const prereqCache = new Map<string, string>();
@@ -42,25 +43,17 @@ export function getCoursePrerequisites(courseCode: string): string {
 }
 
 /**
- * Parses prerequisite strings into individual course codes.
- * e.g. "MATH 102" -> ["MATH 102"]
+ * Lists every course code named in a prerequisite string.
  * e.g. "AI 381, SE 262" -> ["AI 381", "SE 262"]
+ * e.g. "ENGG 203 or CE 201" -> ["ENGG 203", "CE 201"] (either one is enough; see checkCoursePrerequisites)
  */
 export function extractPrerequisiteCodes(prereqStr: string): string[] {
-  if (!prereqStr) return [];
-  const parts = prereqStr.split(/\s*(?:and|or|,|\/|&)\s*/i);
-  const codes: string[] = [];
-  for (const part of parts) {
-    const match = part.trim().match(/\b([A-Z]{2,4})\s*(\d{3})\b/i);
-    if (match) {
-      codes.push(normalizeCourseCode(`${match[1]} ${match[2]}`));
-    }
-  }
-  return codes;
+  return prerequisiteCodes(prereqStr).map(normalizeCourseCode);
 }
 
 export interface PrerequisiteCheckResult {
   isMet: boolean;
+  /** One entry per unmet requirement; alternatives read "ENGG 203 or CE 201". */
   missingCodes: string[];
   prereqString: string;
 }
@@ -77,33 +70,25 @@ export function checkCoursePrerequisites(
     return { isMet: true, missingCodes: [], prereqString: '' };
   }
 
-  const requiredCodes = extractPrerequisiteCodes(prereqStr);
-  if (requiredCodes.length === 0) {
+  const groups = parsePrerequisiteGroups(prereqStr);
+  if (groups.length === 0) {
     return { isMet: true, missingCodes: [], prereqString: prereqStr };
   }
 
   const completedMap = transcriptService.getCompletedCoursesMap(transcript);
-  const missingCodes: string[] = [];
+  const isSatisfied = (code: string) => {
+    const norm = normalizeCourseCode(code);
+    if (completedMap.has(norm)) return true;
+    // A preparatory prerequisite counts as met once the student has degree-level credits (>= 12 earned),
+    // e.g. a student admitted directly without prep codes on the transcript.
+    return isPrepCourse(norm) && !!transcript && transcript.totalCreditsEarned >= 12;
+  };
 
-  for (const reqCode of requiredCodes) {
-    const norm = normalizeCourseCode(reqCode);
-    // If student has passed this course, it is met
-    if (completedMap.has(norm)) {
-      continue;
-    }
-
-    // If it's a preparatory course and the student already has degree-level credits (>= 12 credits earned),
-    // treat prep prereq as satisfied (e.g. matriculated directly without prep codes stored)
-    if (isPrepCourse(norm) && transcript && transcript.totalCreditsEarned >= 12) {
-      continue;
-    }
-
-    missingCodes.push(reqCode);
-  }
-
+  // Each group is required; within a group ("A or B") one passed course is enough.
+  const { isMet, missingGroups } = evaluatePrerequisiteGroups(groups, isSatisfied);
   return {
-    isMet: missingCodes.length === 0,
-    missingCodes,
+    isMet,
+    missingCodes: missingGroups.map(group => formatPrerequisiteGroup(group)),
     prereqString: prereqStr,
   };
 }

@@ -371,7 +371,6 @@ def find_target_json_dir() -> Path:
     candidates = [
         Path(__file__).resolve().parent.parent.parent / "main_project" / "src" / "data" / "json",
         Path(__file__).resolve().parent.parent / "src" / "data" / "json",
-        Path("c:/Users/3bood/Desktop/HCI_project/main_project/src/data/json"),
         Path("src/data/json"),
     ]
     for p in candidates:

@@ -7,7 +7,8 @@ export interface StudentUser {
   standing: 'Good Standing' | 'Academic Probation' | string;
   avatarUrl?: string;
   enrolledSemester?: string;
-  profileMode?: 'local' | 'demo';
+  /** demo: built-in synthetic account; verified: checked by the sign-in server; local: from a transcript uploaded in this browser. */
+  profileMode?: 'local' | 'demo' | 'verified';
 }
 
 export interface LoginCredentials {

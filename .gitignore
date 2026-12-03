@@ -111,3 +111,7 @@ scripts/sanitize_codebase.py
 scripts/update_login_page.py
 assimnts/
 
+
+# Vercel Build Output API (generated)
+.vercel/
+**/.vercel/

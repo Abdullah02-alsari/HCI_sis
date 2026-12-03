@@ -137,34 +137,71 @@ export function calculateTotalCredits(registeredSections: EnrolledSection[]): nu
   return total;
 }
 
+/** Section component used for coupling: a lecture plus its lab or tutorial. */
+export type SectionComponent = 'lecture' | 'lab' | 'tutorial' | 'other';
+
+export function sectionComponent(section: CourseSection): SectionComponent {
+  const type = section.type.trim().toLowerCase();
+  const label = section.section.trim().toUpperCase();
+  if (type.startsWith('lec') || /-LEC$/.test(label)) return 'lecture';
+  if (type.startsWith('tut') || /^T\d/.test(label)) return 'tutorial';
+  if (type.startsWith('lab') || /^LB\d/.test(label)) return 'lab';
+  return 'other';
+}
+
+function sectionNumber(section: CourseSection): string | undefined {
+  return /^[A-Z]+(\d{2,3})/i.exec(section.section.trim())?.[1];
+}
+
+/** Lab/tutorial components a course needs besides its lecture (e.g. ['lab']). */
+export function requiredCompanionComponents(course: Course): SectionComponent[] {
+  const components = new Set(course.sections.map(sectionComponent));
+  if (!components.has('lecture')) return [];
+  return (['lab', 'tutorial'] as const).filter(component => components.has(component));
+}
+
 /**
- * For MATH courses, sections are coupled by their numeric identifier:
- * - L01 pairs with T01, L02 with T02, L04 with T04, L05 with T05.
- * - L12 pairs with T12, L13 with T13, L14 with T14, L15 with T15.
- * Returns the matching paired CourseSection or undefined if no pair exists.
+ * Returns the section that must be taken together with `section`, for any department.
+ *
+ * A lecture and its lab/tutorial are coupled by number (L01 <-> T01, L02 <-> LB02) only when the
+ * course numbers them one-to-one, i.e. every lecture has exactly one companion with the same number
+ * and vice versa (MATH 102 L01/T01, AI 305 L01/LB01, ME 201 L01/T01).
+ * When the numbering is not one-to-one (CS 112: 2 lectures, 4 labs) there is no automatic pair:
+ * the student chooses the companion section, and getMissingCompanionComponents reports it until they do.
  */
 export function getPairedSection(
   section: CourseSection,
   course: Course
 ): CourseSection | undefined {
-  if (course.department.toUpperCase() !== 'MATH') {
-    return undefined;
-  }
+  const component = sectionComponent(section);
+  const number = sectionNumber(section);
+  if (component === 'other' || !number) return undefined;
 
-  // Extract the letter (L or T) and the 2-digit number (e.g. /(L|T)(\d{2})/i)
-  const match = section.section.match(/([LT])(\d{2})/i);
-  if (!match) {
-    return undefined;
-  }
+  const lectures = course.sections.filter(s => sectionComponent(s) === 'lecture');
+  const companionTypes: SectionComponent[] = component === 'lecture' ? requiredCompanionComponents(course) : [component];
+  if (companionTypes.length !== 1) return undefined;
+  const companions = course.sections.filter(s => sectionComponent(s) === companionTypes[0]);
 
-  const letter = match[1].toUpperCase();
-  const digits = match[2];
-  const targetLetter = letter === 'L' ? 'T' : 'L';
-  const targetPrefix = `${targetLetter}${digits}`;
+  const numbers = (list: CourseSection[]) => list.map(sectionNumber).sort().join(',');
+  const oneToOne = lectures.length > 0 && lectures.length === companions.length &&
+    new Set(lectures.map(sectionNumber)).size === lectures.length &&
+    numbers(lectures) === numbers(companions);
+  if (!oneToOne) return undefined;
 
-  return course.sections.find(
-    s => s.crn !== section.crn && s.section.toUpperCase().startsWith(targetPrefix)
-  );
+  const counterparts = component === 'lecture' ? companions : lectures;
+  return counterparts.find(s => s.crn !== section.crn && sectionNumber(s) === number);
+}
+
+/**
+ * Lab/tutorial components still missing for a course the student has started registering.
+ * Returns [] when nothing from the course is enrolled or every required component is present.
+ */
+export function getMissingCompanionComponents(course: Course, registeredSections: EnrolledSection[]): SectionComponent[] {
+  const enrolled = registeredSections.filter(s => s.courseCode === course.courseCode);
+  if (enrolled.length === 0) return [];
+  const have = new Set(enrolled.map(sectionComponent));
+  const needed: SectionComponent[] = requiredCompanionComponents(course).length ? ['lecture', ...requiredCompanionComponents(course)] : [];
+  return needed.filter(component => !have.has(component));
 }
 
 /**
@@ -209,7 +246,7 @@ export function checkCoupledSectionConflict(
     if (pairedConflict.hasConflict) {
       const targetShort = targetSection.section.replace(/-(LEC|TUT|LAB)/i, '');
       const pairedShort = paired.section.replace(/-(LEC|TUT|LAB)/i, '');
-      const pairedType = paired.type.toLowerCase().includes('tut') ? 'tutorial' : 'lecture';
+      const pairedType = sectionComponent(paired) === 'other' ? paired.type.toLowerCase() : sectionComponent(paired);
       const confDesc = pairedConflict.conflictingCourse
         ? `${pairedConflict.conflictingCourse}${pairedConflict.conflictingSection ? ` - ${pairedConflict.conflictingSection}` : ''}`
         : 'existing schedule';

@@ -13,6 +13,7 @@ import {
   type GroundedFacultyMatch,
 } from '../data/upmOfficialData';
 import type { Course, CourseSection } from '../types/course';
+import { prerequisiteCodes, prerequisiteDisplayList } from '../utils/prerequisiteExpression';
 import type { StudyPlan, PlanRequirement } from '../types/studyPlan';
 import type { StudentTranscript } from '../types/transcript';
 import type { UpmProcedureGuide, UpmFacultyMember, UpmCampusLocation } from '../types/universityServices';
@@ -218,20 +219,9 @@ export class AcademicRagKnowledge {
       for (const period of plan.periods) {
         for (const req of period.requirements) {
           if (req.code && req.code.toUpperCase() === normalized) {
-            if (req.prerequisites) {
-              req.prerequisites
-                .split(/[,&/]/)
-                .map((p) => p.trim())
-                .filter(Boolean)
-                .forEach((p) => prereqsSet.add(p.toUpperCase()));
-            }
-            if (req.corequisites) {
-              req.corequisites
-                .split(/[,&/]/)
-                .map((p) => p.trim())
-                .filter(Boolean)
-                .forEach((p) => coreqsSet.add(p.toUpperCase()));
-            }
+            // One item per required group; alternatives stay together ("ENGG 203 or CE 201").
+            prerequisiteDisplayList(req.prerequisites).forEach((p) => prereqsSet.add(p));
+            prerequisiteDisplayList(req.corequisites).forEach((p) => coreqsSet.add(p));
           }
         }
       }
@@ -297,7 +287,7 @@ export class AcademicRagKnowledge {
 
     // Build backward prerequisite chain directly without circular recursion
     const backwardChain: { code: string; title: string; prereqs: string[] }[] = [];
-    for (const p of prereqList) {
+    for (const p of prereqList.flatMap((item) => prerequisiteCodes(item))) {
       const match = this.courseCatalog.find((c) => c.courseCode.toUpperCase() === p);
       const subPrereqs = this.getPlanPrerequisitesRaw(p, majorCode);
       backwardChain.push({
@@ -730,12 +720,8 @@ export class AcademicRagKnowledge {
     level: number | null
   ): KnowledgeCourseResult {
     const code = req.code || 'UNKNOWN';
-    const prereqs = req.prerequisites
-      ? req.prerequisites.split(/[,&/]/).map((p) => p.trim().toUpperCase()).filter(Boolean)
-      : [];
-    const coreqs = req.corequisites
-      ? req.corequisites.split(/[,&/]/).map((p) => p.trim().toUpperCase()).filter(Boolean)
-      : [];
+    const prereqs = prerequisiteDisplayList(req.prerequisites);
+    const coreqs = prerequisiteDisplayList(req.corequisites);
 
     return {
       courseCode: code,

@@ -943,6 +943,7 @@ function createSyntheticTranscript(studentId: string, department: string = 'AI',
   const deptCode = department.toUpperCase();
   return {
     studentId,
+    source: 'synthetic',
     studentName: name || `Student ${studentId}`,
     major: deptCode === 'SE' ? 'Software Engineering' : deptCode === 'CS' ? 'Computer Science' : deptCode === 'EE' ? 'Electrical Engineering' : 'Artificial Intelligence',
     department: deptCode,
@@ -1090,10 +1091,26 @@ export const transcriptService = {
       cumulativeGpa: gpa,
       totalCreditsEarned: totalCredits,
       terms,
+      source: 'upload',
     };
 
     this.saveTranscript(studentTrans);
     return studentTrans;
+  },
+
+  /**
+   * Returns the transcript the student uploaded in this browser for this ID, or null.
+   * Never creates a record (unlike getStudentTranscript), so it is safe to use before sign-in.
+   */
+  findUploadedTranscript(studentId: string): StudentTranscript | null {
+    try {
+      const stored = localStorage.getItem(`${TRANSCRIPT_STORAGE_PREFIX}${studentId}`);
+      if (!stored) return null;
+      const parsed = JSON.parse(stored) as StudentTranscript;
+      return parsed && parsed.source === 'upload' ? parsed : null;
+    } catch {
+      return null;
+    }
   },
 
   /**

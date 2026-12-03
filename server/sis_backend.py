@@ -48,6 +48,36 @@ class LoginRequest(BaseModel):
     username: str
     password: str
 
+
+# Synthetic demo accounts. Keep in sync with main_project/src/data/demoAccounts.ts.
+DEMO_PASSWORD = "Demo@2026"
+DEMO_STUDENTS = {
+    "4310001": {"name": "Tariq Al-Mansoor", "department": "EE", "program": "B.S. in Electrical Engineering"},
+    "441019283": {"name": "Sarah Al-Harbi", "department": "AI", "program": "B.S. in Artificial Intelligence"},
+    "442005511": {"name": "Sara Al-Otaibi", "department": "SE", "program": "B.S. in Software Engineering"},
+    "443007890": {"name": "Faisal Al-Harbi", "department": "FC", "program": "B.S. in Cyber Security & Forensic Computing"},
+}
+
+
+def login_success(student_id: str, name: str, department: str, program: str, standing: str = "Good Standing", **extra):
+    """Same response shape as main_project/src/server/apiHandlers.ts: a `user` object plus flat fields."""
+    return {
+        "status": "success",
+        "user": {
+            "id": student_id,
+            "email": f"s{student_id}@upm.edu.sa",
+            "name": name,
+            "program": program,
+            "department": department,
+            "standing": standing,
+        },
+        "student_id": student_id,
+        "student_name": name,
+        "department": department,
+        "academic_standing": standing,
+        **extra,
+    }
+
 @app.get("/")
 def health():
     return {
@@ -81,23 +111,17 @@ def sis_login(req: LoginRequest, request: Request):
     user_id = req.username.strip()
     if "@" in user_id:
         user_id = user_id.split("@")[0].strip()
+    user_id = re.sub(r"^[sS](?=\d)", "", user_id)
 
     if not user_id or not req.password.strip():
         raise HTTPException(status_code=400, detail="يرجى إدخال الرقم الجامعي وكلمة المرور")
 
-    # In authorized test/demo environment, accept demo student credentials safely
-    if user_id == "4310001" and req.password in ["password", "Demo@2026", "123456"]:
-        return {
-            "status": "success",
-            "student_id": "4310001",
-            "student_name": "Synthetic Test Student",
-            "academic_standing": "Good Standing",
-            "cumulative_gpa": 3.01,
-            "total_credits_earned": 86,
-            "college": "College of Computer and Cyber Sciences",
-            "major": "Artificial Intelligence",
-            "department": "AI"
-        }
+    # Synthetic demo accounts (never forwarded to the university).
+    if user_id in DEMO_STUDENTS:
+        if req.password != DEMO_PASSWORD:
+            raise HTTPException(status_code=401, detail="اسم المستخدم أو كلمة المرور غير صحيحة (Invalid student ID or password)")
+        demo = DEMO_STUDENTS[user_id]
+        return login_success(user_id, demo["name"], demo["department"], demo["program"])
 
     # Attempt official UPM SIS / Edugate authentication
     login_url = "https://sis.upm.edu.sa/upm/init"
@@ -147,17 +171,14 @@ def sis_login(req: LoginRequest, request: Request):
             elif "مدنية" in major or "Civil" in major:
                 dept = "CE"
 
-            return {
-                "status": "success",
-                "student_id": user_id,
-                "student_name": student_name,
-                "academic_standing": "Good Standing",
-                "cumulative_gpa": cgpa,
-                "total_credits_earned": credits,
-                "college": "College of Computer and Cyber Sciences",
-                "major": major,
-                "department": dept
-            }
+            return login_success(
+                user_id,
+                student_name,
+                dept,
+                major,
+                cumulative_gpa=cgpa,
+                total_credits_earned=credits,
+            )
 
         raise HTTPException(status_code=401, detail="اسم المستخدم أو كلمة المرور غير صحيحة")
 
@@ -359,9 +380,6 @@ def agent_chat(req: AgentChatRequest):
         "code": "API_ERROR",
         "provider": "deterministic-fallback",
         "activeMode": "provider-unavailable",
-        "message": "LLM API request could not be completed. Falling back to deterministic mode."
-    }
-        "provider": "deterministic-fallback",
         "message": "LLM API request could not be completed. Falling back to deterministic mode."
     }
 

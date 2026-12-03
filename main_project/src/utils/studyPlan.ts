@@ -25,6 +25,27 @@ export function getRequiredCredits(periods: PlanPeriod[]): number {
     .reduce((total, requirement) => total + requirement.credits, 0);
 }
 
+/** Credits needed to graduate: the plan's stated total, or the sum of its counted requirements when it states none. */
+export function getGraduationCredits(plan: StudyPlan, periods: PlanPeriod[] = plan.periods): number {
+  return plan.statedCredits ?? getRequiredCredits(periods);
+}
+
+/**
+ * The single definition of degree progress used by the header, Plan insights and Ziyad:
+ * earned credits as the transcript states them, against the plan's graduation credits.
+ */
+export function getGraduationProgress(
+  plan: StudyPlan,
+  periods: PlanPeriod[],
+  transcript: { totalCreditsEarned?: number } | null | undefined,
+): { required: number; earned: number; remaining: number } {
+  const required = getGraduationCredits(plan, periods);
+  const earned = typeof transcript?.totalCreditsEarned === 'number' && Number.isFinite(transcript.totalCreditsEarned)
+    ? transcript.totalCreditsEarned
+    : 0;
+  return { required, earned, remaining: Math.max(0, required - earned) };
+}
+
 /** No assumed equivalence between legacy department codes or disputed course identities. */
 export function getRequirementCodes(requirement: PlanRequirement): string[] {
   if (requirement.kind === 'elective') return [];

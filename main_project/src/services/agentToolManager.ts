@@ -5,7 +5,7 @@ import { getAllCourses } from '../data/coursesData';
 import { checkCoupledSectionConflict } from '../utils/conflictDetector';
 import { creditLimitIssue } from '../utils/creditPolicy';
 import { normalizeCourseCode } from '../utils/studyPlan';
-import { academicRagKnowledge } from './academicRagKnowledge';
+import { checkCoursePrerequisites } from '../utils/prerequisites';
 
 export type ToolCategory = 'read_only' | 'reversible_preference' | 'academic_mutation';
 
@@ -236,30 +236,17 @@ export class AgentToolManager {
       };
     }
 
-    // Prerequisite check against student transcript
-    const prereqData = academicRagKnowledge.getPrerequisites(cleanCode, context.currentUser?.department);
-    if (prereqData && prereqData.prerequisites && prereqData.prerequisites.length > 0) {
-      const passedCodes = new Set<string>();
-      if (context.transcript && Array.isArray(context.transcript.terms)) {
-        for (const term of context.transcript.terms) {
-          for (const c of term.courses) {
-            const g = (c.grade || '').trim().toUpperCase();
-            if (c.status === 'Passed' || (g && g !== 'F' && g !== 'DN' && g !== 'IP' && g !== 'W')) {
-              passedCodes.add(normalizeCourseCode(c.courseCode));
-            }
-          }
-        }
-      }
-      const unfulfilled = prereqData.prerequisites.filter((p) => !passedCodes.has(normalizeCourseCode(p)));
-      if (unfulfilled.length > 0) {
-        return {
-          success: false,
-          intent: 'add_course',
-          messageEn: `Cannot register ${course.courseCode}: You have not satisfied the mandatory prerequisite(s): ${unfulfilled.join(', ')}.`,
-          messageAr: `تعذر تسجيل مقرر ${course.courseCode}: لم تجتز المتطلب(ات) السابق(ة) الإجباري(ة): ${unfulfilled.join('، ')}.`,
-          provenance: 'official_bylaw',
-        };
-      }
+    // Prerequisite check against the student transcript, using the same rule as the catalog:
+    // each group is required, and "A or B" is met by either course.
+    const unfulfilled = checkCoursePrerequisites(cleanCode, context.transcript).missingCodes;
+    if (unfulfilled.length > 0) {
+      return {
+        success: false,
+        intent: 'add_course',
+        messageEn: `Cannot register ${course.courseCode}: You have not satisfied the mandatory prerequisite(s): ${unfulfilled.join(', ')}.`,
+        messageAr: `تعذر تسجيل مقرر ${course.courseCode}: لم تجتز المتطلب(ات) السابق(ة) الإجباري(ة): ${unfulfilled.join('، ')}.`,
+        provenance: 'official_bylaw',
+      };
     }
 
     // Candidate open section

@@ -1,126 +1,118 @@
 # HCI_sis - Smart SIS Course Registration Portal 🎓
 
-An interactive, human-centered Student Information System (SIS) course registration portal and automated schedule builder built for **Prince Mugrin University (UPM)**.
+An interactive, human-centered Student Information System (SIS) course registration portal and schedule builder built for **Prince Mugrin University (UPM)** (AI 418 · Human-Computer Interaction, team Synergy). See [SPEC.md](SPEC.md) for the requirements.
+
+> This is a planning prototype. It does not submit official registrations to the university SIS, and schedules and petitions are saved in the browser.
 
 ---
 
 ## 📁 Project Directory Structure
 
 ```text
-c:\Users\3bood\Desktop\HCI_project\
-├── AI418_M1_AdaptiveSIS.docx     # 📄 Official Milestone 1 Academic Resubmission Dossier
-├── docs/                         # 📚 Academic reports, feedback, briefs & diagrams
-│   ├── AI418_M1_AdaptiveSIS.docx # 📄 Final submission Word document
-│   ├── M1_Resubmission_*.md      # 📝 Master academic markdown report
-│   ├── AI418_M2_Assignment_*.pdf # 📋 Milestone 2 assignment brief
-│   ├── G01_*_M1_Feedback.docx    # 🔍 Dr. Soufan's detailed evaluative feedback
-│   ├── stakeholder_onion_diagram # 🖼️ High-res socio-technical onion model
-│   └── study-plans.md            # 📖 Curriculum mapping documentation
-├── coures it slef/               # 🎓 Official Course Materials (AI 418)
-│   ├── 01_Syllabus/              # 📜 Course syllabus (Fall 2026, ABET SO1/SO3)
-│   ├── 02_Textbook/              # 📘 Main HCI reference textbook
-│   ├── 03_Lectures/              # 📊 Lecture slide decks categorized by week (W1–W5)
-│   ├── 04_Labs/                  # 🔬 Lab workbooks (Labs 2, 3, 4 with raw fieldwork)
-│   ├── 05_Full_Chat_Archive/     # 💬 Complete semester Gemini chat archive (276 pages)
-│   └── 06_Milestone_Archives/    # 🗄️ Historical milestone submissions
-├── evdens/                       # 📸 Raw empirical evidence screenshots (P1–P5)
-├── transcripts/                  # 🎓 Mock student transcripts (PDF, CSV, TXT)
-├── main_project/                 # 💻 Active React + TypeScript + Tailwind web prototype
-├── data_Schedule/                # 🗃️ Raw course offerings JSON datasets by department
-├── HCI_sis v2/                   # 📦 Raed's original prototype & archive
-├── repos/                        # 🔍 Open-source reference repositories
-└── scripts/                      # ⚙️ Conversion & data scraping automation pipelines
+HCI_sis/
+├── main_project/          # 💻 The web app: React 19 + TypeScript + Vite + Tailwind CSS 4
+│   ├── src/
+│   │   ├── App.tsx        #    Main state: catalog, schedule, registration checks
+│   │   ├── components/    #    Screens and dialogs (catalog, calendar, study plan, Zaid assistant, ...)
+│   │   ├── services/      #    Auth, transcripts, schedule storage, Zaid agent, voice, petitions
+│   │   ├── server/        #    /api handlers shared by the dev server and the Vercel function
+│   │   ├── utils/         #    Conflicts, prerequisites, credit policy, transcript parsing, ...
+│   │   └── data/          #    Course sections (json/), study plans (studyPlans/), demo accounts, directory data
+│   ├── scripts/           #    build-vercel-output.mjs, verifyLlmIntegration.cjs
+│   └── tests/             #    Unit tests (node:test) and browser tests (tests/browser, Playwright)
+├── server/sis_backend.py  # 🐍 Optional FastAPI bridge to the university SIS for non-demo accounts
+├── scripts/               # ⚙️ Study-plan download/catalog scripts and the SIS scraper (scripts/scraper)
+├── docs/                  # 📚 Audits, test notes, policies and the official study-plan sources
+├── examples/              # 🧪 Fake transcripts (CSV/PDF) for testing the transcript reader
+├── SPEC.md                # 📋 Project specification
+└── vercel.json            # ☁️ Vercel build settings
 ```
+
+The scraper writes course sections into `main_project/src/data/json/` (one file per subject), which is the only copy of the section data.
 
 ---
 
 ## 🌟 Key Features
 
-- **Major study plans**: All nine majors from the uploaded university plans, with both AI worksheet versions, semester requirements, credits, prerequisites, co-requisites, elective slots, and co-op routes. Plan courses link to existing offered sections. Courses without current sections remain visible without fabricated registration data. See [curriculum sources and integration notes](docs/study-plans.md).
-
-- **🏛️ Institutional Categorization**:
-  - **⚙️ College of Engineering**: Electrical (`EE`), Mechanical (`ME`), Civil (`CE`), Architectural (`ARE`), and General Engineering (`GE`).
-  - **💻 College of Computing & IT**: Software Engineering (`SE`), Computer Science (`CS`), Artificial Intelligence (`AI`), Cyber Security & Forensics (`FC`), and Information Systems (`IS`).
-  - **🔬 Sciences & Preparatory Studies**: Mathematics (`MATH`), Physics (`PHYS`), Statistics (`STAT`), Chemistry (`CHEM`), and Preparatory Computer Skills (`PCOM`).
-  - **📚 Core University General Education**: Arabic & Languages (`HAL`), Social Sciences (`SOC`), Diversity (`GED`), and Islamic Studies (`ISLM`).
-
-- **⚡ Interactive Catalog & 1-Click Quick-Jump**:
-  - Instant filtering across college categories with quick-jump pill buttons.
-  - Live search by course code, title, instructor, or CRN.
-  - Time-of-day filters (Morning, Afternoon, Evening) and credit sorting.
-
-- **📅 Real-Time Calendar & Conflict Prevention**:
-  - Weekly schedule grid with color-coded course blocks.
-  - Zero-conflict validation preventing time overlap and duplicate sections.
-  - Co-requisite Section Coupling (automatically pairs Math lectures with corresponding tutorials).
-
-- **🔐 Institutional Authentication & Review Flow**:
-  - Authentic UPM SIS Login portal with local session persistence.
-  - Live Credit Limit Tracker (12–18 credits validation).
-  - Schedule Verification & Confirmation modal with printable/downloadable summary.
-
-- **🤖 Automated SIS Web Scraper Pipeline**:
-  - Headless/Headed Playwright Chromium scraper for extracting live course offerings from the university portal.
-  - Automated parser/normalizer translating raw data into standard frontend JSON schemas.
-  - One-click browser console fallback script (`console_dump.js`).
+- **Major study plans**: All nine majors from the university plans, with both AI worksheet versions, semester requirements, credits, prerequisites, co-requisites, elective slots, and co-op routes. Plan courses link to existing offered sections; courses without current sections stay visible without made-up registration data. See [curriculum sources and integration notes](docs/study-plans.md).
+- **Registration checks**: prerequisites (an "A or B" prerequisite is met by either course), already-passed courses, closed sections, time conflicts, credit limit (18, or 11 when the GPA is below 2.0) and major-term offering rules.
+- **Lecture + lab/tutorial coupling** for every department: when a course numbers its lectures and labs/tutorials one-to-one (L01 ↔ LB01/T01) they are added and dropped together; otherwise the student picks the lab, and the schedule cannot be confirmed until each course has its lab/tutorial.
+- **Real-time calendar** with hover preview, conflict highlighting and calendar (.ics) export.
+- **Transcript import** from a text PDF or CSV.
+- **Zaid assistant** (Arabic/English, text and voice), the one assistant in the portal: degree progress, GPA what-ifs, priority courses, term offerings, schedule fit, credit limit, failed-course impact, prerequisites, faculty lookups and hands-free add/drop with confirmation. Uses Gemini/Groq when an API key is set, otherwise built-in rules. Its answers use the same calculations as the rest of the app. `tests/zaidConversations.test.mjs` runs the real assistant against a bank of English and Arabic questions.
+- **Plan insights** panel: priority courses and estimated term offerings for the student's selected plan (formerly the AI Academic Advisor; its chat was merged into Zaid).
+- **Override petition** (Screen S4): saved in the browser with a reference number and prepared as an email for the student to send to the department chair.
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Web Application (Frontend)
+### 1. Web application
 
 ```bash
-# Navigate to the frontend directory
 cd main_project
-
-# Install dependencies
 npm install
-
-# Start the development server
-npm run dev
-
-# Or start with network access enabled
-npm run dev -- --host
-
-# Run unit tests
-npm test
-
-# Build for production
-npm run build
+npm run dev          # http://localhost:5000
+npm test             # unit tests
+npm run test:e2e     # browser tests (Edge on Windows; set SIS_BROWSER_CHANNEL=chrome to use Chrome)
+npm run build        # type-check and production build
+npm run lint
 ```
 
-Open [http://localhost:5000/](http://localhost:5000/) in your browser.
+**Signing in**
 
----
+| Account | Student ID | Password |
+|---|---|---|
+| Tariq Al-Mansoor (EE) | 4310001 | `Demo@2026` |
+| Sarah Al-Harbi (AI) | 441019283 | `Demo@2026` |
+| Sara Al-Otaibi (SE) | 442005511 | `Demo@2026` |
+| Faisal Al-Harbi (FC) | 443007890 | `Demo@2026` |
 
-### 2. Automated Web Scraper Pipeline
+These are synthetic demo accounts. Any other student can upload their own transcript (PDF/CSV) on the sign-in page and then sign in with the student ID on it; that creates a local profile in this browser only.
+
+### 2. API and AI keys (optional)
+
+The app's `/api` endpoints (sign-in, Zaid language-model gateway, text-to-speech) live in `main_project/src/server/apiHandlers.ts`. The dev server serves them, and production builds package them as a Vercel function.
+
+Copy `.env.example` to `.env` (in the repository root, `server/` or `main_project/`) and set any of:
+
+- `GEMINI_API_KEY` / `GROQ_API_KEY`: turn on the live language model for Zaid (without them Zaid uses built-in rules).
+- `SIS_BACKEND_URL`: address of `server/sis_backend.py` (e.g. `http://127.0.0.1:8000`) to try non-demo accounts against the university SIS. Start it with `pip install fastapi uvicorn requests && python server/sis_backend.py`.
+
+On Vercel, set the same variables in the project settings.
+
+### 3. Deploying to Vercel
+
+`npm run build` runs `scripts/build-vercel-output.mjs`, which on Vercel writes `.vercel/output` in the [Build Output API](https://vercel.com/docs/build-output-api/v3) format: the static site plus one function that serves `/api/*`. Run `npm run build:vercel` to produce the same output locally.
+
+### 4. SIS scraper
 
 ```bash
-# Navigate to the scraper directory
 cd scripts/scraper
-
-# Install Python dependencies
 pip install -r requirements.txt
 playwright install chromium
-
-# Copy and configure environment variables
 cp .env.example .env
-
-# Run the automated scraper
-python scrape_sis.py
-
-# Or scrape only Core General Education modules
-python scrape_sis.py --gen-ed
-
-# Parse and normalize any raw dump into the frontend data store
-python parse_data.py
+python scrape_sis.py            # or: python scrape_sis.py --gen-ed
+python parse_data.py            # writes main_project/src/data/json/*.json
 ```
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Lucide React
-- **Scraper & Data Pipeline**: Python 3.12, Playwright, Python-Dotenv
-- **Architecture**: Modular schema-driven JSON data layer with Vite dynamic imports (`import.meta.glob`)
+- **Frontend**: React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide React, pdf.js
+- **API**: Node handlers (`src/server/`) run by the Vite dev server and a Vercel function; optional FastAPI bridge (`server/`)
+- **AI**: Gemini (`gemini-2.5-flash`) with Groq fallback, plus deterministic tools
+- **Scraper & data pipeline**: Python 3.12, Playwright
+- **Tests**: node:test unit tests, Playwright browser tests
+
+
+## Ziyad, the voice and avatar assistant
+
+Ziyad is the portal's single assistant (it replaced Zaid, the advisor drawer's chat and the old avatar studio).
+
+- **Avatar:** a human 3D model (`main_project/public/ziyad/ziyad.glb`, made with Avaturn) with blinking, eye movement, moods and lip-sync driven by the audio. If the file is missing or the avatar is switched off, a glowing orb is shown instead.
+- **Voice or text, 14 languages:** Arabic, English, Urdu, Indonesian, Turkish, Bengali, Persian, French, Japanese (including romaji), Korean, Spanish, Russian, Chinese and Hindi. The language is detected automatically or chosen from the menu. Arabic and English run natively; other languages are translated through Groq and back.
+- **Services:** Groq `openai/gpt-oss-120b` (falls back to `openai/gpt-oss-20b`) for answers and translation, Groq Whisper for speech-to-text, and voices from Fish Audio (first), Azure Speech, Microsoft Edge neural voices or the browser, in that order.
+- **Using it:** click the floating orb or press Alt+V. The minus button minimises it without stopping a conversation, so you can keep talking while you browse. The repeat button turns on hands-free mode. Esc stops it speaking.
+- **Config:** see `.env.example` (GROQ_*, FISH_*, ZIYAD_FISH_VOICE_ID, AZURE_SPEECH_*). `.env` is git-ignored.

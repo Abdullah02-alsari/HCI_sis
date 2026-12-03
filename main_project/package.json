@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-vercel-output.mjs",
+    "build:vercel": "tsc -b && vite build && node scripts/build-vercel-output.mjs --force",
     "lint": "oxlint",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
@@ -14,9 +15,11 @@
   "dependencies": {
     "@google/genai": "^3.6.1",
     "groq-sdk": "^1.6.0",
+    "msedge-tts": "^2.1.1",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -24,6 +27,7 @@
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.1",
     "autoprefixer": "^10.5.5",
     "lucide-react": "^1.44.0",

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import type { EnrolledSection } from '../types/course';
 import type { StudentUser } from '../types/auth';
-import { checkSectionConflict } from '../utils/conflictDetector';
+import { checkSectionConflict, getMissingCompanionComponents } from '../utils/conflictDetector';
+import { getCourseByCode } from '../data/coursesData';
 import { downloadIcsFile } from '../utils/calendarExporter';
 import { scheduleService } from '../services/scheduleService';
 import {
@@ -50,8 +51,16 @@ export const RegistrationConfirmModal: React.FC<RegistrationConfirmModalProps> =
   const conflict = enrolledSections.map((section, index) =>
     checkSectionConflict(section, enrolledSections.slice(0, index))
   ).find(result => result.hasConflict);
+  // A course with labs/tutorials needs one of each component (e.g. lecture + lab) before confirming.
+  const incompleteCourse = uniqueCourses
+    .map(code => {
+      const course = getCourseByCode(code);
+      return course ? { code, missing: getMissingCompanionComponents(course, enrolledSections) } : null;
+    })
+    .find(item => item && item.missing.length > 0);
   const scheduleIssue = conflict?.conflictReason ||
-    (totalCredits > maxCredits ? `Credit limit exceeded: ${totalCredits} / ${maxCredits}.` : '');
+    (totalCredits > maxCredits ? `Credit limit exceeded: ${totalCredits} / ${maxCredits}.` : '') ||
+    (incompleteCourse ? `${incompleteCourse.code} is incomplete: add a ${incompleteCourse.missing.join(' & ')} section before confirming.` : '');
   const canConfirm = Boolean(currentUser && enrolledSections.length && !scheduleIssue);
 
   const handleConfirmSubmit = async () => {

@@ -1,5 +1,10 @@
 # System audit — November 13, 2026
 
+> **Update, December 3, 2026.** Parts of this record no longer match the code:
+> - There is no `npm run test:production` script and no production browser suite in `main_project/tests/browser`; use `npm run build` and `npm run test:e2e` (the browser suite starts its own dev server on port 5173; the normal dev server uses port 5000).
+> - The loaded section data is `main_project/src/data/json/` (19 subject files, about 100 offered courses and 241 sections). The 220-course / 532-section manifest check described below is not in the current test suite.
+> - Sign-in now requires the demo password (`Demo@2026`) for demo accounts, and other IDs need an uploaded transcript; `/api` works in production through a Vercel function. See the repository README.
+
 Scope: the local web planner, transcript import, profiles, curriculum/source mapping, semester eligibility, prerequisites/co-requisites, GPA limits, section availability, conflicts, persistence, confirmation and calendar export. Synthetic transcripts were used throughout; no real student's transcript or university session was needed or added to Git.
 
 ## Corrections

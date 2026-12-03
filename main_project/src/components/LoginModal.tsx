@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { StudentUser } from '../types/auth';
 import { authService } from '../services/authService';
+import { DEMO_PASSWORD } from '../data/demoAccounts';
 import {
   X,
   Lock,
@@ -27,7 +28,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   currentUser,
 }) => {
   const [emailOrId, setEmailOrId] = useState(currentUser?.email || '');
-  const [password, setPassword] = useState('••••••••');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -161,6 +162,10 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 </button>
               </div>
             </div>
+
+            <p className="text-[11px] text-slate-500">
+              Demo accounts: 4310001, 441019283, 442005511, 443007890 — password {DEMO_PASSWORD}.
+            </p>
 
             {/* Sign In Button */}
             <button

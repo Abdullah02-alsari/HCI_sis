@@ -1,5 +1,6 @@
 import type { StudyPlan } from '../types/studyPlan';
 import { normalizeCourseCode } from './studyPlan';
+import { evaluatePrerequisiteGroups, parsePrerequisiteGroups, prerequisiteCodes } from './prerequisiteExpression';
 
 export type OfferingFrequency = 'BOTH_TERMS' | 'FALL_ONLY' | 'SPRING_ONLY';
 
@@ -77,16 +78,8 @@ export function determineOfferingFrequency(courseCode: string, level?: number | 
  * Parses prerequisite strings (e.g. "MATH 101 and CS 101" or "AI 301") into normalized course codes.
  */
 function parsePrerequisites(prereqStr: string): string[] {
-  if (!prereqStr) return [];
-  const parts = prereqStr.split(/\s*(?:and|or|,|\/|&)\s*/i);
-  const codes: string[] = [];
-  for (const part of parts) {
-    const clean = part.trim();
-    if (clean && /^[A-Z]{2,4}\s*\d{3}/i.test(clean)) {
-      codes.push(normalizeCourseCode(clean));
-    }
-  }
-  return codes;
+  // Dependency graph: every named course (including "or" alternatives) unlocks the dependent course.
+  return prerequisiteCodes(prereqStr).map(normalizeCourseCode);
 }
 
 /**
@@ -99,7 +92,7 @@ export function analyzeCurriculumOfferingAndBottlenecks(
   currentSemester: 'Fall' | 'Spring' = 'Fall'
 ): CurriculumAnalysisResult {
   // 1. Build course dictionary & direct dependency graph
-  const courseMap = new Map<string, { code: string; title: string; credits: number; level: number; prereqs: string[] }>();
+  const courseMap = new Map<string, { code: string; title: string; credits: number; level: number; prereqs: string[]; prereqText: string }>();
   const directDependents = new Map<string, Set<string>>();
 
   for (const period of plan.periods) {
@@ -114,6 +107,7 @@ export function analyzeCurriculumOfferingAndBottlenecks(
           credits: req.credits,
           level: lvl,
           prereqs: prereqList,
+          prereqText: req.prerequisites || '',
         });
 
         for (const p of prereqList) {
@@ -182,7 +176,8 @@ export function analyzeCurriculumOfferingAndBottlenecks(
         : 'Single Term (Spring Only)';
 
     // Prerequisite eligibility check
-    const prereqsMet = info.prereqs.every((p) => completedCodes.has(p));
+    // Each prerequisite group is required; "A or B" is met by either course.
+    const prereqsMet = evaluatePrerequisiteGroups(parsePrerequisiteGroups(info.prereqText), (p) => completedCodes.has(normalizeCourseCode(p))).isMet;
     const isCompleted = completedCodes.has(normCode);
     const isEligibleNow = !isCompleted && prereqsMet;
 

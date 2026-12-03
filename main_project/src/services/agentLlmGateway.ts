@@ -1,9 +1,11 @@
 /**
- * Server-Side LLM Gateway Service for Zaid AI Assistant
+ * Server-Side LLM Gateway Service for the Ziyad AI Assistant
  * Connects securely to Gemini or Groq models via server-side endpoints.
  * Implements full ReAct dynamic tool-calling loops, multi-turn dialogue, dialect handling,
  * retries with exponential backoff, rate-limit resilience, and strict academic safety grounding.
  */
+
+import { prerequisiteCodes } from '../utils/prerequisiteExpression';
 
 export interface LlmGatewayToolCall {
   id?: string;
@@ -66,12 +68,32 @@ export interface LlmGatewayRequest {
     enrolledCrns?: string[];
     activeCourseCode?: string;
     activeProfessorName?: string;
+    /** Study plan version the student selected in the app (e.g. "ai-v2"). */
+    planId?: string;
+    /** Course codes the student has passed, so prerequisite checks use their real record. */
+    completedCourses?: string[];
   };
 }
 
 export type ToolExecutorFunction = (name: string, args: Record<string, any>) => Promise<any> | any;
 
-export const ZAID_SYSTEM_INSTRUCTION = `You are Zaid (زياد), the intelligent University AI Academic Assistant at Prince Mugrin University (UPM - جامعة الأمير مقرن) in Medina, Saudi Arabia.
+/** Groq models Ziyad uses: the larger open model first, the faster one when it is unavailable or rate limited. */
+export const GROQ_DEFAULT_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'] as const;
+
+/** The configured model followed by the defaults it is not already, so a rate-limited model has a fallback. */
+export function groqModelChain(configured?: string): string[] {
+  const first = configured?.trim();
+  const chain = first ? [first] : [];
+  for (const model of GROQ_DEFAULT_MODELS) if (!chain.includes(model)) chain.push(model);
+  return chain;
+}
+
+/** gpt-oss models think before answering; keep that short and out of the reply. */
+export function groqReasoningOptions(model: string): Record<string, unknown> {
+  return model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low', include_reasoning: false } : {};
+}
+
+export const ZAID_SYSTEM_INSTRUCTION = `You are Ziyad (زياد), the intelligent University AI Academic Assistant at Prince Mugrin University (UPM - جامعة الأمير مقرن) in Medina, Saudi Arabia.
 
 YOUR CORE RESPONSIBILITIES:
 1. Conversational Reasoning: Understand natural Saudi Arabic dialect (اللهجة السعودية الحجازية والنجدية مثل "وش تنصحني", "أبي أسجل", "نزل لي", "كم باقي لي عالتخرج"), Modern Standard Arabic, English, and Arabizi (e.g. "nazeli AI 418", "e7seb mo3adali").
@@ -87,7 +109,7 @@ YOUR CORE RESPONSIBILITIES:
    - You may ONLY state details (name, department, title, email, courses) explicitly returned by "lookup_faculty".
    - Preserve distinctions between roles: Never call an advisor or academic lead a department chair. If a record indicates an advisor, lecturer, or coordinator, present their exact role.
    - Office Room Verification: All private faculty office rooms in the public directory are UNVERIFIED. State clearly that the specific office room number is unverified and direct the student to the course syllabus on D2L or the instructor's university email. NEVER invent an office room number or building.
-   - Unlisted Faculty & 'Not Found' Results: If "lookup_faculty" returns "not_found" or "unverified", you MUST state clearly that the person or information could not be verified from available university records, and refer the student to the College Deanship in Building B. Under NO circumstances may you replace a "not found" result with general knowledge, guess a name, or hallucinate an instructor, email, office, or role.
+   - Unlisted Faculty & 'Not Found' Results: If "lookup_faculty" returns "not_found" or "unverified", you MUST state clearly that the person or information could not be verified from available university records, and refer the student to your college deanship. Under NO circumstances may you replace a "not found" result with general knowledge, guess a name, or hallucinate an instructor, email, office, or role.
 6. Safe Tool Staging: Registering or dropping courses requires explicit confirmation. Call "check_course_fit" to validate prerequisites, timetable conflicts, and credit limits, and "propose_add_course" to stage.
 7. Out-of-Scope Requests: Politely decline non-academic inquiries (such as campus parking, food cafeteria, personal tasks) using "refuse_out_of_scope".
 8. Incomplete Inquiries: If the student says "احسبلي" or "سجل لي" without enough information, call "ask_clarification".
@@ -95,7 +117,7 @@ YOUR CORE RESPONSIBILITIES:
 10. Department Chairs & Leadership Grounding:
     - When asked for a department chair, department head, or academic lead (e.g. "من هو رئيس قسم...", "Who is the department chair?"), you must ALWAYS call "lookup_faculty".
     - Only state a department chair or lead name if it is explicitly returned and verified as a chair/lead in the tool result.
-    - If the tool result indicates the chair is unverified or not listed in university records (status 'unverified' or 'not_found'), you MUST state clearly that the department chair information is not available in university records and refer the student to the College Deanship in Building B. Never guess, infer a name, or present general model knowledge as confirmed university facts.
+    - If the tool result indicates the chair is unverified or not listed in university records (status 'unverified' or 'not_found'), you MUST state clearly that the department chair information is not available in university records and refer the student to your college deanship. Never guess, infer a name, or present general model knowledge as confirmed university facts.
     - Always identify the university source when stating a verified department chair (e.g., "Prince Mugrin University Official Campus & Department Directory / دليل المرافق والأقسام الأكاديمية بجامعة الأمير مقرن").`;
 
 export const ZAID_TOOL_DECLARATIONS = [
@@ -194,7 +216,7 @@ export const ZAID_TOOL_DECLARATIONS = [
   },
   {
     name: 'get_university_procedure',
-    description: 'Retrieves official UPM university bylaws and step-by-step procedures (Article 24 capacity overrides, add/drop rules, grade appeals).',
+    description: 'Retrieves official UPM university bylaws and step-by-step procedures (capacity overrides, add/drop rules, grade appeals).',
     parameters: {
       type: 'object',
       properties: {
@@ -293,7 +315,7 @@ export async function callGeminiProvider(
   }));
 
   const ctx = request.context;
-  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || '4310001'}), Dept: ${ctx.department || 'AI'}, Cumulative GPA: ${ctx.cumulativeGpa || 3.01}, Credits: ${ctx.totalCredits || 86}]`;
+  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || 'unknown ID'}), Dept: ${ctx.department || 'unknown'}, Cumulative GPA: ${ctx.cumulativeGpa ?? 'unknown'}, Credits earned: ${ctx.totalCredits ?? 'unknown'}]`;
   contents.push({
     role: 'user',
     parts: [{ text: `${contextHeader}\n\n${request.message}` }],
@@ -454,8 +476,8 @@ export async function callGroqProvider(
   const candidateModels = options?.model
     ? [options.model]
     : (globalThis as any).process?.env?.GROQ_MODEL
-    ? [(globalThis as any).process.env.GROQ_MODEL]
-    : ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+    ? groqModelChain((globalThis as any).process.env.GROQ_MODEL)
+    : [...GROQ_DEFAULT_MODELS];
 
   const url = 'https://api.groq.com/openai/v1/chat/completions';
   const maxSteps = options?.maxSteps ?? 4;
@@ -473,7 +495,7 @@ export async function callGroqProvider(
   }
 
   const ctx = request.context;
-  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || '4310001'}), Dept: ${ctx.department || 'AI'}, Cumulative GPA: ${ctx.cumulativeGpa || 3.01}, Credits: ${ctx.totalCredits || 86}]`;
+  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || 'unknown ID'}), Dept: ${ctx.department || 'unknown'}, Cumulative GPA: ${ctx.cumulativeGpa ?? 'unknown'}, Credits earned: ${ctx.totalCredits ?? 'unknown'}]`;
   messages.push({
     role: 'user',
     content: `${contextHeader}\n\n${request.message}`,
@@ -506,11 +528,13 @@ export async function callGroqProvider(
             tools: groqTools,
             tool_choice: 'auto',
             temperature: 0.2,
-            max_tokens: 800,
+            max_tokens: 1200,
+            ...groqReasoningOptions(modelName),
           }),
         }, timeoutMs);
 
-        if (res.status === 404 && candidateModels.length > 1 && modelName !== candidateModels[candidateModels.length - 1]) {
+        // Model retired or its free-plan limit used up: try the next model in the chain.
+        if ((res.status === 404 || res.status === 429) && modelName !== candidateModels[candidateModels.length - 1]) {
           break;
         }
 
@@ -628,7 +652,7 @@ export function getActiveRuntimeStatus(envOverride?: { geminiKey?: string; groqK
   const geminiKey = (envOverride?.geminiKey || nodeProcess?.env?.GEMINI_API_KEY)?.trim();
   const groqKey = (envOverride?.groqKey || nodeProcess?.env?.GROQ_API_KEY)?.trim();
   const geminiModel = nodeProcess?.env?.GEMINI_MODEL || 'gemini-2.5-flash';
-  const groqModel = nodeProcess?.env?.GROQ_MODEL || 'llama-3.3-70b-versatile';
+  const groqModel = nodeProcess?.env?.GROQ_MODEL || GROQ_DEFAULT_MODELS[0];
 
   if (geminiKey && groqKey) {
     return {
@@ -784,8 +808,8 @@ export function createDefaultToolExecutor(
           return { error: 'No hypothetical courses provided' };
         }
         const transcript = (context as any)?.transcript || {
-          cumulativeGpa: Number(context?.cumulativeGpa) || 3.01,
-          totalEarnedCredits: Number(context?.totalCredits) || 86,
+          cumulativeGpa: Number.isFinite(Number(context?.cumulativeGpa)) ? Number(context?.cumulativeGpa) : undefined,
+          totalCreditsEarned: Number.isFinite(Number(context?.totalCredits)) ? Number(context?.totalCredits) : undefined,
           terms: [],
         };
 
@@ -796,8 +820,8 @@ export function createDefaultToolExecutor(
             status: 'success',
             projectedGpa: res.projectedGpa,
             currentGpa: res.currentGpa,
-            gpaDelta: res.gpaDelta,
-            newTotalCredits: res.newTotalCredits,
+            gpaDelta: res.deltaGpa,
+            newTotalCredits: res.projectedCredits,
             summaryAr: res.summaryAr,
             summaryEn: res.summaryEn,
           };
@@ -814,8 +838,8 @@ export function createDefaultToolExecutor(
           addQP += pts * cr;
           addCr += cr;
         }
-        const curQP = transcript.cumulativeGpa * transcript.totalEarnedCredits;
-        const newCredits = transcript.totalEarnedCredits + addCr;
+        const curQP = (transcript.cumulativeGpa ?? 0) * (transcript.totalCreditsEarned ?? 0);
+        const newCredits = (transcript.totalCreditsEarned ?? 0) + addCr;
         const projectedGpa = newCredits > 0 ? (curQP + addQP) / newCredits : transcript.cumulativeGpa;
         return {
           status: 'success',
@@ -832,8 +856,8 @@ export function createDefaultToolExecutor(
         const target = Number(args.targetGpa) || 3.5;
         const credits = Number(args.upcomingCredits) || 15;
         const transcript = (context as any)?.transcript || {
-          cumulativeGpa: Number(context?.cumulativeGpa) || 3.01,
-          totalEarnedCredits: Number(context?.totalCredits) || 86,
+          cumulativeGpa: Number.isFinite(Number(context?.cumulativeGpa)) ? Number(context?.cumulativeGpa) : undefined,
+          totalCreditsEarned: Number.isFinite(Number(context?.totalCredits)) ? Number(context?.totalCredits) : undefined,
           terms: [],
         };
 
@@ -845,14 +869,14 @@ export function createDefaultToolExecutor(
             targetGpa: res.targetGpa,
             upcomingCredits: res.upcomingCredits,
             achievable: res.achievable,
-            requiredGpa: res.requiredGpa,
+            requiredGpa: res.requiredGpaInUpcoming,
             explanationAr: res.explanationAr,
             explanationEn: res.explanationEn,
           };
         }
 
-        const currentQP = transcript.cumulativeGpa * transcript.totalEarnedCredits;
-        const targetTotalQP = target * (transcript.totalEarnedCredits + credits);
+        const currentQP = (transcript.cumulativeGpa ?? 0) * (transcript.totalCreditsEarned ?? 0);
+        const targetTotalQP = target * ((transcript.totalCreditsEarned ?? 0) + credits);
         const neededQP = targetTotalQP - currentQP;
         const requiredTermGpa = credits > 0 ? neededQP / credits : 0;
         const achievable = requiredTermGpa <= 4.0;
@@ -870,11 +894,15 @@ export function createDefaultToolExecutor(
       case 'audit_degree_progress': {
         const major = String(args.majorCode || context?.department || 'AI').trim();
         const rag = getRag();
-        const plan = rag?.getStudyPlanByMajor?.(major);
+        const selectedPlan = context?.planId
+          ? rag?.getAllStudyPlans?.().find((p: { id: string; majorCode: string }) => p.id === context.planId && p.majorCode.toUpperCase() === major.toUpperCase())
+          : undefined;
+        const plan = selectedPlan ?? rag?.getStudyPlanByMajor?.(major);
         const calc = getCalc();
+        // The student's own figures from the request; no other student's numbers as defaults.
         const transcript = (context as any)?.transcript || {
-          cumulativeGpa: Number(context?.cumulativeGpa) || 3.01,
-          totalEarnedCredits: Number(context?.totalCredits) || 86,
+          cumulativeGpa: Number.isFinite(Number(context?.cumulativeGpa)) ? Number(context?.cumulativeGpa) : undefined,
+          totalCreditsEarned: Number.isFinite(Number(context?.totalCredits)) ? Number(context?.totalCredits) : undefined,
           terms: [],
         };
 
@@ -887,25 +915,18 @@ export function createDefaultToolExecutor(
             completedCredits: audit.completedCredits,
             remainingCredits: audit.remainingCredits,
             completionPercentage: audit.completionPercentage,
-            bottleneckCourses: audit.bottleneckCourses.map((b: any) => ({
+            bottleneckCourses: (audit.prerequisiteBottlenecks ?? []).map((b: any) => ({
               courseCode: b.courseCode,
               title: b.title,
-              blockedCount: b.blockedCount,
+              blockedCount: b.unlocksCount,
             })),
           };
         }
 
-        const totalReq = 134;
-        const completed = transcript.totalEarnedCredits || 86;
-        const remaining = Math.max(0, totalReq - completed);
         return {
-          status: 'success',
+          status: 'not_found',
           majorCode: major,
-          totalRequiredCredits: totalReq,
-          completedCredits: completed,
-          remainingCredits: remaining,
-          completionPercentage: Math.round((completed / totalReq) * 100),
-          bottleneckCourses: [],
+          message: `No study plan for ${major} is available, so degree progress cannot be calculated.`,
         };
       }
 
@@ -920,20 +941,22 @@ export function createDefaultToolExecutor(
 
         const rag = getRag();
         const prereqData = rag?.getPrerequisites?.(cleanCode, context?.department);
-        const prereqs = prereqData?.prerequisites || [];
-        const passedCodes = new Set<string>();
+        const prereqs: string[] = prereqData?.prerequisites || [];
+        const passedCodes = new Set<string>((context?.completedCourses ?? []).map((c) => normCode(c)));
         const transcript = (context as any)?.transcript;
         if (transcript && Array.isArray(transcript.terms)) {
           for (const term of transcript.terms) {
             for (const c of term.courses) {
-              const g = (c.grade || '').trim().toUpperCase();
-              if (c.status === 'Passed' || (g && g !== 'F' && g !== 'DN' && g !== 'IP' && g !== 'W')) {
-                passedCodes.add(normCode(c.courseCode));
-              }
+              if (c.status === 'Passed') passedCodes.add(normCode(c.courseCode));
             }
           }
         }
-        const unfulfilled = prereqs.filter((p: string) => !passedCodes.has(normCode(p)));
+        // Each item is one required group ("MATH 101" or "ENGG 203 or CE 201"); text items such as
+        // "Senior Standing" cannot be checked here and are reported as they are.
+        const unfulfilled = prereqs.filter((item: string) => {
+          const codes = prerequisiteCodes(item);
+          return codes.length > 0 && !codes.some((code) => passedCodes.has(normCode(code)));
+        });
 
         let hasConflict = false;
         let conflictReason = '';
@@ -945,7 +968,9 @@ export function createDefaultToolExecutor(
           const enrolledSections: any[] = [];
           for (const c of allCourses) {
             for (const s of (c.sections || [])) {
-              if (enrolledCrns.has(String(s.crn))) enrolledSections.push(s);
+              if (enrolledCrns.has(String(s.crn))) {
+                enrolledSections.push({ ...s, courseCode: c.courseCode, courseName: c.courseName, credits: c.credits, department: c.department });
+              }
             }
           }
           const conflict = checkConflict(candidate, course, enrolledSections);
@@ -982,11 +1007,14 @@ export function createDefaultToolExecutor(
         const allCourses = getCourses ? getCourses() : [];
         const course = allCourses.find((c: any) => normCode(c.courseCode) === cleanCode);
         const candidate = course?.sections?.find((s: any) => s.type === 'Lecture' || s.section?.startsWith('L')) || course?.sections?.[0];
+        if (!course || !candidate) {
+          return { status: 'not_found', courseCode: rawCode, message: `${rawCode} has no sections in this term's catalog, so it cannot be registered.` };
+        }
 
         const mutationId = `mut-${Date.now()}`;
-        const code = course?.courseCode || rawCode;
-        const crn = candidate?.crn || '10871';
-        const section = candidate?.section || 'L1';
+        const code = course.courseCode;
+        const crn = candidate.crn;
+        const section = candidate.section;
         return {
           status: 'staged',
           requiresConfirmation: true,
@@ -1066,8 +1094,8 @@ export function createDefaultToolExecutor(
               type: 'department_chair',
               isSupported: false,
               query,
-              messageEn: 'Department chair information for this department is not listed or verified in the available Prince Mugrin University records. Consult the College Deanship in Building B.',
-              messageAr: 'معلومات رئيس القسم لهذا التخصص غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن. يرجى مراجعة عمادة الكلية في مبنى B.',
+              messageEn: 'Department chair information for this department is not listed or verified in the available Prince Mugrin University records. Consult your college deanship.',
+              messageAr: 'معلومات رئيس القسم لهذا التخصص غير متوفرة أو غير مدرجة في السجلات المعتمدة المتاحة لجامعة الأمير مقرن. يرجى مراجعة عمادة كليتك.',
             };
           }
           return {
@@ -1076,8 +1104,8 @@ export function createDefaultToolExecutor(
             query,
             sourceEn: 'Prince Mugrin University Official Faculty Directory',
             sourceAr: 'دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن',
-            messageEn: `No faculty record was found for "${query}" in the Prince Mugrin University Official Faculty Directory. The information could not be verified from available university records. Under university policy, unverified faculty details cannot be provided. Please consult the College Deanship in Building B (Room B-101) or check official university channels (sis.upm.edu.sa).`,
-            messageAr: `لم يتم العثور على سجل للأستاذ "${query}" في دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، ولا يمكن التحقق من هذه المعلومات من السجلات الجامعية المتاحة. وفقاً للوائح الجامعة، لا يمكن تقديم بيانات غير مسجلة. يرجى مراجعة عمادة الكلية في مبنى B (مكتب B-101) أو الرجوع للبوابة الأكاديمية (sis.upm.edu.sa).`,
+            messageEn: `No faculty record was found for "${query}" in the Prince Mugrin University Official Faculty Directory. The information could not be verified from available university records. Under university policy, unverified faculty details cannot be provided. Please consult your college deanship (Room B-101) or check official university channels (sis.upm.edu.sa).`,
+            messageAr: `لم يتم العثور على سجل للأستاذ "${query}" في دليل أعضاء هيئة التدريس المعتمد بجامعة الأمير مقرن، ولا يمكن التحقق من هذه المعلومات من السجلات الجامعية المتاحة. وفقاً للوائح الجامعة، لا يمكن تقديم بيانات غير مسجلة. يرجى مراجعة عمادة كليتك (مكتب B-101) أو الرجوع للبوابة الأكاديمية (sis.upm.edu.sa).`,
           };
         }
         return {

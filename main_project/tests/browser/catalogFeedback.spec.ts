@@ -68,7 +68,7 @@ for (const width of [1440, 390]) {
     for (const [major,route] of [['AI','coop'],['IHM','standard']]) {
       await page.locator('#full-plan-major').selectOption(major);
       if (major==='AI') await page.locator('#full-plan-route').selectOption(route);
-      await page.locator('.portal-side-link').filter({ hasText: 'المرشد الأكاديمي الذكي' }).click();
+      await page.locator('.portal-side-link').filter({ hasText: 'رؤى الخطة' }).click();
       await page.locator('.advisor-tab').filter({ hasText: 'دورية الطرح' }).click();
       const expected = await page.evaluate(async ({major,route})=>{
         const {studyPlans}=await import('/src/data/studyPlansData.ts');

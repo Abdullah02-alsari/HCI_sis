@@ -316,7 +316,7 @@ export const UniversityServicesHub: React.FC<UniversityServicesHubProps> = ({
                     <p className="text-[11px] text-slate-300 mt-0.5">
                       {isAr
                         ? 'يمكن للمرشد زياد صياغة الالتماس أو البريد الإلكتروني الرسمي نيابة عنك مباشرة.'
-                        : 'Advisor Zaid can draft your customized petition or formal email right now.'}
+                        : 'Ziyad can draft your customized petition or formal email right now.'}
                     </p>
                   </div>
 
@@ -349,7 +349,7 @@ export const UniversityServicesHub: React.FC<UniversityServicesHubProps> = ({
               <p className="text-xs text-slate-400 mt-0.5">
                 {isAr
                   ? 'يصيغ المستشار طلباً مخصصاً متوافقاً مع معايير جامعة الأمير مقرن.'
-                  : 'Zaid crafts an official UPM-compliant petition with your academic data.'}
+                  : 'Ziyad crafts an official UPM-compliant petition with your academic data.'}
               </p>
             </div>
 

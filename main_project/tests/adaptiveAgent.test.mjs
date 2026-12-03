@@ -1,15 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import ts from 'typescript';
+import { loadTypeScriptFrom } from './helpers/loadTypeScript.mjs';
 
 // Test pure TypeScript modules using the project's existing compiler
 async function loadTypeScript(path) {
-  const source = await readFile(new URL(path, import.meta.url), 'utf8');
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { target: ts.ScriptTarget.ES2023, module: ts.ModuleKind.ESNext },
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+  return loadTypeScriptFrom(path, import.meta.url);
 }
 
 // Global browser mocks for node test runner
@@ -160,10 +156,12 @@ test('Graduation Timeline: Deterministically evaluates remaining semesters and g
 
   assert.ok(timeline.totalRemainingCredits > 0);
   assert.ok(timeline.minimumSemestersRemaining >= 1);
-  assert.equal(timeline.maxLoadPerTerm, 21, 'Overload allowed for GPA >= 3.00');
+  // Same per-term limit registration enforces (utils/creditPolicy): 18, no assumed overload.
+  assert.equal(timeline.maxLoadPerTerm, 18, 'Per-term limit matches registration');
+  assert.equal(timeline.minimumSemestersRemaining, Math.ceil(timeline.totalRemainingCredits / 18));
 
-  // Tariq has > 21 credits remaining in AI plan, so cannot graduate in 1 semester
-  if (timeline.totalRemainingCredits > 21) {
+  // More than 18 credits remaining, so cannot graduate in 1 semester
+  if (timeline.totalRemainingCredits > 18) {
     assert.equal(timeline.canGraduateNextTerm, false);
     assert.ok(timeline.explanationEn.includes('cannot graduate next semester'));
     assert.ok(timeline.explanationAr.includes('لا يمكنك التخرج'));

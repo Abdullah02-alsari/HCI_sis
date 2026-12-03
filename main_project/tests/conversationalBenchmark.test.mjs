@@ -1,15 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import ts from 'typescript';
+import { loadTypeScriptFrom } from './helpers/loadTypeScript.mjs';
 
 // Pure TypeScript loader for Node test runner
 async function loadTypeScript(path) {
-  const source = await readFile(new URL(path, import.meta.url), 'utf8');
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { target: ts.ScriptTarget.ES2023, module: ts.ModuleKind.ESNext },
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+  return loadTypeScriptFrom(path, import.meta.url);
 }
 
 // Global browser mocks

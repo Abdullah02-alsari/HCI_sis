@@ -6,7 +6,15 @@ import {
   ShieldCheck,
   CheckCircle2,
   Sparkles,
+  Mail,
 } from 'lucide-react';
+import { petitionService, type OverridePetition } from '../services/petitionService';
+
+const REASON_LABELS: Record<string, string> = {
+  'graduating-senior': 'خريج متوقع — المقرر متطلب إجباري للتخرج خلال هذا العام الأكاديمي (Graduating senior)',
+  'prereq-chain': 'سلسلة متطلبات سابقة حرجة — تأجيل المقرر يعطل مشروع التخرج (Prerequisite chain)',
+  'core-conflict': 'الشعبة الوحيدة المتاحة — بقية الشعب البديلة تتعارض مع مواد إجبارية مسجلة (Only workable section)',
+};
 
 interface OverridePetitionModalProps {
   isOpen: boolean;
@@ -28,7 +36,7 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
   department,
   courseCode = 'AI 418',
   courseTitle = 'Human-Computer Interaction',
-  crn = '10842',
+  crn = '',
   onSubmitSuccess,
 }) => {
   const [reason, setReason] = useState('graduating-senior');
@@ -36,29 +44,39 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
     `أنا الطالب/ـة ${studentName} (الرقم الجامعي ${studentId}) مسار ${department}. مقرر ${courseCode} (${courseTitle} - CRN ${crn}) يمثل متطلباً إجبارياً حرجاً لخطة تخرجي. نظراً لاكتمال الطاقة الاستيعابية لكافة الشعب البديلة، أرجو التكرم بالموافقة على استثناء سعة بمقدار مقعد واحد لتمكيني من مواصلة خطتي الدراسية دون تأخير للتخرج.`
   );
   const [certified, setCertified] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [saved, setSaved] = useState<OverridePetition | null>(null);
+  const [error, setError] = useState('');
 
   if (!isOpen) return null;
+
+  const crnLabel = crn ? `CRN ${crn}` : 'CRN —';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!certified) {
-      alert('يرجى تأكيد الإقرار بصحة البيانات لحفظ السلة');
+      setError('يرجى تأكيد الإقرار بصحة البيانات أولاً (Please confirm the statement first).');
       return;
     }
-
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const petition = petitionService.save({ studentId, studentName, department, courseCode, courseTitle, crn, reason, statement });
+      setSaved(petition);
+      setError('');
       onSubmitSuccess(
-        `تم إرسال طلب استثناء السعة لمقرر ${courseCode} إلى رئيس القسم بنجاح! تم حفظ سلتك لمدة 24 ساعة (Token: OVR-2026-${Math.floor(1000 + Math.random() * 9000)}).`
+        `تم حفظ طلب الاستثناء ${petition.reference} لمقرر ${courseCode} في هذا المتصفح. أرسله بالبريد لرئيس القسم لإتمامه (Saved ${petition.reference}; email it to your department chair).`
       );
-      onClose();
-    }, 600);
+    } catch {
+      setError('تعذر حفظ الطلب في هذا المتصفح (Unable to save the petition in this browser).');
+    }
+  };
+
+  const handleClose = () => {
+    setSaved(null);
+    setError('');
+    onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div
         role="dialog"
         aria-modal="true"
@@ -80,7 +98,7 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
             </div>
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="إغلاق والعودة للسلة"
             >
@@ -93,7 +111,8 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
             طلب استثناء طاقة استيعابية لرئيس القسم (Digital Petition)
           </h2>
           <p className="text-xs text-slate-300 mt-1">
-            الطلب الأكاديمي الرقمي المباشر لمقرر مكتمل السعة — كلية علوم الحاسب وتقنية المعلومات
+            يُحفظ الطلب في هذا المتصفح ويُجهَّز كبريد ترسله أنت لرئيس القسم — لا يُرسل تلقائياً للجامعة
+            <span className="block text-slate-400">Saved in this browser and prepared as an email you send — it is not submitted to the university automatically.</span>
           </p>
         </div>
 
@@ -106,7 +125,7 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
           <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs">
             <div className="flex items-center gap-2 font-bold text-rose-900 mb-2">
               <AlertTriangle className="w-4 h-4 text-rose-600 flex-shrink-0" />
-              <span>الشعبة المطلوبة مكتملة الطاقة الاستيعابية بالكامل (30 من أصل 30 مقعداً)</span>
+              <span>طلب استثناء لشعبة مغلقة أو مكتملة، أو لمتطلب سابق غير مستوفى</span>
             </div>
             <div className="grid grid-cols-2 gap-2 text-slate-700 bg-white p-2.5 rounded-lg border border-rose-100">
               <div>
@@ -115,7 +134,7 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
               </div>
               <div>
                 <span className="text-slate-400 text-[10px] block">رقم الشعبة (CRN):</span>
-                <strong className="text-slate-900">CRN {crn}</strong>
+                <strong className="text-slate-900">{crnLabel}</strong>
               </div>
             </div>
           </div>
@@ -124,9 +143,9 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
           <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
             <strong className="text-slate-900 block mb-1 flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              حالة التدقيق الأكاديمي الآلي (Degree Audit):
+              بيانات الطالب (Student):
             </strong>
-            الطالب/ـة: <strong>{studentName} ({studentId})</strong> · تخصص {department}. حالة المقرر: <strong>متطلب تخرج إجباري</strong>. لا تتوفر أي شعبة بديلة مفتوحة بدون إحداث تضارب زمني.
+            الطالب/ـة: <strong>{studentName} ({studentId})</strong> · تخصص {department}. تحقق من أن المبرر المختار ينطبق عليك قبل الإرسال؛ والقرار يعود لرئيس القسم.
           </div>
 
           {/* Form Field 1: Reason */}
@@ -139,9 +158,9 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
               onChange={(e) => setReason(e.target.value)}
               className="w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none"
             >
-              <option value="graduating-senior">خريج متوقع — المقرر متطلب إجباري للتخرج خلال هذا العام الأكاديمي</option>
-              <option value="prereq-chain">سلسلة متطلبات سابقة حرجة — تأجيل المقرر يعطل مشروع التخرج (Capstone)</option>
-              <option value="core-conflict">الشعبة الوحيدة المتاحة — بقية الشعب البديلة تتعارض مع مواد إجبارية مسجلة</option>
+              {Object.entries(REASON_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
           </div>
 
@@ -174,29 +193,50 @@ export const OverridePetitionModal: React.FC<OverridePetitionModalProps> = ({
               className="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
             />
             <label htmlFor="override-certify" className="text-xs text-slate-700 leading-normal cursor-pointer select-none">
-              أقر بأن البيانات المذكورة أعلاه مطابقة لسجلي الأكاديمي. وأعلم أن هذا الطلب الرقمي <strong>يحفظ مقاعد المواد المسجلة في السلة لمدة 24 ساعة</strong> ريثما يتم البت في الاستثناء من قِبل رئيس القسم.
+              أقر بأن البيانات المذكورة أعلاه مطابقة لسجلي الأكاديمي، وأعلم أن حفظ الطلب هنا <strong>لا يحجز أي مقعد</strong> ولا يُعد تقديماً رسمياً حتى أرسله لرئيس القسم.
             </label>
           </div>
+
+          {error && (
+            <p role="alert" className="text-xs font-semibold text-rose-700">{error}</p>
+          )}
+
+          {saved && (
+            <div role="status" className="p-3 rounded-lg border border-emerald-300 bg-emerald-50 text-xs text-emerald-950 space-y-2">
+              <p>
+                تم حفظ الطلب <strong>{saved.reference}</strong> في هذا المتصفح. الخطوة التالية: أرسله لرئيس القسم من بريدك الجامعي.
+                <span className="block text-emerald-800">Saved as {saved.reference}. Next: email it to your department chair from your university account.</span>
+              </p>
+              <a
+                href={petitionService.mailtoLink(saved, REASON_LABELS[saved.reason] ?? saved.reason)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold hover:bg-emerald-800"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                فتح البريد بالطلب جاهزاً (Open email draft)
+              </a>
+            </div>
+          )}
 
           {/* Action Row */}
           <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2.5">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
-              aria-label="Cancel petition and return to planner with staged cart intact"
+              aria-label="Close petition and return to planner"
             >
-              العودة للجدول (مع حفظ السلة)
+              العودة للجدول
             </button>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-bold rounded-lg bg-slate-900 hover:bg-black text-white shadow-sm transition-all cursor-pointer disabled:opacity-50"
-            >
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              {isSubmitting ? 'جاري الإرسال...' : 'إرسال طلب الاستثناء لرئيس القسم'}
-            </button>
+            {!saved && (
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-bold rounded-lg bg-slate-900 hover:bg-black text-white shadow-sm transition-all cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                حفظ الطلب وتجهيز البريد (Save &amp; prepare email)
+              </button>
+            )}
           </div>
 
         </form>

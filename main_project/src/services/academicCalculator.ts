@@ -1,6 +1,8 @@
 import type { StudentTranscript, TranscriptCourse } from '../types/transcript';
 import type { Course, EnrolledSection } from '../types/course';
 import type { StudyPlan, PlanRequirement } from '../types/studyPlan';
+import { evaluatePrerequisiteGroups, parsePrerequisiteGroups } from '../utils/prerequisiteExpression';
+import { getGraduationCredits } from '../utils/studyPlan';
 
 export function normalizeCourseCode(value: string): string {
   return value.trim().toUpperCase().replace(/([A-Z]+)(\d)/g, '$1 $2').replace(/\s+/g, ' ');
@@ -135,7 +137,10 @@ export interface DegreeAuditResult {
   majorCode: string;
   majorName: string;
   totalRequiredCredits: number;
+  /** Credits earned, as the transcript states them (the same figure the app header shows). */
   completedCredits: number;
+  /** Credits of this plan's requirements that the transcript shows as passed. */
+  planMatchedCredits: number;
   remainingCredits: number;
   completionPercentage: number;
   completedRequirements: Array<{
@@ -515,9 +520,16 @@ export class AcademicCalculator {
       }
     }
 
-    const totalRequiredCredits = plan.statedCredits || allPlanRequirements.reduce((sum, r) => sum + r.credits, 0);
+    const totalRequiredCredits = getGraduationCredits(plan, plan.periods);
+    // One definition everywhere (header, plan insights, Ziyad): earned credits from the transcript,
+    // falling back to the plan requirements matched on it when the transcript states no total.
+    const planMatchedCredits = totalCompletedCredits;
+    const earned = transcript && typeof transcript.totalCreditsEarned === 'number' && Number.isFinite(transcript.totalCreditsEarned)
+      ? transcript.totalCreditsEarned
+      : planMatchedCredits;
+    totalCompletedCredits = earned;
     const remainingCredits = Math.max(0, totalRequiredCredits - totalCompletedCredits);
-    const completionPercentage = Math.round((totalCompletedCredits / totalRequiredCredits) * 100);
+    const completionPercentage = Math.min(100, Math.round((totalCompletedCredits / totalRequiredCredits) * 100));
 
     // Identify bottleneck courses among remaining requirements:
     // Count how many future uncompleted courses require each remaining prerequisite
@@ -525,14 +537,15 @@ export class AcademicCalculator {
 
     for (const remaining of remainingRequirements) {
       if (remaining.prerequisites) {
-        // Parse prerequisites (e.g. "MATH 101, CS 111" or "MATH 102")
-        const prereqList = remaining.prerequisites.split(/[,&/]/).map((s) => normalizeCourseCode(s.trim())).filter(Boolean);
-        for (const p of prereqList) {
-          if (!passedCodes.has(p)) {
-            const current = bottleneckCounts.get(p) || { title: p, unlocked: [] };
-            current.unlocked.push(remaining.code);
-            bottleneckCounts.set(p, current);
-          }
+        // Unmet prerequisite groups ("MATH 101, CS 111"; "ENGG 203 or CE 201" is met by either course)
+        const { missingGroups } = evaluatePrerequisiteGroups(
+          parsePrerequisiteGroups(remaining.prerequisites),
+          (code) => passedCodes.has(normalizeCourseCode(code)),
+        );
+        for (const p of missingGroups.flat().map((code) => normalizeCourseCode(code))) {
+          const current = bottleneckCounts.get(p) || { title: p, unlocked: [] };
+          current.unlocked.push(remaining.code);
+          bottleneckCounts.set(p, current);
         }
       }
     }
@@ -547,14 +560,15 @@ export class AcademicCalculator {
       .sort((a, b) => b.unlocksCount - a.unlocksCount)
       .slice(0, 5);
 
-    const summaryEn = `Degree Audit for ${plan.majorName}: You have completed ${totalCompletedCredits} of ${totalRequiredCredits} credit hours (${completionPercentage}% completed). You have ${remainingCredits} credits remaining across ${remainingRequirements.length} requirements.`;
-    const summaryAr = `تدقيق الخطة الدراسية لتخصص ${plan.majorName}: أنجزت ${totalCompletedCredits} من أصل ${totalRequiredCredits} ساعة معتمدة (نسبة الإنجاز: ${completionPercentage}%). يتبقى لك ${remainingCredits} ساعة معتمدة تشمل ${remainingRequirements.length} متطلباً دراسياً.`;
+    const summaryEn = `Degree Audit for ${plan.majorName}: You have earned ${totalCompletedCredits} of ${totalRequiredCredits} credit hours (${completionPercentage}% completed). You have ${remainingCredits} credits remaining, with ${remainingRequirements.length} plan requirements still open.`;
+    const summaryAr = `تدقيق الخطة الدراسية لتخصص ${plan.majorName}: أنجزت ${totalCompletedCredits} من أصل ${totalRequiredCredits} ساعة معتمدة (نسبة الإنجاز: ${completionPercentage}%). يتبقى لك ${remainingCredits} ساعة معتمدة، و${remainingRequirements.length} متطلباً في الخطة لم تُنجز بعد.`;
 
     return {
       majorCode: plan.majorCode,
       majorName: plan.majorName,
       totalRequiredCredits,
       completedCredits: totalCompletedCredits,
+      planMatchedCredits,
       remainingCredits,
       completionPercentage,
       completedRequirements,
@@ -567,7 +581,8 @@ export class AcademicCalculator {
 
   /**
    * Deterministically estimates graduation timeline:
-   * Calculates semesters remaining based on credits, credit policies (12 min, 18 max, 21 overload for GPA >= 3.0),
+   * Calculates semesters remaining from remaining credits and the same per-term limit registration enforces
+   * (utils/creditPolicy: 18 credits, or 11 when the GPA is below 2.0),
    * and verifies whether graduating next semester is mathematically and policy-wise possible.
    */
   public estimateGraduationTimeline(
@@ -576,12 +591,11 @@ export class AcademicCalculator {
     options?: { maxCreditsPerSemester?: number; includeSummer?: boolean }
   ): GraduationTimelineResult {
     const audit = this.auditDegreeProgress(transcript, plan);
-    const base = this.getTranscriptBaseMetrics(transcript);
 
+    // Same per-term limit as registration. No overload is assumed: none is enforced by the app
+    // and no source for one exists in the project.
     const policy = creditPolicy(transcript);
-    // Graduating senior overload up to 21 credits allowed if GPA >= 3.00
-    const allowOverload = base.cumulativeGpa >= 3.00;
-    const regularTermCap = options?.maxCreditsPerSemester || (allowOverload ? 21 : policy.maxCredits || 18);
+    const regularTermCap = options?.maxCreditsPerSemester || policy.maxCredits || 18;
 
     const remainingCredits = audit.remainingCredits;
 
@@ -595,7 +609,7 @@ export class AcademicCalculator {
 
     while (creditsLeft > 0) {
       const isSummer = options?.includeSummer && semesterCounter % 2 === 0;
-      const termLimit = isSummer ? 9 : (creditsLeft <= regularTermCap ? regularTermCap : (allowOverload ? 18 : 15));
+      const termLimit = isSummer ? Math.min(9, regularTermCap) : regularTermCap;
       const termCredits = Math.min(creditsLeft, termLimit);
 
       projectedSemesters.push({
@@ -695,8 +709,13 @@ export class AcademicCalculator {
       }
     }
 
-    // 3. Credit limit check
-    const currentEnrolledCredits = enrolledSections.reduce((sum, s) => sum + s.credits, 0);
+    // 3. Credit limit check (a course counts once even when its lecture and lab are both enrolled)
+    const creditsByCourse = new Map<string, number>();
+    for (const s of enrolledSections) {
+      const key = normalizeCourseCode(s.courseCode);
+      if (!creditsByCourse.has(key)) creditsByCourse.set(key, s.credits || 0);
+    }
+    const currentEnrolledCredits = [...creditsByCourse.values()].reduce((sum, c) => sum + c, 0);
     const prospectiveCredits = currentEnrolledCredits + targetCourse.credits;
     const policy = creditPolicy(transcript);
     if (prospectiveCredits > (policy.maxCredits || 18)) {

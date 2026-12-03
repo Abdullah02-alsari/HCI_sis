@@ -1,0 +1,445 @@
+import type { ZiyadLang } from '../../services/ziyadLanguages';
+
+/** Text of Ziyad's own panel in each of his languages. */
+export interface ZiyadStrings {
+  name: string;
+  tagline: string;
+  idle: string;
+  listening: string;
+  thinking: string;
+  speaking: string;
+  placeholder: string;
+  welcome: (name?: string) => string;
+  you: string;
+  send: string;
+  talk: string;
+  stop: string;
+  mute: string;
+  unmute: string;
+  avatarOn: string;
+  avatarOff: string;
+  expand: string;
+  shrink: string;
+  close: string;
+  open: string;
+  language: string;
+  auto: string;
+  chat: string;
+  services: string;
+  files: string;
+  confirm: string;
+  download: string;
+  copy: string;
+  copied: string;
+  openPortal: string;
+  openMail: string;
+  submitPetition: string;
+  viewProcedure: string;
+  searchFiles: string;
+  noFiles: string;
+  micDenied: string;
+  noSpeech: string;
+  error: string;
+  prompts: string[];
+}
+
+const en: ZiyadStrings = {
+  name: 'Ziyad',
+  tagline: 'Your academic assistant',
+  idle: 'Tap the mic or type',
+  listening: 'Listening…',
+  thinking: 'Thinking…',
+  speaking: 'Speaking…',
+  placeholder: 'Ask Ziyad anything…',
+  welcome: n => `Hi${n ? ` ${n}` : ''}, I'm Ziyad. Ask me about your courses, schedule, graduation progress or university procedures, by voice or text, in your language.`,
+  you: 'You',
+  send: 'Send',
+  talk: 'Talk to Ziyad',
+  stop: 'Stop',
+  mute: 'Mute voice',
+  unmute: 'Turn voice on',
+  avatarOn: 'Show Ziyad',
+  avatarOff: 'Hide Ziyad (orb only)',
+  expand: 'Larger view',
+  shrink: 'Compact view',
+  close: 'Close',
+  open: 'Open Ziyad (Alt+V)',
+  language: 'Language',
+  auto: 'Auto (follow my language)',
+  chat: 'Chat',
+  services: 'Services',
+  files: 'Files',
+  confirm: 'Confirm',
+  download: 'Download',
+  copy: 'Copy',
+  copied: 'Copied',
+  openPortal: 'Open portal',
+  openMail: 'Open in mail',
+  submitPetition: 'Fill the petition form',
+  viewProcedure: 'Full procedure',
+  searchFiles: 'Search syllabi and files (e.g. AI 418)',
+  noFiles: 'No matching files.',
+  micDenied: 'Microphone access was blocked. Allow it in the browser, or type instead.',
+  noSpeech: "I didn't hear anything. Try again a little closer to the mic.",
+  error: 'Something went wrong. Please try again.',
+  prompts: ['How many credits do I have left to graduate?', 'Which courses should I prioritize?', 'Does AI 305 fit my schedule?', 'How do I request a course override?'],
+};
+
+const ar: ZiyadStrings = {
+  name: 'زياد',
+  tagline: 'مساعدك الأكاديمي',
+  idle: 'اضغط الميكروفون أو اكتب',
+  listening: 'أستمع إليك…',
+  thinking: 'أفكر…',
+  speaking: 'أتحدث…',
+  placeholder: 'اسأل زياد أي شيء…',
+  welcome: n => `أهلاً${n ? ` ${n}` : ''}، أنا زياد. اسألني عن مقرراتك وجدولك وتقدمك نحو التخرج والإجراءات الجامعية، بالصوت أو بالكتابة وبلغتك.`,
+  you: 'أنت',
+  send: 'إرسال',
+  talk: 'تحدث مع زياد',
+  stop: 'إيقاف',
+  mute: 'كتم الصوت',
+  unmute: 'تشغيل الصوت',
+  avatarOn: 'إظهار زياد',
+  avatarOff: 'إخفاء زياد (الدائرة فقط)',
+  expand: 'عرض أكبر',
+  shrink: 'عرض مصغر',
+  close: 'إغلاق',
+  open: 'افتح زياد (Alt+V)',
+  language: 'اللغة',
+  auto: 'تلقائي (حسب لغتي)',
+  chat: 'المحادثة',
+  services: 'الخدمات',
+  files: 'الملفات',
+  confirm: 'تأكيد',
+  download: 'تحميل',
+  copy: 'نسخ',
+  copied: 'تم النسخ',
+  openPortal: 'فتح البوابة',
+  openMail: 'فتح البريد',
+  submitPetition: 'تعبئة نموذج الاستثناء',
+  viewProcedure: 'الإجراء كاملاً',
+  searchFiles: 'ابحث في التوصيفات والملفات (مثال: AI 418)',
+  noFiles: 'لا توجد ملفات مطابقة.',
+  micDenied: 'تم منع الوصول إلى الميكروفون. اسمح به من المتصفح أو اكتب سؤالك.',
+  noSpeech: 'لم أسمع شيئاً. حاول مجدداً بالقرب من الميكروفون.',
+  error: 'حدث خطأ. حاول مرة أخرى.',
+  prompts: ['كم باقي لي عالتخرج؟', 'ما المقررات ذات الأولوية؟', 'هل AI 305 تناسب جدولي؟', 'كيف أطلب استثناء سعة شعبة؟'],
+};
+
+const ur: ZiyadStrings = {
+  ...en,
+  name: 'زیاد',
+  tagline: 'آپ کا تعلیمی معاون',
+  idle: 'مائیک دبائیں یا لکھیں',
+  listening: 'سن رہا ہوں…',
+  thinking: 'سوچ رہا ہوں…',
+  speaking: 'بول رہا ہوں…',
+  placeholder: 'زیاد سے کچھ بھی پوچھیں…',
+  welcome: n => `السلام علیکم${n ? ` ${n}` : ''}، میں زیاد ہوں۔ اپنے کورسز، شیڈول، گریجویشن یا یونیورسٹی کے طریقۂ کار کے بارے میں آواز یا تحریر میں، اپنی زبان میں پوچھیں۔`,
+  you: 'آپ',
+  send: 'بھیجیں',
+  talk: 'زیاد سے بات کریں',
+  stop: 'روکیں',
+  mute: 'آواز بند کریں',
+  unmute: 'آواز چلائیں',
+  close: 'بند کریں',
+  language: 'زبان',
+  auto: 'خودکار (میری زبان کے مطابق)',
+  chat: 'گفتگو',
+  services: 'خدمات',
+  files: 'فائلیں',
+  confirm: 'تصدیق کریں',
+  download: 'ڈاؤن لوڈ',
+  copy: 'کاپی',
+  micDenied: 'مائیکروفون کی اجازت نہیں ملی۔ براؤزر میں اجازت دیں یا لکھ کر پوچھیں۔',
+  noSpeech: 'کچھ سنائی نہیں دیا۔ مائیک کے قریب ہو کر دوبارہ کوشش کریں۔',
+  error: 'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔',
+  prompts: ['گریجویشن کے لیے کتنے کریڈٹ باقی ہیں؟', 'مجھے کون سے کورس پہلے لینے چاہئیں؟', 'کیا AI 305 میرے شیڈول میں آتا ہے؟', 'کورس اوور رائیڈ کی درخواست کیسے دوں؟'],
+};
+
+const id: ZiyadStrings = {
+  ...en,
+  tagline: 'Asisten akademik Anda',
+  idle: 'Ketuk mikrofon atau ketik',
+  listening: 'Mendengarkan…',
+  thinking: 'Berpikir…',
+  speaking: 'Berbicara…',
+  placeholder: 'Tanya apa saja ke Ziyad…',
+  welcome: n => `Halo${n ? ` ${n}` : ''}, saya Ziyad. Tanyakan tentang mata kuliah, jadwal, kemajuan kelulusan, atau prosedur kampus, lewat suara atau teks, dalam bahasa Anda.`,
+  you: 'Anda',
+  send: 'Kirim',
+  talk: 'Bicara dengan Ziyad',
+  stop: 'Berhenti',
+  mute: 'Matikan suara',
+  unmute: 'Nyalakan suara',
+  close: 'Tutup',
+  language: 'Bahasa',
+  auto: 'Otomatis (ikuti bahasa saya)',
+  chat: 'Obrolan',
+  services: 'Layanan',
+  files: 'Berkas',
+  confirm: 'Konfirmasi',
+  download: 'Unduh',
+  copy: 'Salin',
+  micDenied: 'Akses mikrofon diblokir. Izinkan di browser, atau ketik saja.',
+  noSpeech: 'Saya tidak mendengar apa pun. Coba lagi lebih dekat ke mikrofon.',
+  error: 'Terjadi kesalahan. Silakan coba lagi.',
+  prompts: ['Berapa SKS yang tersisa untuk lulus?', 'Mata kuliah mana yang harus diprioritaskan?', 'Apakah AI 305 cocok dengan jadwal saya?', 'Bagaimana cara mengajukan override mata kuliah?'],
+};
+
+const tr: ZiyadStrings = {
+  ...en,
+  tagline: 'Akademik asistanınız',
+  idle: 'Mikrofona dokunun veya yazın',
+  listening: 'Dinliyorum…',
+  thinking: 'Düşünüyorum…',
+  speaking: 'Konuşuyorum…',
+  placeholder: "Ziyad'a her şeyi sorun…",
+  welcome: n => `Merhaba${n ? ` ${n}` : ''}, ben Ziyad. Dersleriniz, programınız, mezuniyet durumunuz veya üniversite işlemleri hakkında sesli ya da yazılı, kendi dilinizde sorun.`,
+  you: 'Siz',
+  send: 'Gönder',
+  talk: "Ziyad'la konuş",
+  stop: 'Durdur',
+  mute: 'Sesi kapat',
+  unmute: 'Sesi aç',
+  close: 'Kapat',
+  language: 'Dil',
+  auto: 'Otomatik (dilimi takip et)',
+  chat: 'Sohbet',
+  services: 'Hizmetler',
+  files: 'Dosyalar',
+  confirm: 'Onayla',
+  download: 'İndir',
+  copy: 'Kopyala',
+  micDenied: 'Mikrofon erişimi engellendi. Tarayıcıda izin verin veya yazın.',
+  noSpeech: 'Hiçbir şey duymadım. Mikrofona biraz daha yakın deneyin.',
+  error: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.',
+  prompts: ['Mezuniyete kaç kredim kaldı?', 'Hangi derslere öncelik vermeliyim?', 'AI 305 programıma uyuyor mu?', 'Ders kontenjan istisnası nasıl istenir?'],
+};
+
+const bn: ZiyadStrings = {
+  ...en,
+  name: 'জিয়াদ',
+  tagline: 'আপনার একাডেমিক সহকারী',
+  idle: 'মাইক চাপুন বা লিখুন',
+  listening: 'শুনছি…',
+  thinking: 'ভাবছি…',
+  speaking: 'বলছি…',
+  placeholder: 'জিয়াদকে যেকোনো কিছু জিজ্ঞাসা করুন…',
+  welcome: n => `আসসালামু আলাইকুম${n ? ` ${n}` : ''}, আমি জিয়াদ। আপনার কোর্স, রুটিন, গ্র্যাজুয়েশনের অগ্রগতি বা বিশ্ববিদ্যালয়ের নিয়ম সম্পর্কে কণ্ঠে বা লিখে, নিজের ভাষায় জিজ্ঞাসা করুন।`,
+  you: 'আপনি',
+  send: 'পাঠান',
+  talk: 'জিয়াদের সাথে কথা বলুন',
+  stop: 'থামুন',
+  mute: 'শব্দ বন্ধ',
+  unmute: 'শব্দ চালু',
+  close: 'বন্ধ',
+  language: 'ভাষা',
+  auto: 'স্বয়ংক্রিয় (আমার ভাষা অনুযায়ী)',
+  chat: 'কথোপকথন',
+  services: 'সেবা',
+  files: 'ফাইল',
+  confirm: 'নিশ্চিত করুন',
+  download: 'ডাউনলোড',
+  copy: 'কপি',
+  micDenied: 'মাইক্রোফোনের অনুমতি বন্ধ। ব্রাউজারে অনুমতি দিন বা লিখে জিজ্ঞাসা করুন।',
+  noSpeech: 'কিছু শুনতে পাইনি। মাইকের কাছে এসে আবার চেষ্টা করুন।',
+  error: 'কিছু ভুল হয়েছে। আবার চেষ্টা করুন।',
+  prompts: ['গ্র্যাজুয়েশনের জন্য আর কত ক্রেডিট বাকি?', 'কোন কোর্সগুলো আগে নেওয়া উচিত?', 'AI 305 কি আমার রুটিনে মেলে?', 'কোর্স ওভাররাইডের আবেদন কীভাবে করব?'],
+};
+
+const fa: ZiyadStrings = {
+  ...en,
+  name: 'زیاد',
+  tagline: 'دستیار آموزشی شما',
+  idle: 'میکروفون را بزنید یا بنویسید',
+  listening: 'گوش می‌دهم…',
+  thinking: 'فکر می‌کنم…',
+  speaking: 'صحبت می‌کنم…',
+  placeholder: 'هر سؤالی دارید از زیاد بپرسید…',
+  welcome: n => `سلام${n ? ` ${n}` : ''}، من زیاد هستم. درباره درس‌ها، برنامه، پیشرفت فارغ‌التحصیلی یا روال‌های دانشگاه، با صدا یا نوشتن و به زبان خودتان بپرسید.`,
+  you: 'شما',
+  send: 'ارسال',
+  talk: 'با زیاد صحبت کنید',
+  stop: 'توقف',
+  mute: 'بی‌صدا',
+  unmute: 'روشن کردن صدا',
+  close: 'بستن',
+  language: 'زبان',
+  auto: 'خودکار (مطابق زبان من)',
+  chat: 'گفتگو',
+  services: 'خدمات',
+  files: 'فایل‌ها',
+  confirm: 'تأیید',
+  download: 'دانلود',
+  copy: 'کپی',
+  micDenied: 'دسترسی به میکروفون مسدود است. در مرورگر اجازه دهید یا بنویسید.',
+  noSpeech: 'چیزی نشنیدم. نزدیک‌تر به میکروفون دوباره امتحان کنید.',
+  error: 'مشکلی پیش آمد. دوباره تلاش کنید.',
+  prompts: ['چند واحد تا فارغ‌التحصیلی برایم مانده؟', 'کدام درس‌ها را اول بگیرم؟', 'آیا AI 305 با برنامه‌ام جور است؟', 'چطور درخواست استثنای ظرفیت بدهم؟'],
+};
+
+const fr: ZiyadStrings = {
+  ...en,
+  tagline: 'Votre assistant académique',
+  idle: 'Touchez le micro ou écrivez',
+  listening: "J'écoute…",
+  thinking: 'Je réfléchis…',
+  speaking: 'Je parle…',
+  placeholder: 'Posez votre question à Ziyad…',
+  welcome: n => `Bonjour${n ? ` ${n}` : ''}, je suis Ziyad. Posez-moi vos questions sur vos cours, votre emploi du temps, votre progression vers le diplôme ou les procédures de l'université, à l'oral ou par écrit, dans votre langue.`,
+  you: 'Vous',
+  send: 'Envoyer',
+  talk: 'Parler à Ziyad',
+  stop: 'Arrêter',
+  mute: 'Couper la voix',
+  unmute: 'Activer la voix',
+  close: 'Fermer',
+  language: 'Langue',
+  auto: 'Automatique (suivre ma langue)',
+  chat: 'Discussion',
+  services: 'Services',
+  files: 'Fichiers',
+  confirm: 'Confirmer',
+  download: 'Télécharger',
+  copy: 'Copier',
+  micDenied: "L'accès au micro est bloqué. Autorisez-le dans le navigateur, ou écrivez.",
+  noSpeech: "Je n'ai rien entendu. Réessayez plus près du micro.",
+  error: "Une erreur s'est produite. Veuillez réessayer.",
+  prompts: ['Combien de crédits me reste-t-il pour obtenir mon diplôme ?', 'Quels cours dois-je prioriser ?', 'AI 305 rentre-t-il dans mon emploi du temps ?', 'Comment demander une dérogation de cours ?'],
+};
+
+const ja: ZiyadStrings = {
+  ...en,
+  tagline: 'あなたの学習アシスタント',
+  idle: 'マイクをタップするか入力してください',
+  listening: '聞いています…',
+  thinking: '考え中…',
+  speaking: '話しています…',
+  placeholder: 'ジヤードに何でも聞いてください…',
+  welcome: n => `こんにちは${n ? ` ${n}` : ''}、ジヤードです。履修科目、時間割、卒業までの進み具合、大学の手続きについて、音声でも文字でも、あなたの言葉で聞いてください。`,
+  you: 'あなた',
+  send: '送信',
+  talk: 'ジヤードと話す',
+  stop: '停止',
+  chat: 'チャット',
+  services: 'サービス',
+  files: 'ファイル',
+  confirm: '確認',
+  close: '閉じる',
+  error: 'エラーが発生しました。もう一度お試しください。',
+  prompts: ['卒業まであと何単位ですか？','優先して履修すべき科目は？','AI 305は私の時間割に合いますか？','科目の例外申請はどうすればいいですか？'],
+};
+
+const ko: ZiyadStrings = {
+  ...en,
+  tagline: '나의 학업 도우미',
+  idle: '마이크를 누르거나 입력하세요',
+  listening: '듣고 있어요…',
+  thinking: '생각 중…',
+  speaking: '말하는 중…',
+  placeholder: '지야드에게 무엇이든 물어보세요…',
+  welcome: n => `안녕하세요${n ? ` ${n}` : ''}, 지야드입니다. 수강 과목, 시간표, 졸업 진행 상황, 대학 절차에 대해 음성이나 글로, 원하는 언어로 물어보세요.`,
+  you: '나',
+  send: '보내기',
+  talk: '지야드와 대화',
+  stop: '중지',
+  chat: '대화',
+  services: '서비스',
+  files: '파일',
+  confirm: '확인',
+  close: '닫기',
+  error: '오류가 발생했습니다. 다시 시도해 주세요.',
+  prompts: ['졸업까지 몇 학점이 남았나요?','어떤 과목을 먼저 들어야 하나요?','AI 305가 내 시간표에 맞나요?','과목 예외 신청은 어떻게 하나요?'],
+};
+
+const es: ZiyadStrings = {
+  ...en,
+  tagline: 'Tu asistente académico',
+  idle: 'Toca el micrófono o escribe',
+  listening: 'Escuchando…',
+  thinking: 'Pensando…',
+  speaking: 'Hablando…',
+  placeholder: 'Pregúntale lo que quieras a Ziyad…',
+  welcome: n => `Hola${n ? ` ${n}` : ''}, soy Ziyad. Pregúntame sobre tus materias, tu horario, tu avance hacia la graduación o los trámites de la universidad, por voz o por texto, en tu idioma.`,
+  you: 'Tú',
+  send: 'Enviar',
+  talk: 'Hablar con Ziyad',
+  stop: 'Detener',
+  chat: 'Chat',
+  services: 'Servicios',
+  files: 'Archivos',
+  confirm: 'Confirmar',
+  close: 'Cerrar',
+  error: 'Ocurrió un error. Inténtalo de nuevo.',
+  prompts: ['¿Cuántos créditos me faltan para graduarme?','¿Qué materias debo priorizar?','¿AI 305 cabe en mi horario?','¿Cómo pido una excepción de materia?'],
+};
+
+const ru: ZiyadStrings = {
+  ...en,
+  tagline: 'Ваш учебный помощник',
+  idle: 'Нажмите на микрофон или напишите',
+  listening: 'Слушаю…',
+  thinking: 'Думаю…',
+  speaking: 'Говорю…',
+  placeholder: 'Спросите Зияда о чём угодно…',
+  welcome: n => `Здравствуйте${n ? ` ${n}` : ''}, я Зияд. Спрашивайте о курсах, расписании, ходе обучения до выпуска и университетских процедурах, голосом или текстом, на вашем языке.`,
+  you: 'Вы',
+  send: 'Отправить',
+  talk: 'Говорить с Зиядом',
+  stop: 'Стоп',
+  chat: 'Чат',
+  services: 'Услуги',
+  files: 'Файлы',
+  confirm: 'Подтвердить',
+  close: 'Закрыть',
+  error: 'Произошла ошибка. Попробуйте ещё раз.',
+  prompts: ['Сколько кредитов мне осталось до выпуска?','Какие курсы приоритетнее?','Подходит ли AI 305 к моему расписанию?','Как подать запрос на исключение по курсу?'],
+};
+
+const zh: ZiyadStrings = {
+  ...en,
+  tagline: '你的学业助手',
+  idle: '点按麦克风或直接输入',
+  listening: '正在聆听…',
+  thinking: '思考中…',
+  speaking: '正在说话…',
+  placeholder: '随便问问 Ziyad…',
+  welcome: n => `你好${n ? ` ${n}` : ''}，我是 Ziyad。你可以用语音或文字，用你的语言询问课程、课表、毕业进度和学校手续。`,
+  you: '你',
+  send: '发送',
+  talk: '和 Ziyad 对话',
+  stop: '停止',
+  chat: '聊天',
+  services: '服务',
+  files: '文件',
+  confirm: '确认',
+  close: '关闭',
+  error: '出错了，请重试。',
+  prompts: ['我还差多少学分才能毕业？','我应该优先选哪些课？','AI 305 和我的课表冲突吗？','如何申请课程例外？'],
+};
+
+const hi: ZiyadStrings = {
+  ...en,
+  tagline: 'आपका पढ़ाई का सहायक',
+  idle: 'माइक दबाएँ या टाइप करें',
+  listening: 'सुन रहा हूँ…',
+  thinking: 'सोच रहा हूँ…',
+  speaking: 'बोल रहा हूँ…',
+  placeholder: 'ज़ियाद से कुछ भी पूछें…',
+  welcome: n => `नमस्ते${n ? ` ${n}` : ''}, मैं ज़ियाद हूँ। अपने कोर्स, समय-सारणी, ग्रेजुएशन की प्रगति या यूनिवर्सिटी की प्रक्रियाओं के बारे में आवाज़ या टेक्स्ट से, अपनी भाषा में पूछें।`,
+  you: 'आप',
+  send: 'भेजें',
+  talk: 'ज़ियाद से बात करें',
+  stop: 'रोकें',
+  chat: 'चैट',
+  services: 'सेवाएँ',
+  files: 'फ़ाइलें',
+  confirm: 'पुष्टि करें',
+  close: 'बंद करें',
+  error: 'कोई गड़बड़ी हुई। कृपया फिर कोशिश करें।',
+  prompts: ['ग्रेजुएट होने के लिए मेरे कितने क्रेडिट बाकी हैं?','मुझे कौन से कोर्स पहले लेने चाहिए?','क्या AI 305 मेरी समय-सारणी में फिट होगा?','कोर्स में छूट के लिए आवेदन कैसे करूँ?'],
+};
+
+export const ZIYAD_STRINGS: Record<ZiyadLang, ZiyadStrings> = { ar, en, ur, id, tr, bn, fa, fr, ja, ko, es, ru, zh, hi };

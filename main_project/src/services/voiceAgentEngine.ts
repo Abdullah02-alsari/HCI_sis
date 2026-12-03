@@ -17,10 +17,22 @@ import {
 } from '../data/upmOfficialData';
 import type { Course, CourseSection, EnrolledSection } from '../types/course';
 import type { StudentTranscript } from '../types/transcript';
+import type { PlanPeriod, StudyPlan } from '../types/studyPlan';
 import { checkCoupledSectionConflict } from '../utils/conflictDetector';
 import { creditLimitIssue } from '../utils/creditPolicy';
 import { cognitiveAgent, normalizeArabicDigits } from './cognitiveAgent';
 import { agentToolManager } from './agentToolManager';
+import { classifyAcademicQuestion, isQuestionForm } from './assistantIntent';
+
+/**
+ * Commands that act on the app. These keep priority over question routing, so
+ * "Add AI 305 if it fits my schedule" still stages the registration.
+ */
+const COMMAND_INTENTS = new Set<ParsedVoiceIntent['type']>([
+  'confirm_action', 'cancel_action', 'add_course', 'drop_course', 'clear_schedule',
+  'confirm_registration', 'export_schedule', 'toggle_theme', 'change_language',
+  'download_material', 'draft_academic_request', 'open_override',
+]);
 
 export interface VoiceAgentAppContext {
   currentUser: { id: string; name: string; department: string } | null;
@@ -32,6 +44,9 @@ export interface VoiceAgentAppContext {
   darkTheme: boolean;
   activeTab: 'schedule' | 'plan';
   activeDept: string;
+  /** The study plan version and route the student selected (so Ziyad and the app use the same plan). */
+  activePlan?: StudyPlan;
+  planPeriods?: PlanPeriod[];
 
   // Actions to trigger hands-free execution:
   setActiveTab: (tab: 'schedule' | 'plan') => void;
@@ -72,6 +87,21 @@ export class VoiceAgentEngine {
     const intent = this.parseIntent(raw);
 
     let result: VoiceActionResult;
+
+    // A question ("How many credits do I have left to graduate?", "Does AI 305 fit in my schedule?")
+    // goes to the academic reasoner even when the command parser matched one keyword in it
+    // ("credits", "schedule") or a greeting in front of it.
+    // "Should I take AI 361 or AI 418 first?" and "Is there a conflict if I add AI 382?" are questions,
+    // not registration commands, even though they contain "take"/"add" and a course code.
+    const academicQuestion = classifyAcademicQuestion(raw);
+    const questionAboutACommand = (intent.type === 'add_course' || intent.type === 'drop_course')
+      && isQuestionForm(raw)
+      && (academicQuestion?.intent === 'schedule_fit' || academicQuestion?.intent === 'course_comparison');
+    if (academicQuestion && (!COMMAND_INTENTS.has(intent.type) || questionAboutACommand)) {
+      result = await cognitiveAgent.processInquiry(raw, context);
+      result.detectedLanguage = detectedLang;
+      return result;
+    }
 
     // Handle direct schedule state mutations & hands-free SIS actions
     switch (intent.type) {
@@ -135,23 +165,8 @@ export class VoiceAgentEngine {
         return result;
 
       case 'navigate_tab': {
-        const targetTab = intent.tab === 'plan' ? 'plan' : 'schedule';
-        context.setActiveTab(targetTab);
-        const tabLabels: Record<string, { en: string; ar: string }> = {
-          schedule: { en: 'Weekly Schedule', ar: 'الجدول الدراسي' },
-          plan: { en: 'Degree Study Plan', ar: 'الخطة الدراسية' },
-          transcript: { en: 'Academic Transcript', ar: 'السجل الأكاديمي' },
-          help: { en: 'Academic Advisor Assistance', ar: 'مساعدة المرشد' },
-        };
-        const tabName = tabLabels[intent.tab || 'schedule'] || { en: intent.tab || 'Schedule', ar: intent.tab || 'الجدول' };
-        result = {
-          success: true,
-          intent: 'navigate_tab',
-          messageEn: `Switched view to ${tabName.en}.`,
-          messageAr: `تم الانتقال إلى تبويب ${tabName.ar}.`,
-          actionExecuted: `Navigated to ${tabName.en}`,
-          actionBadge: { label: tabName.en, icon: 'navigate' },
-        };
+        // handleNavigateTab also opens the transcript and Plan insights panels.
+        result = this.handleNavigateTab({ ...intent, tab: intent.tab || 'schedule' }, context);
         result.detectedLanguage = detectedLang;
         return result;
       }
@@ -287,7 +302,7 @@ export class VoiceAgentEngine {
 
     // 0c. Identity & Capabilities (Who are you? What can you do?)
     if (
-      /من أنت|من انت|عرف بنفسك|عرف عن نفسك|ما هو دورك|ما هي مهامك|ماذا تفعل|ماذا تعمل|ماذا تستطيع|ما هي قدراتك|من الروبوت زياد|من هو زياد/i.test(text) ||
+      /من أنت|من انت|عرف بنفسك|عرف عن نفسك|ما هو دورك|ما هي مهامك|ماذا تفعل|ماذا تعمل|ماذا تستطيع|ما هي قدراتك|من زياد|من هو زياد/i.test(text) ||
       /who are you|what can you do|what is your role|introduce yourself|tell me about yourself|what are your capabilities/i.test(lower)
     ) {
       return { type: 'identity_info', rawText: text };
@@ -295,8 +310,8 @@ export class VoiceAgentEngine {
 
     // 0d. Greetings & Social Engagement (Bilingual Arabic & English)
     if (
-      /(^|\s)(مرحبا|مرحباً|أهلاً|اهلا|هلا|هاي|السلام عليكم|سلام عليكم|صباح الخير|مساء الخير|يا هلا|أهلاً زياد|اهلا زياد|هلا زياد|مرحبا زياد|مرحبا يا روبوت|أهلاً يا روبوت|كيف حالك|شلونك|كيفك|شخبارك|أخبارك)($|\s|[!?.،,])/i.test(text) ||
-      /(^|\b)(hello|hi|hey|good morning|good afternoon|good evening|how are you|hey zaid|hi zaid|hello zaid|hey robot)($|\b)/i.test(lower)
+      /(^|\s)(مرحبا|مرحباً|أهلاً|اهلا|هلا|هاي|السلام عليكم|سلام عليكم|صباح الخير|مساء الخير|يا هلا|أهلاً زياد|اهلا زياد|هلا زياد|مرحبا زياد|مرحبا يا زياد|أهلاً يا زياد|كيف حالك|شلونك|كيفك|شخبارك|أخبارك)($|\s|[!?.،,])/i.test(text) ||
+      /(^|\b)(hello|hi|hey|good morning|good afternoon|good evening|how are you|hey zaid|hi zaid|hello zaid|hey ziyad|hi ziyad|hello ziyad|hey robot)($|\b)/i.test(lower)
     ) {
       return { type: 'greeting', rawText: text };
     }
@@ -486,6 +501,11 @@ export class VoiceAgentEngine {
         rawText: text,
         courseCode: matchedCourseCode,
       };
+    }
+
+    // 13b. Plan insights panel (priority courses and term offerings)
+    if (/\b(plan insights|insights panel|priority panel)\b|رؤى الخطة|لوحة الرؤى/i.test(text)) {
+      return { type: 'navigate_tab', rawText: text, tab: 'help' };
     }
 
     // 14. Navigation: Tabs and Views
@@ -785,10 +805,10 @@ export class VoiceAgentEngine {
       return {
         success: true,
         intent: 'navigate_tab',
-        messageEn: 'Opened the Academic Advisor drawer.',
-        messageAr: 'تم فتح المرشد الأكاديمي.',
-        actionExecuted: 'Opened AI Advisor Drawer',
-        actionBadge: { label: 'Academic Advisor', icon: 'navigate' },
+        messageEn: 'Opened Plan insights: your priority courses and term offerings.',
+        messageAr: 'تم فتح رؤى الخطة: المقررات ذات الأولوية ودورية الطرح.',
+        actionExecuted: 'Opened Plan Insights',
+        actionBadge: { label: 'Plan insights', icon: 'navigate' },
       };
     }
 
@@ -1189,8 +1209,8 @@ export class VoiceAgentEngine {
       assistanceLevel: 'INTEGRATION',
       procedureGuide: guide,
       generatedDraft: draft,
-      messageEn: `Per UPM Article 24 bylaw, capacity overrides are approved by the Department Chair for graduating seniors and prerequisite chokepoints. I have prepared your petition draft and opened the official Screen S4 form for you to confirm submission.`,
-      messageAr: `وفقاً للائحة جامعة الأمير مقرن (المادة 24)، تُمنح استثناءات السعة بموافقة رئيس القسم للطلبة الخريجين أو عند تعذر البدائل. لقد قمت بإعداد صياغة الالتماس الرسمية وفتح نموذج الشاشة S4 لتأكيد الإرسال وحفظ سلتك.`,
+      messageEn: `Capacity and prerequisite overrides are decided by the Department Chair. I have prepared your petition draft and opened the official Screen S4 form for you to confirm submission.`,
+      messageAr: `يقرر رئيس القسم استثناءات السعة والمتطلبات السابقة. لقد قمت بإعداد صياغة الالتماس الرسمية وفتح نموذج الشاشة S4 لتأكيد الإرسال وحفظ سلتك.`,
       actionExecuted: `Opened Override Petition & Prepared Draft for ${courseCode}`,
       actionBadge: { label: `S4 Override: ${courseCode}`, icon: 'enroll' },
       suggestedPrompts: [
@@ -1320,8 +1340,8 @@ export class VoiceAgentEngine {
     return {
       success: true,
       intent: 'greeting',
-      messageAr: `أهلاً بك ${studentName}! أنا الروبوت الأكاديمي زياد، المساعد الذكي لجامعة الأمير مقرن. يسعدني جداً التحدث معك ومساعدتك في تسجيل المقررات، إرشادك في اللوائح والأنظمة، أو تحميل المناهج. كيف يمكنني خدمتك اليوم؟`,
-      messageEn: `Hello ${context.currentUser?.name || 'there'}! I am Robot Zaid, your academic assistant for Prince Mugrin University. I am happy to help you with course registration, university procedures, or downloading materials. How can I assist you today?`,
+      messageAr: `أهلاً بك ${studentName}! أنا زياد، المساعد الذكي لجامعة الأمير مقرن. يسعدني جداً التحدث معك ومساعدتك في تسجيل المقررات، إرشادك في اللوائح والأنظمة، أو تحميل المناهج. كيف يمكنني خدمتك اليوم؟`,
+      messageEn: `Hello ${context.currentUser?.name || 'there'}! I am Ziyad, your academic assistant for Prince Mugrin University. I am happy to help you with course registration, university procedures, or downloading materials. How can I assist you today?`,
       actionExecuted: 'Greeted student',
       actionBadge: { label: 'تحية ترحيبية • Greeting', icon: 'info' },
       suggestedPrompts: [
@@ -1337,16 +1357,16 @@ export class VoiceAgentEngine {
     return {
       success: true,
       intent: 'identity_info',
-      messageAr: `أنا الروبوت الأكاديمي الذكي "زياد"، التميمة الرسمية لجامعة الأمير مقرن (UPM). صُممت خصيصاً لخدمة طلاب جامعتنا حصرياً عبر 3 مستويات متكاملة:
+      messageAr: `أنا "زياد"، المساعد الأكاديمي لطلاب جامعة الأمير مقرن (UPM). أتحدث العربية والإنجليزية والأردية والإندونيسية والتركية والبنغالية والفارسية والفرنسية واليابانية والكورية والإسبانية والروسية والصينية والهندية، وأساعدك عبر 3 مستويات:
 1. مستوى الإرشاد (Guidance): شرح كافة اللوائح والإجراءات الأكاديمية خطوة بخطوة.
 2. مستوى المساعدة (Assistance): صياغة خطابات التماس ونماذج بريد رسمية موجهة لعمادة الكلية ورؤساء الأقسام.
 3. مستوى الربط بالأنظمة (Integration): التحقق المباشر من السجل الأكاديمي ومعدلك وساعاتك، وتحميل المناهج الدراسية لأكثر من 40 مقرراً.`,
-      messageEn: `I am "Zaid", the smart academic robot mascot exclusively serving Prince Mugrin University (UPM) students across 3 integrated levels:
+      messageEn: `I am "Ziyad", the academic assistant for Prince Mugrin University (UPM) students. I speak Arabic, English, Urdu, Indonesian, Turkish, Bengali, Persian, French, Japanese, Korean, Spanish, Russian, Chinese and Hindi, and I help on 3 levels:
 1. Guidance: Step-by-step procedures for university bylaws and requests.
 2. Assistance: Preparing official petition drafts and faculty emails.
 3. Integration: Real-time academic transcript checks, credit analysis, and syllabus downloads for over 40 courses.`,
       actionExecuted: 'Provided identity details',
-      actionBadge: { label: 'نبذة عن الروبوت • About Zaid', icon: 'info' },
+      actionBadge: { label: 'نبذة عن زياد • About Ziyad', icon: 'info' },
       suggestedPrompts: [
         'خدمات ولوائح الجامعة',
         'تحميل الخطة الدراسية',
@@ -1370,7 +1390,7 @@ export class VoiceAgentEngine {
     return {
       success: true,
       intent: 'farewell',
-      messageAr: 'في أمان الله وحفظه! أتمنى لك يوماً دراسياً موفقاً وإنجازات رائعة. يمكنك استدعائي في أي لحظة بالضغط على زر الروبوت أو الاختصار Alt+V.',
+      messageAr: 'في أمان الله وحفظه! أتمنى لك يوماً دراسياً موفقاً وإنجازات رائعة. يمكنك استدعائي في أي لحظة بالضغط على زر زياد أو الاختصار Alt+V.',
       messageEn: 'Goodbye and take care! Wishing you great success in your studies. You can call me anytime by clicking my button or pressing Alt+V.',
       actionExecuted: 'Said farewell',
       actionBadge: { label: 'مع السلامة • Goodbye', icon: 'info' },

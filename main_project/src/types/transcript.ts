@@ -32,6 +32,8 @@ export interface StudentTranscript {
   cumulativeGpa: number;
   totalCreditsEarned: number;
   terms: TranscriptTerm[];
+  /** Where the record came from: the student's uploaded file, a built-in demo, or generated sample data. */
+  source?: 'upload' | 'demo' | 'synthetic';
 }
 
 export type CoursePlanStatus = 'completed' | 'enrolled' | 'available' | 'not-offered';

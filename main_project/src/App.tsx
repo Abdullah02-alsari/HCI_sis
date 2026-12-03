@@ -7,6 +7,7 @@ import {
   calculateTotalCredits,
   getPairedSection,
   checkCoupledSectionConflict,
+  getMissingCompanionComponents,
 } from './utils/conflictDetector';
 import { authService } from './services/authService';
 import { scheduleService } from './services/scheduleService';
@@ -19,15 +20,14 @@ import { FullStudyPlanView } from './components/FullStudyPlanView';
 import { TranscriptModal } from './components/TranscriptModal';
 import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
 import { OverridePetitionModal } from './components/OverridePetitionModal';
-import { VoiceControlTrigger } from './components/VoiceControlTrigger';
-import { AiCharacterStudio } from './components/AiCharacterStudio';
+import { ZiyadAssistant } from './components/ziyad/ZiyadAssistant';
 import type { VoiceAgentAppContext } from './services/voiceAgentEngine';
 import { transcriptService } from './services/transcriptService';
 import { studyPlans, getDefaultPlanId } from './data/studyPlansData';
 import { loadPlanSelection, savePlanSelection } from './services/planPreference';
 import type { StudentTranscript } from './types/transcript';
 import { checkCoursePrerequisites, isCourseCompleted } from './utils/prerequisites';
-import { getPlanPeriods, getRequirementCodes, normalizeCourseCode } from './utils/studyPlan';
+import { getGraduationProgress, getPlanPeriods, getRequirementCodes, normalizeCourseCode } from './utils/studyPlan';
 import { creditPolicy, creditLimitIssue } from './utils/creditPolicy';
 import {
   GraduationCap,
@@ -81,8 +81,21 @@ export function App() {
     isOpen: false,
     courseCode: 'AI 418',
     courseTitle: 'Human-Computer Interaction',
-    crn: '10842',
+    crn: '',
   });
+  /** Opens the petition for a course, using a CRN that really exists in the catalog (or none). */
+  const openOverridePetition = (courseCode: string, courseTitle?: string, crn?: string) => {
+    const course = getAllCourses().find(c => c.courseCode.toUpperCase() === courseCode.trim().toUpperCase());
+    const knownCrn = course?.sections.some(s => s.crn === crn) ? crn : undefined;
+    const section = course?.sections.find(s => s.status.toLowerCase() !== 'open') ?? course?.sections[0];
+    setOverridePetitionData({
+      isOpen: true,
+      courseCode: course?.courseCode ?? courseCode,
+      courseTitle: courseTitle || course?.courseName || '',
+      crn: knownCrn ?? section?.crn ?? '',
+    });
+  };
+
   const [academicSelection, setAcademicSelection] = useState(() =>
     loadPlanSelection(currentUser, studyPlans, getDefaultPlanId(currentUser?.department || 'AI'))
   );
@@ -121,9 +134,10 @@ export function App() {
     }
     return levels;
   }, [selectedPeriods]);
-  const statedGraduationCredits = activeDegreePlan?.statedCredits ?? 132;
-  const earnedGraduationCredits = studentTranscript?.totalCreditsEarned ?? 0;
-  const remainingGraduationCredits = Math.max(0, statedGraduationCredits - earnedGraduationCredits);
+  const graduationProgress = getGraduationProgress(activeDegreePlan, selectedPeriods, studentTranscript);
+  const statedGraduationCredits = graduationProgress.required;
+  const earnedGraduationCredits = graduationProgress.earned;
+  const remainingGraduationCredits = graduationProgress.remaining;
 
   const [showQuickGuide, setShowQuickGuide] = useState<boolean>(() => {
     try {
@@ -316,7 +330,17 @@ export function App() {
         }
         return updated;
       });
-      if (paired) {
+      const stillMissing = getMissingCompanionComponents(course, [...enrolledSections, ...newItems]);
+      if (stillMissing.length > 0) {
+        const parts = stillMissing.join(' & ');
+        const partsAr = stillMissing.map(part => ({ lecture: 'محاضرة', lab: 'معمل', tutorial: 'تمارين', other: part }[part])).join(' و');
+        showToast(
+          language === 'ar'
+            ? `تمت إضافة ${course.courseCode} (${section.section}). اختر أيضاً شعبة ${partsAr} لهذا المقرر.`
+            : `Added ${course.courseCode} (${section.section}). Also choose a ${parts} section for this course.`,
+          'info'
+        );
+      } else if (paired) {
         showToast(`Successfully added ${course.courseCode} (${section.section} & paired ${paired.section})`, 'success');
       } else {
         showToast(`Successfully added ${course.courseCode} (${section.section})`, 'success');
@@ -324,7 +348,7 @@ export function App() {
       setPreview(null);
       return null;
     },
-    [getSectionIssue, currentUser]
+    [getSectionIssue, currentUser, enrolledSections, language]
   );
 
   // Handle Drop Section (Coupled drop: drops paired tutorial or lecture together)
@@ -394,6 +418,8 @@ export function App() {
       darkTheme,
       activeTab: activeTab === 'plan' ? 'plan' : 'schedule',
       activeDept,
+      activePlan: activeDegreePlan,
+      planPeriods: selectedPeriods,
       setActiveTab: (tab: 'schedule' | 'plan') => setActiveTab(tab),
       setActiveDept: (dept: string) => setActiveDept(dept),
       setLanguage: (lang: 'ar' | 'en') => setLanguage(lang),
@@ -406,12 +432,7 @@ export function App() {
         setIsAiAdvisorOpen(open);
       },
       onOpenOverrideModal: (courseCode?: string, title?: string, crn?: string) => {
-        setOverridePetitionData({
-          isOpen: true,
-          courseCode: courseCode || 'AI 418',
-          courseTitle: title || 'Human-Computer Interaction',
-          crn: crn || '10842',
-        });
+        openOverridePetition(courseCode || 'AI 418', title, crn);
       },
       onSelectSection: handleSelectSection,
       onDropSection: (crn: string) => {
@@ -436,6 +457,8 @@ export function App() {
       darkTheme,
       activeTab,
       activeDept,
+      activeDegreePlan,
+      selectedPeriods,
       handleSelectSection,
       handleDropSection,
     ]
@@ -494,8 +517,8 @@ export function App() {
           <button type="button" onClick={() => { closeAllOverlays(); setActiveTab('schedule'); }} className={`portal-side-link ${activeTab === 'schedule' ? 'active' : ''}`}><Calendar className="h-4 w-4" />{language === 'ar' ? 'التسجيل' : 'Registration'}</button>
           <button type="button" onClick={() => { closeAllOverlays(); setActiveTab('plan'); }} className={`portal-side-link ${activeTab === 'plan' ? 'active' : ''}`}><BookOpen className="h-4 w-4" />{language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
           <button type="button" onClick={() => { closeAllOverlays(); setIsTranscriptModalOpen(true); }} className="portal-side-link"><FileText className="h-4 w-4" />{language === 'ar' ? 'السجل الأكاديمي' : 'Transcript'}</button>
-          <button type="button" onClick={() => { closeAllOverlays(); setIsAiAdvisorOpen(true); }} className="portal-side-link"><Sparkles className="h-4 w-4" />{language === 'ar' ? 'المرشد الأكاديمي الذكي' : 'AI Academic Advisor'}</button>
-          <button type="button" onClick={() => { closeAllOverlays(); setIsVoiceAgentOpen(true); }} className="portal-side-link"><Bot className="h-4 w-4" />{language === 'ar' ? 'المساعد الصوتي زياد' : 'Voice Assistant Zaid'}</button>
+          <button type="button" onClick={() => { closeAllOverlays(); setIsAiAdvisorOpen(true); }} className="portal-side-link"><Sparkles className="h-4 w-4" />{language === 'ar' ? 'رؤى الخطة' : 'Plan insights'}</button>
+          <button type="button" onClick={() => { closeAllOverlays(); setIsVoiceAgentOpen(true); }} className="portal-side-link"><Bot className="h-4 w-4" />{language === 'ar' ? 'المساعد الصوتي زياد' : 'Voice Assistant Ziyad'}</button>
           <div className="portal-sidebar-stats">
             <div className="flex justify-between"><span>{language === 'ar' ? 'السجل التراكمي' : 'Cumulative GPA'}</span><b>{studentTranscript?.cumulativeGpa.toFixed(2) ?? '—'}</b></div>
             <div className="mt-1 flex justify-between"><span>{language === 'ar' ? 'الساعات المكتسبة' : 'Credits earned'}</span><b>{earnedGraduationCredits}</b></div>
@@ -553,8 +576,8 @@ export function App() {
                 <button type="button" onClick={() => setActiveTab('plan')} className={`px-3 py-1 text-[10px] font-bold ${activeTab === 'plan' ? 'bg-[#e0f2ef] text-[#03587f]' : 'text-slate-500'}`}><BookOpen className="inline h-3 w-3" /> {language === 'ar' ? 'الخطة الدراسية' : 'Study plan'}</button>
               </div>
               <div className="flex gap-1">
-                <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#00a69c] font-semibold hover:bg-slate-50 inline-flex items-center gap-1"><Bot className="inline h-3 w-3" /> {language === 'ar' ? 'المساعد زياد' : 'Assistant Zaid'}</button>
-                <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><Sparkles className="inline h-3 w-3" /> {language === 'ar' ? 'المرشد الأكاديمي الذكي' : 'AI Academic Advisor'}</button>
+                <button type="button" onClick={() => setIsVoiceAgentOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#00a69c] font-semibold hover:bg-slate-50 inline-flex items-center gap-1"><Bot className="inline h-3 w-3" /> {language === 'ar' ? 'المساعد زياد' : 'Assistant Ziyad'}</button>
+                <button type="button" onClick={() => setIsAiAdvisorOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><Sparkles className="inline h-3 w-3" /> {language === 'ar' ? 'رؤى الخطة' : 'Plan insights'}</button>
                 <button type="button" onClick={() => setIsTranscriptModalOpen(true)} className="rounded px-2 py-1 text-[9px] text-[#03587f] hover:bg-slate-50"><GraduationCap className="inline h-3 w-3" /> {language === 'ar' ? 'السجل' : 'Transcript'}</button>
               </div>
             </div>
@@ -596,8 +619,8 @@ export function App() {
                 </span>
                 <span>
                   {language === 'ar'
-                    ? '1) اختر مقرراً متاحاً من الدليل  ←  2) عاين وأضف للجدول بدون تعارض  ←  3) استشر المرشد الأكاديمي الذكي أو زياد عند الشُعب المغلقة'
-                    : '1) Filter eligible courses  →  2) Preview & add sections conflict-free  →  3) Ask AI Advisor or Zaid if a section is blocked'}
+                    ? '1) اختر مقرراً متاحاً من الدليل  ←  2) عاين وأضف للجدول بدون تعارض  ←  3) اسأل زياد عند الشُعب المغلقة'
+                    : '1) Filter eligible courses  →  2) Preview & add sections conflict-free  →  3) Ask Ziyad if a section is blocked'}
                 </span>
               </div>
               <button
@@ -667,7 +690,7 @@ export function App() {
               onSelectDept={setActiveDept}
               transcript={studentTranscript}
               onOpenFullPlan={() => setActiveTab('plan')}
-              onOpenOverridePetition={(code, title, crn) => setOverridePetitionData({ isOpen: true, courseCode: code, courseTitle: title, crn })}
+              onOpenOverridePetition={(code, title, crn) => openOverridePetition(code, title, crn)}
             />
           </section>
 
@@ -730,7 +753,7 @@ export function App() {
       {/* Completed Courses Study Plan Modal (المواد المجتازة) */}
       
 
-      {/* Lightweight AI Academic Advisor Drawer (المرشد الأكاديمي الذكي) */}
+      {/* Plan insights: priority courses and term offerings (the advisor's chat was merged into Ziyad) */}
       {currentUser && (
         <AiAdvisorDrawer
           isOpen={isAiAdvisorOpen}
@@ -742,17 +765,13 @@ export function App() {
           language={language}
           onOpenOverrideModal={() => {
             setIsAiAdvisorOpen(false);
-            setOverridePetitionData({
-              isOpen: true,
-              courseCode: 'AI 418',
-              courseTitle: 'Human-Computer Interaction',
-              crn: '10842',
-            });
+            openOverridePetition('AI 418');
           }}
           onBrowseCourse={(code) => {
             setActiveTab('schedule');
             setActiveDept(code.split(' ')[0]);
           }}
+          onAskZaid={() => setIsVoiceAgentOpen(true)}
         />
       )}
 
@@ -778,19 +797,10 @@ export function App() {
         transcript={studentTranscript}
       />
 
-      {/* Voice-Controlled AI Academic Agent (Side Trigger & Always Accessible Dock) */}
-      <VoiceControlTrigger
-        isListening={false}
+      {/* Ziyad: floating voice orb that opens into the assistant panel (Alt+V) */}
+      <ZiyadAssistant
         isOpen={isVoiceAgentOpen}
-        onToggleOpen={() => setIsVoiceAgentOpen((v) => !v)}
-        onToggleListening={() => setIsVoiceAgentOpen(true)}
-        language={language}
-      />
-
-      {/* Interactive AI Character Studio (Avatar Rig, Real-Time Lip-Sync & Academic Voice Agent) */}
-      <AiCharacterStudio
-        isOpen={isVoiceAgentOpen}
-        onClose={() => setIsVoiceAgentOpen(false)}
+        onOpenChange={setIsVoiceAgentOpen}
         appContext={voiceAppContext}
         language={language}
       />

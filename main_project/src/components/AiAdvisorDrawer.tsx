@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useMemo, useState } from 'react';
 import type { StudentTranscript } from '../types/transcript';
 import type { StudyPlan } from '../types/studyPlan';
 import { transcriptService } from '../services/transcriptService';
-import { normalizeCourseCode } from '../utils/studyPlan';
+import { getGraduationProgress, normalizeCourseCode } from '../utils/studyPlan';
 import { analyzeCurriculumOfferingAndBottlenecks } from '../utils/courseOffering';
 import {
   AlertTriangle,
@@ -13,20 +13,19 @@ import {
   Clock3,
   Flame,
   GraduationCap,
-  Send,
   Sparkles,
   X,
 } from 'lucide-react';
 
-type AdvisorTab = 'chat' | 'mustTake' | 'offerings';
+/**
+ * Plan insights (formerly the "AI Academic Advisor" drawer).
+ *
+ * The advisor's separate chat was merged into Ziyad, so there is one assistant to ask. This panel
+ * keeps the advisor's two views (priority courses and term offerings), computed with the same
+ * rules Ziyad uses, and hands questions to Ziyad.
+ */
+type InsightsTab = 'mustTake' | 'offerings';
 type OfferingFilter = 'ALL' | 'SINGLE' | 'BOTH';
-type AdvisorIntent = 'critical' | 'single' | 'both' | 'credits' | 'override' | 'general';
-
-interface Message {
-  id: string;
-  sender: 'ai' | 'user';
-  text: string;
-}
 
 interface AiAdvisorDrawerProps {
   isOpen: boolean;
@@ -38,11 +37,8 @@ interface AiAdvisorDrawerProps {
   language: 'ar' | 'en';
   onOpenOverrideModal?: () => void;
   onBrowseCourse?: (courseCode: string) => void;
+  onAskZaid?: () => void;
 }
-
-const welcomeMessage = (isArabic: boolean, department: string) => isArabic
-  ? `مرحباً بك. أنا مرشدك الأكاديمي الذكي. راجعت سجلك وخطتك لتخصص ${department}، ويمكنني مساعدتك في المقررات ذات الأولوية، ودورية طرحها، والساعات المتبقية. كيف أساعدك؟`
-  : `Welcome. I’m your academic advisor. I’ve reviewed your ${department} plan and can help you spot priority courses, understand term availability, and estimate your remaining credits. What would you like to check?`;
 
 export const AiAdvisorDrawer = ({
   isOpen,
@@ -54,31 +50,20 @@ export const AiAdvisorDrawer = ({
   language,
   onOpenOverrideModal,
   onBrowseCourse,
+  onAskZaid,
 }: AiAdvisorDrawerProps) => {
   const isArabic = language === 'ar';
   const t = (ar: string, en: string) => isArabic ? ar : en;
-  const [activeTab, setActiveTab] = useState<AdvisorTab>('chat');
+  const [activeTab, setActiveTab] = useState<InsightsTab>('mustTake');
   const [offeringFilter, setOfferingFilter] = useState<OfferingFilter>('ALL');
-  const [messages, setMessages] = useState<Message[]>(() => [
-    { id: 'welcome', sender: 'ai', text: welcomeMessage(isArabic, department) },
-  ]);
-  const [inputVal, setInputVal] = useState('');
-  const messageIdCounter = useRef(0);
-  const chatEndRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages.length, activeTab]);
 
   const completedCodes = useMemo(() => new Set(transcriptService.getCompletedCoursesMap(transcript).keys()), [transcript]);
   const curriculumAnalysis = useMemo(
     () => analyzeCurriculumOfferingAndBottlenecks({ ...activePlan, periods }, completedCodes, 'Fall'),
     [activePlan, periods, completedCodes],
   );
-
-  const totalCreditsEarned = transcript?.totalCreditsEarned ?? curriculumAnalysis.completedCredits;
-  const statedCredits = activePlan?.statedCredits || curriculumAnalysis.totalStatedCredits;
-  const creditsRemaining = Math.max(0, statedCredits - totalCreditsEarned);
+  // Same figures as the portal header and Ziyad.
+  const progress = getGraduationProgress(activePlan, periods, transcript);
 
   const displayedOfferings = useMemo(() => {
     if (offeringFilter === 'SINGLE') return curriculumAnalysis.singleTermCourses;
@@ -87,114 +72,11 @@ export const AiAdvisorDrawer = ({
       .sort((first, second) => first.level - second.level);
   }, [curriculumAnalysis, offeringFilter]);
 
-  const resolveIntent = (question: string): AdvisorIntent => {
-    const normalized = question.toLocaleLowerCase();
-    if (
-      question.includes('لازم') || question.includes('الحرجة') || question.includes('إجبارية') ||
-      /critical|must[- ]?take|urgent|priority|bottleneck/.test(normalized)
-    ) return 'critical';
-    if (
-      question.includes('ترمين') || question.includes('فصلين') ||
-      /both terms|two semesters|every semester/.test(normalized)
-    ) return 'both';
-    if (
-      question.includes('ترم واحد') || question.includes('فصل واحد') || question.includes('سنوي') ||
-      /single term|one term|annual|once a year|fall only|spring only/.test(normalized)
-    ) return 'single';
-    if (
-      question.includes('المتبقية') || question.includes('الساعات') ||
-      /remaining credits|credits left|graduate|graduation/.test(normalized)
-    ) return 'credits';
-    if (
-      question.includes('استثناء') || question.includes('ممتلئة') || question.includes('override') ||
-      /full section|closed section|registration exception/.test(normalized)
-    ) return 'override';
-    return 'general';
-  };
-
-  const handleQuickQuestion = (question: string, intent?: AdvisorIntent) => {
-    const userMessage: Message = { id: `user-${messageIdCounter.current++}`, sender: 'user', text: question };
-    const selectedIntent = intent ?? resolveIntent(question);
-    let response: string;
-
-    if (selectedIntent === 'critical') {
-      if (curriculumAnalysis.criticalMustTakeCourses.length === 0) {
-        response = t(
-          'لا توجد مقررات حرجة متأخرة أو سلاسل معطلة في خطتك حالياً. يمكنك التركيز على المقررات المتاحة التي تناسب جدولك.',
-          'There are no delayed bottleneck courses in your current plan. You can focus on the eligible courses that fit your schedule.',
-        );
-      } else {
-        const list = curriculumAnalysis.criticalMustTakeCourses.slice(0, 4).map((course, index) => {
-          const reasons = isArabic ? course.mustTakeReasonsAr : course.mustTakeReasonsEn;
-          return `${index + 1}. **${course.code}** · ${course.title} · ${course.credits} ${t('ساعات', 'credits')}\n${reasons.map((reason) => `• ${reason}`).join('\n')}`;
-        }).join('\n\n');
-        response = t(
-          `المقررات ذات الأولوية هذا الفصل:\n\n${list}\n\nراجع المتطلبات السابقة ومواعيد طرح كل مقرر قبل التسجيل.`,
-          `Priority courses to consider this term:\n\n${list}\n\nCheck each prerequisite and offering term before registering.`,
-        );
-      }
-    } else if (selectedIntent === 'both') {
-      const list = curriculumAnalysis.bothTermsCourses.slice(0, 6)
-        .map((course) => `• **${course.code}** · ${course.title} · ${t('المستوى', 'Level')} ${course.level}`)
-        .join('\n');
-      response = t(
-        `المقررات التي تُطرح في الفصلين:\n\n${list || 'لا توجد مقررات ضمن هذه الفئة.'}\n\nتمنحك هذه المقررات مرونة أكبر في اختيار الفصل.`,
-        `Courses offered in both terms:\n\n${list || 'No courses are listed in this category.'}\n\nThese courses give you more flexibility when planning your term.`,
-      );
-    } else if (selectedIntent === 'single') {
-      const list = curriculumAnalysis.singleTermCourses.slice(0, 6)
-        .map((course) => `• **${course.code}** · ${course.title} · ${isArabic ? course.frequencyLabelAr : course.frequencyLabelEn}`)
-        .join('\n');
-      response = t(
-        `المقررات التي تُطرح مرة واحدة في السنة:\n\n${list || 'لا توجد مقررات ضمن هذه الفئة.'}\n\nتحقق من الفصل المحدد للمقرر حتى لا يتأخر تسجيله إلى العام التالي.`,
-        `Courses offered once per academic year:\n\n${list || 'No courses are listed in this category.'}\n\nCheck each course’s term so a missed offering does not delay your sequence.`,
-      );
-    } else if (selectedIntent === 'credits') {
-      response = t(
-        `أنجزت ${totalCreditsEarned} من أصل ${statedCredits} ساعة معتمدة، ويتبقى ${creditsRemaining} ساعة. التقدير الحالي للمستوى: ${curriculumAnalysis.estimatedCurrentLevel}.`,
-        `You have completed ${totalCreditsEarned} of ${statedCredits} credits, with ${creditsRemaining} remaining. Your estimated current level is ${curriculumAnalysis.estimatedCurrentLevel}.`,
-      );
-    } else if (selectedIntent === 'override') {
-      response = t(
-        'إذا كانت الشعبة ممتلئة لمقرر مطلوب، يمكنك تقديم طلب استثناء رسمي للقسم. استخدم زر طلب الاستثناء لفتح النموذج.',
-        'If a required course section is full, you can submit an official department exception request. Use the request action to open the form.',
-      );
-    } else {
-      response = t(
-        'أستطيع مساعدتك في تحديد المقررات ذات الأولوية، ومواعيد طرحها، والساعات المتبقية. اختر أحد الأسئلة المقترحة أو اسألني مباشرة.',
-        'I can help identify priority courses, term availability, and remaining credits. Choose a suggested question or ask me directly.',
-      );
-    }
-
-    const aiMessage: Message = { id: `advisor-${messageIdCounter.current++}`, sender: 'ai', text: response };
-    setMessages((previous) => [...previous, userMessage, aiMessage]);
-  };
-
-  const handleSendMessage = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!inputVal.trim()) return;
-    handleQuickQuestion(inputVal.trim());
-    setInputVal('');
-  };
-
   if (!isOpen) return null;
 
-  const visibleMessages = messages.map((message) => (
-    message.id === 'welcome'
-      ? { ...message, text: welcomeMessage(isArabic, department) }
-      : message
-  ));
-  const tabs: { id: AdvisorTab; label: string; shortLabel: string; icon: typeof Bot }[] = [
-    { id: 'chat', label: t('المحادثة والإرشاد', 'Chat and guidance'), shortLabel: t('المحادثة', 'Chat'), icon: Bot },
+  const tabs: { id: InsightsTab; label: string; shortLabel: string; icon: typeof Bot }[] = [
     { id: 'mustTake', label: t('مقررات ذات أولوية', 'Priority courses'), shortLabel: t('الأولوية', 'Priority'), icon: Flame },
     { id: 'offerings', label: t('دورية الطرح', 'Course offerings'), shortLabel: t('الطرح', 'Offerings'), icon: CalendarDays },
-  ];
-
-  const promptActions: { label: string; question: string; intent: AdvisorIntent; icon: typeof Bot; tone: string }[] = [
-    { label: t('مقررات الأولوية', 'Priority courses'), question: t('ما هي مقررات الأولوية هذا الفصل؟', 'Which courses should I prioritize this term?'), intent: 'critical', icon: Flame, tone: 'priority' },
-    { label: t('طرح سنوي', 'Annual offerings'), question: t('ما المقررات التي تُطرح مرة واحدة في السنة؟', 'Which courses are offered once a year?'), intent: 'single', icon: Clock3, tone: 'annual' },
-    { label: t('الفصلان', 'Both terms'), question: t('ما المقررات التي تُطرح في الفصلين؟', 'Which courses are offered in both terms?'), intent: 'both', icon: CheckCircle2, tone: 'flexible' },
-    { label: t('الساعات المتبقية', 'Credits remaining'), question: t('كم ساعة متبقية لي للتخرج؟', 'How many credits do I have left?'), intent: 'credits', icon: GraduationCap, tone: 'credits' },
   ];
 
   return (
@@ -217,23 +99,22 @@ export const AiAdvisorDrawer = ({
           <span className="advisor-mark"><Sparkles size={18} /></span>
           <div className="advisor-header-copy">
             <div className="advisor-title-line">
-              <h2 id="advisor-title">{t('المرشد الأكاديمي', 'Academic advisor')}</h2>
-              <span className="advisor-ai-tag">AI</span>
+              <h2 id="advisor-title">{t('رؤى الخطة', 'Plan insights')}</h2>
             </div>
-            <p>{t(`إرشاد أكاديمي · ${department}`, `Academic guidance · ${department}`)}</p>
+            <p>{t(`المقررات ذات الأولوية ودورية الطرح · ${department}`, `Priority courses and term offerings · ${department}`)}</p>
           </div>
-          <button type="button" className="advisor-close" onClick={onClose} aria-label={t('إغلاق المرشد', 'Close advisor')}>
+          <button type="button" className="advisor-close" onClick={onClose} aria-label={t('إغلاق رؤى الخطة', 'Close plan insights')}>
             <X size={18} />
           </button>
         </header>
 
         <div className="advisor-context">
-          <div><GraduationCap size={15} /><span>{t('المنجز', 'Completed')}</span><strong>{totalCreditsEarned}/{statedCredits}</strong><small>{t('ساعة', 'cr')}</small></div>
+          <div><GraduationCap size={15} /><span>{t('المنجز', 'Completed')}</span><strong>{progress.earned}/{progress.required}</strong><small>{t('ساعة', 'cr')}</small></div>
           <div><CalendarDays size={14} /><span>{t('المستوى', 'Level')}</span><strong>{curriculumAnalysis.estimatedCurrentLevel}</strong></div>
-          <div><Clock3 size={14} /><span>{t('المتبقي', 'Remaining')}</span><strong>{creditsRemaining}</strong><small>{t('ساعة', 'cr')}</small></div>
+          <div><Clock3 size={14} /><span>{t('المتبقي', 'Remaining')}</span><strong>{progress.remaining}</strong><small>{t('ساعة', 'cr')}</small></div>
         </div>
 
-        <nav className="advisor-tabs" aria-label={t('أقسام المرشد', 'Advisor sections')}>
+        <nav className="advisor-tabs" aria-label={t('أقسام رؤى الخطة', 'Plan insights sections')}>
           {tabs.map(({ id, label, shortLabel, icon: Icon }) => (
             <button
               key={id}
@@ -251,89 +132,6 @@ export const AiAdvisorDrawer = ({
             </button>
           ))}
         </nav>
-
-        {activeTab === 'chat' && (
-          <section className="advisor-chat-panel">
-            {curriculumAnalysis.criticalMustTakeCourses.length > 0 && (
-              <div className="advisor-alert">
-                <Flame size={16} />
-                <p>
-                  <strong>{t('لديك مقررات تستحق الانتباه', 'Some courses need attention')}</strong>
-                  <span>{t(
-                    `رُصد ${curriculumAnalysis.criticalMustTakeCourses.length} مقرر ذي أولوية في خطتك.`,
-                    `${curriculumAnalysis.criticalMustTakeCourses.length} priority courses were found in your plan.`,
-                  )}</span>
-                </p>
-                <button type="button" onClick={() => setActiveTab('mustTake')}>{t('عرض', 'View')}</button>
-              </div>
-            )}
-
-            <div className="advisor-chat-scroll" aria-live="polite" aria-relevant="additions">
-              {visibleMessages.map((message) => (
-                <article className={`advisor-message ${message.sender}`} key={message.id}>
-                  <span className={`advisor-avatar ${message.sender}`}>
-                    {message.sender === 'ai' ? <Bot size={15} /> : t('أ', 'You')}
-                  </span>
-                  <div className="advisor-message-content">
-                    {message.sender === 'ai' && <span className="advisor-message-label">{t('المرشد', 'Advisor')}</span>}
-                    <div className="advisor-bubble">
-                      {message.text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => (
-                        part.startsWith('**') && part.endsWith('**')
-                          ? <strong key={index}>{part.slice(2, -2)}</strong>
-                          : <span key={index}>{part}</span>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))}
-              <div ref={chatEndRef} />
-            </div>
-
-            <div className="advisor-prompts">
-              <div className="advisor-prompts-heading">
-                <span>{t('أسئلة مقترحة', 'Suggested questions')}</span>
-                <ChevronRight size={13} />
-              </div>
-              <div className="advisor-prompt-grid">
-                {promptActions.map(({ label, question, intent, icon: Icon, tone }) => (
-                  <button
-                    type="button"
-                    className={`advisor-prompt ${tone}`}
-                    key={intent}
-                    onClick={() => handleQuickQuestion(question, intent)}
-                  >
-                    <Icon size={13} /><span>{label}</span>
-                  </button>
-                ))}
-              </div>
-              {onOpenOverrideModal && (
-                <button
-                  type="button"
-                  className="advisor-override-link"
-                  onClick={() => {
-                    onClose();
-                    onOpenOverrideModal();
-                  }}
-                >
-                  {t('طلب استثناء لشعبة ممتلئة', 'Request an exception for a full section')}
-                </button>
-              )}
-            </div>
-
-            <form className="advisor-composer" onSubmit={handleSendMessage}>
-              <input
-                type="text"
-                value={inputVal}
-                onChange={(event) => setInputVal(event.target.value)}
-                placeholder={t('اسأل عن الخطة أو المقررات...', 'Ask about your plan or courses…')}
-                aria-label={t('اكتب سؤالك للمرشد', 'Ask the advisor a question')}
-              />
-              <button type="submit" disabled={!inputVal.trim()} aria-label={t('إرسال السؤال', 'Send question')}>
-                <Send size={16} />
-              </button>
-            </form>
-          </section>
-        )}
 
         {activeTab === 'mustTake' && (
           <section className="advisor-tab-panel">
@@ -471,6 +269,25 @@ export const AiAdvisorDrawer = ({
             )}
           </section>
         )}
+        <footer className="advisor-prompts">
+          {onAskZaid && (
+            <button type="button" className="advisor-prompt credits" onClick={() => { onClose(); onAskZaid(); }}>
+              <Bot size={13} /><span>{t('اسأل زياد عن خطتك', 'Ask Ziyad about your plan')}</span>
+            </button>
+          )}
+          {onOpenOverrideModal && (
+            <button
+              type="button"
+              className="advisor-override-link"
+              onClick={() => {
+                onClose();
+                onOpenOverrideModal();
+              }}
+            >
+              {t('طلب استثناء لشعبة ممتلئة', 'Request an exception for a full section')}
+            </button>
+          )}
+        </footer>
       </aside>
     </div>
   );

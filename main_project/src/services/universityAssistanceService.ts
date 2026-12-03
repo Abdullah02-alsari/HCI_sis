@@ -250,7 +250,7 @@ ${
   'Upon reviewing the provisional coursework feedback and final exam assessment rubric, I noticed a potential calculation or grading discrepancy that significantly impacts my overall grade.'
 }
 
-I respectfully request that the department conduct an independent review of my examination script in accordance with UPM Academic Bylaws Article 31.
+I respectfully request that the department conduct an independent review of my examination script in accordance with the university's academic regulations.
 
 Thank you for your fairness and support.
 
@@ -277,7 +277,7 @@ ${
   'بمراجعة الدرجات وأعمال الفصل مع نموذج الإجابة، تبين وجود تفاوت في احتساب الدرجات المستحقة مما أثر سلباً على التقدير النهائي.'
 }
 
-أرجو من سعادتكم التكرم بإحالة الطلب للجنة التدقيق الأكاديمية بالقسم وفقاً للائحة الدراسة والاختبارات بجامعة الأمير مقرن (المادة 31).
+أرجو من سعادتكم التكرم بإحالة الطلب للجنة التدقيق الأكاديمية بالقسم وفقاً للائحة الدراسة والاختبارات بجامعة الأمير مقرن.
 
 شاكراً لكم حرصكم الدائم على مصلحة الطلاب وعدالة التقييم.
 
