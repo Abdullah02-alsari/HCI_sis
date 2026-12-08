@@ -1,3 +1,4 @@
+import { TextSizeControl } from './TextSizeControl';
 import { useState } from 'react';
 import type { FC } from 'react';
 import type { StudentUser } from '../types/auth';
@@ -115,6 +116,7 @@ export const LoginPage: FC<LoginPageProps> = ({
           <span><strong>{text('جامعة الأمير مقرن بن عبد العزيز', 'University of Prince Mugrin')}</strong><small>{text('بوابة الطالب', 'Student Portal')}</small></span>
         </div>
         <div className="upm-login-header-actions">
+          <TextSizeControl language={portalLanguage} />
           <button type="button" className="upm-login-theme" onClick={onToggleDarkTheme} aria-label={darkTheme ? text('تفعيل المظهر الفاتح', 'Switch to light mode') : text('تفعيل المظهر الداكن', 'Switch to dark mode')}>
             {darkTheme ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
             <span>{darkTheme ? text('فاتح', 'Light') : text('داكن', 'Dark')}</span>

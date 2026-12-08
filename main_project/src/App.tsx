@@ -1,3 +1,4 @@
+import { TextSizeControl } from './components/TextSizeControl';
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import type { Course, CourseSection, EnrolledSection, ConflictResult, CalendarPreviewState } from './types/course';
 import type { StudentUser } from './types/auth';
@@ -502,6 +503,7 @@ export function App() {
           </div>
           <div className="flex items-center gap-1.5">
             <div className="hidden sm:flex items-center gap-1 text-[9px] text-white/75"><span>{currentUser.name}</span><span className="bg-[#00a69c] text-white px-1.5 py-0.5 rounded">{currentUser.id}</span></div>
+          <TextSizeControl language={language} />
             <button type="button" className="portal-dark-toggle" onClick={() => setDarkTheme(v => !v)} title={language === 'ar' ? 'تغيير المظهر' : 'Toggle appearance'} aria-label={language === 'ar' ? (darkTheme ? 'تفعيل المظهر الفاتح' : 'تفعيل المظهر الداكن') : (darkTheme ? 'Switch to light mode' : 'Switch to dark mode')}>
               {darkTheme ? <Sun className="inline h-4 w-4" /> : <Moon className="inline h-4 w-4" />}
               <span>{language === 'ar' ? (darkTheme ? 'فاتح' : 'داكن') : (darkTheme ? 'Light' : 'Dark')}</span>
