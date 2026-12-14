@@ -204,7 +204,7 @@ export class VoiceAgentEngine {
       }
 
       case 'check_credits':
-        result = this.handleCheckCredits(context);
+        result = this.handleCheckCredits(context, raw);
         result.detectedLanguage = detectedLang;
         return result;
 
@@ -480,7 +480,7 @@ export class VoiceAgentEngine {
     }
 
     // 10. Check Credits
-    if (!isWhatIfOrCalculation && /credits|credit hours|how many credits|ساعات|كم ساعة|الساعات المتبقية|ساعاتي|كم باقي لي ساعة|مجموع الساعات|ساعاتي المنجزة|كم ساعاتي/i.test(lower)) {
+    if (!isWhatIfOrCalculation && (/credits|credit hours|how many credits|ساعات|كم ساعة|الساعات المتبقية|ساعاتي|كم باقي لي ساعة|مجموع الساعات|ساعاتي المنجزة|كم ساعاتي/i.test(lower) || this.asksForEarnedCredits(text))) {
       return { type: 'check_credits', rawText: text };
     }
 
@@ -1073,7 +1073,32 @@ export class VoiceAgentEngine {
     };
   }
 
-  public handleCheckCredits(context: VoiceAgentAppContext): VoiceActionResult {
+  private asksForEarnedCredits(text: string): boolean {
+    const hasCreditUnit = /\b(?:credits?|hours?)\b|ساعات|ساع[ةه]/i.test(text);
+    const hasCompletion = /\b(?:earned|completed|passed|accumulated)\b|اجتزت|اجتياز|ناجح|نجحت|أنجزت|انجزت|منجز[هة]|مجتاز|مكتسب|أكملت|اكملت|خلصت/i.test(text);
+    return hasCreditUnit && hasCompletion;
+  }
+
+  public handleCheckCredits(context: VoiceAgentAppContext, question = ''): VoiceActionResult {
+    if (this.asksForEarnedCredits(question)) {
+      const earned = context.transcript?.totalCreditsEarned;
+      if (earned === undefined || !Number.isFinite(earned)) {
+        return {
+          success: false,
+          intent: 'check_credits',
+          messageEn: 'Your academic record does not show an earned credit total. Open or import your transcript to check it.',
+          messageAr: 'إجمالي الساعات المجتازة غير متاح في سجلك. افتح سجلك الأكاديمي أو استورده للتحقق منه.',
+        };
+      }
+      return {
+        success: true,
+        intent: 'check_credits',
+        messageEn: `You have earned ${earned} credits according to your academic record.`,
+        messageAr: `اجتزت ${earned} ساعة معتمدة بحسب سجلك الأكاديمي.`,
+        actionBadge: { label: context.language === 'ar' ? `${earned} ساعة مجتازة` : `${earned} earned credits`, icon: 'info' },
+      };
+    }
+
     const remaining = Math.max(context.maxCredits - context.totalCredits, 0);
     return {
       success: true,

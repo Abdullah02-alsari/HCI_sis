@@ -151,6 +151,41 @@ test('Arabic and English go straight to the engine without translation calls', a
   assert.equal(calls.length, 0);
 });
 
+test('Ziyad separates earned credits from the current registration load in both languages', async () => {
+  const session = await createZaidSession();
+  const convo = await session.z.load('/src/services/ziyadConversation.ts');
+  const earned = session.transcript.totalCreditsEarned;
+  for (const [question, language, expected] of [
+    ['How many credits have I completed?', 'en', new RegExp(`earned ${earned} credits`)],
+    ['كم ساعة خلصت؟', 'ar', new RegExp(`اجتزت ${earned} ساعة`)],
+    ['How many credits have I registered?', 'en', /0 registered credits/],
+    ['كم عدد ساعاتي المسجلة؟', 'ar', /0 ساعة مسجلة/],
+  ]) {
+    const turn = await convo.runZiyadTurn(question, language, session.context);
+    assert.match(turn.reply, expected);
+  }
+  const missing = await convo.runZiyadTurn('How many credits have I earned?', 'en', {
+    ...session.context,
+    transcript: null,
+  });
+  assert.equal(missing.result.success, false);
+  assert.match(missing.reply, /does not show an earned credit total/);
+});
+
+test('Ziyad asks for clarification when Arabic or English text has no recognized meaning', async () => {
+  const session = await createZaidSession();
+  const convo = await session.z.load('/src/services/ziyadConversation.ts');
+  for (const [question, language, expected] of [
+    ['zxqv blrp qzzx', 'en', /Could you rephrase/],
+    ['شسضظ غخضص نبظذ', 'ar', /إعادة صياغته/],
+  ]) {
+    const turn = await convo.runZiyadTurn(question, language, session.context);
+    assert.equal(turn.result.intent, 'ask_clarification');
+    assert.equal(turn.result.success, false);
+    assert.match(turn.reply, expected);
+  }
+});
+
 test('moods follow the outcome', async () => {
   const session = await createZaidSession();
   const convo = await session.z.load('/src/services/ziyadConversation.ts');

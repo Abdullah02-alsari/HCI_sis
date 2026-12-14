@@ -329,7 +329,7 @@ export class CognitiveAgent {
     }
 
     // 12. Open-ended Semantic RAG Reasoning Fallback
-    const fallbackResult = this.handleSemanticRagFallback(raw, context, isArabic);
+    const fallbackResult = this.handleSemanticRagFallback(raw, isArabic);
     this.recordAgentResponse(isArabic ? fallbackResult.messageAr : fallbackResult.messageEn, fallbackResult.intent);
     return fallbackResult;
   }
@@ -2165,11 +2165,7 @@ export class CognitiveAgent {
     return null;
   }
 
-  private handleSemanticRagFallback(
-    raw: string,
-    context: VoiceAgentAppContext,
-    isArabic: boolean
-  ): VoiceActionResult {
+  private handleSemanticRagFallback(raw: string, isArabic: boolean): VoiceActionResult {
     // Only search procedures for matching keywords without overwriting active context
     const matchedProcs = academicRagKnowledge.searchProcedures(raw);
 
@@ -2206,24 +2202,11 @@ export class CognitiveAgent {
       };
     }
 
-    // Acknowledge ongoing context if available
-    let contextHintEn = '';
-    let contextHintAr = '';
-    if (this.memory.activeCourseCode) {
-      contextHintEn = ` (We are currently discussing **${this.memory.activeCourseCode}**).`;
-      contextHintAr = ` (نحن نناقش حالياً مقرر **${this.memory.activeCourseCode}**).`;
-    }
-
-    const messageEn = `I understand you are asking about "${raw}"${contextHintEn}. As your UPM academic assistant, I can help you register courses, recommend subjects based on your ${context.currentUser?.department || 'AI'} study plan, check prerequisite relationships, explain university bylaws (such as capacity overrides), or download official course syllabi. Feel free to ask in your own words!`;
-    const messageAr = `فهمت استفسارك حول "${raw}"${contextHintAr}. بصفتي رفيقك الأكاديمي في جامعة الأمير مقرن، يسعدني مساعدتك في: تسجيل المقررات، اقتراح مواد مناسبة لسجلك في خطة ${context.currentUser?.department || 'الذكاء الاصطناعي'}، فحص المتطلبات السابقة، شرح اللوائح الجامعية (مثل استثناءات سعة الشعب)، أو تحميل توصيفات المواد الرسمية. تفضل بسؤالي بصيغتك الخاصة!`;
-
     return {
-      success: true,
-      intent: 'help',
-      messageEn,
-      messageAr,
-      actionExecuted: 'Provided Academic Guidance',
-      actionBadge: { label: isArabic ? 'مساعدة أكاديمية' : 'Academic Guide', icon: 'info' },
+      success: false,
+      intent: 'ask_clarification',
+      messageEn: 'I couldn’t tell what you were asking. Could you rephrase your question or include a course code?',
+      messageAr: 'لم يتضح لي سؤالك. هل يمكنك إعادة صياغته أو ذكر رمز المقرر؟',
     };
   }
 
