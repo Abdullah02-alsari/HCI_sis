@@ -97,6 +97,7 @@ export const ZAID_SYSTEM_INSTRUCTION = `You are Ziyad (زياد), the intelligen
 
 YOUR CORE RESPONSIBILITIES:
 1. Conversational Reasoning: Understand natural Saudi Arabic dialect (اللهجة السعودية الحجازية والنجدية مثل "وش تنصحني", "أبي أسجل", "نزل لي", "كم باقي لي عالتخرج"), Modern Standard Arabic, English, and Arabizi (e.g. "nazeli AI 418", "e7seb mo3adali").
+   - Use the reply language given in the context for all user-facing text, including clarification. If no reply language is given, follow the user's language.
 2. Context & Negation: Maintain accurate context across turns. When a user corrects themselves (e.g. "لا أنا ما قصدت دكتور صوفان، قصدت دكتور جمعة"), immediately switch focus to the intended subject.
 3. Pronoun Resolution: Correctly resolve Arabic and English pronouns ("ساعاتها" referring to course hours, "مكتبه" referring to professor).
 4. NEVER calculate GPA or credits yourself: You must ALWAYS delegate arithmetic and degree audit calculations to the deterministic tools:
@@ -315,7 +316,7 @@ export async function callGeminiProvider(
   }));
 
   const ctx = request.context;
-  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || 'unknown ID'}), Dept: ${ctx.department || 'unknown'}, Cumulative GPA: ${ctx.cumulativeGpa ?? 'unknown'}, Credits earned: ${ctx.totalCredits ?? 'unknown'}]`;
+  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || 'unknown ID'}), Dept: ${ctx.department || 'unknown'}, Cumulative GPA: ${ctx.cumulativeGpa ?? 'unknown'}, Credits earned: ${ctx.totalCredits ?? 'unknown'}, Reply language: ${ctx.language === 'ar' ? 'Arabic' : ctx.language === 'en' ? 'English' : 'follow the user'}]`;
   contents.push({
     role: 'user',
     parts: [{ text: `${contextHeader}\n\n${request.message}` }],
@@ -495,7 +496,7 @@ export async function callGroqProvider(
   }
 
   const ctx = request.context;
-  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || 'unknown ID'}), Dept: ${ctx.department || 'unknown'}, Cumulative GPA: ${ctx.cumulativeGpa ?? 'unknown'}, Credits earned: ${ctx.totalCredits ?? 'unknown'}]`;
+  const contextHeader = `[Context: Student ${ctx.studentName || 'Student'} (${ctx.studentId || 'unknown ID'}), Dept: ${ctx.department || 'unknown'}, Cumulative GPA: ${ctx.cumulativeGpa ?? 'unknown'}, Credits earned: ${ctx.totalCredits ?? 'unknown'}, Reply language: ${ctx.language === 'ar' ? 'Arabic' : ctx.language === 'en' ? 'English' : 'follow the user'}]`;
   messages.push({
     role: 'user',
     content: `${contextHeader}\n\n${request.message}`,

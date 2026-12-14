@@ -2298,6 +2298,11 @@ export class CognitiveAgent {
         return null;
       }
 
+      const clarification = data.toolCalls?.[0];
+      if (data.toolCalls?.length === 1 && clarification?.name === 'ask_clarification') {
+        return await this.dispatchLlmToolCall(clarification, raw, context, isArabic);
+      }
+
       // If the LLM generated natural text reasoning (including following a multi-tool ReAct loop)
       if (data.text && data.text.trim()) {
         const text = data.text.trim();

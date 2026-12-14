@@ -186,6 +186,28 @@ test('Ziyad asks for clarification when Arabic or English text has no recognized
   }
 });
 
+test('Ziyad uses the localized clarification tool reply when the model prose is in the wrong language', async () => {
+  const session = await createZaidSession();
+  const convo = await session.z.load('/src/services/ziyadConversation.ts');
+  await withFetch(async () => Response.json({
+    success: true,
+    provider: 'groq',
+    text: 'عذرًا، لم أفهم طلبك. Sorry, I did not understand.',
+    toolCalls: [{
+      name: 'ask_clarification',
+      arguments: {
+        questionEn: 'Could you rephrase your question?',
+        questionAr: 'هل يمكنك إعادة صياغة سؤالك؟',
+      },
+    }],
+  }), async () => {
+    const en = await convo.runZiyadTurn('zxqv blrp qzzx', 'en', session.context);
+    const ar = await convo.runZiyadTurn('شسضظ غخضص نبظذ', 'ar', session.context);
+    assert.equal(en.reply, 'Could you rephrase your question?');
+    assert.equal(ar.reply, 'هل يمكنك إعادة صياغة سؤالك؟');
+  });
+});
+
 test('moods follow the outcome', async () => {
   const session = await createZaidSession();
   const convo = await session.z.load('/src/services/ziyadConversation.ts');
